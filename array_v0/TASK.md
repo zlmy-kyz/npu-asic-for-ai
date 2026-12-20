@@ -1,0 +1,45 @@
+# 阵列 v0 任务说明
+
+按 `array_v0/阵列规格v0.md` 完成 8×8 PE 阵列的 RTL→GDS 全流程。规格正文不要改，需要改的地方写进结果报告。
+
+仓库：https://github.com/zlmy-kyz/npu-asic-for-ai ，以下路径都相对于仓库根目录。
+
+## 输入
+
+- `array_v0/阵列规格v0.md`：本轮规格
+- `v1/`：PE v1 的规格、RESULTS_v1.md、ISSUES_v1.md，以及代码（rtl、tb、flow、scripts、formal）
+- 环境：与 PE v1 相同（IIC-OSIC-TOOLS、LibreLane 3.1、sky130A）。仓库克隆到本地目录，不要放在 `/mnt/project-files` 下
+
+## 第 0 步：先收尾 PE v1（如果还没做）
+
+1. 在 `v1/RESULTS_v1.md` 末尾加一节"按新签核定义复核"：算上 max slew 和 max cap 后，签核结论改为 AREA 3 + 调参流程 9 ns（111.1 MHz）；d10 因 ss corner 的 slew 违例不算签核通过。原有内容不要改
+2. 改 summarize 脚本：按 corner（min / nom / max 寄生 × tt / ss / ff）输出 max slew 和 max cap 违例数，签核判断把这两项算进去
+3. 把 v0、v1 的代码、配置和报告推进仓库对应目录。单个文件超过 100 MB 的不要放，也不要放 LibreLane 的 runs/ 目录
+
+## 步骤（按顺序做）
+
+1. **RTL**：阵列版 PE `pe_os`（以 v1 的 acc 复位版为基础）、斜向输入逻辑、读出控制、顶层 `pe_array`，都用参数 N 生成。加两个仿真断言：相邻两个 in_last 至少相隔 3N − 2 拍；`last_q` 和 `drain` 不同时为 1。
+2. **验证**：黄金模型分结果层（numpy 矩阵乘法）和时序层（out_valid、out_row 逐拍核对）。用例 A1～A10 在 N = 8 下全过，A1 用 N = 3。规格时序表里的拍数是手算推导的，以黄金模型和 RTL 逐拍对上为准；对不上时先查清楚原因，再在报告里写明哪边错了。故意改错的 RTL 每种都要被抓到。
+3. **lint 和 latch**：`verilator --lint-only -Wall` 零 warning，综合无 latch。
+4. **综合策略筛选**：对 `pe_array` 跑 SynthesisExploration，取 3 种跑全流程，AREA 3 和 DELAY 4 必须包括在内。芯片尺寸按综合面积和 60% 利用率计算；布局后利用率超过 75% 就放大一档重跑。
+5. **时钟扫描**：在选定的策略下，CLOCK_PERIOD 从 14 ns 扫到 8 ns，每 1 ns 一点，默认流程和调参流程都跑。签核严格按规格的定义（含 max slew、max cap）。
+6. **网表验证**：形式等价先试整个阵列，证不出来就按规格写的退路处理；门级仿真用签核点的最终网表。
+7. **测量**：填完规格"结果记录"那张表。关键路径按 PE 乘法级、PE 累加级、drain 广播、斜向寄存器、接口分类；记录时钟树延迟和 skew；每次运行的耗时也要记下。
+8. **acc 复位对照**：在选定的策略和签核周期下，把 acc 不复位的阵列再跑一次全流程，比较面积和签核结果。
+
+如果单次全流程超过 3 小时，先停下来在报告里说明，并提出怎么缩减扫描点，不要自行大幅删减。
+
+## 交付物
+
+新建分支 `array_v0`，放在仓库的 `array_v0/` 目录下，推到这个分支，不要直接改 `main`。推不上去就放到 `/mnt/project-files/npu-array-v0/`，并说明原因。
+
+- `RESULTS_array_v0.md`：结论放最前面；签核频率和外推 fmax 分开写
+- `ISSUES_array_v0.md`：格式与之前的 ISSUES 一致
+- `阵列规格v0_已填写.md`：只填空白表格和验收勾选，正文不动
+- `rtl/`、`tb/`、`flow/`、`scripts/`、`formal/`、`gds/`、`reports/`：reports 只放 metrics.json、resolved.json 和 STA 汇总
+
+## 规则
+
+- 遇到问题就记进 ISSUES；规格没写清楚的地方自己做决定，并写明理由
+- 签核频率和外推 fmax 必须分开写，外推值永远不能当成签核结果
+- 比较面积时，两个版本必须用同一种测法、同一个综合策略
