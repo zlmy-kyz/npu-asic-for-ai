@@ -214,3 +214,36 @@ AREA 3 不属于规格写的“DELAY 系列”，所以本轮的签核频率仍�
 7. **综合策略“DELAY 系列”这条建议改**：AREA 3 全流程面积小 24%，签核反而更快（9 ns 对 10 ns）。建议规格改成“综合策略用 SynthesisExploration 筛选后全流程确认”，8×8 估算按 AREA 3 是约 0.32 mm²。
 8. **SRAM 的系统频率问题**：需要 SPICE 级的读时序或实测数据，并且需要 ss corner 的 lib；PDK 里的 lib 不够。
 9. 待定问题清单里“acc 是否复位”和“核对默认 SYNTH_STRATEGY”两项本轮已有结论（第 1、2 节）；按要求没有改规格里的勾选框，只填了空白表格和验收勾选。
+
+## 10. 按新签核定义复核
+
+新签核定义 = 原定义（第“结论先说”一节）再加两条：所有 corner 的 max slew 违例数为 0，max cap 违例数为 0。数字取自每次运行的 reports/<run>/metrics.json（design__max_slew_violation__count、design__max_cap_violation__count，取所有 corner 的最大值），共 27 次全流程运行。原有各节不改，以本节为准。
+
+**结论：v1 的签核点改为 a3_t9，AREA 3 综合 + 调参流程，9 ns（111.1 MHz）。** 所有 corner 的 max slew 和 max cap 都是 0，max_ss setup 余量 0.175 ns、hold 余量 0.117 ns，形式等价和门级仿真已通过（第 4 节）。主交付 GDS 改为 gds/a3_t9。
+
+**原来的 100 MHz（d10）撤回，不是被更快的点替换。** d10 的 max slew 违例：nom_ss 169、max_ss 191、min_ss 83（max cap 为 0），按新定义不算签核通过。规格写的 DELAY 4 流程在 120×120 芯片里没有一个运行通过新定义。
+
+27 次运行里只有 3 次在新定义下干净：
+
+| 运行 | 说明 | 周期 (ns) | max slew | max cap | 是否符合 v1 规格 |
+| --- | --- | --- | --- | --- | --- |
+| **a3_t9** | AREA 3，调参流程 | 9 | 0 | 0 | **是** |
+| nt9 | acc 不复位，调参流程 | 9 | 0 | 0 | 否（acc 不复位） |
+| nt10 | acc 不复位，调参流程 | 10 | 0 | 0 | 否（acc 不复位） |
+
+其余运行的 max slew / max cap 违例（所有 corner 的最大值）：
+
+| 运行组 | max slew | max cap | 原定义下是否签核 |
+| --- | --- | --- | --- |
+| d9～d16（默认流程） | 各 191 | 0 | d10～d16 是，d9 否 |
+| t9～t16（调参流程） | t9 32、t10 21、t11 19、t12 31、t13～t16 各 21 | t9、t11 各 1，其余 0 | t13～t16 是，t9～t12 否 |
+| t9_die130、t10_die130（芯片 130×130） | 各 6 | 0 | 是 |
+| a3_d9、a3_d10（AREA 3 默认流程） | 各 22 | 0 | a3_d10 是，a3_d9 否 |
+| dl2_d10（DELAY 2） | 30 | 0 | 否 |
+| csa_t8、csa_t9、csa_t10（carry-save） | 25、2、7 | 0 | csa_t10 是，其余否 |
+
+- **max cap 只在 t9、t11 各有 1 条，其余都是 0**，改掉结论的是 max slew。
+- **AREA 3 也要配调参流程**：默认流程的 a3_d9、a3_d10 各有 22 条 slew 违例。
+- **111.1 MHz 是已验证的签核点，不是搜出来的上限**：AREA 3 调参流程只跑了 9 ns 一个点，没有跑 8 ns。a3_t9 的外推 fmax 115.3 MHz（nom_ss）/ 113.3 MHz（max_ss）仍然只作参考。
+- **待定：max fanout**：27 次运行每次都有 1 条 max fanout 违例。新定义没有算这一项，不影响上面的结论；下一轮先定下算不算。
+- 8×8 估算相应改为按 AREA 3：单元面积约 0.32 mm²（第 7 节），签核 111.1 MHz。
