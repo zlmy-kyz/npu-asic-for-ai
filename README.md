@@ -17,4 +17,23 @@
 ## 目录
 
 - `v0/`：PE v0 的规格、填好数据的规格、结果报告（RESULTS.md）、问题记录（ISSUES.md）
+  - `rtl/`：PE 和外包一层寄存器的 pe_wrap 的 RTL
+  - `rtl_var/`：做对比用的 RTL 变体（复位方式、2 级流水、拆分）
+  - `tb/`：cocotb testbench、golden 模型和仿真日志
+  - `formal/`：Yosys 等价性检查脚本和日志
+  - `scripts/`：时序路径分析脚本
+  - `flow/`：每次 LibreLane 运行的 config、扫描脚本和汇总表 sweep_summary.csv
+  - `pe_wrap.bin`：签核版本（15 ns）的 GDS
 - `v1/`：PE v1 的规格、任务说明（TASK.md）、填好数据的规格、结果报告（RESULTS_v1.md）、问题记录（ISSUES_v1.md）
+  - `rtl/`：PE 和 pe_wrap 的 RTL
+  - `rtl_var/`：RTL 变体（acc 复位、全复位、无复位、CSA 累加）
+  - `tb/`：cocotb testbench、golden 模型、变异测试（mutants）和仿真日志
+  - `formal/`：Yosys 等价性检查脚本和日志
+  - `scripts/`：时序路径分析、面积统计、打包等脚本
+  - `flow/`：每次 LibreLane 运行的 config、扫描脚本、汇总表 sweep_summary.csv、日志，以及按复位方式做的综合面积对比（synth_rst/）
+  - `reports/`：每次运行的各 corner setup/hold STA 报告、metrics 和综合统计，目录名和 sweep_summary.csv 的 run 列对应
+  - `gds/`：几次签核运行的 GDS、网表、SDC 和 STA 汇总
+  - `pe_wrap.bin`：d10 运行（DELAY 4，10 ns）的 GDS
+- `array_v0/`：8×8 PE 阵列 v0 的规格和任务说明（TASK.md）
+
+LibreLane 的 runs/ 运行目录体积太大，没有放进仓库。
