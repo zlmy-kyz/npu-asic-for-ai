@@ -1,0 +1,12 @@
+read_liberty -ignore_miss_func /work/pe/formal/tt.lib
+read_slang RTL_PE RTL_WRAP --top pe_wrap
+rename pe_wrap gold_pe_wrap
+read_verilog NETLIST
+read_verilog -formal DEFS chk.v
+hierarchy -top chk
+proc
+flatten
+opt_clean
+dffunmap
+async2sync
+sat -tempinduct -prove-asserts -maxsteps 6 -show-ports -verify

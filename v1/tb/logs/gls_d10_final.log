@@ -1,0 +1,52 @@
+rm -f results.xml
+mkdir -p sim_build_gls_d10
+/foss/tools/bin/iverilog -o sim_build_gls_d10/sim.vvp -s pe_wrap -g2012 -DFUNCTIONAL -DUNIT_DELAY=#1 -g2012 -f sim_build_gls_d10/cmds.f  /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v /work/pe1/flow/runs/d10/final/nl/pe_wrap.nl.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_pe COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe_wrap TOPLEVEL_LANG=verilog       \
+	 /foss/tools/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build_gls_d10/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797750369
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_pe.t01_reset (1/10)
+    52.00ns INFO     cocotb.regression                  test_pe.t01_reset passed
+    52.00ns INFO     cocotb.regression                  running test_pe.t02_single_load (2/10)
+   144.00ns INFO     cocotb.regression                  test_pe.t02_single_load passed
+   144.00ns INFO     cocotb.regression                  running test_pe.t03_accumulate (3/10)
+   226.00ns INFO     cocotb.regression                  test_pe.t03_accumulate passed
+   226.00ns INFO     cocotb.regression                  running test_pe.t04_en_bubble (4/10)
+   388.00ns INFO     cocotb.regression                  test_pe.t04_en_bubble passed
+   388.00ns INFO     cocotb.regression                  running test_pe.t05_back_to_back_blocks (5/10)
+   520.00ns INFO     cocotb.regression                  test_pe.t05_back_to_back_blocks passed
+   520.00ns INFO     cocotb.regression                  running test_pe.t06_boundary_products (6/10)
+   702.00ns INFO     cocotb.regression                  test_pe.t06_boundary_products passed
+   702.00ns INFO     cocotb.regression                  running test_pe.t07_sign_extension (7/10)
+   824.01ns INFO     cocotb.regression                  test_pe.t07_sign_extension passed
+   824.01ns INFO     cocotb.regression                  running test_pe.t08_overflow_wrap (8/10)
+                                                            acc has no preload: reach 2^31-16384 with 131071 terms of (-128)^2.
+1311686.01ns INFO     cocotb.regression                  test_pe.t08_overflow_wrap passed
+1311686.01ns INFO     cocotb.regression                  running test_pe.t09_forwarding (9/10)
+1314218.01ns INFO     cocotb.regression                  test_pe.t09_forwarding passed
+1314218.01ns INFO     cocotb.regression                  running test_pe.t10_random (10/10)
+2314250.01ns INFO     cocotb.pe_wrap                     T10: seed=20261219 cycles=100000 compares=500013
+2314250.01ns INFO     cocotb.regression                  test_pe.t10_random passed
+2314250.01ns INFO     cocotb.regression                  *****************************************************************************************
+                                                        ** TEST                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************
+                                                        ** test_pe.t01_reset                 PASS          52.00           0.00      18942.71  **
+                                                        ** test_pe.t02_single_load           PASS          92.00           0.01      17839.24  **
+                                                        ** test_pe.t03_accumulate            PASS          82.00           0.00      71388.71  **
+                                                        ** test_pe.t04_en_bubble             PASS         162.00           0.01      14718.69  **
+                                                        ** test_pe.t05_back_to_back_blocks   PASS         132.00           0.00      60918.18  **
+                                                        ** test_pe.t06_boundary_products     PASS         182.00           0.01      16251.39  **
+                                                        ** test_pe.t07_sign_extension        PASS         122.00           0.01      12242.12  **
+                                                        ** test_pe.t08_overflow_wrap         PASS     1310862.00           9.14     143454.93  **
+                                                        ** test_pe.t09_forwarding            PASS        2532.00           0.14      18729.75  **
+                                                        ** test_pe.t10_random                PASS     1000032.00          40.85      24480.45  **
+                                                        *****************************************************************************************
+                                                        ** TESTS=10 PASS=10 FAIL=0 SKIP=0             2314250.01          50.17      46128.67  **
+                                                        *****************************************************************************************

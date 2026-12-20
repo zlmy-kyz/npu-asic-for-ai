@@ -1,0 +1,65 @@
+rm -f results.xml
+mkdir -p /tmp/sbgl_syn
+/foss/tools/bin/iverilog -o /tmp/sbgl_syn/sim.vvp -s pe_wrap -g2012 -DFUNCTIONAL -DUNIT_DELAY=#1 -g2012 -f /tmp/sbgl_syn/cmds.f  /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v /work/pe/flow/runs/p20_test/06-yosys-synthesis/pe_wrap.nl.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_pe COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe_wrap TOPLEVEL_LANG=verilog       \
+	 /foss/tools/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   /tmp/sbgl_syn/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797701345
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_pe.t01_reset (1/10)
+    52.00ns INFO     cocotb.regression                  test_pe.t01_reset passed
+    52.00ns INFO     cocotb.regression                  running test_pe.t02_single_load (2/10)
+   104.00ns WARNING  cocotb.regression                  test_pe.t02_single_load failed
+                                                        Traceback (most recent call last):
+                                                          File "/work/pe/tb/test_pe.py", line 115, in t02_single_load
+                                                            await h.idle()
+                                                          File "/work/pe/tb/test_pe.py", line 86, in idle
+                                                            await self.cycle()
+                                                          File "/work/pe/tb/test_pe.py", line 67, in cycle
+                                                            self._compare()
+                                                          File "/work/pe/tb/test_pe.py", line 54, in _compare
+                                                            assert val.is_resolvable, f"{name} is {val} (X/Z), expected {exp}"
+                                                        AssertionError: acc is 111X1X11X1X1X1111111111111000001 (X/Z), expected -63
+                                                        assert False
+                                                         +  where False = LogicArray('111X1X11X1X1X1111111111111000001', Range(31, 'downto', 0)).is_resolvable
+   104.00ns INFO     cocotb.regression                  running test_pe.t03_accumulate (3/10)
+   186.00ns INFO     cocotb.regression                  test_pe.t03_accumulate passed
+   186.00ns INFO     cocotb.regression                  running test_pe.t04_en_bubble (4/10)
+   348.00ns INFO     cocotb.regression                  test_pe.t04_en_bubble passed
+   348.00ns INFO     cocotb.regression                  running test_pe.t05_back_to_back_blocks (5/10)
+   480.00ns INFO     cocotb.regression                  test_pe.t05_back_to_back_blocks passed
+   480.00ns INFO     cocotb.regression                  running test_pe.t06_boundary_products (6/10)
+   662.00ns INFO     cocotb.regression                  test_pe.t06_boundary_products passed
+   662.00ns INFO     cocotb.regression                  running test_pe.t07_sign_extension (7/10)
+   784.01ns INFO     cocotb.regression                  test_pe.t07_sign_extension passed
+   784.01ns INFO     cocotb.regression                  running test_pe.t08_overflow_wrap (8/10)
+                                                            acc has no preload: reach 2^31-16384 with 131071 terms of (-128)^2.
+1311646.01ns INFO     cocotb.regression                  test_pe.t08_overflow_wrap passed
+1311646.01ns INFO     cocotb.regression                  running test_pe.t09_forwarding (9/10)
+1314178.01ns INFO     cocotb.regression                  test_pe.t09_forwarding passed
+1314178.01ns INFO     cocotb.regression                  running test_pe.t10_random (10/10)
+2314210.01ns INFO     cocotb.pe_wrap                     T10: seed=20261219 cycles=100000 compares=500003
+2314210.01ns INFO     cocotb.regression                  test_pe.t10_random passed
+2314210.01ns INFO     cocotb.regression                  *****************************************************************************************
+                                                        ** TEST                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************
+                                                        ** test_pe.t01_reset                 PASS          52.00           0.00      29665.06  **
+                                                        ** test_pe.t02_single_load           FAIL          52.00           0.00      35650.97  **
+                                                        ** test_pe.t03_accumulate            PASS          82.00           0.00      56448.17  **
+                                                        ** test_pe.t04_en_bubble             PASS         162.00           0.00      60510.67  **
+                                                        ** test_pe.t05_back_to_back_blocks   PASS         132.00           0.00      51965.66  **
+                                                        ** test_pe.t06_boundary_products     PASS         182.00           0.00      50139.94  **
+                                                        ** test_pe.t07_sign_extension        PASS         122.00           0.00      50065.64  **
+                                                        ** test_pe.t08_overflow_wrap         PASS     1310862.00           6.99     187555.69  **
+                                                        ** test_pe.t09_forwarding            PASS        2532.00           0.08      32505.26  **
+                                                        ** test_pe.t10_random                PASS     1000032.00          31.96      31287.45  **
+                                                        *****************************************************************************************
+                                                        ** TESTS=10 PASS=9 FAIL=1 SKIP=0              2314210.01          39.05      59263.13  **
+                                                        *****************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1

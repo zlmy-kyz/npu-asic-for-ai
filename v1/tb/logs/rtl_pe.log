@@ -1,0 +1,51 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_pe COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe TOPLEVEL_LANG=verilog       \
+         sim_build_pe/Vtop  -Wno-fatal   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797749485
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.054 2026-11-01
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_pe.t01_reset (1/10)
+    52.00ns INFO     cocotb.regression                  test_pe.t01_reset passed
+    52.00ns INFO     cocotb.regression                  running test_pe.t02_single_load (2/10)
+   134.00ns INFO     cocotb.regression                  test_pe.t02_single_load passed
+   134.00ns INFO     cocotb.regression                  running test_pe.t03_accumulate (3/10)
+   216.00ns INFO     cocotb.regression                  test_pe.t03_accumulate passed
+   216.00ns INFO     cocotb.regression                  running test_pe.t04_en_bubble (4/10)
+   378.00ns INFO     cocotb.regression                  test_pe.t04_en_bubble passed
+   378.00ns INFO     cocotb.regression                  running test_pe.t05_back_to_back_blocks (5/10)
+   510.00ns INFO     cocotb.regression                  test_pe.t05_back_to_back_blocks passed
+   510.00ns INFO     cocotb.regression                  running test_pe.t06_boundary_products (6/10)
+   692.00ns INFO     cocotb.regression                  test_pe.t06_boundary_products passed
+   692.00ns INFO     cocotb.regression                  running test_pe.t07_sign_extension (7/10)
+   814.01ns INFO     cocotb.regression                  test_pe.t07_sign_extension passed
+   814.01ns INFO     cocotb.regression                  running test_pe.t08_overflow_wrap (8/10)
+                                                            acc has no preload: reach 2^31-16384 with 131071 terms of (-128)^2.
+1311676.01ns INFO     cocotb.regression                  test_pe.t08_overflow_wrap passed
+1311676.01ns INFO     cocotb.regression                  running test_pe.t09_forwarding (9/10)
+1314208.01ns INFO     cocotb.regression                  test_pe.t09_forwarding passed
+1314208.01ns INFO     cocotb.regression                  running test_pe.t10_random (10/10)
+2314240.01ns INFO     cocotb.pe                          T10: seed=20261219 cycles=100000 compares=500015
+2314240.01ns INFO     cocotb.regression                  test_pe.t10_random passed
+2314240.01ns INFO     cocotb.regression                  *****************************************************************************************
+                                                        ** TEST                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************
+                                                        ** test_pe.t01_reset                 PASS          52.00           0.00      62475.97  **
+                                                        ** test_pe.t02_single_load           PASS          82.00           0.00     127722.67  **
+                                                        ** test_pe.t03_accumulate            PASS          82.00           0.00      17285.52  **
+                                                        ** test_pe.t04_en_bubble             PASS         162.00           0.00     136534.19  **
+                                                        ** test_pe.t05_back_to_back_blocks   PASS         132.00           0.00     146140.56  **
+                                                        ** test_pe.t06_boundary_products     PASS         182.00           0.01      34196.37  **
+                                                        ** test_pe.t07_sign_extension        PASS         122.00           0.00     155080.34  **
+                                                        ** test_pe.t08_overflow_wrap         PASS     1310862.00           1.17    1118676.17  **
+                                                        ** test_pe.t09_forwarding            PASS        2532.00           0.03      77168.07  **
+                                                        ** test_pe.t10_random                PASS     1000032.00           9.42     106181.11  **
+                                                        *****************************************************************************************
+                                                        ** TESTS=10 PASS=10 FAIL=0 SKIP=0             2314240.01          10.64     217506.51  **
+                                                        *****************************************************************************************
+- (null):0: Verilog $finish

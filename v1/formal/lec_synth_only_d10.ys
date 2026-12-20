@@ -1,0 +1,12 @@
+read_liberty -ignore_miss_func /work/pe1/formal/tt.lib
+read_slang /work/pe1/rtl/pe.sv /work/pe1/rtl/pe_wrap.sv --top pe_wrap
+rename pe_wrap gold_pe_wrap
+read_verilog /work/pe1/flow/synth_rst/runs/waccrst_d10/06-yosys-synthesis/pe_wrap.nl.v
+read_verilog -formal -DPIPE2 -DACCRST chk.v
+hierarchy -top chk
+proc
+flatten
+opt_clean
+dffunmap
+async2sync
+sat -tempinduct -prove-asserts -maxsteps 8 -show-ports -verify

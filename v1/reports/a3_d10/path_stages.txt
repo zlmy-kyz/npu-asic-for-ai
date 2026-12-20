@@ -1,0 +1,8 @@
+== flow/runs/a3_d10/55-openroad-stapostpnr/nom_ss_100C_1v60/max.rpt
+  stage2 acc loop (-> acc)           worst slack   0.586  arrival  9.713  (u_pe.prod_ext[4] -> acc[27]); launch clk 0.85 + clk->Q 0.74 + logic 8.13 ns over 31 cells
+  stage1 mult (a/b -> prod_q)        worst slack   1.800  arrival  8.517  (b_q[7] -> u_pe.prod_ext[14]); launch clk 0.86 + clk->Q 0.79 + logic 6.87 ns over 25 cells
+  forwarding (-> a_out/b_out)        worst slack   7.322  arrival  2.958  (b_q[1] -> b_out[1]); launch clk 0.86 + clk->Q 0.80 + logic 1.31 ns over 1 cells
+== flow/runs/a3_d10/55-openroad-stapostpnr/max_ss_100C_1v60/max.rpt
+  stage2 acc loop (-> acc)           worst slack   0.442  arrival  9.876  (u_pe.prod_ext[4] -> acc[27]); launch clk 0.86 + clk->Q 0.74 + logic 8.27 ns over 31 cells
+  stage1 mult (a/b -> prod_q)        worst slack   1.713  arrival  8.622  (b_q[7] -> u_pe.prod_ext[14]); launch clk 0.88 + clk->Q 0.80 + logic 6.95 ns over 25 cells
+  forwarding (-> a_out/b_out)        worst slack   7.305  arrival  2.992  (b_q[1] -> b_out[1]); launch clk 0.88 + clk->Q 0.80 + logic 1.31 ns over 1 cells

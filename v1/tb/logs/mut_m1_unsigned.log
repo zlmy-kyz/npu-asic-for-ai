@@ -1,0 +1,122 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_pe COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe TOPLEVEL_LANG=verilog       \
+         sim_build_m1_unsigned/Vtop  -Wno-fatal   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797749509
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.054 2026-11-01
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_pe.t01_reset (1/10)
+    52.00ns INFO     cocotb.regression                  test_pe.t01_reset passed
+    52.00ns INFO     cocotb.regression                  running test_pe.t02_single_load (2/10)
+   104.00ns WARNING  cocotb.regression                  test_pe.t02_single_load failed
+                                                        Traceback (most recent call last):
+                                                          File "/work/pe1/tb/test_pe.py", line 121, in t02_single_load
+                                                            await h.idle()
+                                                          File "/work/pe1/tb/test_pe.py", line 90, in idle
+                                                            await self.cycle()
+                                                          File "/work/pe1/tb/test_pe.py", line 70, in cycle
+                                                            self._compare()
+                                                          File "/work/pe1/tb/test_pe.py", line 59, in _compare
+                                                            assert got == exp, f"{name}: got {got}, expected {exp}"
+                                                        AssertionError: acc: got 2241, expected -63
+                                                        assert 2241 == -63
+   104.00ns INFO     cocotb.regression                  running test_pe.t03_accumulate (3/10)
+   186.00ns INFO     cocotb.regression                  test_pe.t03_accumulate passed
+   186.00ns INFO     cocotb.regression                  running test_pe.t04_en_bubble (4/10)
+   348.00ns INFO     cocotb.regression                  test_pe.t04_en_bubble passed
+   348.00ns INFO     cocotb.regression                  running test_pe.t05_back_to_back_blocks (5/10)
+   470.00ns WARNING  cocotb.regression                  test_pe.t05_back_to_back_blocks failed
+                                                        Traceback (most recent call last):
+                                                          File "/work/pe1/tb/test_pe.py", line 168, in t05_back_to_back_blocks
+                                                            await h.idle()
+                                                          File "/work/pe1/tb/test_pe.py", line 90, in idle
+                                                            await self.cycle()
+                                                          File "/work/pe1/tb/test_pe.py", line 70, in cycle
+                                                            self._compare()
+                                                          File "/work/pe1/tb/test_pe.py", line 59, in _compare
+                                                            assert got == exp, f"{name}: got {got}, expected {exp}"
+                                                        AssertionError: acc: got 1255, expected -25
+                                                        assert 1255 == -25
+   470.00ns INFO     cocotb.regression                  running test_pe.t06_boundary_products (6/10)
+   552.00ns WARNING  cocotb.regression                  test_pe.t06_boundary_products failed
+                                                        Traceback (most recent call last):
+                                                          File "/work/pe1/tb/test_pe.py", line 179, in t06_boundary_products
+                                                            await h.idle()
+                                                          File "/work/pe1/tb/test_pe.py", line 90, in idle
+                                                            await self.cycle()
+                                                          File "/work/pe1/tb/test_pe.py", line 70, in cycle
+                                                            self._compare()
+                                                          File "/work/pe1/tb/test_pe.py", line 59, in _compare
+                                                            assert got == exp, f"{name}: got {got}, expected {exp}"
+                                                        AssertionError: acc: got 16256, expected -16256
+                                                        assert 16256 == -16256
+   552.00ns INFO     cocotb.regression                  running test_pe.t07_sign_extension (7/10)
+   614.01ns WARNING  cocotb.regression                  test_pe.t07_sign_extension failed
+                                                        Traceback (most recent call last):
+                                                          File "/work/pe1/tb/test_pe.py", line 188, in t07_sign_extension
+                                                            await h.idle()
+                                                          File "/work/pe1/tb/test_pe.py", line 90, in idle
+                                                            await self.cycle()
+                                                          File "/work/pe1/tb/test_pe.py", line 70, in cycle
+                                                            self._compare()
+                                                          File "/work/pe1/tb/test_pe.py", line 59, in _compare
+                                                            assert got == exp, f"{name}: got {got}, expected {exp}"
+                                                        AssertionError: acc: got 355, expected 99
+                                                        assert 355 == 99
+   614.01ns INFO     cocotb.regression                  running test_pe.t08_overflow_wrap (8/10)
+                                                            acc has no preload: reach 2^31-16384 with 131071 terms of (-128)^2.
+1311456.01ns WARNING  cocotb.regression                  test_pe.t08_overflow_wrap failed
+                                                        Traceback (most recent call last):
+                                                          File "/work/pe1/tb/test_pe.py", line 212, in t08_overflow_wrap
+                                                            await h.cycle(-128, 127, en=1, clr=0)
+                                                          File "/work/pe1/tb/test_pe.py", line 70, in cycle
+                                                            self._compare()
+                                                          File "/work/pe1/tb/test_pe.py", line 59, in _compare
+                                                            assert got == exp, f"{name}: got {got}, expected {exp}"
+                                                        AssertionError: acc: got -2147451263, expected 2147483521
+                                                        assert -2147451263 == 2147483521
+1311456.01ns INFO     cocotb.regression                  running test_pe.t09_forwarding (9/10)
+1311518.01ns WARNING  cocotb.regression                  test_pe.t09_forwarding failed
+                                                        Traceback (most recent call last):
+                                                          File "/work/pe1/tb/test_pe.py", line 223, in t09_forwarding
+                                                            await h.cycle(rng.randint(-128, 127), rng.randint(-128, 127),
+                                                          File "/work/pe1/tb/test_pe.py", line 70, in cycle
+                                                            self._compare()
+                                                          File "/work/pe1/tb/test_pe.py", line 59, in _compare
+                                                            assert got == exp, f"{name}: got {got}, expected {exp}"
+                                                        AssertionError: acc: got 29213, expected 4125
+                                                        assert 29213 == 4125
+1311518.01ns INFO     cocotb.regression                  running test_pe.t10_random (10/10)
+1311570.01ns WARNING  cocotb.regression                  test_pe.t10_random failed
+                                                        Traceback (most recent call last):
+                                                          File "/work/pe1/tb/test_pe.py", line 240, in t10_random
+                                                            await h.cycle(rng.randint(-128, 127), rng.randint(-128, 127), en=en, clr=clr)
+                                                          File "/work/pe1/tb/test_pe.py", line 70, in cycle
+                                                            self._compare()
+                                                          File "/work/pe1/tb/test_pe.py", line 59, in _compare
+                                                            assert got == exp, f"{name}: got {got}, expected {exp}"
+                                                        AssertionError: acc: got 7072, expected -1632
+                                                        assert 7072 == -1632
+1311570.01ns INFO     cocotb.regression                  *****************************************************************************************
+                                                        ** TEST                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************
+                                                        ** test_pe.t01_reset                 PASS          52.00           0.00      65188.39  **
+                                                        ** test_pe.t02_single_load           FAIL          52.00           0.00     111140.32  **
+                                                        ** test_pe.t03_accumulate            PASS          82.00           0.00     121658.47  **
+                                                        ** test_pe.t04_en_bubble             PASS         162.00           0.00     149400.74  **
+                                                        ** test_pe.t05_back_to_back_blocks   FAIL         122.00           0.00     140726.63  **
+                                                        ** test_pe.t06_boundary_products     FAIL          82.00           0.00     122828.96  **
+                                                        ** test_pe.t07_sign_extension        FAIL          62.00           0.00     115969.79  **
+                                                        ** test_pe.t08_overflow_wrap         FAIL     1310842.00           0.73    1806475.76  **
+                                                        ** test_pe.t09_forwarding            FAIL          62.00           0.00      77065.73  **
+                                                        ** test_pe.t10_random                FAIL          52.00           0.00     105124.20  **
+                                                        *****************************************************************************************
+                                                        ** TESTS=10 PASS=3 FAIL=7 SKIP=0              1311570.01           0.74    1767973.45  **
+                                                        *****************************************************************************************
+- (null):0: Verilog $finish
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:74: results.xml] Error 7

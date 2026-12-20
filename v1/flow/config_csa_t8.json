@@ -1,0 +1,28 @@
+{
+ "DESIGN_NAME": "pe_wrap",
+ "VERILOG_FILES": [
+  "dir::../rtl_var/csa/pe.sv",
+  "dir::../rtl_var/csa/pe_wrap.sv"
+ ],
+ "USE_SLANG": true,
+ "CLOCK_PORT": "clk",
+ "CLOCK_PERIOD": 8,
+ "SYNTH_STRATEGY": "DELAY 4",
+ "FP_SIZING": "absolute",
+ "DIE_AREA": [
+  0,
+  0,
+  140,
+  140
+ ],
+ "PL_TARGET_DENSITY_PCT": 60,
+ "PDN_VPITCH": 30,
+ "PDN_HPITCH": 30,
+ "PDN_VOFFSET": 5,
+ "PDN_HOFFSET": 5,
+ "RUN_LINTER": true,
+ "PL_RESIZER_SETUP_SLACK_MARGIN": 1.0,
+ "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.5,
+ "RUN_POST_GRT_RESIZER_TIMING": true,
+ "DESIGN_REPAIR_MAX_SLEW_PCT": 40
+}
