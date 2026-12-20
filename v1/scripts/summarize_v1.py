@@ -6,9 +6,12 @@ Sign-off clean (new definition, RESULTS_v1.md section 10):
   - LibreLane exit code 0 (<logs>/<tag>.exit)
   - max slew violations = 0 and max cap violations = 0 in all 9 corners
     (min / nom / max parasitics x tt / ss / ff)
+  - antenna violations = 0 (route__antenna_violation__count, the antenna_nets
+    column)
+A missing count (slew, cap or antenna) is a failure, never read as zero.
 Max fanout violations are reported per corner but are not part of the
 verdict (open item). signoff_clean_old is the earlier definition without
-slew and cap, kept only for comparison.
+slew, cap and antenna, kept only for comparison.
 
 Each argument is either a LibreLane run directory (final/metrics.json,
 resolved.json, NN-yosys-synthesis/reports/stat.rpt) or a packaged report
@@ -88,6 +91,9 @@ def main():
         for n in ('slew', 'cap'):
             if worst[n] is None: reasons.append(n + '_missing')
             elif worst[n] > 0: reasons.append(n)
+        ant = m.get('route__antenna_violation__count')
+        if ant is None: reasons.append('antenna_missing')
+        elif ant > 0: reasons.append('antenna')
         clean = not reasons
 
         sa = sc = ''
