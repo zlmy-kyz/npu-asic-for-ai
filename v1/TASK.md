@@ -2,7 +2,7 @@
 
 按 `v1/PE规格v1.md` 完成 PE v1 的 RTL→GDS 全流程。规格正文不要改，需要改的地方写进结果报告。
 
-仓库：https://github.com/zlmykyz-alt/npu-asic-for-ai ，以下路径都相对于仓库根目录。
+仓库：https://github.com/zlmy-kyz/npu-asic-for-ai ，以下路径都相对于仓库根目录。
 
 ## 输入
 
