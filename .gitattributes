@@ -1,0 +1,7 @@
+# 所有文本文件在任何系统上检出都用 LF：脚本、Makefile 和 RTL 要在 Linux 里跑
+* text=auto eol=lf
+
+# 二进制文件，不做换行转换（v0、v1 里的 .bin 是 GDS）
+*.gds binary
+*.bin binary
+*.png binary
