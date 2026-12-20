@@ -1,0 +1,194 @@
+rm -f results.xml
+mkdir -p sim_build
+/opt/verilator-5.054/bin/verilator -cc --exe -Mdir sim_build --top-module pe_array -GN=8 --assert --x-initial unique --x-assign unique --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/opt/npu-venv/lib/python3.12/site-packages/cocotb/libs -L/opt/npu-venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator"  /tmp/tmp.jBSuQWKl3Z/mut/m7_flags_not_gated/pe_os.sv /tmp/tmp.jBSuQWKl3Z/mut/m7_flags_not_gated/skew_dly.sv /tmp/tmp.jBSuQWKl3Z/mut/m7_flags_not_gated/skew_dly_rst.sv /tmp/tmp.jBSuQWKl3Z/mut/m7_flags_not_gated/drain_ctrl.sv /tmp/tmp.jBSuQWKl3Z/mut/m7_flags_not_gated/pe_array.sv pe_array_sva.sv /opt/npu-venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261220
+- Verilator: Built from 0.119 MB sources in 9 modules, into 1.353 MB in 9 C++ files needing 0.000 MB
+- Verilator: Walltime 0.222 s (elab=0.010, cvt=0.191, bld=0.000); cpu 0.222 s on 1 threads; allocated 37.109 MB
+make -C sim_build  -f Vtop.mk
+make[1]: Entering directory '/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/sim_build'
+g++  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -Os  -c -o verilator.o /opt/npu-venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+g++ -Os  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -c -o verilated.o /opt/verilator-5.054/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -c -o verilated_dpi.o /opt/verilator-5.054/share/verilator/include/verilated_dpi.cpp
+g++ -Os  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -c -o verilated_vpi.o /opt/verilator-5.054/share/verilator/include/verilated_vpi.cpp
+g++ -Os  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -c -o verilated_threads.o /opt/verilator-5.054/share/verilator/include/verilated_threads.cpp
+python3 /opt/verilator-5.054/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop_pe_os__0.cpp Vtop__Dpi.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop_pe_os__Slow.cpp Vtop_pe_os__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp
+g++ -Os  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -c -o Vtop__ALL.o Vtop__ALL.cpp
+g++    -rdynamic verilator.o verilated.o verilated_dpi.o verilated_vpi.o verilated_threads.o Vtop__ALL.a   -Wl,-rpath,/opt/npu-venv/lib/python3.12/site-packages/cocotb/libs -L/opt/npu-venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator  -pthread -lpthread -latomic -ldl   -o Vtop
+rm Vtop__ALL.verilator_deplist.tmp
+make[1]: Leaving directory '/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/sim_build'
+rm -f results.xml
+COCOTB_TEST_MODULES=test_array COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe_array TOPLEVEL_LANG=verilog       \
+         sim_build/Vtop +verilator+rand+reset+2 +verilator+seed+20261220    
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/opt/npu-venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /opt/npu-venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797786335
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /opt/npu-venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.054 2026-11-01
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  skipping test_array.a01_lecture_example (1/10)
+     0.00ns INFO     cocotb.regression                  running test_array.a02_k1_outer_product (2/10)
+   265.00ns WARNING  cocotb.regression                  test_array.a02_k1_outer_product failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 183, in a02_k1_outer_product
+                                                            await t.send(blk)
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 127, in send
+                                                            await self.idle(max(0, self.last_cycle + min_distance - (self.cyc + total)))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 119, in idle
+                                                            await self.cycle()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 87, in _check
+                                                            assert got_row.is_resolvable and int(got_row) == row, \
+                                                        AssertionError: cycle 26: out_row is 111, expected 2 (block 0)
+                                                        assert (True and 7 == 2)
+                                                         +  where True = LogicArray('111', Range(2, 'downto', 0)).is_resolvable
+                                                         +  and   7 = int(LogicArray('111', Range(2, 'downto', 0)))
+   265.00ns INFO     cocotb.regression                  running test_array.a03_single_block_latency (3/10)
+   560.00ns WARNING  cocotb.regression                  test_array.a03_single_block_latency failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 198, in a03_single_block_latency
+                                                            await t.finish()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 158, in finish
+                                                            await self.idle(4 * N + 4)
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 119, in idle
+                                                            await self.cycle()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 87, in _check
+                                                            assert got_row.is_resolvable and int(got_row) == row, \
+                                                        AssertionError: cycle 29: out_row is 111, expected 6 (block 0)
+                                                        assert (True and 7 == 6)
+                                                         +  where True = LogicArray('111', Range(2, 'downto', 0)).is_resolvable
+                                                         +  and   7 = int(LogicArray('111', Range(2, 'downto', 0)))
+   560.00ns INFO     cocotb.regression                  running test_array.a04_back_to_back (4/10)
+  5175.00ns WARNING  cocotb.regression                  test_array.a04_back_to_back failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 213, in a04_back_to_back
+                                                            await t.finish()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 158, in finish
+                                                            await self.idle(4 * N + 4)
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 119, in idle
+                                                            await self.cycle()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 87, in _check
+                                                            assert got_row.is_resolvable and int(got_row) == row, \
+                                                        AssertionError: cycle 461: out_row is 111, expected 6 (block 19)
+                                                        assert (True and 7 == 6)
+                                                         +  where True = LogicArray('111', Range(2, 'downto', 0)).is_resolvable
+                                                         +  and   7 = int(LogicArray('111', Range(2, 'downto', 0)))
+  5175.00ns INFO     cocotb.regression                  running test_array.a05_short_blocks (5/10)
+  5430.00ns WARNING  cocotb.regression                  test_array.a05_short_blocks failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 224, in a05_short_blocks
+                                                            await t.send(rand_block(t.rng, k), bubbles=fill)
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 136, in send
+                                                            await self.cycle(blk.in_a[k], blk.in_b[k], 1, int(k == 0), int(k == blk.k - 1))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 87, in _check
+                                                            assert got_row.is_resolvable and int(got_row) == row, \
+                                                        AssertionError: cycle 25: out_row is 111, expected 3 (block 0)
+                                                        assert (True and 7 == 3)
+                                                         +  where True = LogicArray('111', Range(2, 'downto', 0)).is_resolvable
+                                                         +  and   7 = int(LogicArray('111', Range(2, 'downto', 0)))
+  5430.00ns INFO     cocotb.regression                  running test_array.a06_random_bubbles (6/10)
+  5705.00ns WARNING  cocotb.regression                  test_array.a06_random_bubbles failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 236, in a06_random_bubbles
+                                                            await t.send(blk, bubbles=bubbles)
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 127, in send
+                                                            await self.idle(max(0, self.last_cycle + min_distance - (self.cyc + total)))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 119, in idle
+                                                            await self.cycle()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 87, in _check
+                                                            assert got_row.is_resolvable and int(got_row) == row, \
+                                                        AssertionError: cycle 27: out_row is 111, expected 2 (block 0)
+                                                        assert (True and 7 == 2)
+                                                         +  where True = LogicArray('111', Range(2, 'downto', 0)).is_resolvable
+                                                         +  and   7 = int(LogicArray('111', Range(2, 'downto', 0)))
+  5705.00ns INFO     cocotb.regression                  running test_array.a07_boundary_values (7/10)
+1323270.00ns WARNING  cocotb.regression                  test_array.a07_boundary_values failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 257, in a07_boundary_values
+                                                            await t.finish()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 158, in finish
+                                                            await self.idle(4 * N + 4)
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 119, in idle
+                                                            await self.cycle()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 87, in _check
+                                                            assert got_row.is_resolvable and int(got_row) == row, \
+                                                        AssertionError: cycle 131756: out_row is 111, expected 6 (block 11)
+                                                        assert (True and 7 == 6)
+                                                         +  where True = LogicArray('111', Range(2, 'downto', 0)).is_resolvable
+                                                         +  and   7 = int(LogicArray('111', Range(2, 'downto', 0)))
+1323270.00ns INFO     cocotb.regression                  running test_array.a08_reset_while_running (8/10)
+                                                            Reset in every phase of a block: while terms arrive, while the read-out
+1331325.01ns WARNING  cocotb.regression                  test_array.a08_reset_while_running failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 277, in a08_reset_while_running
+                                                            await t.idle(4 * N)                   # nothing may come out
+                                                            ^^^^^^^^^^^^^^^^^^^
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 119, in idle
+                                                            await self.cycle()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 82, in _check
+                                                            assert ov == 0, f"cycle {self.cyc}: out_valid is {ov}, expected 0"
+                                                        AssertionError: cycle 805: out_valid is 1, expected 0
+                                                        assert Logic('1') == 0
+1331325.01ns INFO     cocotb.regression                  running test_array.a09_gap_assertions (9/10)
+1331590.01ns WARNING  cocotb.regression                  test_array.a09_gap_assertions failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 287, in a09_gap_assertions
+                                                            await t.send(rand_block(t.rng, 1))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 127, in send
+                                                            await self.idle(max(0, self.last_cycle + min_distance - (self.cyc + total)))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 119, in idle
+                                                            await self.cycle()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 87, in _check
+                                                            assert got_row.is_resolvable and int(got_row) == row, \
+                                                        AssertionError: cycle 26: out_row is 111, expected 2 (block 0)
+                                                        assert (True and 7 == 2)
+                                                         +  where True = LogicArray('111', Range(2, 'downto', 0)).is_resolvable
+                                                         +  and   7 = int(LogicArray('111', Range(2, 'downto', 0)))
+1331590.01ns INFO     cocotb.regression                  running test_array.a10_random_regression (10/10)
+1331925.01ns WARNING  cocotb.regression                  test_array.a10_random_regression failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 312, in a10_random_regression
+                                                            await t.send(blk, bubbles=r.choice((0, 0, 0, r.randint(0, 8), r.randint(0, k))))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 136, in send
+                                                            await self.cycle(blk.in_a[k], blk.in_b[k], 1, int(k == 0), int(k == blk.k - 1))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m7_flags_not_gated/test_array.py", line 82, in _check
+                                                            assert ov == 0, f"cycle {self.cyc}: out_valid is {ov}, expected 0"
+                                                        AssertionError: cycle 33: out_valid is 1, expected 0
+                                                        assert Logic('1') == 0
+1331925.01ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test_array.a01_lecture_example        SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a02_k1_outer_product       FAIL         265.00           0.00      62803.98  **
+                                                        ** test_array.a03_single_block_latency   FAIL         295.00           0.00     228025.84  **
+                                                        ** test_array.a04_back_to_back           FAIL        4615.00           0.03     169632.42  **
+                                                        ** test_array.a05_short_blocks           FAIL         255.00           0.00     151449.55  **
+                                                        ** test_array.a06_random_bubbles         FAIL         275.00           0.00     120477.76  **
+                                                        ** test_array.a07_boundary_values        FAIL     1317565.00           1.73     762488.80  **
+                                                        ** test_array.a08_reset_while_running    FAIL        8055.00           0.02     398788.20  **
+                                                        ** test_array.a09_gap_assertions         FAIL         265.00           0.00     173448.16  **
+                                                        ** test_array.a10_random_regression      FAIL         335.00           0.00     212151.94  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=10 PASS=0 FAIL=9 SKIP=1                  1331925.01           1.80     741767.91  **
+                                                        *********************************************************************************************
+SVA gap: in_last after 1 cycles, minimum is 22 (pe_array.u_gap_sva.a_gap)
+- (null):0: Verilog $finish
+make: *** [/opt/npu-venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:74: results.xml] Error 9

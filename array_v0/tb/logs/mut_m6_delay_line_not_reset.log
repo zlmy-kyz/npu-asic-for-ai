@@ -1,0 +1,123 @@
+rm -f results.xml
+mkdir -p sim_build
+/opt/verilator-5.054/bin/verilator -cc --exe -Mdir sim_build --top-module pe_array -GN=8 --assert --x-initial unique --x-assign unique --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/opt/npu-venv/lib/python3.12/site-packages/cocotb/libs -L/opt/npu-venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator"  /tmp/tmp.jBSuQWKl3Z/mut/m6_delay_line_not_reset/pe_os.sv /tmp/tmp.jBSuQWKl3Z/mut/m6_delay_line_not_reset/skew_dly.sv /tmp/tmp.jBSuQWKl3Z/mut/m6_delay_line_not_reset/skew_dly_rst.sv /tmp/tmp.jBSuQWKl3Z/mut/m6_delay_line_not_reset/drain_ctrl.sv /tmp/tmp.jBSuQWKl3Z/mut/m6_delay_line_not_reset/pe_array.sv pe_array_sva.sv /opt/npu-venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261220
+- Verilator: Built from 0.120 MB sources in 9 modules, into 1.353 MB in 9 C++ files needing 0.000 MB
+- Verilator: Walltime 0.205 s (elab=0.013, cvt=0.177, bld=0.000); cpu 0.205 s on 1 threads; allocated 37.070 MB
+make -C sim_build  -f Vtop.mk
+make[1]: Entering directory '/tmp/tmp.jBSuQWKl3Z/mut_m6_delay_line_not_reset/sim_build'
+g++  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -Os  -c -o verilator.o /opt/npu-venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+g++ -Os  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -c -o verilated.o /opt/verilator-5.054/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -c -o verilated_dpi.o /opt/verilator-5.054/share/verilator/include/verilated_dpi.cpp
+g++ -Os  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -c -o verilated_vpi.o /opt/verilator-5.054/share/verilator/include/verilated_vpi.cpp
+g++ -Os  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -c -o verilated_threads.o /opt/verilator-5.054/share/verilator/include/verilated_threads.cpp
+python3 /opt/verilator-5.054/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop_pe_os__0.cpp Vtop__Dpi.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop_pe_os__Slow.cpp Vtop_pe_os__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp
+g++ -Os  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -c -o Vtop__ALL.o Vtop__ALL.cpp
+g++    -rdynamic verilator.o verilated.o verilated_dpi.o verilated_vpi.o verilated_threads.o Vtop__ALL.a   -Wl,-rpath,/opt/npu-venv/lib/python3.12/site-packages/cocotb/libs -L/opt/npu-venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator  -pthread -lpthread -latomic -ldl   -o Vtop
+rm Vtop__ALL.verilator_deplist.tmp
+make[1]: Leaving directory '/tmp/tmp.jBSuQWKl3Z/mut_m6_delay_line_not_reset/sim_build'
+rm -f results.xml
+COCOTB_TEST_MODULES=test_array COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe_array TOPLEVEL_LANG=verilog       \
+         sim_build/Vtop +verilator+rand+reset+2 +verilator+seed+20261220    
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/opt/npu-venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /opt/npu-venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797786335
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /opt/npu-venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.054 2026-11-01
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  skipping test_array.a01_lecture_example (1/10)
+     0.00ns INFO     cocotb.regression                  running test_array.a02_k1_outer_product (2/10)
+    55.00ns WARNING  cocotb.regression                  test_array.a02_k1_outer_product failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m6_delay_line_not_reset/test_array.py", line 183, in a02_k1_outer_product
+                                                            await t.send(blk)
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m6_delay_line_not_reset/test_array.py", line 127, in send
+                                                            await self.idle(max(0, self.last_cycle + min_distance - (self.cyc + total)))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m6_delay_line_not_reset/test_array.py", line 119, in idle
+                                                            await self.cycle()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m6_delay_line_not_reset/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m6_delay_line_not_reset/test_array.py", line 82, in _check
+                                                            assert ov == 0, f"cycle {self.cyc}: out_valid is {ov}, expected 0"
+                                                        AssertionError: cycle 5: out_valid is 1, expected 0
+                                                        assert Logic('1') == 0
+    55.00ns INFO     cocotb.regression                  running test_array.a03_single_block_latency (3/10)
+   120.00ns WARNING  cocotb.regression                  test_array.a03_single_block_latency failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m6_delay_line_not_reset/test_array.py", line 196, in a03_single_block_latency
+                                                            await t.send(rand_block(t.rng, k))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m6_delay_line_not_reset/test_array.py", line 136, in send
+                                                            await self.cycle(blk.in_a[k], blk.in_b[k], 1, int(k == 0), int(k == blk.k - 1))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m6_delay_line_not_reset/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m6_delay_line_not_reset/test_array.py", line 82, in _check
+                                                            assert ov == 0, f"cycle {self.cyc}: out_valid is {ov}, expected 0"
+                                                        AssertionError: cycle 6: out_valid is 1, expected 0
+                                                        assert Logic('1') == 0
+   120.00ns INFO     cocotb.regression                  running test_array.a04_back_to_back (4/10)
+   205.00ns WARNING  cocotb.regression                  test_array.a04_back_to_back failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m6_delay_line_not_reset/test_array.py", line 211, in a04_back_to_back
+                                                            await t.send(rand_block(t.rng, GAP))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m6_delay_line_not_reset/test_array.py", line 136, in send
+                                                            await self.cycle(blk.in_a[k], blk.in_b[k], 1, int(k == 0), int(k == blk.k - 1))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m6_delay_line_not_reset/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m6_delay_line_not_reset/test_array.py", line 82, in _check
+                                                            assert ov == 0, f"cycle {self.cyc}: out_valid is {ov}, expected 0"
+                                                        AssertionError: cycle 8: out_valid is 1, expected 0
+                                                        assert Logic('1') == 0
+   205.00ns INFO     cocotb.regression                  running test_array.a05_short_blocks (5/10)
+ 14240.00ns INFO     cocotb.pe_array                    N=8: 63 blocks, 504 rows compared, 1404 cycles
+ 14240.00ns INFO     cocotb.regression                  test_array.a05_short_blocks passed
+ 14240.00ns INFO     cocotb.regression                  running test_array.a06_random_bubbles (6/10)
+ 49045.00ns INFO     cocotb.pe_array                    N=8: 25 blocks, 200 rows compared, 3481 cycles
+ 49045.00ns INFO     cocotb.regression                  test_array.a06_random_bubbles passed
+ 49045.00ns INFO     cocotb.regression                  running test_array.a07_boundary_values (7/10)
+1366780.00ns INFO     cocotb.pe_array                    N=8: 12 blocks, 96 rows compared, 131774 cycles
+1366780.00ns INFO     cocotb.regression                  test_array.a07_boundary_values passed
+1366780.00ns INFO     cocotb.regression                  running test_array.a08_reset_while_running (8/10)
+                                                            Reset in every phase of a block: while terms arrive, while the read-out
+1367225.01ns WARNING  cocotb.regression                  test_array.a08_reset_while_running failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m6_delay_line_not_reset/test_array.py", line 271, in a08_reset_while_running
+                                                            await t.send(rand_block(t.rng, k))        # starts right after the reset
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m6_delay_line_not_reset/test_array.py", line 136, in send
+                                                            await self.cycle(blk.in_a[k], blk.in_b[k], 1, int(k == 0), int(k == blk.k - 1))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m6_delay_line_not_reset/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m6_delay_line_not_reset/test_array.py", line 82, in _check
+                                                            assert ov == 0, f"cycle {self.cyc}: out_valid is {ov}, expected 0"
+                                                        AssertionError: cycle 44: out_valid is 1, expected 0
+                                                        assert Logic('1') == 0
+1367225.01ns INFO     cocotb.regression                  running test_array.a09_gap_assertions (9/10)
+1368500.01ns INFO     cocotb.pe_array                    N=8: 5 blocks, 40 rows compared, 128 cycles
+1369080.01ns INFO     cocotb.pe_array                    rule broken once by one cycle: gap assertion 1x, load/drain assertion 1x
+1369680.01ns INFO     cocotb.pe_array                    N=8: 8 blocks, 48 rows compared, 246 cycles
+1369680.01ns INFO     cocotb.regression                  test_array.a09_gap_assertions passed
+1369680.01ns INFO     cocotb.regression                  running test_array.a10_random_regression (10/10)
+1443435.01ns INFO     cocotb.pe_array                    N=8: 20 blocks, 160 rows compared, 7376 cycles
+1443435.01ns INFO     cocotb.regression                  test_array.a10_random_regression passed
+1443435.01ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test_array.a01_lecture_example        SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a02_k1_outer_product       FAIL          55.00           0.01       6109.23  **
+                                                        ** test_array.a03_single_block_latency   FAIL          65.00           0.00      58991.43  **
+                                                        ** test_array.a04_back_to_back           FAIL          85.00           0.00      71745.76  **
+                                                        ** test_array.a05_short_blocks           PASS       14035.00           0.16      88008.27  **
+                                                        ** test_array.a06_random_bubbles         PASS       34805.00           0.16     220158.68  **
+                                                        ** test_array.a07_boundary_values        PASS     1317735.00           1.66     792274.98  **
+                                                        ** test_array.a08_reset_while_running    FAIL         445.00           0.00     284161.48  **
+                                                        ** test_array.a09_gap_assertions         PASS        2455.00           0.01     176495.41  **
+                                                        ** test_array.a10_random_regression      PASS       73755.00           0.17     439742.96  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=10 PASS=5 FAIL=4 SKIP=1                  1443435.01           2.19     660399.06  **
+                                                        *********************************************************************************************
+SVA gap: in_last after 21 cycles, minimum is 22 (pe_array.u_gap_sva.a_gap)
+SVA load/drain: last_q and drain both 1 (pe_array.g_row[0].g_col[0].u_pe.u_ld_sva.a_load_drain)
+- (null):0: Verilog $finish
+make: *** [/opt/npu-venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:74: results.xml] Error 4

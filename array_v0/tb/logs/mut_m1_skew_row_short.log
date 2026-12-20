@@ -1,0 +1,176 @@
+rm -f results.xml
+mkdir -p sim_build
+/opt/verilator-5.054/bin/verilator -cc --exe -Mdir sim_build --top-module pe_array -GN=8 --assert --x-initial unique --x-assign unique --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/opt/npu-venv/lib/python3.12/site-packages/cocotb/libs -L/opt/npu-venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator"  /tmp/tmp.jBSuQWKl3Z/mut/m1_skew_row_short/pe_os.sv /tmp/tmp.jBSuQWKl3Z/mut/m1_skew_row_short/skew_dly.sv /tmp/tmp.jBSuQWKl3Z/mut/m1_skew_row_short/skew_dly_rst.sv /tmp/tmp.jBSuQWKl3Z/mut/m1_skew_row_short/drain_ctrl.sv /tmp/tmp.jBSuQWKl3Z/mut/m1_skew_row_short/pe_array.sv pe_array_sva.sv /opt/npu-venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261220
+- Verilator: Built from 0.119 MB sources in 9 modules, into 1.351 MB in 9 C++ files needing 0.000 MB
+- Verilator: Walltime 0.283 s (elab=0.012, cvt=0.255, bld=0.000); cpu 0.283 s on 1 threads; allocated 37.113 MB
+make -C sim_build  -f Vtop.mk
+make[1]: Entering directory '/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/sim_build'
+g++  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -Os  -c -o verilator.o /opt/npu-venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+g++ -Os  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -c -o verilated.o /opt/verilator-5.054/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -c -o verilated_dpi.o /opt/verilator-5.054/share/verilator/include/verilated_dpi.cpp
+g++ -Os  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -c -o verilated_vpi.o /opt/verilator-5.054/share/verilator/include/verilated_vpi.cpp
+g++ -Os  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -c -o verilated_threads.o /opt/verilator-5.054/share/verilator/include/verilated_threads.cpp
+python3 /opt/verilator-5.054/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop_pe_os__0.cpp Vtop__Dpi.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop_pe_os__Slow.cpp Vtop_pe_os__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp
+g++ -Os  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -c -o Vtop__ALL.o Vtop__ALL.cpp
+g++    -rdynamic verilator.o verilated.o verilated_dpi.o verilated_vpi.o verilated_threads.o Vtop__ALL.a   -Wl,-rpath,/opt/npu-venv/lib/python3.12/site-packages/cocotb/libs -L/opt/npu-venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator  -pthread -lpthread -latomic -ldl   -o Vtop
+rm Vtop__ALL.verilator_deplist.tmp
+make[1]: Leaving directory '/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/sim_build'
+rm -f results.xml
+COCOTB_TEST_MODULES=test_array COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe_array TOPLEVEL_LANG=verilog       \
+         sim_build/Vtop +verilator+rand+reset+2 +verilator+seed+20261220    
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/opt/npu-venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /opt/npu-venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797786320
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /opt/npu-venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.054 2026-11-01
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  skipping test_array.a01_lecture_example (1/10)
+     0.00ns INFO     cocotb.regression                  running test_array.a02_k1_outer_product (2/10)
+   215.00ns WARNING  cocotb.regression                  test_array.a02_k1_outer_product failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 183, in a02_k1_outer_product
+                                                            await t.send(blk)
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 127, in send
+                                                            await self.idle(max(0, self.last_cycle + min_distance - (self.cyc + total)))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 119, in idle
+                                                            await self.cycle()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 92, in _check
+                                                            assert got == val, (f"cycle {self.cyc}: block {blk} row {row}: got {unpack32(got, N)}, "
+                                                        AssertionError: cycle 21: block 0 row 7: got [570, -756, 702, -168, 546, 582, -36, 18], expected [198, 582, 516, -420, 174, 744, -48, 468]
+                                                        assert 512238986449886494...0361210048739803706 == 126442149865923491...8053383138139701446
+   215.00ns INFO     cocotb.regression                  running test_array.a03_single_block_latency (3/10)
+   500.00ns WARNING  cocotb.regression                  test_array.a03_single_block_latency failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 198, in a03_single_block_latency
+                                                            await t.finish()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 158, in finish
+                                                            await self.idle(4 * N + 4)
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 119, in idle
+                                                            await self.cycle()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 92, in _check
+                                                            assert got == val, (f"cycle {self.cyc}: block {blk} row {row}: got {unpack32(got, N)}, "
+                                                        AssertionError: cycle 28: block 0 row 7: got [1946, -12800, -8851, -39233, 13731, 21074, -17106, -13841], expected [-3694, 24637, -9102, 6343, 6664, 17339, 14644, 6413]
+                                                        assert 115791716111654214...8500437115020511130 == 172894138068358930...4805028649545232786
+   500.00ns INFO     cocotb.regression                  running test_array.a04_back_to_back (4/10)
+   925.00ns WARNING  cocotb.regression                  test_array.a04_back_to_back failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 211, in a04_back_to_back
+                                                            await t.send(rand_block(t.rng, GAP))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 136, in send
+                                                            await self.cycle(blk.in_a[k], blk.in_b[k], 1, int(k == 0), int(k == blk.k - 1))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 92, in _check
+                                                            assert got == val, (f"cycle {self.cyc}: block {blk} row {row}: got {unpack32(got, N)}, "
+                                                        AssertionError: cycle 42: block 0 row 7: got [5418, -19847, 12246, 11701, 27916, 13015, 35844, -16044], expected [5274, 17933, 30184, 19631, -19474, 4842, -7159, 9700]
+                                                        assert 115791656691932092...4579205183234905386 == 261538442573090585...2305832259149108378
+   925.00ns INFO     cocotb.regression                  running test_array.a05_short_blocks (5/10)
+  1140.00ns WARNING  cocotb.regression                  test_array.a05_short_blocks failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 224, in a05_short_blocks
+                                                            await t.send(rand_block(t.rng, k), bubbles=fill)
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 127, in send
+                                                            await self.idle(max(0, self.last_cycle + min_distance - (self.cyc + total)))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 119, in idle
+                                                            await self.cycle()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 92, in _check
+                                                            assert got == val, (f"cycle {self.cyc}: block {blk} row {row}: got {unpack32(got, N)}, "
+                                                        AssertionError: cycle 21: block 0 row 7: got [-6650, 8820, -8190, 1960, -6370, -6790, 420, -210], expected [-2030, -8680, 560, -5460, -6580, -350, -3220, 70]
+                                                        assert 115792083575727397...0867406168331380230 == 191415619316170493...9494402430778472466
+  1140.00ns INFO     cocotb.regression                  running test_array.a06_random_bubbles (6/10)
+  1365.00ns WARNING  cocotb.regression                  test_array.a06_random_bubbles failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 236, in a06_random_bubbles
+                                                            await t.send(blk, bubbles=bubbles)
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 127, in send
+                                                            await self.idle(max(0, self.last_cycle + min_distance - (self.cyc + total)))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 119, in idle
+                                                            await self.cycle()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 92, in _check
+                                                            assert got == val, (f"cycle {self.cyc}: block {blk} row {row}: got {unpack32(got, N)}, "
+                                                        AssertionError: cycle 22: block 0 row 7: got [6572, 1398, 2652, 146, 7072, -1400, 3558, 4656], expected [1822, 8852, -524, 3518, 1462, -7658, -9486, -1182]
+                                                        assert 125525511704593583...0853683206894918060 == 115792057397619121...8514758372188227358
+  1365.00ns INFO     cocotb.regression                  running test_array.a07_boundary_values (7/10)
+  2210.01ns WARNING  cocotb.regression                  test_array.a07_boundary_values failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 246, in a07_boundary_values
+                                                            await t.send(const_block(64, a, b))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 136, in send
+                                                            await self.cycle(blk.in_a[k], blk.in_b[k], 1, int(k == 0), int(k == blk.k - 1))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 92, in _check
+                                                            assert got == val, (f"cycle {self.cyc}: block {blk} row {row}: got {unpack32(got, N)}, "
+                                                        AssertionError: cycle 84: block 0 row 7: got [1020032, 1048320, 1017216, 1035776, 1020544, 1019776, 1032960, 1031808], expected [1048576, 1048576, 1048576, 1048576, 1048576, 1048576, 1048576, 1048576]
+                                                        assert 278174886572233623...0275093311078764672 == 282695530430361675...3635957188046880768
+  2210.01ns INFO     cocotb.regression                  running test_array.a08_reset_while_running (8/10)
+                                                            Reset in every phase of a block: while terms arrive, while the read-out
+  7455.01ns WARNING  cocotb.regression                  test_array.a08_reset_while_running failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 270, in a08_reset_while_running
+                                                            await t.reset(cycles)
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 115, in reset
+                                                            await self.cycle(valid=1, rst_n=0)
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 92, in _check
+                                                            assert got == val, (f"cycle {self.cyc}: block {blk} row {row}: got {unpack32(got, N)}, "
+                                                        AssertionError: cycle 524: block 15 row 7: got [-10930, 36890, 20148, -4183, 4704, -10141, -33655, 29476], expected [4338, -19291, -4393, 23163, 6885, 6762, 60214, -9746]
+                                                        assert 794698347696349827...3598735910675928398 == 115791826485676355...9883172907292561650
+  7455.01ns INFO     cocotb.regression                  running test_array.a09_gap_assertions (9/10)
+  7670.01ns WARNING  cocotb.regression                  test_array.a09_gap_assertions failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 287, in a09_gap_assertions
+                                                            await t.send(rand_block(t.rng, 1))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 127, in send
+                                                            await self.idle(max(0, self.last_cycle + min_distance - (self.cyc + total)))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 119, in idle
+                                                            await self.cycle()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 92, in _check
+                                                            assert got == val, (f"cycle {self.cyc}: block {blk} row {row}: got {unpack32(got, N)}, "
+                                                        AssertionError: cycle 21: block 0 row 7: got [570, -756, 702, -168, 546, 582, -36, 18], expected [198, 582, 516, -420, 174, 744, -48, 468]
+                                                        assert 512238986449886494...0361210048739803706 == 126442149865923491...8053383138139701446
+  7670.01ns INFO     cocotb.regression                  running test_array.a10_random_regression (10/10)
+ 14185.01ns WARNING  cocotb.regression                  test_array.a10_random_regression failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 312, in a10_random_regression
+                                                            await t.send(blk, bubbles=r.choice((0, 0, 0, r.randint(0, 8), r.randint(0, k))))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 136, in send
+                                                            await self.cycle(blk.in_a[k], blk.in_b[k], 1, int(k == 0), int(k == blk.k - 1))
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m1_skew_row_short/test_array.py", line 92, in _check
+                                                            assert got == val, (f"cycle {self.cyc}: block {blk} row {row}: got {unpack32(got, N)}, "
+                                                        AssertionError: cycle 651: block 0 row 7: got [-182542, -198198, -54602, 129610, 207596, -81728, 20883, 108963], expected [216220, 72395, -142828, -115987, -28362, -131493, -54420, -162643]
+                                                        assert 293763666882382615...1120461839191586546 == 115787704417670015...8095722338328988828
+ 14185.01ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test_array.a01_lecture_example        SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a02_k1_outer_product       FAIL         215.00           0.01      31955.91  **
+                                                        ** test_array.a03_single_block_latency   FAIL         285.00           0.00     100087.94  **
+                                                        ** test_array.a04_back_to_back           FAIL         425.00           0.00     105216.95  **
+                                                        ** test_array.a05_short_blocks           FAIL         215.00           0.00     100940.34  **
+                                                        ** test_array.a06_random_bubbles         FAIL         225.00           0.00     102721.10  **
+                                                        ** test_array.a07_boundary_values        FAIL         845.00           0.00     241453.82  **
+                                                        ** test_array.a08_reset_while_running    FAIL        5245.00           0.05     112136.54  **
+                                                        ** test_array.a09_gap_assertions         FAIL         215.00           0.01      32373.79  **
+                                                        ** test_array.a10_random_regression      FAIL        6515.00           0.05     121083.31  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=10 PASS=0 FAIL=9 SKIP=1                    14185.01           0.14      98398.60  **
+                                                        *********************************************************************************************
+- (null):0: Verilog $finish
+make: *** [/opt/npu-venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:74: results.xml] Error 9
