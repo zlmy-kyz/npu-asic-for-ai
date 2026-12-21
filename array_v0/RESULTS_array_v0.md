@@ -1,6 +1,52 @@
 # 阵列 v0 结果（云端）
 
-RTL：`array_v0` 分支 commit `7a300d0`（电脑端交接版，rtl/ 和 tb/ 未改）；首点按规格 v0.3（`f0d9109`），第 1 轮按 v0.4（`592add5`）。工具：IIC-OSIC-TOOLS（hpretl/iic-osic-tools:latest，2026-12-20 拉取），LibreLane 3.1.0.dev8，sky130A / sky130_fd_sc_hd。
+RTL：`array_v0` 分支 commit `7a300d0`（电脑端交接版，rtl/ 和 tb/ 未改）；首点按规格 v0.3（`f0d9109`），第 1 轮按 v0.4（`592add5`），第 1 轮重跑按 v0.5（`f13914b`）。工具：IIC-OSIC-TOOLS（hpretl/iic-osic-tools:latest，2026-12-20 拉取），LibreLane 3.1.0.dev8，sky130A / sky130_fd_sc_hd。
+
+## 结论（第 1 轮重跑：标定流程，v0.5 的四个变量，AREA 3、10 ns、955 µm）
+
+按规格 v0.5（`f13914b`），RTL 仍是 `7a300d0`，运行 `r2_c10`。**还是没签核**：剩 2 条时钟树 max cap 和 2 条天线违例。天线不属于“只剩 slew 或 cap”，按规格停下报告，没有再调、没有进第 2 轮。
+
+| | 第 1 轮 r1_c10 | 重跑 r2_c10 |
+| --- | --- | --- |
+| 9 个 corner 最差 setup / hold | +0.669 / +0.102 ns | +0.693 / +0.111 ns |
+| setup 寄存器到寄存器 / rst_n（max_ss） | +1.057 / +0.669 | +0.909 / +0.693 |
+| max slew 违例（max_ss） | 13 | **0** |
+| max cap 违例（max 寄生 tt / ss / ff） | 2 / 2 / 2 | **2 / 2 / 2** |
+| 天线违例（改正过的 LEF） | 0 | **2** |
+| DRC / LVS | 0 / 0 | 0 / 0 |
+| 布局后单元面积 / 利用率 | 637,475 µm² / 0.724 | 645,649 µm² / 0.733 |
+| 修时序缓冲器 / 二极管 | 26,059 / 452 | 27,124 / 573 |
+| 耗时 / 其中详细布线 | 117 / 66 分钟 | 95 / 48 分钟 |
+
+- **slew 修好了**：GRT_DESIGN_REPAIR_MAX_SLEW_PCT、CAP_PCT 40 和天线余量 20 一起，上次那根插了 11 个二极管的输入线这次没有违例，9 个 corner 的 slew 都是 0。全局布线阶段插的二极管从 275 个变成 462 个。
+- **CTS_MAX_CAP 没起作用**：单位确实是 pF，日志里是 `configure_cts_characterization -max_cap 1.8e-13`，但时钟树和第 1 轮一模一样（904 个缓冲器，第二级负载完全相同）。我另外只跑到 CTS 试了 0.12 pF，也一样。这个变量只限制缓冲器特性化的范围，不限制树里每个缓冲器的负载。所以剩下的 2 条 cap 还是第二级的 clkbuf（`clkbuf_2_0_0_clk` 0.206 pF、`clkbuf_2_2_0_clk` 0.202 pF，上限 0.200）。
+- **天线剩 2 条**：详细布线后 40 条，修 3 轮（40 → 1 → 1）就到了 LibreLane 默认的上限 `DRT_ANTENNA_REPAIR_ITERS` 3，最后的检查是 2 条（超限 1.05 倍和 1.25 倍）。
+- **诊断（规格表以外，只跑到 CTS，没用于签核）**：设 `CTS_CLK_MAX_WIRE_LENGTH: 400`，CTS 后会在 5 根长时钟线上加 9 个缓冲器，第二级 clkbuf 的估算负载从 0.22～0.23 pF 降到约 0.02 pF；按布局估算，cap 违例从 4 条变成 0 条。
+
+**下一步（要加规格表以外的设置，等用户决定）**：在 10 ns 再跑一次标定组，保留 v0.5 的四个值，加两项：
+1. `CTS_CLK_MAX_WIRE_LENGTH: 400`：修时钟树第二级的 cap。代价是时钟树多 9 个缓冲器，插入延迟会略增，要在布完线后看 skew。
+2. `DRT_ANTENNA_REPAIR_ITERS: 6`：详细布线的天线修复从 3 轮加到 6 轮，参考仓库 D3 就是这样修掉最后 1 条的。代价是可能多重布 1～3 次，每次约 15～20 分钟。
+
+## 第 1 轮重跑详细
+
+**dev8 布线前后的步骤顺序**（从 r1_c10、r2_c10 的运行目录读）：
+
+`39 GlobalRouting → 40 CheckAntennas → 41 RepairDesignPostGRT → 42 DiodesOnPorts → 43 RepairAntennas → 44 ResizerTimingPostGRT → 45 STAMidPNR → 46 DetailedRouting（含天线修复循环）→ 48 CheckAntennas`
+
+和参考项目 dev3 的顺序相同，只是 dev8 在全局布线后多了一步 CheckAntennas。插二极管在修 slew、cap 之后。第 1 轮那根线上的 11 个二极管是在 46 DetailedRouting 的天线修复里插的：r1_c10 在 43 之后有 275 个二极管，详细布线后 452 个；r2_c10 是 462 → 573 个。
+
+**CTS 先跑一遍的检查**（`flow/cts_cap_check.tcl`、`flow/cts_cap_vio.tcl`，按布局估算的线，标定表 met3、met4 的 max 电容，max_ss；结果在 `flow/logs/cts_cap_*.txt`、`cts_probe_notes.txt`）
+
+| CTS 设置 | 时钟缓冲器 | 第二级 4 个 clkbuf 的估算负载（pF） | 估算 cap 违例 |
+| --- | --- | --- | --- |
+| 第 1 轮（不设） | 904 | 0.227～0.234 | 4 |
+| CTS_MAX_CAP 0.18（v0.5） | 904 | 0.227～0.234，和上面完全一样 | 4 |
+| CTS_MAX_CAP 0.12（诊断） | 904 | 和上面完全一样 | — |
+| CTS_CLK_MAX_WIRE_LENGTH 400（诊断） | 904 + 修长线插的 9 个 | 0.018～0.022 | 0 |
+
+估算比布完线的实际值偏大（第 1 轮估 0.23，实测 0.203），但相对变化可信。
+
+**9 个 corner 的数**：完整数据在 `flow/compare_r2.csv`（r1_c10 和 r2_c10 并排）、`reports/r2_c10/`。tt、ff 的 setup 都在 +4 ns 以上，hold 最差 +0.111 ns（min_ff）。rst_n 和寄存器到寄存器分开的余量在 `reports/r2_c10/path_split.json`：max_ss setup 寄存器到寄存器 +0.909、rst_n +0.693，最差路径都是 rst_n 到 acc 的同步复位；hold 最差是输入端口 `in_a[0]` 到接口寄存器，+0.323（max_ss）。
 
 ## 结论（第 1 轮：AREA 3、10 ns、955 µm，标定和调参各一次）
 

@@ -81,7 +81,7 @@ Verilator 5.054 + cocotb 2.1.0，`bash tb/run_all.sh` 一条命令重跑全部�
 
 # 二、后端（云端）
 
-按 commit `7a300d0` 跑。第 4 步综合筛选（第 12～17 条）、第 5 步首点（第 18～26 条）、第 1 轮（第 27～32 条）。数据见 RESULTS_array_v0.md。
+按 commit `7a300d0` 跑。第 4 步综合筛选（第 12～17 条）、第 5 步首点（第 18～26 条）、第 1 轮（第 27～32 条）、第 1 轮重跑（第 33～37 条）。数据见 RESULTS_array_v0.md。
 
 ## 第 4 步：综合筛选
 
@@ -193,6 +193,28 @@ Verilator 5.054 + cocotb 2.1.0，`bash tb/run_all.sh` 一条命令重跑全部�
 | 要不要把 GRT_ANTENNA_REPAIR_MARGIN 调到 20 | 这轮没调 | 第 1 轮两组同时启动，修天线要不要重做到详细布线才知道；调了要重跑，规格规定两组都没签核就停下报告 |
 | 两组都没签核 | 停在第 1 轮，没进第 2 轮 | 规格 v0.4 运行计划 |
 | 管脚和端口对不上时 | 报错（`ERRORS_ON_UNMATCHED_IO: both`） | 防止管脚文件漏写端口时静默放到默认位置 |
+
+## 第 1 轮重跑：标定流程 v0.5（`f13914b`；RTL `7a300d0`）
+
+33. **dev8 布线前后的步骤顺序和 dev3 一样，插二极管在修 slew 之后**
+    - 从运行目录读：GlobalRouting → CheckAntennas → RepairDesignPostGRT → DiodesOnPorts → RepairAntennas → ResizerTimingPostGRT → STAMidPNR → DetailedRouting（含天线修复循环）。dev8 比 dev3 多一步 CheckAntennas，其余相同。
+    - 补充：第 1 轮那根线上的 11 个二极管不是 RepairAntennas 插的，而是 DetailedRouting 里的天线修复循环插的（r1_c10：RepairAntennas 后 275 个，详细布线后 452 个）。这一步之后没有任何修 slew、cap 的步骤。
+
+34. **GRT_DESIGN_REPAIR_MAX_SLEW_PCT / CAP_PCT 40 加天线余量 20，slew 清零**
+    - r2_c10 的 9 个 corner max slew 都是 0（r1_c10 max_ss 13 条）。全局布线阶段插的二极管从 275 个变成 462 个，详细布线后的天线违例从 58 条变成 40 条。和参考项目“从 30 改到 40 修好”的经验一致。
+
+35. **CTS_MAX_CAP 在这个设计上不起作用**（新坑）
+    - 现象：设 0.18 pF，日志里是 `configure_cts_characterization -max_cap 1.8e-13`，单位确认是 pF、确实传进去了；但时钟树和不设时完全相同（904 个缓冲器，第二级 4 个 clkbuf 的负载一模一样）。另只跑到 CTS 试 0.12 pF，也完全相同。最终剩下的 2 条 cap 仍是第二级的 clkbuf（0.206、0.202 pF）。
+    - 原因：dev8 的变量说明写的是“CTS 特性化时测试的最大电容”，只限制缓冲器特性化表的范围；树的上几级是按 sink 分布建的 H 树，长线直接挂在 clkbuf_16 上，不受它约束。CTS 之后的 repair_design 又不碰时钟网络。
+    - 处理：只跑到 CTS 试了 `CTS_CLK_MAX_WIRE_LENGTH: 400`（dev8 在 CTS 后调 `repair_clock_nets -max_wire_length`）：5 根长时钟线上加了 9 个缓冲器，第二级负载估算从 0.23 pF 降到 0.02 pF，估算 cap 违例 4 → 0。规格表以外的设置，等用户决定。
+
+36. **详细布线的天线修复 3 轮到上限，留下 2 条**
+    - 现象：40 → 1 → 1，第 3 轮后最终检查 2 条（met4 超限 1.05 倍、一根 nand2 输入线 mcon 超限 1.25 倍）。LibreLane 在这时不报错，只在签核脚本里判不通过。
+    - 原因：`DRT_ANTENNA_REPAIR_ITERS` 默认 3（dev8 源码）。
+    - 处理：没有改（不在 v0.5 允许调的四个变量里，而且规格规定有 slew、cap 以外的项不过就停）。建议 6 轮，参考仓库 D3 就是这样修掉最后 1 条的。
+
+37. **按规格停在重跑**
+    - 规则：只剩 slew 或 cap、且最差 corner 不超过 20 条，才能在四个变量里再调一次。这次 cap 2 条符合，但还有 2 条天线违例，不符合；而且四个变量里能影响时钟树 cap 的只有 CTS_MAX_CAP，已经证明不起作用。所以没有再调，也没进第 2 轮。
 
 ## 对照参考仓库 PITFALLS.md 第 0 节
 

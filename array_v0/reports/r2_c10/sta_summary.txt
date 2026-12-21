@@ -1,0 +1,167 @@
+┏━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┓
+┃                      ┃ Hold     ┃ Reg to   ┃          ┃          ┃ of which  ┃ Setup    ┃           ┃          ┃           ┃ of which ┃           ┃          ┃
+┃                      ┃ Worst    ┃ Reg      ┃          ┃ Hold Vio ┃ reg to    ┃ Worst    ┃ Reg to    ┃ Setup    ┃ Setup Vio ┃ reg to   ┃ Max Cap   ┃ Max Slew ┃
+┃ Corner/Group         ┃ Slack    ┃ Paths    ┃ Hold TNS ┃ Count    ┃ reg       ┃ Slack    ┃ Reg Paths ┃ TNS      ┃ Count     ┃ reg      ┃ Violatio… ┃ Violati… ┃
+┡━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━┩
+│ Overall              │ 0.1108   │ 0.1108   │ 0.0000   │ 0        │ 0         │ 0.6928   │ 0.9085    │ 0.0000   │ 0         │ 0        │ 2         │ 0        │
+│ nom_tt_025C_1v80     │ 0.3326   │ 0.3326   │ 0.0000   │ 0        │ 0         │ 4.1096   │ 5.2662    │ 0.0000   │ 0         │ 0        │ 0         │ 0        │
+│ nom_ss_100C_1v60     │ 0.3816   │ 0.8962   │ 0.0000   │ 0        │ 0         │ 0.8652   │ 1.0165    │ 0.0000   │ 0         │ 0        │ 0         │ 0        │
+│ nom_ff_n40C_1v95     │ 0.1136   │ 0.1136   │ 0.0000   │ 0        │ 0         │ 5.3482   │ 6.9024    │ 0.0000   │ 0         │ 0        │ 0         │ 0        │
+│ min_tt_025C_1v80     │ 0.3266   │ 0.3266   │ 0.0000   │ 0        │ 0         │ 4.2005   │ 5.2971    │ 0.0000   │ 0         │ 0        │ 0         │ 0        │
+│ min_ss_100C_1v60     │ 0.4346   │ 0.8804   │ 0.0000   │ 0        │ 0         │ 1.0218   │ 1.0716    │ 0.0000   │ 0         │ 0        │ 0         │ 0        │
+│ min_ff_n40C_1v95     │ 0.1108   │ 0.1108   │ 0.0000   │ 0        │ 0         │ 5.4081   │ 6.9322    │ 0.0000   │ 0         │ 0        │ 0         │ 0        │
+│ max_tt_025C_1v80     │ 0.3358   │ 0.3358   │ 0.0000   │ 0        │ 0         │ 4.0150   │ 5.2330    │ 0.0000   │ 0         │ 0        │ 2         │ 0        │
+│ max_ss_100C_1v60     │ 0.3226   │ 0.9119   │ 0.0000   │ 0        │ 0         │ 0.6928   │ 0.9085    │ 0.0000   │ 0         │ 0        │ 2         │ 0        │
+│ max_ff_n40C_1v95     │ 0.1131   │ 0.1131   │ 0.0000   │ 0        │ 0         │ 5.2841   │ 6.8660    │ 0.0000   │ 0         │ 0        │ 2         │ 0        │
+└──────────────────────┴──────────┴──────────┴──────────┴──────────┴───────────┴──────────┴───────────┴──────────┴───────────┴──────────┴───────────┴──────────┘
+== max_ss_100C_1v60 worst setup paths
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[7].g_col[7].u_pe._1677_
+                                              0.692843   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[4].g_col[7].u_pe._1693_
+                                              0.703262   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[7].g_col[7].u_pe._1679_
+                                              0.723472   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[6].g_col[7].u_pe._1681_
+                                              0.723486   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[2].g_col[7].u_pe._1681_
+                                              0.728907   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[7].g_col[7].u_pe._1681_
+                                              0.734882   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[2].g_col[7].u_pe._1677_
+                                              0.749655   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[6].g_col[6].u_pe._1669_
+                                              0.762983   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[2].g_col[7].u_pe._1673_
+                                              0.771421   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[6].g_col[7].u_pe._1677_
+                                              0.777045   slack (MET)
+== max_ss_100C_1v60 clock skew
+
+===========================================================================
+Clock Skew (Setup)
+============================================================================
+======================= max_ss_100C_1v60 Corner ===================================
+
+Clock clk
+2.560553 source latency u_drain._114_/CLK ^
+-2.236340 target latency g_row[3].g_col[7].u_pe._1662_/CLK ^
+0.250000 clock uncertainty
+-0.090500 CRPR
+--------------
+== max_ss_100C_1v60 drv
+max slew violation count 0
+max fanout violation count 28
+max cap violation count 2
+== nom_ss_100C_1v60 worst setup paths
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[7].g_col[7].u_pe._1677_
+                                              0.865199   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[6].g_col[7].u_pe._1681_
+                                              0.866299   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[4].g_col[7].u_pe._1693_
+                                              0.867325   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[2].g_col[7].u_pe._1681_
+                                              0.877813   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[7].g_col[7].u_pe._1679_
+                                              0.892773   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[2].g_col[7].u_pe._1677_
+                                              0.897161   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[6].g_col[6].u_pe._1669_
+                                              0.900672   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[7].g_col[7].u_pe._1681_
+                                              0.900999   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[2].g_col[7].u_pe._1673_
+                                              0.914230   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[6].g_col[7].u_pe._1677_
+                                              0.919413   slack (MET)
+== nom_ss_100C_1v60 clock skew
+
+===========================================================================
+Clock Skew (Setup)
+============================================================================
+======================= nom_ss_100C_1v60 Corner ===================================
+
+Clock clk
+2.445050 source latency u_drain._114_/CLK ^
+-2.151930 target latency g_row[3].g_col[7].u_pe._1662_/CLK ^
+0.250000 clock uncertainty
+-0.086022 CRPR
+--------------
+== nom_ss_100C_1v60 drv
+max slew violation count 0
+max fanout violation count 28
+max cap violation count 0
+== max_tt_025C_1v80 worst setup paths
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[4].g_col[7].u_pe._1693_
+                                              4.015012   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[7].g_col[7].u_pe._1677_
+                                              4.016596   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[2].g_col[7].u_pe._1681_
+                                              4.019454   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[2].g_col[7].u_pe._1677_
+                                              4.030440   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[7].g_col[7].u_pe._1679_
+                                              4.035416   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[7].g_col[7].u_pe._1681_
+                                              4.036998   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[6].g_col[7].u_pe._1681_
+                                              4.038701   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[2].g_col[7].u_pe._1673_
+                                              4.044320   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[4].g_col[7].u_pe._1673_
+                                              4.051911   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[1].g_col[6].u_pe._1692_
+                                              4.055339   slack (MET)
+== max_tt_025C_1v80 clock skew
+
+===========================================================================
+Clock Skew (Setup)
+============================================================================
+======================= max_tt_025C_1v80 Corner ===================================
+
+Clock clk
+1.497954 source latency u_drain._114_/CLK ^
+-1.290286 target latency g_row[5].g_col[7].u_pe._1640_/CLK ^
+0.250000 clock uncertainty
+-0.052128 CRPR
+--------------
+== max_tt_025C_1v80 drv
+max slew violation count 0
+max fanout violation count 28
+max cap violation count 2
+== antenna (final check)
+Net: net34582
+      Partial area ratio: 5319.62
+      Required ratio: 5042.96 (Side area) (VIOLATED)
+Net: net35242
+      Partial area ratio:  499.17
+      Required ratio:  400.00 (Side area) (VIOLATED)
