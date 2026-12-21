@@ -81,4 +81,44 @@ Verilator 5.054 + cocotb 2.1.0，`bash tb/run_all.sh` 一条命令重跑全部�
 
 # 二、后端（云端）
 
-（由 duet 填写）
+按 commit `7a300d0` 跑。到目前只做了第 4 步的综合部分，没有布局布线。数据见 RESULTS_array_v0.md。
+
+## 第 4 步：综合筛选
+
+12. **第一次 SynthesisExploration 的 STA 没跑起来**
+    - 现象：10 种综合都成功，STAPrePNR 报 `FileNotFoundError: 'sta'`，退出码 1。
+    - 原因：我用 `docker exec bash -c` 进容器，没走登录 shell，PATH 里没有 /foss/tools/bin。
+    - 处理：改用 `bash -lc` 重跑，退出码 0。只是我这边的调用方式问题，和设计无关。
+
+13. **LibreLane 报的布局前 WNS 被没插缓冲的大扇出网络主导，不能直接拿来排序**
+    - 现象：整体展平时 AREA 3 ss −6.1 ns，DELAY 0～3、AREA 0～2 是 −36 ～ −41 ns。
+    - 原因：AREA 3 的最差路径是合并后的 `last_q` 经一个 nand2_1 驱动 256 个 `sh` 使能端（slew 12 ns）；其他策略还有 rst_n、drain 这类网络。只有 AREA 3 和 DELAY 4 的 ABC 脚本自己插缓冲。
+    - 处理：写了 `scripts/prelayout_sta.py`，对网表做一次不放置的 `buffer_ports` + `repair_design`（连线长度为 0），再按终点分类报寄存器到寄存器余量。策略按乘法级、累加级的最差值排序。这仍是估算，只用于筛选。
+
+14. **整体展平综合让 PE 的乘法级、累加级布局前慢了约 2.7 ns**
+    - 现象：AREA 3 整体展平，ss 插缓冲后乘法级 +0.089 ns、累加级 +0.311 ns；同样的 RTL 先按模块综合再展平，是 +2.837 / +2.892 ns。PE v1（单个 PE，整体综合）布局前是 +2.09 ns。DEFAULT 和 AREA 0～2 整体展平后累加器变成行波进位（ss 24 ns），分模块综合时没有这个问题。
+    - 原因（推断）：ABC 面对 5 万多个门的整张网表，映射结果比对单个 PE 差。我没有再往 ABC 内部查。
+    - 处理：建议第 5 步起用 `SYNTH_HIERARCHY_MODE: deferred_flatten`（加 `SLANG_ARGUMENTS: --keep-hierarchy`，否则 Slang 先展平了，设置不生效）。每个 PE 单独综合，最后展平成一个网表，布局布线仍是扁平的，不做硬宏。代价：综合面积 +7%（AREA 3：429,837 对 401,317 µm²）。
+    - 待定：规格写的是“64 个 PE 和外围逻辑一起综合、布局布线”，分模块综合算不算“一起综合”要用户定，所以第 5 步等确认后再跑。
+
+15. **等价控制 FF 的合并（第 9、10 条）**
+    - 整体展平：FF 6661，控制 FF 356 → 61，和第 9 条的预测一致。最差路径不从合并后的 en、clr 出发；从合并后控制 FF 出发的最差路径是 `last_q` → 影子寄存器使能，插缓冲后 +3.36 ns（AREA 3）。这条网络布局后要跨整条对角线，整体展平时第 5 步要看。
+    - 分模块综合：FF 6956，没有合并，第 10 条的担心不存在。
+
+16. **rst_n 在部分策略上的布局前余量为负**
+    - 现象：AREA 0～2、DELAY 0～3（两组都是）从 rst_n 出发的路径 −2 ～ −4.6 ns，包括推荐的 DELAY 1（分模块，−4.48 ns）。
+    - 原因：这些网表里 rst_n 没有缓冲树，第 13 条的不放置 repair_design 也没替它建，一个缓冲器带上千个负载。
+    - 处理：判断是估算方法的局限，布局后的 repair_design 会按位置建树。第 5 步核对 DELAY 1 的 rst_n 路径。
+
+17. **签核脚本**
+    - `scripts/summarize_array.py` 从 v1/scripts/summarize_v1.py（main c3c380c）复制，改了两个综合列名；`flow/logs/<run>.exit` 缺失时判不通过，fail_reasons 写 `exit_missing`（原来写 `exit`）。用 v1 的 a3_t9 报告试过：有 .exit 时 YES，去掉 .exit 时 no / exit_missing。
+
+## 决策汇总（云端）
+
+| 问题 | 决定 | 理由 |
+| --- | --- | --- |
+| 筛选时按什么排序 | 插缓冲后寄存器到寄存器的乘法级、累加级最差余量（ss） | LibreLane 的原始 WNS 被布局时一定会修的大扇出网络主导（第 13 条） |
+| 布局前用哪些 corner | nom_tt / nom_ss / nom_ff | 布局前没有寄生参数，min / nom / max 只差 tech LEF，STA 结果相同 |
+| 综合方式 | 建议分模块综合再展平，待用户确认 | 布局前余量多约 2.7 ns，面积 +7%（第 14 条） |
+| 第 3 种策略 | DELAY 1（分模块）；若整体展平则 DELAY 3 | 按上面的排序第三好 |
+| 芯片尺寸 | 综合面积 / 0.6 作核心面积，加 LibreLane 默认边距，正方形，取整到 5 µm | 规格“按综合面积和 60% 利用率算出正方形芯片” |

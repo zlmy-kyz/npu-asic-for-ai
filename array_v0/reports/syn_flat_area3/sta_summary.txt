@@ -1,0 +1,86 @@
+LibreLane STAPrePNR (raw netlist, ideal clock, no wires)
+┏━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┓
+┃                      ┃ Hold     ┃ Reg to   ┃          ┃          ┃ of which ┃ Setup     ┃ Reg to   ┃           ┃ Setup    ┃ of which  ┃          ┃           ┃
+┃                      ┃ Worst    ┃ Reg      ┃          ┃ Hold Vio ┃ reg to   ┃ Worst     ┃ Reg      ┃           ┃ Vio      ┃ reg to    ┃ Max Cap  ┃ Max Slew  ┃
+┃ Corner/Group         ┃ Slack    ┃ Paths    ┃ Hold TNS ┃ Count    ┃ reg      ┃ Slack     ┃ Paths    ┃ Setup TNS ┃ Count    ┃ reg       ┃ Violati… ┃ Violatio… ┃
+┡━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━┩
+│ Overall              │ -0.0390  │ -0.0390  │ -21.1596 │ 905      │ 905      │ -6.1075   │ -6.1075  │ -5282.09… │ 1536     │ 1536      │ 15       │ 3221      │
+│ nom_tt_025C_1v80     │ 0.0764   │ 0.0764   │ 0.0000   │ 0        │ 0        │ 2.3205    │ 2.3205   │ 0.0000    │ 0        │ 0         │ 13       │ 2063      │
+│ nom_ss_100C_1v60     │ 0.3947   │ 0.3947   │ 0.0000   │ 0        │ 0        │ -6.1075   │ -6.1075  │ -5282.09… │ 1536     │ 1536      │ 15       │ 3221      │
+│ nom_ff_n40C_1v95     │ -0.0390  │ -0.0390  │ -21.1596 │ 905      │ 905      │ 4.4174    │ 4.4174   │ 0.0000    │ 0        │ 0         │ 13       │ 2063      │
+└──────────────────────┴──────────┴──────────┴──────────┴──────────┴──────────┴───────────┴──────────┴───────────┴──────────┴───────────┴──────────┴───────────┘
+
+scripts/prelayout_sta.py: worst setup slack (ns); raw = as synthesised, buffered = after buffer_ports + repair_design with no placement
+raw      nom_tt_025C_1v80   all    2.320
+                            acc            4.991  g_row[6].g_col[2].u_pe.acc[1] -> g_row[6].g_col[2].u_pe.acc[27]
+                            ctrl           8.177  g_row[0].g_col[6].u_pe.en_out -> g_row[0].g_col[6].u_pe.last_q
+                            drainc         8.669  out_row[0] -> drain
+                            from_ctrl      2.320  g_row[0].g_col[7].u_pe.last_q -> out_c[0]
+                            from_drain     2.841  drain -> out_c[0]
+                            from_input     6.454  rst_n -> g_row[0].g_col[2].u_pe.last_out
+                            fwd            8.965  b_l[483] -> b_l[419]
+                            mult           5.102  b_l[483] -> g_row[1].g_col[3].u_pe.prod_ext[14]
+                            outport        7.128  out_row[0] -> out_row[0]
+                            sh             2.320  g_row[0].g_col[7].u_pe.last_q -> out_c[0]
+                            skew           9.336  a_q[16] -> g_skew[2].g_dly.u_a.r[0][0]
+raw      nom_ss_100C_1v60   all   -6.108
+                            acc            0.311  g_row[6].g_col[2].u_pe.acc[1] -> g_row[6].g_col[2].u_pe.acc[29]
+                            ctrl           6.711  g_row[0].g_col[6].u_pe.en_out -> g_row[0].g_col[6].u_pe.last_q
+                            drainc         7.553  out_row[0] -> drain
+                            from_ctrl     -6.108  g_row[0].g_col[7].u_pe.last_q -> out_c[0]
+                            from_drain    -5.081  drain -> out_c[0]
+                            from_input     5.259  rst_n -> g_row[2].g_col[7].u_pe.acc[15]
+                            fwd            8.294  b_l[483] -> b_l[419]
+                            mult           0.089  b_l[355] -> g_row[3].g_col[3].u_pe.prod_ext[14]
+                            outport        6.530  out_c[0] -> out_c[0]
+                            sh            -6.108  g_row[0].g_col[7].u_pe.last_q -> out_c[0]
+                            skew           8.885  a_q[16] -> g_skew[2].g_dly.u_a.r[0][0]
+raw      nom_ff_n40C_1v95   all    4.417
+                            acc            6.762  g_row[6].g_col[2].u_pe.acc[1] -> g_row[6].g_col[2].u_pe.acc[27]
+                            ctrl           8.726  g_row[0].g_col[6].u_pe.en_out -> g_row[0].g_col[6].u_pe.last_q
+                            drainc         9.059  out_row[0] -> drain
+                            from_ctrl      4.417  g_row[0].g_col[7].u_pe.last_q -> out_c[0]
+                            from_drain     4.695  drain -> out_c[0]
+                            from_input     6.915  rst_n -> g_row[0].g_col[2].u_pe.last_out
+                            fwd            9.250  b_l[483] -> b_l[419]
+                            mult           6.969  b_l[483] -> g_row[1].g_col[3].u_pe.prod_ext[14]
+                            outport        7.326  out_row[0] -> out_row[0]
+                            sh             4.417  g_row[0].g_col[7].u_pe.last_q -> out_c[0]
+                            skew           9.478  a_q[16] -> g_skew[2].g_dly.u_a.r[0][0]
+buffered nom_ss_100C_1v60   all    0.089
+                            acc            0.311  g_row[6].g_col[2].u_pe.acc[1] -> g_row[6].g_col[2].u_pe.acc[29]
+                            ctrl           6.711  g_row[0].g_col[6].u_pe.en_out -> g_row[0].g_col[6].u_pe.last_q
+                            drainc         7.500  drain -> drain
+                            from_ctrl      3.363  g_row[0].g_col[7].u_pe.last_q -> out_c[0]
+                            from_drain     4.127  drain -> out_c[0]
+                            from_input     5.109  rst_n -> g_row[0].g_col[2].u_pe.last_out
+                            fwd            8.294  b_l[483] -> b_l[419]
+                            mult           0.089  b_l[355] -> g_row[3].g_col[3].u_pe.prod_ext[14]
+                            outport        6.334  out_row[0] -> out_row[0]
+                            sh             3.363  g_row[0].g_col[7].u_pe.last_q -> out_c[0]
+                            skew           8.885  a_q[16] -> g_skew[2].g_dly.u_a.r[0][0]
+buffered nom_tt_025C_1v80   all    4.991
+                            acc            4.991  g_row[6].g_col[2].u_pe.acc[1] -> g_row[6].g_col[2].u_pe.acc[27]
+                            ctrl           8.177  g_row[0].g_col[6].u_pe.en_out -> g_row[0].g_col[6].u_pe.last_q
+                            drainc         8.617  drain -> drain
+                            from_ctrl      6.505  g_row[0].g_col[7].u_pe.last_q -> out_c[0]
+                            from_drain     6.853  drain -> out_c[0]
+                            from_input     6.359  rst_n -> g_row[0].g_col[2].u_pe.last_out
+                            fwd            8.965  b_l[483] -> b_l[419]
+                            mult           5.105  b_l[547] -> g_row[0].g_col[3].u_pe.prod_ext[14]
+                            outport        6.977  out_row[0] -> out_row[0]
+                            sh             6.505  g_row[0].g_col[7].u_pe.last_q -> out_c[0]
+                            skew           9.336  a_q[16] -> g_skew[2].g_dly.u_a.r[0][0]
+buffered nom_ff_n40C_1v95   all    6.762
+                            acc            6.762  g_row[6].g_col[2].u_pe.acc[1] -> g_row[6].g_col[2].u_pe.acc[27]
+                            ctrl           8.726  g_row[0].g_col[6].u_pe.en_out -> g_row[0].g_col[6].u_pe.last_q
+                            drainc         9.013  drain -> drain
+                            from_ctrl      7.480  g_row[0].g_col[7].u_pe.last_q -> out_c[0]
+                            from_drain     7.713  drain -> out_c[0]
+                            from_input     6.854  rst_n -> g_row[0].g_col[2].u_pe.last_out
+                            fwd            9.250  b_l[483] -> b_l[419]
+                            mult           6.975  b_l[571] -> g_row[0].g_col[0].u_pe.prod_ext[14]
+                            outport        7.232  out_row[0] -> out_row[0]
+                            sh             7.480  g_row[0].g_col[7].u_pe.last_q -> out_c[0]
+                            skew           9.478  a_q[16] -> g_skew[2].g_dly.u_a.r[0][0]
+buffered cell area: 403041.6 um2
