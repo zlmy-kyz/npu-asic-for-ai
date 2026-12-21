@@ -1,0 +1,186 @@
+┏━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┓
+┃                      ┃ Hold     ┃ Reg to   ┃          ┃          ┃ of which  ┃ Setup    ┃           ┃          ┃           ┃ of which ┃           ┃          ┃
+┃                      ┃ Worst    ┃ Reg      ┃          ┃ Hold Vio ┃ reg to    ┃ Worst    ┃ Reg to    ┃ Setup    ┃ Setup Vio ┃ reg to   ┃ Max Cap   ┃ Max Slew ┃
+┃ Corner/Group         ┃ Slack    ┃ Paths    ┃ Hold TNS ┃ Count    ┃ reg       ┃ Slack    ┃ Reg Paths ┃ TNS      ┃ Count     ┃ reg      ┃ Violatio… ┃ Violati… ┃
+┡━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━┩
+│ Overall              │ -0.1264  │ 0.0755   │ -5.3252  │ 95       │ 0         │ -0.3433  │ -0.3433   │ -0.6997  │ 6         │ 6        │ 7         │ 328      │
+│ nom_tt_025C_1v80     │ 0.3048   │ 0.3048   │ 0.0000   │ 0        │ 0         │ 4.6568   │ 4.6568    │ 0.0000   │ 0         │ 0        │ 7         │ 30       │
+│ nom_ss_100C_1v60     │ -0.0143  │ 0.8620   │ -0.0774  │ 9        │ 0         │ -0.0539  │ -0.0539   │ -0.0688  │ 2         │ 2        │ 7         │ 270      │
+│ nom_ff_n40C_1v95     │ 0.1005   │ 0.1005   │ 0.0000   │ 0        │ 0         │ 5.8477   │ 6.4967    │ 0.0000   │ 0         │ 0        │ 7         │ 0        │
+│ min_tt_025C_1v80     │ 0.3039   │ 0.3039   │ 0.0000   │ 0        │ 0         │ 4.8077   │ 4.8077    │ 0.0000   │ 0         │ 0        │ 5         │ 26       │
+│ min_ss_100C_1v60     │ 0.0916   │ 0.8558   │ 0.0000   │ 0        │ 0         │ 0.1941   │ 0.1941    │ 0.0000   │ 0         │ 0        │ 5         │ 233      │
+│ min_ff_n40C_1v95     │ 0.1043   │ 0.1043   │ 0.0000   │ 0        │ 0         │ 5.9302   │ 6.5954    │ 0.0000   │ 0         │ 0        │ 5         │ 0        │
+│ max_tt_025C_1v80     │ 0.2960   │ 0.2960   │ 0.0000   │ 0        │ 0         │ 4.4822   │ 4.4822    │ 0.0000   │ 0         │ 0        │ 7         │ 30       │
+│ max_ss_100C_1v60     │ -0.1264  │ 0.8692   │ -5.3252  │ 86       │ 0         │ -0.3433  │ -0.3433   │ -0.6997  │ 4         │ 4        │ 7         │ 328      │
+│ max_ff_n40C_1v95     │ 0.0755   │ 0.0755   │ 0.0000   │ 0        │ 0         │ 5.7604   │ 6.3838    │ 0.0000   │ 0         │ 0        │ 7         │ 0        │
+└──────────────────────┴──────────┴──────────┴──────────┴──────────┴───────────┴──────────┴───────────┴──────────┴───────────┴──────────┴───────────┴──────────┘
+== max_ss_100C_1v60 worst setup paths
+Startpoint: g_skew[3].g_dly.u_a._23_
+Endpoint: g_row[3].g_col[0].u_pe._1630_
+                                             -0.343256   slack (VIOLATED)
+Startpoint: g_skew[3].g_dly.u_a._23_
+Endpoint: g_row[3].g_col[0].u_pe._1631_
+                                             -0.302293   slack (VIOLATED)
+Startpoint: g_skew[3].g_dly.u_a._23_
+Endpoint: g_row[3].g_col[0].u_pe._1628_
+                                             -0.028736   slack (VIOLATED)
+Startpoint: g_skew[3].g_dly.u_a._23_
+Endpoint: g_row[3].g_col[0].u_pe._1629_
+                                             -0.025372   slack (VIOLATED)
+Startpoint: g_skew[3].g_dly.u_b._17_
+Endpoint: g_row[0].g_col[3].u_pe._1631_
+                                              0.034900   slack (MET)
+Startpoint: g_skew[3].g_dly.u_b._17_
+Endpoint: g_row[0].g_col[3].u_pe._1630_
+                                              0.043331   slack (MET)
+Startpoint: g_row[7].g_col[0].u_pe._1620_
+Endpoint: g_row[7].g_col[0].u_pe._1690_
+                                              0.139285   slack (MET)
+Startpoint: g_row[7].g_col[0].u_pe._1620_
+Endpoint: g_row[7].g_col[0].u_pe._1695_
+                                              0.173958   slack (MET)
+Startpoint: g_row[7].g_col[5].u_pe._1622_
+Endpoint: g_row[7].g_col[5].u_pe._1699_
+                                              0.197269   slack (MET)
+Startpoint: g_row[3].g_col[0].u_pe._1611_
+Endpoint: g_row[4].g_col[0].u_pe._1630_
+                                              0.212915   slack (MET)
+== max_ss_100C_1v60 clock skew
+
+===========================================================================
+Clock Skew (Setup)
+============================================================================
+======================= max_ss_100C_1v60 Corner ===================================
+
+Clock clk
+3.116352 source latency g_row[0].g_col[3].u_pe._1652_/CLK ^
+-2.707471 target latency g_row[1].g_col[3].u_pe._1652_/CLK ^
+0.250000 clock uncertainty
+-0.124571 CRPR
+--------------
+== max_ss_100C_1v60 drv
+max slew
+
+Pin                                        Limit        Slew       Slack
+------------------------------------------------------------------------
+ANTENNA_11/DIODE                        0.750000    1.483545   -0.733545 (VIOLATED)
+ANTENNA_9/DIODE                         0.750000    1.483540   -0.733540 (VIOLATED)
+ANTENNA_7/DIODE                         0.750000    1.483536   -0.733536 (VIOLATED)
+ANTENNA_3/DIODE                         0.750000    1.483533   -0.733533 (VIOLATED)
+ANTENNA_1/DIODE                         0.750000    1.483531   -0.733531 (VIOLATED)
+_274_/D                                 0.750000    1.483519   -0.733519 (VIOLATED)
+ANTENNA_2/DIODE                         0.750000    1.483502   -0.733502 (VIOLATED)
+ANTENNA_4/DIODE                         0.750000    1.483499   -0.733499 (VIOLATED)
+ANTENNA_5/DIODE                         0.750000    1.483496   -0.733496 (VIOLATED)
+ANTENNA_6/DIODE                         0.750000    1.483448   -0.733448 (VIOLATED)
+ANTENNA_8/DIODE                         0.750000    1.483402   -0.733402 (VIOLATED)
+ANTENNA_10/DIODE                        0.750000    1.483399   -0.733399 (VIOLATED)
+input1/X                                0.750000    1.482302   -0.732302 (VIOLATED)
+ANTENNA_117/DIODE                       0.750000    1.352242   -0.602242 (VIOLATED)
+ANTENNA_115/DIODE                       0.750000    1.352235   -0.602235 (VIOLATED)
+ANTENNA_113/DIODE                       0.750000    1.352228   -0.602228 (VIOLATED)
+ANTENNA_111/DIODE                       0.750000    1.352226   -0.602226 (VIOLATED)
+ANTENNA_109/DIODE                       0.750000    1.352206   -0.602206 (VIOLATED)
+_279_/D                                 0.750000    1.352188   -0.602188 (VIOLATED)
+ANTENNA_108/DIODE                       0.750000    1.352183   -0.602183 (VIOLATED)
+ANTENNA_110/DIODE                       0.750000    1.352181   -0.602181 (VIOLATED)
+ANTENNA_112/DIODE                       0.750000    1.352178   -0.602178 (VIOLATED)
+ANTENNA_114/DIODE                       0.750000    1.352175   -0.602175 (VIOLATED)
+ANTENNA_116/DIODE                       0.750000    1.352172   -0.602172 (VIOLATED)
+ANTENNA_118/DIODE                       0.750000    1.352169   -0.602169 (VIOLATED)
+input56/X                               0.750000    1.351221   -0.601221 (VIOLATED)
+g_skew[1].g_dly.u_ctl._10_/B            0.750000    1.241950   -0.491950 (VIOLATED)
+g_skew[2].g_dly.u_ctl._14_/B            0.750000    1.241943   -0.491943 (VIOLATED)
+g_skew[3].g_dly.u_ctl._26_/B            0.750000    1.241926   -0.491926 (VIOLATED)
+hold9769/X                              0.750000    1.241865   -0.491865 (VIOLATED)
+ANTENNA_202/DIODE                       0.750000    1.168100   -0.418100 (VIOLATED)
+ANTENNA_201/DIODE                       0.750000    1.168094   -0.418094 (VIOLATED)
+ANTENNA_200/DIODE                       0.750000    1.168049   -0.418049 (VIOLATED)
+_337_/D                                 0.750000    1.168045   -0.418045 (VIOLATED)
+ANTENNA_209/DIODE                       0.750000    1.167859   -0.417859 (VIOLATED)
+ANTENNA_206/DIODE                       0.750000    1.167724   -0.417724 (VIOLATED)
+== nom_ss_100C_1v60 worst setup paths
+Startpoint: g_skew[3].g_dly.u_a._23_
+Endpoint: g_row[3].g_col[0].u_pe._1630_
+                                             -0.053943   slack (VIOLATED)
+Startpoint: g_skew[3].g_dly.u_a._23_
+Endpoint: g_row[3].g_col[0].u_pe._1631_
+                                             -0.014861   slack (VIOLATED)
+Startpoint: g_skew[3].g_dly.u_b._17_
+Endpoint: g_row[0].g_col[3].u_pe._1631_
+                                              0.183186   slack (MET)
+Startpoint: g_skew[3].g_dly.u_b._17_
+Endpoint: g_row[0].g_col[3].u_pe._1630_
+                                              0.190091   slack (MET)
+Startpoint: g_skew[3].g_dly.u_a._23_
+Endpoint: g_row[3].g_col[0].u_pe._1628_
+                                              0.249917   slack (MET)
+Startpoint: g_skew[3].g_dly.u_a._23_
+Endpoint: g_row[3].g_col[0].u_pe._1629_
+                                              0.255971   slack (MET)
+Startpoint: g_row[7].g_col[5].u_pe._1622_
+Endpoint: g_row[7].g_col[5].u_pe._1699_
+                                              0.389093   slack (MET)
+Startpoint: g_row[7].g_col[0].u_pe._1620_
+Endpoint: g_row[7].g_col[0].u_pe._1690_
+                                              0.411013   slack (MET)
+Startpoint: g_row[7].g_col[0].u_pe._1620_
+Endpoint: g_row[7].g_col[0].u_pe._1695_
+                                              0.424465   slack (MET)
+Startpoint: g_row[1].g_col[0].u_pe._1609_
+Endpoint: g_row[2].g_col[0].u_pe._1631_
+                                              0.436399   slack (MET)
+== nom_ss_100C_1v60 clock skew
+
+===========================================================================
+Clock Skew (Setup)
+============================================================================
+======================= nom_ss_100C_1v60 Corner ===================================
+
+Clock clk
+3.001530 source latency g_row[0].g_col[3].u_pe._1652_/CLK ^
+-2.633829 target latency g_row[1].g_col[3].u_pe._1652_/CLK ^
+0.250000 clock uncertainty
+-0.122110 CRPR
+--------------
+== nom_ss_100C_1v60 drv
+max slew
+
+Pin                                        Limit        Slew       Slack
+------------------------------------------------------------------------
+ANTENNA_11/DIODE                        0.750000    1.452236   -0.702236 (VIOLATED)
+ANTENNA_9/DIODE                         0.750000    1.452234   -0.702234 (VIOLATED)
+ANTENNA_7/DIODE                         0.750000    1.452233   -0.702233 (VIOLATED)
+ANTENNA_3/DIODE                         0.750000    1.452232   -0.702232 (VIOLATED)
+ANTENNA_1/DIODE                         0.750000    1.452231   -0.702231 (VIOLATED)
+_274_/D                                 0.750000    1.452228   -0.702228 (VIOLATED)
+ANTENNA_2/DIODE                         0.750000    1.452222   -0.702222 (VIOLATED)
+ANTENNA_4/DIODE                         0.750000    1.452221   -0.702221 (VIOLATED)
+ANTENNA_5/DIODE                         0.750000    1.452219   -0.702219 (VIOLATED)
+ANTENNA_6/DIODE                         0.750000    1.452207   -0.702207 (VIOLATED)
+ANTENNA_8/DIODE                         0.750000    1.452195   -0.702195 (VIOLATED)
+ANTENNA_10/DIODE                        0.750000    1.452193   -0.702193 (VIOLATED)
+input1/X                                0.750000    1.451697   -0.701697 (VIOLATED)
+ANTENNA_117/DIODE                       0.750000    1.321903   -0.571903 (VIOLATED)
+ANTENNA_115/DIODE                       0.750000    1.321901   -0.571901 (VIOLATED)
+ANTENNA_113/DIODE                       0.750000    1.321899   -0.571899 (VIOLATED)
+ANTENNA_111/DIODE                       0.750000    1.321898   -0.571898 (VIOLATED)
+ANTENNA_109/DIODE                       0.750000    1.321893   -0.571893 (VIOLATED)
+_279_/D                                 0.750000    1.321889   -0.571889 (VIOLATED)
+ANTENNA_108/DIODE                       0.750000    1.321886   -0.571886 (VIOLATED)
+ANTENNA_110/DIODE                       0.750000    1.321885   -0.571885 (VIOLATED)
+ANTENNA_112/DIODE                       0.750000    1.321884   -0.571884 (VIOLATED)
+ANTENNA_114/DIODE                       0.750000    1.321882   -0.571882 (VIOLATED)
+ANTENNA_116/DIODE                       0.750000    1.321880   -0.571880 (VIOLATED)
+ANTENNA_118/DIODE                       0.750000    1.321879   -0.571879 (VIOLATED)
+input56/X                               0.750000    1.321457   -0.571457 (VIOLATED)
+g_skew[1].g_dly.u_ctl._10_/B            0.750000    1.207054   -0.457054 (VIOLATED)
+g_skew[2].g_dly.u_ctl._14_/B            0.750000    1.207052   -0.457052 (VIOLATED)
+g_skew[3].g_dly.u_ctl._26_/B            0.750000    1.207047   -0.457047 (VIOLATED)
+hold9769/X                              0.750000    1.207041   -0.457041 (VIOLATED)
+ANTENNA_202/DIODE                       0.750000    1.142432   -0.392432 (VIOLATED)
+ANTENNA_201/DIODE                       0.750000    1.142431   -0.392431 (VIOLATED)
+ANTENNA_200/DIODE                       0.750000    1.142408   -0.392408 (VIOLATED)
+_337_/D                                 0.750000    1.142407   -0.392407 (VIOLATED)
+ANTENNA_209/DIODE                       0.750000    1.142339   -0.392339 (VIOLATED)
+ANTENNA_206/DIODE                       0.750000    1.142311   -0.392311 (VIOLATED)

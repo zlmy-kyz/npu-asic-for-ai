@@ -1,0 +1,40 @@
+                    0_3v00.lib.gz line 42, default_fanout_load is               
+                    0.0. (and 342 similar warnings)                             
+[04:28:02] WARNING  [OpenROAD.Floorplan] [ORD-2056] The following 2  flow.py:701
+                    liberty cell(s) do not have LEF masters and will            
+                    be marked as dont-use: (and 16 similar warnings)            
+[04:28:02] WARNING  [OpenROAD.GeneratePDN] [PDN-1051] No instances   flow.py:701
+                    found for grid (macro).                                     
+[04:28:02] WARNING  [OpenROAD.GlobalPlacement] [GPL-0302] Target     flow.py:701
+                    density 0.6500 is too low for the available free            
+                    area.                                                       
+[04:28:02] WARNING  [OpenROAD.GlobalPlacement] [GRT-0281] Net clk    flow.py:701
+                    has a large fanout of 6957 terminals.                       
+[04:28:02] WARNING  [OpenROAD.RepairDesignPostGPL] [STA-1140]        flow.py:701
+                    /foss/pdks/sky130A/libs.ref/sky130_fd_io/lib/sli            
+                    ces_stubs.lib.gz line 18, library slices_stubs              
+                    already exists. (and 207 similar warnings)                  
+[04:28:02] WARNING  [OpenROAD.RepairDesignPostGRT] [DPL-0700]        flow.py:701
+                    Negotiation phase 1: violations stuck at 34 for             
+                    3 consecutive iterations.                                   
+[04:28:02] WARNING  [OpenROAD.RepairDesignPostGRT] [EST-0026]        flow.py:701
+                    Missing route to pin _402_/D in net _000_. (and             
+                    1000 similar warnings)                                      
+[04:28:02] WARNING  [OpenROAD.DiodeInsertion] [GRT-0243] Unable to   flow.py:701
+                    repair antennas on net with diodes.                         
+[04:28:02] WARNING  [OpenROAD.DiodeInsertion] [DPL-0702] Negotiation flow.py:701
+                    phase 2: violations stuck at 6 for 3 consecutive            
+                    iterations. Using diamond search for 2 remaining            
+                    illegal cells.                                              
+[04:28:02] WARNING  [OpenROAD.DiodeInsertion] [GRT-0273] Disabled    flow.py:701
+                    NDR (to reduce congestion) for net:                         
+                    clknet_2_0_0_clk (and 1 similar warnings)                   
+[04:28:02] WARNING  [OpenROAD.DiodeInsertion] [GRT-0704] Try reduce  flow.py:701
+                    the layer adjustment from 30.000002% to 20%                 
+[04:28:02] ERROR    The following error was encountered while    __main__.py:189
+                    running the flow:                                           
+                    OpenROAD.DiodeInsertion failed with the                     
+                    following errors:                                           
+                    [GRT-0232] Routing congestion too high.                     
+                    Check the congestion heatmap in the GUI.                    
+[04:28:02] ERROR    LibreLane will now quit.                     __main__.py:190

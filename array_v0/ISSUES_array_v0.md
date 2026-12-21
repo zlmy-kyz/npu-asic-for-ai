@@ -81,7 +81,7 @@ Verilator 5.054 + cocotb 2.1.0，`bash tb/run_all.sh` 一条命令重跑全部�
 
 # 二、后端（云端）
 
-按 commit `7a300d0` 跑。到目前只做了第 4 步的综合部分，没有布局布线。数据见 RESULTS_array_v0.md。
+按 commit `7a300d0` 跑。第 4 步综合筛选（第 12～17 条）和第 5 步首点（第 18～26 条）。数据见 RESULTS_array_v0.md。
 
 ## 第 4 步：综合筛选
 
@@ -113,6 +113,67 @@ Verilator 5.054 + cocotb 2.1.0，`bash tb/run_all.sh` 一条命令重跑全部�
 17. **签核脚本**
     - `scripts/summarize_array.py` 从 v1/scripts/summarize_v1.py（main c3c380c）复制，改了两个综合列名；`flow/logs/<run>.exit` 缺失时判不通过，fail_reasons 写 `exit_missing`（原来写 `exit`）。用 v1 的 a3_t9 报告试过：有 .exit 时 YES，去掉 .exit 时 no / exit_missing。
 
+## 第 5 步首点：10 ns 三组（规格 v0.3，`f0d9109`；RTL `7a300d0`）
+
+18. **规格表的变量在 LibreLane 3.1.0.dev8 里都生效**
+    - 参考项目用的是 3.1.0.dev3，这里是 dev8（镜像 IIC-OSIC-TOOLS 2026.12，OpenROAD 26Q4-3689，Yosys 0.71）。PDK 同为 sky130A、sky130_fd_sc_hd。
+    - 规格表的 17 个变量逐个在三次运行的 resolved.json 里核对过，值和配置一致：LAYERS_RC（min / nom / max 三组 5 层）、SIGNAL_WIRE_RC_LAYERS、CLOCK_WIRE_RC_LAYERS、PNR_CORNERS、PL_TIMING_DRIVEN、RUN_POST_GRT_DESIGN_REPAIR、RUN_POST_GRT_RESIZER_TIMING、PL / GRT 的 setup、hold 余量 4 个、DESIGN_REPAIR / GRT_DESIGN_REPAIR 的 SLEW / CAP_PCT 4 个、MAX_SLEW / MAX_CAP_VIOLATION_CORNERS。后两个在源码里是由 checker 动态生成的变量名，dev8 默认值仍是 `[""]`（等于不查）。
+    - **改名的**：`FP_PIN_ORDER_CFG` 在 dev8 改为 `IO_PIN_ORDER_CFG`，旧名还能用（自动映射，日志里报 deprecated）。配置里已改成新名。规格表本身没有用到改名的变量。
+
+19. **管脚文件里写注释，流程在管脚放置那一步退出**
+    - 现象：三组都在 `Odb.CustomIOPlacement` 退出：`identifier/regex '#' requires a direction to be set first`。
+    - 原因：pin_order.cfg 里以 `#` 开头的行是方向标记（`#N`、`#W`），不能当注释用。
+    - 处理：删掉注释行重跑。白跑了约 2 分钟。
+
+20. **标定组在 865 µm 芯片里布不下**
+    - 现象：标定组全局布线后利用率 0.88，`GRT-0232 Routing congestion too high`，退出码 2（49 分钟）。记录在 `flow/failed/`。
+    - 原因：按真实线电容修时序和 slew，插的缓冲器是默认组的 3 倍多（布局后单元面积 +18%）。按“综合面积 / 60%”定的芯片对标定组不够。
+    - 处理：按 TASK 第 4 步“放大一档”，一档取边长 +5%：910 µm 预计利用率 0.79 还超，取第二档 955 µm，布完 0.724。三组芯片尺寸因此不同（默认、调参 865，标定 955），比较时要注意。
+    - 待定：默认、调参两组布完的利用率 0.752、0.765，也超过 75%，按规则应放大一档重跑，这次没有重跑；以后的扫描是否统一用 955 µm，等用户定。
+
+21. **标定组只剩时钟输入线的 3 条 slew 违例**（新坑，参考仓库里没有）
+    - 现象：ss 三个 corner 各 3 条，同一根线：`clk` 端口、`clkbuf_0_clk/A` 和这根线上的天线二极管 `ANTENNA_214`，slew 1.05 ns（上限 0.75）。其余设计 slew、cap 都是 0。
+    - 原因（推断）：时钟端口在左边，时钟树根缓冲器放在芯片中间附近，中间约 400～500 µm 的线由 SDC 里假设的外部驱动（inv_2）直接带。repair_design 不处理时钟网络，CTS 也不在端口和根之间插缓冲器。
+    - 处理：没有改，这次只跑规格表的设置。可选的改法（都是后端设置，不改 RTL）：把 clk 放到靠近芯片中心的边中点；或在 CTS 前给 clk 端口加一个输入缓冲器并放在端口旁边。需要加规格表以外的设置，先问用户。
+
+22. **默认、调参两组的 hold 违例都从输入端口出发，只在 ss**
+    - 现象：默认 107 条、调参 95 条，寄存器到寄存器为 0；nom_ss、max_ss 有，ff 没有。
+    - 原因（推断）：SDC 的输入延迟 2 ns 同时作为最小延迟，而 ss 下时钟到寄存器要 2.6～3.2 ns，数据比时钟先到。参考仓库 B6 是同一类问题，但它出现在 ff。
+    - 处理：标定组的 hold 余量（0.15 / 0.1 ns）已经修掉，hold 全正。
+
+23. **天线修复每一轮都整盘重做详细布线，单次运行接近 3 小时**
+    - 现象：三组并行（4 核），默认 181 分钟、调参 184 分钟、标定 147 分钟；详细布线分别 132、138、75 分钟。默认、调参两组布完还剩 1 条天线违例，LibreLane 插二极管后又做了一次完整的详细布线。详细布线日志有缓冲，进度长时间不动，不是卡死。
+    - 处理：TASK 说单次全流程超过 3 小时要先停下来说明。默认、调参两组略超，已经跑完。扫描缩减的建议写在 RESULTS 第 5 步首点一节末尾，等用户决定。
+
+24. **`DRT_ANTENNA_REPAIR_MARGIN` 在 dev8 仍然不起作用**
+    - dev8 的 `scripts/openroad/drt.tcl` 在详细布线后修天线时读的是 `GRT_ANTENNA_REPAIR_MARGIN`；`DRT_ANTENNA_REPAIR_MARGIN` 声明了但没人读。和参考仓库 D4 一样。这次三组天线都是 0，没有用到。
+
+25. **sky130 的 `diode_2` LEF 写了栅面积，天线检查可能偏乐观**
+    - 核对：本机 PDK 的 `sky130_fd_sc_hd__diode_2` 有 `ANTENNAGATEAREA 0.434700`，和参考仓库 D2 一样。三组都插了二极管（161、332、283 个），所以“天线 0”有可能少报。
+    - 处理：还没做。改法是只改给流程用的 LEF 拷贝（删掉这一行），或签核时另用 KLayout 从 GDS 几何算一次天线，并拿一个已知有违例的版图当反例。这会改签核方法，先问用户。
+
+26. **每微米电容核对**
+    - 用标定组布完的版图拟合（`scripts/rc_fit.py`，方法同规格表）：规格表预测的总电容比实际高 2.1%～3.2%（min / nom / max），met3 的表值偏高约 21%，其余层差 1%～5%；中位误差 5.1%～5.6%，和拟合值的 5.3%～5.9% 相当。默认组的版图拟合结果更接近表（总电容差 0.3%）。
+    - 处理：差得不多，规格表的值继续用。数据在 `reports/a3_c10/rc_fit.json`。
+
+## 对照参考仓库 PITFALLS.md 第 0 节
+
+参考仓库 `zlmy-kyz/sky130-backend-flow` 只读，没有运行里面的脚本。工艺和标准单元库相同（sky130A、sky130_fd_sc_hd）；工具版本不同（LibreLane 3.1.0.dev3 对 dev8，镜像 2026.10 对 2026.12，OpenROAD 26Q4-407 对 26Q4-3689，Yosys 0.70 对 0.71），所以数值只参考，变量和默认值都在 dev8 的源码里重新核对过。
+
+| # | 清单项 | 对我们 | 依据 |
+| --- | --- | --- | --- |
+| 1 | 宏 LEF 的 ANTENNAGATEAREA；二极管 LEF 的栅面积 | 宏：不适用（v0 没有宏）。二极管：**会踩到**，未处理 | 本机 diode_2 LEF 有 ANTENNAGATEAREA，三组都插了二极管（第 25 条） |
+| 2 | MAX_SLEW / MAX_CAP_VIOLATION_CORNERS 设成 `*` | **已避开** | dev8 默认仍是 `[""]`；标定组按规格设了 `*`，退出码 2 就是它报的；默认、调参两组没设，但签核脚本按 9 个 corner 自己数，缺失也判不通过 |
+| 3 | 用 SPEF 标定 LAYERS_RC | 标定组**已避开**；默认、调参两组**踩到了** | 标定组用规格表的值，拟合核对差 3% 以内；另两组用默认 met2 值，slew 违例 3415 / 328 条（第 26 条） |
+| 4 | 宏 liberty 的 corner、max_transition、出数据的沿 | 不适用 | v0 没有 SRAM 宏；下一步做片上 buffer 时适用 |
+| 5 | 先用“1 个宏 + 几十个寄存器”的小设计跑通 | 宏：不适用。思路**适用**：这次管脚文件的错误（第 19 条）和芯片太小（第 20 条）都是跑了全流程才发现 | 建议以后先用 N = 2 的阵列试配置，几分钟一轮 |
+| 6 | 设 OPENROAD_THREADS | 不适用 | dev8 不设时默认等于机器线程数（`steps/openroad.py`），日志里每个 OpenROAD 进程都是 `-threads 4` |
+| 7 | 打开 RUN_POST_GRT_DESIGN_REPAIR、RUN_POST_GRT_RESIZER_TIMING | 标定组**已避开**；调参组只开了后者；默认组**踩到了** | 见 resolved.json |
+| 8 | 每项签核检查配一个反例 | 部分做了 | 签核脚本的退出码缺失已用反例验证（第 17 条）；slew、cap、天线计数还没有反例；天线有第 25 条的风险 |
+| 9 | 综合网表存下来，签核认这一份 | **已避开** | 三组的综合网表、最终网表和标定组的 GDS、DEF 存在 `/mnt/project-files/npu-array-v0/runs_saved/` |
+
+第 0 节以外对上的几条：A3（加法器被换成逐位进位）在整体展平综合时出现过，分模块综合后没有（第 14 条）；A8（用原始综合网表判断最慢路径会误判）和第 13 条是同一件事；B6（输入口 hold）对应第 22 条，但我们出现在 ss；B11 的“直接用 LibreLane 跑到 CTS 后比较”以后缩短扫描时可以用。标了 NPU 的几条（MAC 阵列成为全局最长路径、SRAM 读数据线）里，前一条和第 14 条一致，后一条要等加 SRAM 才能验证。
+
 ## 决策汇总（云端）
 
 | 问题 | 决定 | 理由 |
@@ -121,4 +182,7 @@ Verilator 5.054 + cocotb 2.1.0，`bash tb/run_all.sh` 一条命令重跑全部�
 | 布局前用哪些 corner | nom_tt / nom_ss / nom_ff | 布局前没有寄生参数，min / nom / max 只差 tech LEF，STA 结果相同 |
 | 综合方式 | 建议分模块综合再展平，待用户确认 | 布局前余量多约 2.7 ns，面积 +7%（第 14 条） |
 | 第 3 种策略 | DELAY 1（分模块）；若整体展平则 DELAY 3 | 按上面的排序第三好 |
+| 三组共用的设置（规格表以外） | PL_TARGET_DENSITY_PCT 65，管脚按 pin_order.cfg | 布局密度要高于约 0.60 的初始利用率；管脚位置按规格“输入在左边和上边，输出在下边” |
+| 标定组芯片放大几档 | 两档，955 µm（一档 = 边长 +5%） | 865 µm 布不下（第 20 条），910 µm 按实测面积估算仍超 0.75 |
+| 三组并行跑 | 是 | 先拿到用户要的对比结果；代价是每组耗时变长 |
 | 芯片尺寸 | 综合面积 / 0.6 作核心面积，加 LibreLane 默认边距，正方形，取整到 5 µm | 规格“按综合面积和 60% 利用率算出正方形芯片” |

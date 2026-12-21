@@ -1,0 +1,40 @@
+                    checker will be skipped.                                    
+[06:39:37] WARNING  [OpenROAD.IRDropReport] 'VSRC_LOC_FILES' was not flow.py:701
+                    given a value, which may make the results of IR             
+                    drop analysis inaccurate. If you are not                    
+                    integrating a top-level chip for manufacture,               
+                    you may ignore this warning, otherwise, see the             
+                    documentation for 'VSRC_LOC_FILES'.                         
+[06:39:37] WARNING  [Checker.MaxSlewViolations] Max Slew violations  flow.py:701
+                    found in the following corners:                             
+                    * max_ss_100C_1v60                                          
+                    * max_tt_025C_1v80                                          
+                    * min_ss_100C_1v60                                          
+                    * min_tt_025C_1v80                                          
+                    * nom_ss_100C_1v60                                          
+                    * nom_tt_025C_1v80                                          
+[06:39:37] WARNING  [Checker.MaxCapViolations] Max Cap violations    flow.py:701
+                    found in the following corners:                             
+                    * max_ff_n40C_1v95                                          
+                    * max_ss_100C_1v60                                          
+                    * max_tt_025C_1v80                                          
+                    * min_ff_n40C_1v95                                          
+                    * min_ss_100C_1v60                                          
+                    * min_tt_025C_1v80                                          
+                    * nom_ff_n40C_1v95                                          
+                    * nom_ss_100C_1v60                                          
+                    * nom_tt_025C_1v80                                          
+[06:39:37] ERROR    The following error was encountered while    __main__.py:189
+                    running the flow:                                           
+                    One or more deferred errors were                            
+                    encountered:                                                
+                    Setup violations found in the following                     
+                    corners:                                                    
+                    * max_ss_100C_1v60                                          
+                    * min_ss_100C_1v60                                          
+                    * nom_ss_100C_1v60                                          
+                    Hold violations found in the following                      
+                    corners:                                                    
+                    * max_ss_100C_1v60                                          
+                    * nom_ss_100C_1v60                                          
+[06:39:37] ERROR    LibreLane will now quit.                     __main__.py:190
