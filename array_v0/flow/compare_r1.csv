@@ -1,0 +1,52 @@
+item,r1_t10,r1_c10
+setup min_tt_025C_1v80,4.411,4.181
+setup min_ss_100C_1v60,0.536,1.049
+setup min_ff_n40C_1v95,5.589,5.398
+setup nom_tt_025C_1v80,4.276,4.064
+setup nom_ss_100C_1v60,0.439,0.845
+setup nom_ff_n40C_1v95,5.519,5.321
+setup max_tt_025C_1v80,4.177,3.96
+setup max_ss_100C_1v60,0.329,0.669
+setup max_ff_n40C_1v95,5.46,5.252
+hold min_tt_025C_1v80,0.308,0.337
+hold min_ss_100C_1v60,-0.238,0.418
+hold min_ff_n40C_1v95,0.105,0.106
+hold nom_tt_025C_1v80,0.309,0.345
+hold nom_ss_100C_1v60,-0.322,0.36
+hold nom_ff_n40C_1v95,0.107,0.106
+hold max_tt_025C_1v80,0.311,0.353
+hold max_ss_100C_1v60,-0.427,0.293
+hold max_ff_n40C_1v95,0.109,0.102
+slew min_tt_025C_1v80,35,0
+slew min_ss_100C_1v60,214,0
+slew min_ff_n40C_1v95,0,0
+slew nom_tt_025C_1v80,128,0
+slew nom_ss_100C_1v60,268,0
+slew nom_ff_n40C_1v95,0,0
+slew max_tt_025C_1v80,129,0
+slew max_ss_100C_1v60,299,13
+slew max_ff_n40C_1v95,0,0
+cap min_tt_025C_1v80,0,0
+cap min_ss_100C_1v60,0,0
+cap min_ff_n40C_1v95,0,0
+cap nom_tt_025C_1v80,2,0
+cap nom_ss_100C_1v60,1,0
+cap nom_ff_n40C_1v95,2,0
+cap max_tt_025C_1v80,3,2
+cap max_ss_100C_1v60,3,2
+cap max_ff_n40C_1v95,3,2
+setup vio count (all),0,0
+hold vio count (all),52,0
+antenna violations,0,0
+antenna diodes (diode_2 cells),490,452
+diodes inserted by repair (antenna_diodes_count),171,177
+magic / klayout DRC, LVS,0 / 0 / 0,0 / 0 / 0
+die (um),955 x 955,955 x 955
+stdcell area post-layout (um2),550624,637475
+utilisation post-layout,0.625,0.724
+timing repair buffers,9173,26059
+clock skew setup, max_ss (ns),0.481,0.488
+wall time (min),85,117
+exit code,2,2
+signoff_clean (summarize_array.py),no,no
+fail_reasons,hold+exit+slew+cap,exit+slew+cap

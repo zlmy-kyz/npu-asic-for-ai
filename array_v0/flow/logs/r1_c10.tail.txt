@@ -1,0 +1,40 @@
+                    found for grid (macro).                                     
+[09:58:42] WARNING  [OpenROAD.GlobalPlacement] [GRT-0281] Net clk    flow.py:701
+                    has a large fanout of 6957 terminals.                       
+[09:58:42] WARNING  [OpenROAD.RepairDesignPostGPL] [STA-1140]        flow.py:701
+                    /foss/pdks/sky130A/libs.ref/sky130_fd_io/lib/sli            
+                    ces_stubs.lib.gz line 18, library slices_stubs              
+                    already exists. (and 259 similar warnings)                  
+[09:58:42] WARNING  [OpenROAD.RepairDesignPostGRT] [EST-0026]        flow.py:701
+                    Missing route to pin _403_/D in net _001_. (and             
+                    2001 similar warnings)                                      
+[09:58:42] WARNING  [OpenROAD.ResizerTimingPostGRT] [RSZ-0062]       flow.py:701
+                    Unable to repair all setup violations.                      
+[09:58:42] WARNING  [OpenROAD.DetailedRouting] [DRT-0349]            flow.py:701
+                    LEF58_ENCLOSURE with no CUTCLASS is not                     
+                    supported. Skipping for layer mcon (and 9                   
+                    similar warnings)                                           
+[09:58:42] WARNING  [OpenROAD.DetailedRouting] [GRT-0243] Unable to  flow.py:701
+                    repair antennas on net with diodes.                         
+[09:58:42] WARNING  [Checker.WireLength] Threshold for               flow.py:701
+                    Threshold-surpassing long wires is not set. The             
+                    checker will be skipped.                                    
+[09:58:42] WARNING  [OpenROAD.IRDropReport] 'VSRC_LOC_FILES' was not flow.py:701
+                    given a value, which may make the results of IR             
+                    drop analysis inaccurate. If you are not                    
+                    integrating a top-level chip for manufacture,               
+                    you may ignore this warning, otherwise, see the             
+                    documentation for 'VSRC_LOC_FILES'.                         
+[09:58:42] ERROR    The following error was encountered while    __main__.py:189
+                    running the flow:                                           
+                    One or more deferred errors were                            
+                    encountered:                                                
+                    Max Slew violations found in the following                  
+                    corners:                                                    
+                    * max_ss_100C_1v60                                          
+                    Max Cap violations found in the following                   
+                    corners:                                                    
+                    * max_ff_n40C_1v95                                          
+                    * max_ss_100C_1v60                                          
+                    * max_tt_025C_1v80                                          
+[09:58:42] ERROR    LibreLane will now quit.                     __main__.py:190
