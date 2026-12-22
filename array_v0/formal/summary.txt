@@ -11,3 +11,21 @@ n2final_mut1  eqy  N=2 final netlist, PE(1,0) _1037_ a31oi->o31ai FAILED 1/352 p
 n2final_mut1  lec  same mutant                                   FAILED  492/493 $equiv, 1 unproven                 [counter-example: expected to fail]
 r4_synth      lec  8x8 synth netlist (r4_c10)                    NO RESULT 7272 $equiv; >3 h (sharing CPU with 3 PnR runs) still in equiv_induct; log overwritten by an accidental second start, stopped
 => spec fallback: N=2 synth + final netlists proven; 8x8 final netlist covered by gate-level simulation (reports/gls/)
+
+# After review 3209554 (ISSUES 57): cut every flip-flop open (cut_lec.sh + cut_pair.py), prove each next-state bit
+# and output bit on its own with equiv_simple, no induction. Coverage = flip-flop pairs / flip-flops of the netlist.
+cut_n2syn          N=2 synth netlist      429/429 ff, 495/495 proven, 48 s
+cut_n2final        N=2 final netlist      429/429 ff, 495/495 proven, 48 s
+cut_n2syn_mut1     N=2 synth, PE(1,0) _1037_ a31oi->o31ai    494/495, unproven: d|g_row[1].g_col[0].u_pe.acc[5]   [counter-example]
+cut_n2final_mut1   N=2 final, same change                     494/495, unproven: d|g_row[1].g_col[0].u_pe.acc[5]   [counter-example]
+cut_r4_final       8x8 final netlist, 2nd attempt: pairing FAILED (6899 pairs; delay-line last words named differently), see cut_r4_final.pair.txt
+cut_r4_final_try   8x8 final netlist (r4_c10)   6956/6956 ff, 7216/7216 proven, 784 s   PROVEN
+cut_r4_synth_cut   8x8 synth netlist (r4_c10)   6956/6956 ff, 7216/7216 proven, 782 s   PROVEN
+cut_r4_final_mut1  8x8 final, PE(3,4) _1037_ a31oi->o31ai   7215/7216, unproven: d|g_row[3].g_col[4].u_pe.acc[5]   [counter-example]
+cut_r4_synth_mut1  8x8 synth, same change                    7215/7216, unproven: d|g_row[3].g_col[4].u_pe.acc[5]   [counter-example]
+(gold side has 7032 ff bits; 76 are never-read padding words of the delay-line arrays, checked unobservable and dropped)
+
+# Spec's literal method on 8x8 (ISSUES 58): sat -verify -tempinduct -prove-asserts -set-init-zero -maxsteps 40, limit 2 h
+sat_n2final_test   N=2 final netlist, 300 s trial   base cases 1..6 proven, induction 1..6 failed, stopped in base case 7 at time limit (rc 124)
+sat_r4_final       8x8 final netlist (r4_c10)       base cases 1..11 proven, induction 1..10 failed, stopped by duet in induction step 11
+                   (13.3 M vars) when yosys RSS reached 15.6 GB of 16 GB, after 7025 s (rc 143)   NOT PROVEN within 2 h

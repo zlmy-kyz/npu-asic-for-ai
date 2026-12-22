@@ -1,0 +1,18 @@
+read_slang /work/array_v0/rtl/pe_os.sv /work/array_v0/rtl/skew_dly.sv /work/array_v0/rtl/skew_dly_rst.sv /work/array_v0/rtl/drain_ctrl.sv /work/array_v0/rtl/pe_array.sv --top pe_array -G N=8
+prep -top pe_array -flatten
+memory
+async2sync
+rename pe_array gold
+design -stash gold
+read_liberty -ignore_miss_func /tmp/sky130_tt.lib
+read_verilog /work/array_v0/flow/runs/r4_c10/final/nl/pe_array.nl.v
+delete t:*__tapvpwrvgnd_* t:*__fill_* t:*__decap_* t:*__fakediode_*
+prep -top pe_array -flatten
+async2sync
+rename pe_array gate
+design -stash gate
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+miter -equiv -flatten -make_assert gold gate miter
+hierarchy -top miter
+sat -verify -tempinduct -prove-asserts -set-init-zero -maxsteps 40

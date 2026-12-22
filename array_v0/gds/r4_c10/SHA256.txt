@@ -1,1 +1,23 @@
-ba45a1c58a81de9b236903732fe99285dc7322c91446a22a34feb053d1748402  pe_array.gds (uncompressed)
+# Delivery of r4_c10 (array v0, RTL 7a300d0, sign-off 10 ns). sha256 of the uncompressed contents (zcat X.gz | sha256sum).
+# pe_array.gds           final layout (LibreLane final/gds)
+# pe_array.synth.nl.v    synthesis netlist (06-yosys-synthesis)
+# pe_array.nl.v          final netlist without power pins (final/nl)
+# pe_array.pnl.v         final netlist with power pins (final/pnl)
+# pe_array.sdc           SDC written by the flow for place and route (final/sdc; has set_max_capacitance 0.2)
+# pe_array.signoff.sdc   SDC as the sign-off STA resolved it (STAPostPNR, same for all corners; no set_max_capacitance)
+# signoff_v07.sdc        the sign-off SDC template given to LibreLane (SIGNOFF_SDC_FILE)
+ba45a1c58a81de9b236903732fe99285dc7322c91446a22a34feb053d1748402  pe_array.gds
+674a71ff77a18eb8eb51b3d0b23baeb78d74444b899ff6b0a907bc01c0421662  pe_array.synth.nl.v
+a3b87bd0f54c9a9a61cf142368c134a0ff9d9fa81474555327358ded8c7173b6  pe_array.nl.v
+f43874238c9d3e2bb95d308fd86a678f7c3e43814b9a6c5542518ba6c7cf9d27  pe_array.pnl.v
+d64ae8870b87acf4cbe4b39cf049524dd1555341a9025850f90c98ee9235a016  pe_array.sdc
+25b657f69af0b6df731813c911dd42997515763c6a051517f62cb4aad1c5df0e  pe_array.signoff.sdc
+b3bcba6da6fa95d11e93bda57ad50ffc0ab914618be96e03dede17e79efb49c6  signoff_v07.sdc
+# sha256 of the files as stored here
+7688d3dcb492585920d89e159c97580ffeed1d29310b79ce712426cc77ee91c2  pe_array.gds.gz
+5195d0e47c00c67870afa62e0aafa2dc82ce724019737b071512da3ff0eb8df3  pe_array.nl.v.gz
+f141f0ce77c8887b1bf86af49b17dc8e4a7a2ac4d4faadfb784ebf5b9f7d9331  pe_array.pnl.v.gz
+87a0460586f74984384408dedb58c3726dbac24c6a49662383e60e6ea3594037  pe_array.sdc.gz
+fbb1a61dffbaa34aff33c75317478bcb8076b5e7f077d3599d63da410248d623  pe_array.signoff.sdc.gz
+d5341a213d1a6741dfede8ccb177b26fb4e2989b03a9296cc0ed2808839d8473  pe_array.synth.nl.v.gz
+4f0ca1ab02da0f66f02ba1ef00256b2a1f3b7bf5d71bda5b3d13e65f760b863b  signoff_v07.sdc.gz

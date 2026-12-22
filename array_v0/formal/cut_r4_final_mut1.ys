@@ -1,0 +1,16 @@
+read_json /tmp/cut_r4_final_mut1/gold_cut.json
+rename pe_array gold
+read_json /tmp/cut_r4_final_mut1/gate_cut.json
+rename pe_array gate
+# keep only the port names, so that equiv_make pairs ports and nothing else
+opt_clean -purge
+# nothing sequential may be left after the cut
+select -assert-none t:$dff t:$_DFF_* t:$dffe t:$sdff* t:$adff* t:$dlatch* t:$_DLATCH_*
+tee -o cut_r4_final_mut1.ports.txt select -count gold/o:d|*
+tee -a cut_r4_final_mut1.ports.txt select -count gate/o:d|*
+tee -a cut_r4_final_mut1.ports.txt select -count gold/i:q|*
+equiv_make gold gate equiv
+hierarchy -top equiv
+equiv_simple
+equiv_status
+equiv_status -assert

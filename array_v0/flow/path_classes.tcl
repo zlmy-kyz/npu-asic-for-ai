@@ -1,29 +1,32 @@
 # Worst setup / hold slack per path class on a finished run (OpenSTA).
 # env: LIB (liberty), NL (final netlist), SPEF, SDC (the resolved sign-off SDC
-# the run used for this corner), TAG (printed). Run with
+# the run used for this corner), CLASSES (Tcl from classify_ffs.py: every
+# flip-flop instance in exactly one class), TAG (printed). Run with
 #   /foss/tools/openroad-librelane/bin/sta -no_splash -exit path_classes.tcl
-# Classes, by endpoint register (names as in the netlist):
-#   mult   : prod_ext flops (PE stage 1, a_in * b_in)
-#   acc    : acc flops, startpoint a register (PE stage 2, acc + prod)
-#   rst_n  : any endpoint, startpoint the rst_n port (sync reset)
-#   drain  : sh_out flops (shadow / read-out shift register, driven by drain)
-#   skew   : flops inside g_skew* (input skew delay lines)
-#   in_reg : interface registers a_q / b_q / valid / first / last, from ports
-#   out    : out_c / out_valid / out_row output ports
+# Classes by endpoint flip-flop (ISSUES 56; the names behind each class come
+# from the formal pairing, so aliases such as a_q[0] = a_l[...] are known):
+#   mult       PE stage 1 product register (prod_q)
+#   acc        PE stage 2 accumulator
+#   shadow     PE shadow / read-out shift register (sh), loaded on last_q, shifted on drain
+#   pe_fwd     PE outputs passed to the neighbours: a_out, b_out, en/clr/last_out, last_q
+#   skew       input skew delay lines
+#   drain_ctrl read-out control (u_drain)
+#   in_reg     interface registers a_q, b_q, valid_q, first_q, last_q
+# For each class: worst setup over all startpoints, worst setup from flip-flops
+# only (no input port), worst hold. Then rst_n paths and output ports.
 read_liberty $::env(LIB)
 read_verilog $::env(NL)
 link_design pe_array
 read_spef $::env(SPEF)
 read_sdc $::env(SDC)
 set_propagated_clock [all_clocks]
+source $::env(CLASSES)
 
-proc dpins {pat} {
+proc endpins {insts} {
   set ps {}
-  foreach n [get_nets -quiet $pat] {
-    foreach p [get_pins -quiet -of_objects $n -filter "direction==output"] {
-      set inst [get_cells -of_objects $p]
-      set d [get_pins -quiet -of_objects $inst -filter "lib_pin_name==D"]
-      if {[llength $d]} { lappend ps $d }
+  foreach i $insts {
+    foreach p [get_pins -of_objects [get_cells $i] -filter "direction==input"] {
+      if {[get_property $p lib_pin_name] ne "CLK"} { lappend ps $p }
     }
   }
   return $ps
@@ -35,22 +38,15 @@ proc ws {kind args} {
 }
 set regs [all_registers -clock_pins]
 set rst [get_ports rst_n]
-set ins [lsearch -all -inline -not [all_inputs] [get_ports clk]]
-set ins_norst [lsearch -all -inline -not $ins $rst]
-set c(mult)  [dpins {*u_pe.prod_ext*}]
-set c(acc)   [dpins {*u_pe.acc*}]
-set c(drain) [dpins {*u_pe.sh_out*}]
-set c(skew)  [dpins {g_skew*}]
-set c(in_reg) [concat [dpins {a_q*}] [dpins {b_q*}] [dpins {valid_q}] [dpins {first_q}] [dpins {last_q}]]
-foreach k {mult acc drain skew in_reg} { puts "COUNT $k [llength $c($k)]" }
-foreach k {mult acc drain skew} {
-  puts "CLASS $::env(TAG) $k setup [ws max -from $regs -to $c($k)] hold [ws min -from $regs -to $c($k)]"
+set total 0
+foreach k {mult acc shadow pe_fwd skew drain_ctrl in_reg} {
+  set n [llength $::cls($k)]; incr total $n
+  set e [endpins $::cls($k)]
+  puts "CLASS $::env(TAG) $k ffs $n setup [ws max -to $e] setup_from_ff [ws max -from $regs -to $e] hold [ws min -to $e]"
 }
-puts "CLASS $::env(TAG) in_reg setup [ws max -from $ins_norst -to $c(in_reg)] hold [ws min -from $ins_norst -to $c(in_reg)]"
+puts "TOTAL_FFS $total"
 puts "CLASS $::env(TAG) rst_n setup [ws max -from $rst] hold [ws min -from $rst]"
 puts "CLASS $::env(TAG) out setup [ws max -to [all_outputs]] hold [ws min -to [all_outputs]]"
 puts "CLASS $::env(TAG) all setup [ws max] hold [ws min]"
-puts "LATENCY"
-report_clock_latency -digits 3
-report_clock_skew -setup -digits 3
-report_clock_skew -hold -digits 3
+set hp [lindex [find_timing_paths -path_delay min -group_path_count 1] 0]
+puts "WORST_HOLD from [get_full_name [get_property $hp startpoint]] to [get_full_name [get_property $hp endpoint]] slack [format %.3f [get_property $hp slack]]"
