@@ -235,6 +235,19 @@ Verilator 5.054 + cocotb 2.1.0，`bash tb/run_all.sh` 一条命令重跑全部�
     - CTS_CLK_MAX_WIRE_LENGTH 600、800：没找到超长的线，一个缓冲器都没加，时钟树和 r2 完全相同，cap 估算违例仍是 4 条。所以这个变量在 400 附近有一个跳变，400 以上不起作用。
     - CTS_DISTANCE_BETWEEN_BUFFERS 400（不在可以自己调的五个变量里，只做诊断）：CTS 建了 936 个缓冲器（r2 是 904），ss skew 0.410、最大延迟 3.082 ns；但 cap 估算违例变成 5 条，第二级 4 个 clkbuf 0.41～0.44 pF，根 0.22 pF（`flow/logs/cts_cap_probe_dbb400.txt`），比 r2 还差。
 
+## 第二次重跑的审查（电脑端，`aa0b8ac`，规格 v0.7）
+
+40. **max cap 的 0.2 pF 是流程默认值，不是单元库的上限**
+    - 现象：`r2_c10` 剩 2 条 max cap（clkbuf_16，0.206、0.202 pF），tt、ss、ff 的上限都是 0.200。为了清掉它们加时钟线长度上限，skew 约翻倍（第 38 条）。
+    - 原因：上限来自 LibreLane 的 `MAX_CAPACITANCE_CONSTRAINT`，默认 0.2，由 `base.sdc` 的 `set_max_capacitance` 加到整个设计，不分单元大小。公开单元库里 clkbuf_16 的 `max_capacitance` 是 ss_100C_1v60 1.017、tt_025C_1v80 1.532 pF。OpenSTA 取 SDC 和单元库里更小的一个，所以报的是 0.2。
+    - 处理：用户同意改签核定义（规格 v0.7）：按单元库上限签核，超过 0.2 pF 的只记录；布局布线仍按 0.2 pF 修；`CTS_CLK_MAX_WIRE_LENGTH` 不再设。
+    - 待核对：以上数值来自公开仓库，没有在 duet 用的 PDK 里核对过；ff_n40C_1v95 没查到。由 duet 开跑前核对（`TASK.md` 第 5 步）。
+
+41. **审查第 38 条时的三点补充**
+    - skew、延迟和原始日志一致。但“cap 估算违例 0”在仓库里没有直接证据：`cts_cap_r3_c10.txt` 只列了原来的 clkbuf，没有 `CAPVIO` 行，也没有新加的 9 个缓冲器的负载；每条第二级支路约 0.22 pF 的负载转到了新缓冲器上。400 已经不用，不必补。以后这类日志把 `CAPVIO` 计数和新缓冲器一起存下来。
+    - rst_n 的 setup 不会因为 skew 变大而少 0.33 ns：它从输入端口出发，发射沿不含时钟树延迟，而寄存器收到时钟只会更晚（ss 最早 2.336 → 2.383 ns）。会变差的是寄存器到寄存器，估算 +0.909 → 约 +0.58 ns。
+    - dev8 里 `RSZ_CORNERS` 不设时，修时序的步骤用全部 9 个 corner（`steps/openroad.py`），所以 ff 的 hold 也在修；`r2_c10` 的 +0.11 ns 和 `GRT_RESIZER_HOLD_SLACK_MARGIN` 0.1 相符。
+
 ## 对照参考仓库 PITFALLS.md 第 0 节
 
 参考仓库 `zlmy-kyz/sky130-backend-flow` 只读，没有运行里面的脚本。工艺和标准单元库相同（sky130A、sky130_fd_sc_hd）；工具版本不同（LibreLane 3.1.0.dev3 对 dev8，镜像 2026.10 对 2026.12，OpenROAD 26Q4-407 对 26Q4-3689，Yosys 0.70 对 0.71），所以数值只参考，变量和默认值都在 dev8 的源码里重新核对过。
