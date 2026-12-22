@@ -248,6 +248,29 @@ Verilator 5.054 + cocotb 2.1.0，`bash tb/run_all.sh` 一条命令重跑全部�
     - rst_n 的 setup 不会因为 skew 变大而少 0.33 ns：它从输入端口出发，发射沿不含时钟树延迟，而寄存器收到时钟只会更晚（ss 最早 2.336 → 2.383 ns）。会变差的是寄存器到寄存器，估算 +0.909 → 约 +0.58 ns。
     - dev8 里 `RSZ_CORNERS` 不设时，修时序的步骤用全部 9 个 corner（`steps/openroad.py`），所以 ff 的 hold 也在修；`r2_c10` 的 +0.11 ns 和 `GRT_RESIZER_HOLD_SLACK_MARGIN` 0.1 相符。
 
+## 第三次重跑：v0.7（`88d148f`；RTL `7a300d0`）
+
+42. **开跑前的三项检查都符合**（`TASK.md` 第 5 步）
+    - a：PDK（open_pdks `18519922`）里 clkbuf_16 的 X 脚 `max_capacitance`：ss\_100C\_1v60 1.017161、tt\_025C\_1v80 1.531687、ff\_n40C\_1v95 1.953745 pF（ff\_100C\_1v95 2.073679），单位 pF。和规格的预期一致。脚本 `scripts/lib_pin_maxcap.py`，找不到或找到多个就报错（拿 A 脚试过，报错）。
+    - b：`scripts/make_signoff_sdc.py` 从 dev8 的 `base.sdc`（sha256 `da0cc2a6ec6e…`）生成 `flow/signoff_v07.sdc`，删掉第 52～54 行，就是那一段 `set_max_capacitance`；脚本核对删掉的正好是这 3 行，别处没有 `set_max_capacitance`，没有加任何行。反例：多一处 `set_max_capacitance`、找不到这一段、这一段出现两次，三种都报错退出。
+    - c：用 LibreLane 自己的 STAPostPNR 步骤（`python3 -m librelane.steps run`，同一份 config 和输入）对 `r2_c10` 重跑 9 个 corner（`flow/sta_signoff_check.py`，结果 `flow/logs/sta_signoff_check_r2_c10.txt`）。不改 SDC 时 36 个数和原来的 metrics 完全一样；换签核 SDC 后，setup、hold、slew 27 个数不变，cap 从 max 三个 corner 各 2 条变成 9 个 corner 全 0。反例：签核 SDC 加 `set_load 1.2 [get_nets clknet_2_0_0_clk]`，三个 ss corner 各报 1 条 cap（clkbuf\_2\_0\_0\_clk/X，上限 1.017161，实际 1.263 pF），tt、ff 是 0（上限更大）。
+    - 坑：镜像里 PATH 上的 `sta` 是另一个版本，不认 `define_corners`；要用 `/foss/tools/openroad-librelane/bin` 下的，和 LibreLane 用的一样。
+
+43. **签核脚本改成按单元库上限判 cap**
+    - `scripts/summarize_array.py`：运行的 `SIGNOFF_SDC_FILE` 是 `signoff_v07.sdc` 时，cap 列是按单元库上限数的（新列 `cap_limit` = lib）；以前的运行是 0.2pF。OpenSTA 取 SDC 和单元库中更小的上限，所以按 0.2 pF 数出 0 条，按单元库也一定是 0 条。
+    - 超过 0.2 pF 的条数另起 9 列 `cap02_vio_*` 和 `cap02_vio_worst`，只记录：v0.7 的运行由 `flow/sta_signoff_check.py … cap02` 不设签核 SDC 再跑一次 STAPostPNR，写进 `cap02.json`；以前的运行就是 cap 列本身。
+    - 核对：`r2_c10` 仍判不通过（exit + cap + antenna），cap_limit 0.2pF，cap02 最差 2 条。
+
+44. **第一次 r4_c10 在写 GDS 时磁盘满了，从头重跑**（云端环境的问题，和设计无关）
+    - 现象：第 59 步 Magic 写 GDS 时 `No space left on device`，LibreLane 进程中断，`.exit`、`.time` 是空文件。之前的步骤都正常：CTS 和 r2_c10 逐字节相同，详细布线天线修复 71 → 4 → 3 → 3，第 4 轮后最终检查 0 条；签核 STA 9 个 corner 的 setup、hold、slew、cap 全干净（max\_ss setup +0.690、hold +0.323 ns）。
+    - 原因：云端会话的磁盘配额用完了，旧的运行目录（每个约 5 GB）攒得太多。
+    - 处理：删掉已打包过的旧运行目录（a3\_d10、a3\_t10、r1\_t10 和只跑到 CTS 的几个），中断的那份改名 `r4_c10_diskfull` 留作对照，从头重跑 `r4_c10`，让退出码完整。以后同时最多留 4 个完整运行目录。
+
+45. **r4_c10：10 ns 签核通过**
+    - 9 个 corner 最差 setup +0.690、hold +0.111 ns；slew 0；cap 按单元库上限 0；DRC、LVS、天线 0；退出码 0。超过 0.2 pF 的 cap 只记录：max tt / ss / ff 各 2 条，就是 r2_c10 那两个第二级 clkbuf_16（0.2056、0.2022 pF，max_ff 0.2061、0.2027）。
+    - CTS 后的 DEF 和 r2_c10 逐字节相同；详细布线的天线修复 71 → 4 → 3 → 3，第 4 轮后 0 条。和 r2_c10 比，唯一影响布线的差别就是天线修复轮数 3 → 6。
+    - 按规格“10 ns 通过就直接进第 2 轮”，AREA 3 9 ns（`a3_c9`）和 DELAY 4 10 ns（`d4_c10`，1055 µm）用 r4_c10 的设置并行开跑。
+
 ## 对照参考仓库 PITFALLS.md 第 0 节
 
 参考仓库 `zlmy-kyz/sky130-backend-flow` 只读，没有运行里面的脚本。工艺和标准单元库相同（sky130A、sky130_fd_sc_hd）；工具版本不同（LibreLane 3.1.0.dev3 对 dev8，镜像 2026.10 对 2026.12，OpenROAD 26Q4-407 对 26Q4-3689，Yosys 0.70 对 0.71），所以数值只参考，变量和默认值都在 dev8 的源码里重新核对过。

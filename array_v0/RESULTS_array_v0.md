@@ -1,6 +1,34 @@
 # 阵列 v0 结果（云端）
 
-RTL：`array_v0` 分支 commit `7a300d0`（电脑端交接版，rtl/ 和 tb/ 未改）；首点按规格 v0.3（`f0d9109`），第 1 轮按 v0.4（`592add5`），第 1 轮重跑按 v0.5（`f13914b`）。工具：IIC-OSIC-TOOLS（hpretl/iic-osic-tools:latest，2026-12-20 拉取），LibreLane 3.1.0.dev8，sky130A / sky130_fd_sc_hd。
+RTL：`array_v0` 分支 commit `7a300d0`（电脑端交接版，rtl/ 和 tb/ 未改）；首点按规格 v0.3（`f0d9109`），第 1 轮按 v0.4（`592add5`），第 1 轮重跑按 v0.5（`f13914b`），第三次重跑按 v0.7（`88d148f`）。工具：IIC-OSIC-TOOLS（hpretl/iic-osic-tools:latest，2026-12-20 拉取），LibreLane 3.1.0.dev8，sky130A / sky130_fd_sc_hd。
+
+## 结论（第 1 轮第三次重跑：标定流程，v0.7，AREA 3、10 ns、955 µm）
+
+按规格 v0.7（`88d148f`），RTL 仍是 `7a300d0`，运行 `r4_c10`。**10 ns（100 MHz）签核通过**，按规格的签核定义：9 个 corner setup、hold、max slew、max cap（按单元库上限）都干净，DRC、LVS、天线 0，LibreLane 退出码 0。按规格直接进了第 2 轮（AREA 3 9 ns、DELAY 4 10 ns，正在跑）。
+
+签核频率：**100 MHz（10 ns）**。外推 fmax（只作参考，不是签核结果）：max_ss 107.4 MHz、nom_ss 109.4 MHz，用 1 / (10 − WNS) 算。
+
+| | 重跑 r2_c10（v0.5） | 第三次重跑 r4_c10（v0.7） |
+| --- | --- | --- |
+| 9 个 corner 最差 setup / hold | +0.693 / +0.111 ns | +0.690 / +0.111 ns |
+| max_ss setup：寄存器到寄存器 / rst_n | +0.909 / +0.693 | +0.909 / +0.690 |
+| max slew 违例（9 个 corner 最多） | 0 | 0 |
+| max cap 违例，按单元库上限（签核） | —（当时按 0.2 pF：2 / 2 / 2） | **0** |
+| 超过 0.2 pF 的 cap（只记录，max tt / ss / ff） | 2 / 2 / 2 | 2 / 2 / 2 |
+| 天线违例（改正过的 LEF） | 2 | **0** |
+| DRC / LVS | 0 / 0 | 0 / 0 |
+| LibreLane 退出码 | 2 | **0** |
+| 布局后单元面积 / 利用率 | 645,649 µm² / 0.733 | 645,679 µm² / 0.733 |
+| 修时序缓冲器 / 天线二极管 | 27,124 / 573 | 27,124 / 585 |
+| 耗时 / 其中详细布线 | 95 / 48 分钟 | 87 / 50 分钟 |
+
+- **开跑前三项检查都符合**（ISSUES 第 42 条）：PDK 里 clkbuf_16 X 脚的上限 ss 1.017、tt 1.532、ff 1.954 pF；签核 SDC 只删了 `base.sdc` 的 `set_max_capacitance` 一段（第 52～54 行）；用它对 r2_c10 重跑 9 个 corner，cap 变 0，setup、hold、slew 不变，1.2 pF 反例在 ss 报出 1 条。
+- **时钟树和 r2_c10 一样**：CTS 后的 DEF 和 r2_c10 逐字节相同（904 个缓冲器），按 `flow/cts_skew_check.tcl` 估算 ss 原始 skew 0.341 ns。布完线后 max_ss 的 setup skew 0.484、hold skew −0.744 ns（LibreLane 报的，含 0.25 ns 不确定度）。
+- **超过 0.2 pF 的 2 条**还是第二级的 clkbuf_16：`clkbuf_2_0_0_clk` 0.2056 pF、`clkbuf_2_2_0_clk` 0.2022 pF（max_ss；max_ff 是 0.2061、0.2027），max_ss 的单元库上限 1.017 pF。
+- **天线**：详细布线的天线修复 71 → 4 → 3 → 3，第 4 轮后最终检查 0 条（r2_c10 停在第 3 轮的上限，剩 2 条）。
+- **最慢的路径**还是 rst_n 到 acc 的同步复位（`g_row[7].g_col[7]`），寄存器到寄存器比它多 0.22 ns。
+- 第一次 r4_c10 在写 GDS 时我这边磁盘满了，中断了（ISSUES 第 44 条）。中断前的签核 STA 和重跑完全一样，我还是从头重跑了一次，让退出码完整。
+- 文件：`reports/r4_c10/`（metrics、resolved、综合 stat、STA 汇总、`path_split.json`、超过 0.2 pF 条数的 `cap02.json`）；并排表 `flow/compare_r4.csv`；网表、DEF、GDS 和 nom SPEF 存在 `/mnt/project-files/npu-array-v0/runs_saved/r4_c10/`（GDS sha256 `ba45a1c5…`）。
 
 ## 结论（第 1 轮重跑：标定流程，v0.5 的四个变量，AREA 3、10 ns、955 µm）
 

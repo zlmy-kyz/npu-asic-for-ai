@@ -7,6 +7,15 @@ Sign-off clean (array spec v0.1, same definition as RESULTS_v1.md section 10):
     (exit_missing)
   - max slew violations = 0 and max cap violations = 0 in all 9 corners
     (min / nom / max parasitics x tt / ss / ff)
+  - spec v0.7: max cap is judged against each pin's liberty max_capacitance.
+    The run must have SIGNOFF_SDC_FILE = .../signoff_v07.sdc (base.sdc minus
+    set_max_capacitance, scripts/make_signoff_sdc.py); then the metrics' cap
+    counts are against the liberty limits (cap_limit = lib). Older runs have
+    the 0.2 pF SDC limit (cap_limit = 0.2pF); OpenSTA uses min(SDC, liberty),
+    so a 0 there also means 0 against the liberty limits.
+  - cap above 0.2 pF is record-only: cap02_vio_<corner> columns come from
+    cap02.json next to the run / report (written by flow/sta_signoff_check.py
+    mode cap02); for older runs they equal the cap counts; '?' if unknown.
   - antenna violations = 0 (route__antenna_violation__count, the antenna_nets
     column)
 A missing count (slew, cap or antenna) is a failure, never read as zero.
@@ -38,8 +47,10 @@ hdr = ["run", "period", "tt_setup", "nom_ss_setup", "max_ss_setup", "min_ss_setu
        "antenna_nets", "slew_vio_nom_ss", "slew_vio_max_ss", "exit", "signoff_clean",
        "synth_area", "synth_cells", "stdcell_area_pnr", "util", "strategy",
        "extrap_fmax_nom_ss_MHz", "extrap_fmax_max_ss_MHz",
-       "signoff_clean_old", "slew_vio_worst", "cap_vio_worst", "fanout_vio_worst", "fail_reasons"]
+       "signoff_clean_old", "slew_vio_worst", "cap_vio_worst", "fanout_vio_worst", "fail_reasons",
+       "cap_limit", "cap02_vio_worst"]
 hdr += [f"{n}_vio_{c}" for n, _ in DRV for c in ALL9]
+hdr += [f"cap02_vio_{c}" for c in ALL9]
 
 
 def locate(r):
@@ -72,6 +83,9 @@ def main():
             print(tag + ",(no metrics)"); continue
         mf, cf, sf, logs = loc
         m = json.load(open(mf)); c = json.load(open(cf))
+        so = c.get('SIGNOFF_SDC_FILE') or ''
+        cap_limit = 'lib' if os.path.basename(str(so)) == 'signoff_v07.sdc' else '0.2pF'
+        c02f = os.path.join(r, 'cap02.json')
         S = lambda cor: m[f"timing__setup__ws__corner:{cor}"]
         H = lambda cor: m[f"timing__hold__ws__corner:{cor}"]
         ws = min(S(x) for x in NOM_MAX); wh = min(H(x) for x in NOM_MAX)
@@ -117,7 +131,15 @@ def main():
                f(S("nom_ss_100C_1v60")), f(S("max_ss_100C_1v60")),
                'YES' if clean_old else 'no', worst['slew'], worst['cap'], worst['fanout'],
                '+'.join(reasons) or '-']
+        if os.path.exists(c02f):
+            c02 = json.load(open(c02f)); cap02 = [c02.get(cor, '?') for cor in ALL9]
+        elif cap_limit == '0.2pF':
+            cap02 = per['cap']
+        else:
+            cap02 = ['?'] * 9
+        row += [cap_limit, '?' if '?' in cap02 or None in cap02 else max(cap02)]
         row += [v for n, _ in DRV for v in per[n]]
+        row += cap02
         print(",".join(fmt(x) for x in row))
 
 
