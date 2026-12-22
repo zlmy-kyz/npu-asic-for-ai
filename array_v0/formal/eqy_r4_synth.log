@@ -1,0 +1,10 @@
+EQY  7:09:10 [eqy_r4_synth] read_gold: starting process "yosys -ql eqy_r4_synth/gold.log eqy_r4_synth/gold.ys"
+EQY  7:09:11 [eqy_r4_synth] read_gate: starting process "yosys -ql eqy_r4_synth/gate.log eqy_r4_synth/gate.ys"
+EQY  7:09:12 [eqy_r4_synth] read_gold: finished (returncode=0)
+EQY  7:10:37 [eqy_r4_synth] read_gate: finished (returncode=0)
+EQY  7:10:37 [eqy_r4_synth] combine: starting process "yosys -ql eqy_r4_synth/combine.log eqy_r4_synth/combine.ys"
+EQY  7:10:49 [eqy_r4_synth] combine: finished (returncode=0)
+EQY  7:11:14 [eqy_r4_synth] partition: starting process "cd eqy_r4_synth; yosys -ql partition.log partition.ys"
+EQY  7:25:12 [eqy_r4_synth] partition: ERROR: Can't open file `modules/pe_array.json' for writing: No such file or directory
+EQY  7:25:12 [eqy_r4_synth] partition: finished (returncode=1)
+ERROR: Failed to partition design. For details see 'eqy_r4_synth/partition.log'.

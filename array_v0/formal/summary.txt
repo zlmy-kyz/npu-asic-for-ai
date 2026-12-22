@@ -1,0 +1,7 @@
+# Formal equivalence runs (array v0, RTL 7a300d0). One line per run.
+# tool: eqy = eqy_run.sh (EQY, partitions), lec = lec_equiv.sh (equiv_make/simple/induct)
+n2syn         eqy  N=2 synth netlist (flow/runs/syn_n2)          PROVEN  352/352 partitions, 65 s
+n2syn         lec  N=2 synth netlist                             PROVEN  493/493 $equiv, 482 s
+n2syn_mut1    eqy  N=2 synth netlist, PE(1,0) _1037_ a31oi->o31ai FAILED 1/352 partitions (g_row.1.g_col.0.u_pe.acc.0)  [counter-example: expected to fail]
+n2syn_mut1    lec  same mutant                                   FAILED  492/493 $equiv, 1 unproven                 [counter-example: expected to fail]
+r4_synth      eqy  8x8 synth netlist (r4_c10)                    STOPPED partition files reached 14 GB before proving started (disk)

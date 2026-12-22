@@ -1,0 +1,53 @@
+Warning 198: runs/r4_c10/final/nl/pe_array.nl.v line 85805, module sky130_fd_sc_hd__fill_2 not found. Creating black box for FILLER_0_1006.
+Warning 198: runs/r4_c10/final/nl/pe_array.nl.v line 85808, module sky130_fd_sc_hd__fill_1 not found. Creating black box for FILLER_0_1035.
+Warning 198: runs/r4_c10/final/nl/pe_array.nl.v line 139896, module sky130_fd_sc_hd__tapvpwrvgnd_1 not found. Creating black box for TAP_TAPCELL_ROW_0_686.
+COUNT mult 1024
+COUNT acc 2048
+COUNT drain 2048
+COUNT skew 456
+COUNT in_reg 114
+CLASS r4_c10_max_ss mult setup 1.131 hold 0.923
+CLASS r4_c10_max_ss acc setup 0.908 hold 0.935
+CLASS r4_c10_max_ss drain setup 4.328 hold 1.029
+CLASS r4_c10_max_ss skew setup 5.502 hold 0.968
+CLASS r4_c10_max_ss in_reg setup 6.997 hold 0.396
+CLASS r4_c10_max_ss rst_n setup 0.690 hold 0.971
+CLASS r4_c10_max_ss out setup 3.614 hold 4.953
+CLASS r4_c10_max_ss all setup 0.690 hold 0.323
+LATENCY
+Clock clk
+rise -> rise
+    min     max
+  0.000   0.000 source latency
+  2.236         network latency g_row[3].g_col[7].u_pe._1662_/CLK
+          2.591 network latency g_row[7].g_col[1].u_pe._1686_/CLK
+---------------
+  2.236   2.591 latency
+          0.355 skew
+
+fall -> fall
+    min     max
+  0.000   0.000 source latency
+  2.406         network latency g_row[3].g_col[7].u_pe._1662_/CLK
+          2.763 network latency g_row[7].g_col[1].u_pe._1686_/CLK
+---------------
+  2.406   2.763 latency
+          0.356 skew
+
+
+Clock clk
+  2.560 source latency u_drain._114_/CLK ^
+ -2.236 target latency g_row[3].g_col[7].u_pe._1662_/CLK ^
+  0.250 clock uncertainty
+ -0.090 CRPR
+--------------
+  0.484 setup skew
+
+Clock clk
+  2.344 source latency g_row[7].g_col[1].u_pe._1679_/CLK ^
+ -2.591 target latency g_row[7].g_col[1].u_pe._1686_/CLK ^
+ -0.250 clock uncertainty
+ -0.247 CRPR
+--------------
+ -0.744 hold skew
+

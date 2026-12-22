@@ -1,0 +1,60 @@
+┏━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┓
+┃                      ┃ Hold     ┃ Reg to   ┃          ┃          ┃ of which  ┃ Setup    ┃           ┃          ┃           ┃ of which ┃           ┃          ┃
+┃                      ┃ Worst    ┃ Reg      ┃          ┃ Hold Vio ┃ reg to    ┃ Worst    ┃ Reg to    ┃ Setup    ┃ Setup Vio ┃ reg to   ┃ Max Cap   ┃ Max Slew ┃
+┃ Corner/Group         ┃ Slack    ┃ Paths    ┃ Hold TNS ┃ Count    ┃ reg       ┃ Slack    ┃ Reg Paths ┃ TNS      ┃ Count     ┃ reg      ┃ Violatio… ┃ Violati… ┃
+┡━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━┩
+│ Overall              │ 0.0620   │ 0.0620   │ 0.0000   │ 0        │ 0         │ 0.4669   │ 0.6432    │ 0.0000   │ 0         │ 0        │ 0         │ 2        │
+│ nom_tt_025C_1v80     │ 0.2347   │ 0.2347   │ 0.0000   │ 0        │ 0         │ 3.6104   │ 4.5857    │ 0.0000   │ 0         │ 0        │ 0         │ 0        │
+│ nom_ss_100C_1v60     │ 0.2995   │ 0.7045   │ 0.0000   │ 0        │ 0         │ 0.6113   │ 0.7216    │ 0.0000   │ 0         │ 0        │ 0         │ 2        │
+│ nom_ff_n40C_1v95     │ 0.0651   │ 0.0651   │ 0.0000   │ 0        │ 0         │ 4.7879   │ 6.0461    │ 0.0000   │ 0         │ 0        │ 0         │ 0        │
+│ min_tt_025C_1v80     │ 0.2295   │ 0.2295   │ 0.0000   │ 0        │ 0         │ 3.6999   │ 4.6231    │ 0.0000   │ 0         │ 0        │ 0         │ 0        │
+│ min_ss_100C_1v60     │ 0.3900   │ 0.6919   │ 0.0000   │ 0        │ 0         │ 0.7752   │ 0.7761    │ 0.0000   │ 0         │ 0        │ 0         │ 2        │
+│ min_ff_n40C_1v95     │ 0.0620   │ 0.0620   │ 0.0000   │ 0        │ 0         │ 4.8446   │ 6.0691    │ 0.0000   │ 0         │ 0        │ 0         │ 0        │
+│ max_tt_025C_1v80     │ 0.2413   │ 0.2413   │ 0.0000   │ 0        │ 0         │ 3.5302   │ 4.5317    │ 0.0000   │ 0         │ 0        │ 0         │ 0        │
+│ max_ss_100C_1v60     │ 0.1922   │ 0.7298   │ 0.0000   │ 0        │ 0         │ 0.4669   │ 0.6432    │ 0.0000   │ 0         │ 0        │ 0         │ 2        │
+│ max_ff_n40C_1v95     │ 0.0692   │ 0.0692   │ 0.0000   │ 0        │ 0         │ 4.7373   │ 6.0112    │ 0.0000   │ 0         │ 0        │ 0         │ 0        │
+└──────────────────────┴──────────┴──────────┴──────────┴──────────┴───────────┴──────────┴───────────┴──────────┴───────────┴──────────┴───────────┴──────────┘
+== max_ss_100C_1v60 worst setup paths
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[2].g_col[7].u_pe._1668_
+                                              0.466896   slack (MET)
+Startpoint: g_row[0].g_col[2].u_pe._1611_
+Endpoint: g_row[1].g_col[2].u_pe._1630_
+                                              0.643175   slack (MET)
+Startpoint: g_row[0].g_col[2].u_pe._1611_
+Endpoint: g_row[1].g_col[2].u_pe._1629_
+                                              0.658729   slack (MET)
+Startpoint: g_row[4].g_col[0].u_pe._1631_
+Endpoint: g_row[4].g_col[0].u_pe._1699_
+                                              0.703696   slack (MET)
+Startpoint: g_row[0].g_col[2].u_pe._1611_
+Endpoint: g_row[1].g_col[2].u_pe._1631_
+                                              0.719132   slack (MET)
+Startpoint: g_row[1].g_col[3].u_pe._1604_
+Endpoint: g_row[1].g_col[4].u_pe._1630_
+                                              0.723849   slack (MET)
+Startpoint: g_row[1].g_col[3].u_pe._1604_
+Endpoint: g_row[1].g_col[4].u_pe._1631_
+                                              0.738401   slack (MET)
+Startpoint: g_row[1].g_col[3].u_pe._1604_
+Endpoint: g_row[1].g_col[4].u_pe._1629_
+                                              0.750514   slack (MET)
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[4].g_col[7].u_pe._1673_
+                                              0.752771   slack (MET)
+Startpoint: g_skew[2].g_dly.u_a._09_
+Endpoint: g_row[2].g_col[0].u_pe._1629_
+                                              0.764328   slack (MET)
+== max slew violators (max_ss_100C_1v60)
+max slew
+max slew
+
+
+Pin                                        Limit        Slew       Slack
+------------------------------------------------------------------------
+g_row[4].g_col[1].u_pe._0865_/Y         0.750000    0.893273   -0.143273 (VIOLATED)
+g_row[4].g_col[1].u_pe._0866_/B         0.750000    0.893273   -0.143273 (VIOLATED)
+
+max fanout
+
+max slew violation count 2

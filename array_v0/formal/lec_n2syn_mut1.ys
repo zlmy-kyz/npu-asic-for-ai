@@ -1,0 +1,21 @@
+read_slang /work/array_v0/rtl/pe_os.sv /work/array_v0/rtl/skew_dly.sv /work/array_v0/rtl/skew_dly_rst.sv /work/array_v0/rtl/drain_ctrl.sv /work/array_v0/rtl/pe_array.sv --top pe_array -G N=2
+prep -top pe_array -flatten
+memory
+async2sync
+splitnets
+rename pe_array gold
+design -stash gold
+read_liberty -ignore_miss_func /tmp/sky130_tt.lib
+read_verilog /work/array_v0/flow/runs/mut/syn_n2_mut1.nl.v
+prep -top pe_array -flatten
+async2sync
+rename pe_array gate
+design -stash gate
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+equiv_make gold gate equiv
+hierarchy -top equiv
+equiv_simple
+equiv_induct
+equiv_status
+equiv_status -assert

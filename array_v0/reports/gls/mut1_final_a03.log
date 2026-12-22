@@ -1,0 +1,57 @@
+rm -f results.xml
+mkdir -p sim_build
+/foss/tools/bin/iverilog -o sim_build/sim.vvp -s pe_array -g2012 -DFUNCTIONAL -DUNIT_DELAY=#1 -g2012 -f sim_build/cmds.f  /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v /work/array_v0/flow/runs/mut/final_mut1.nl.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_array COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe_array TOPLEVEL_LANG=verilog       \
+	 /foss/tools/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797921758
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  skipping test_array.a01_lecture_example (1/10)
+     0.00ns INFO     cocotb.regression                  skipping test_array.a02_k1_outer_product (2/10)
+     0.00ns INFO     cocotb.regression                  running test_array.a03_single_block_latency (3/10)
+   325.00ns WARNING  cocotb.regression                  test_array.a03_single_block_latency failed
+                                                        Traceback (most recent call last):
+                                                          File "/tmp/gls/mut1_final_a03/test_array.py", line 198, in a03_single_block_latency
+                                                            await t.finish()
+                                                          File "/tmp/gls/mut1_final_a03/test_array.py", line 158, in finish
+                                                            await self.idle(4 * N + 4)
+                                                          File "/tmp/gls/mut1_final_a03/test_array.py", line 119, in idle
+                                                            await self.cycle()
+                                                          File "/tmp/gls/mut1_final_a03/test_array.py", line 100, in cycle
+                                                            self._check()
+                                                          File "/tmp/gls/mut1_final_a03/test_array.py", line 92, in _check
+                                                            assert got == val, (f"cycle {self.cyc}: block {blk} row {row}: got {unpack32(got, N)}, "
+                                                        AssertionError: cycle 32: block 0 row 3: got [320, -4690, 12815, 5837, -3418, -8892, 1262, 8537], expected [320, -4690, 12815, 5837, -3546, -8892, 1262, 8537]
+                                                        assert 230157064705392991...9872138950555992384 == 230157064705392991...7922387684224926016
+   325.00ns INFO     cocotb.regression                  skipping test_array.a04_back_to_back (4/10)
+   325.00ns INFO     cocotb.regression                  skipping test_array.a05_short_blocks (5/10)
+   325.00ns INFO     cocotb.regression                  skipping test_array.a06_random_bubbles (6/10)
+   325.00ns INFO     cocotb.regression                  skipping test_array.a07_boundary_values (7/10)
+   325.00ns INFO     cocotb.regression                  skipping test_array.a08_reset_while_running (8/10)
+                                                            Reset in every phase of a block: while terms arrive, while the read-out
+   325.00ns INFO     cocotb.regression                  skipping test_array.a09_gap_assertions (9/10)
+   325.00ns INFO     cocotb.regression                  skipping test_array.a10_random_regression (10/10)
+   325.00ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test_array.a01_lecture_example        SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a02_k1_outer_product       SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a03_single_block_latency   FAIL         325.00           2.95        110.21  **
+                                                        ** test_array.a04_back_to_back           SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a05_short_blocks           SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a06_random_bubbles         SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a07_boundary_values        SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a08_reset_while_running    SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a09_gap_assertions         SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a10_random_regression      SKIP           0.00           0.00          -.--  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=10 PASS=0 FAIL=1 SKIP=9                      325.00           2.96        109.68  **
+                                                        *********************************************************************************************
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1
+# run_gls.sh mut1_final_a03 netlist=/work/array_v0/flow/runs/mut/final_mut1.nl.v N=8 TESTS=a03 A10_BLOCKS=100 rc=2 wall=25s

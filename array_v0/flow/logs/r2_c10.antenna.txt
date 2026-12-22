@@ -1,0 +1,29 @@
+# antenna counts for run r2_c10 (made by collect_run_logs.sh)
+== 40-openroad-checkantennas
+[INFO ANT-0002] Found 73 net violations.
+[INFO ANT-0001] Found 74 pin violations.
+metrics: {'antenna__violating__nets': 73, 'antenna__violating__pins': 74, 'route__antenna_violation__count': 73}
+== 43-openroad-repairantennas
+metrics: {'antenna__violating__nets': 1, 'antenna__violating__pins': 1, 'route__antenna_violation__count': 1, 'antenna_diodes_count': 462, 'design__instance__count__class:antenna_cell': 462, 'design__instance__area__class:antenna_cell': 1156.11}
+== 46-openroad-detailedrouting
+[INFO ANT-0002] Found 40 net violations.
+[INFO ANT-0001] Found 41 pin violations.
+[INFO] Running antenna repair iteration 1…
+[INFO GRT-0012] Found 71 antenna violations.
+[WARNING GRT-0243] Unable to repair antennas on net with diodes.
+[INFO GRT-0015] Inserted 101 diodes.
+[INFO ANT-0002] Found 1 net violations.
+[INFO ANT-0001] Found 1 pin violations.
+[INFO] Running antenna repair iteration 2…
+[INFO GRT-0012] Found 4 antenna violations.
+[INFO GRT-0015] Inserted 7 diodes.
+[INFO ANT-0002] Found 1 net violations.
+[INFO ANT-0001] Found 1 pin violations.
+[INFO] Running antenna repair iteration 3…
+[INFO GRT-0012] Found 3 antenna violations.
+[INFO GRT-0015] Inserted 3 diodes.
+metrics: {'antenna__violating__nets': 1, 'antenna__violating__pins': 1, 'route__antenna_violation__count': 1, 'antenna_diodes_count': 111, 'design__instance__count__class:antenna_cell': 573, 'design__instance__area__class:antenna_cell': 1433.88}
+== 48-openroad-checkantennas-1
+[INFO ANT-0002] Found 2 net violations.
+[INFO ANT-0001] Found 2 pin violations.
+metrics: {'antenna__violating__nets': 2, 'antenna__violating__pins': 2, 'route__antenna_violation__count': 2, 'antenna_diodes_count': 111, 'design__instance__count__class:antenna_cell': 573, 'design__instance__area__class:antenna_cell': 1433.88}

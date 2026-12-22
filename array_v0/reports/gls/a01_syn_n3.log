@@ -1,0 +1,44 @@
+rm -f results.xml
+mkdir -p sim_build
+/foss/tools/bin/iverilog -o sim_build/sim.vvp -s pe_array -g2012 -DFUNCTIONAL -DUNIT_DELAY=#1 -g2012 -f sim_build/cmds.f  /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v /work/array_v0/flow/runs/syn_n3/06-yosys-synthesis/pe_array.nl.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_array COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe_array TOPLEVEL_LANG=verilog       \
+	 /foss/tools/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797916805
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_array.a01_lecture_example (1/10)
+   215.00ns INFO     cocotb.pe_array                    N=3: 1 blocks, 3 rows compared, 22 cycles
+   215.00ns INFO     cocotb.regression                  test_array.a01_lecture_example passed
+   215.00ns INFO     cocotb.regression                  skipping test_array.a02_k1_outer_product (2/10)
+   215.00ns INFO     cocotb.regression                  skipping test_array.a03_single_block_latency (3/10)
+   215.00ns INFO     cocotb.regression                  skipping test_array.a04_back_to_back (4/10)
+   215.00ns INFO     cocotb.regression                  skipping test_array.a05_short_blocks (5/10)
+   215.00ns INFO     cocotb.regression                  skipping test_array.a06_random_bubbles (6/10)
+   215.00ns INFO     cocotb.regression                  skipping test_array.a07_boundary_values (7/10)
+   215.00ns INFO     cocotb.regression                  skipping test_array.a08_reset_while_running (8/10)
+                                                            Reset in every phase of a block: while terms arrive, while the read-out
+   215.00ns INFO     cocotb.regression                  skipping test_array.a09_gap_assertions (9/10)
+   215.00ns INFO     cocotb.regression                  skipping test_array.a10_random_regression (10/10)
+   215.00ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test_array.a01_lecture_example        PASS         215.00           0.22        980.16  **
+                                                        ** test_array.a02_k1_outer_product       SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a03_single_block_latency   SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a04_back_to_back           SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a05_short_blocks           SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a06_random_bubbles         SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a07_boundary_values        SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a08_reset_while_running    SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a09_gap_assertions         SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a10_random_regression      SKIP           0.00           0.00          -.--  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=10 PASS=1 FAIL=0 SKIP=9                      215.00           0.23        948.76  **
+                                                        *********************************************************************************************
+# run_gls.sh a01_syn_n3 netlist=/work/array_v0/flow/runs/syn_n3/06-yosys-synthesis/pe_array.nl.v N=3 TESTS=a01 A10_BLOCKS=100 rc=0 wall=13s
