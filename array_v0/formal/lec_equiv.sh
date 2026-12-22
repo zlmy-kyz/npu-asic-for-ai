@@ -23,6 +23,8 @@ rename pe_array gold
 design -stash gold
 read_liberty -ignore_miss_func $LIB
 read_verilog $nl
+# physical-only cells of the final netlist (no logic, not in the liberty file)
+delete t:*__tapvpwrvgnd_* t:*__fill_* t:*__decap_* t:*__fakediode_*
 prep -top pe_array -flatten
 async2sync
 rename pe_array gate

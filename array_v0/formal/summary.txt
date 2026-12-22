@@ -5,3 +5,9 @@ n2syn         lec  N=2 synth netlist                             PROVEN  493/493
 n2syn_mut1    eqy  N=2 synth netlist, PE(1,0) _1037_ a31oi->o31ai FAILED 1/352 partitions (g_row.1.g_col.0.u_pe.acc.0)  [counter-example: expected to fail]
 n2syn_mut1    lec  same mutant                                   FAILED  492/493 $equiv, 1 unproven                 [counter-example: expected to fail]
 r4_synth      eqy  8x8 synth netlist (r4_c10)                    STOPPED partition files reached 14 GB before proving started (disk)
+n2final       eqy  N=2 final netlist (flow/runs/pnr_n2, same flow settings as r4_c10, sign-off clean)  PROVEN 352/352 partitions, 56 s
+n2final       lec  N=2 final netlist                             PROVEN  493/493 $equiv, 305 s
+n2final_mut1  eqy  N=2 final netlist, PE(1,0) _1037_ a31oi->o31ai FAILED 1/352 partitions (g_row.1.g_col.0.u_pe.acc.0)  [counter-example: expected to fail]
+n2final_mut1  lec  same mutant                                   FAILED  492/493 $equiv, 1 unproven                 [counter-example: expected to fail]
+r4_synth      lec  8x8 synth netlist (r4_c10)                    NO RESULT 7272 $equiv; >3 h (sharing CPU with 3 PnR runs) still in equiv_induct; log overwritten by an accidental second start, stopped
+=> spec fallback: N=2 synth + final netlists proven; 8x8 final netlist covered by gate-level simulation (reports/gls/)

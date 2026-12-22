@@ -1,0 +1,24 @@
+[gold]
+read_slang /work/array_v0/rtl/pe_os.sv /work/array_v0/rtl/skew_dly.sv /work/array_v0/rtl/skew_dly_rst.sv /work/array_v0/rtl/drain_ctrl.sv /work/array_v0/rtl/pe_array.sv --top pe_array -G N=2
+prep -top pe_array -flatten
+memory
+async2sync
+# the netlist has one escaped wire per register bit (e.g. "acc[13]"); split
+# the RTL's internal vectors the same way so EQY can pair them by name
+splitnets
+
+[gate]
+read_liberty -ignore_miss_func /tmp/sky130_tt.lib
+read_verilog /work/array_v0/flow/runs/mut/final_n2_mut1.nl.v
+# physical-only cells of the final netlist (no logic, not in the liberty file)
+delete t:*__tapvpwrvgnd_* t:*__fill_* t:*__decap_* t:*__fakediode_*
+prep -top pe_array -flatten
+async2sync
+
+[strategy sat]
+use sat
+depth 5
+
+[strategy pdr]
+use sby
+engine abc pdr
