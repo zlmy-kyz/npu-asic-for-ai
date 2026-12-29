@@ -451,11 +451,45 @@ Verilator 5.054 + cocotb 2.1.0，`bash tb/run_all.sh` 一条命令重跑全部�
     - `flow/path_classes.tcl` 把时钟延迟和 skew 的打印加回来。
     - `formal/cut_r4_final.*` 是配对失败的那次，通过的那次叫 `cut_r4_final_try`，容易看反。通过的用正式名字，失败的放到单独目录。
 
-64. **测试台抓不到 4 处漏复位（电脑端，待补）**
+64. **测试台抓不到 4 处漏复位（电脑端，已补）**
     - 现象：独立验收发现，在 RTL 副本里分别去掉斜向控制、接口 `valid_q`、PE 的 `en_out`、`last_out` 的复位，`tb/test_array.py` 仍然全部通过。复跑确认：4 种都是 9 过 0 失败；作对照的 `drain` 漏复位 9 个用例全失败。
     - 原因：这几处漏复位在端口上看不出来，因为新块的第一项会重新装载累加器。第 7 条说的随机初值只能暴露传得到端口的漏复位。
     - 影响：现在的 RTL 这几处都有复位，两份网表也都证明和它等价，v0 没有问题。缺的是以后有人误删时的提醒。
-    - 处理：待补。加一条断言，复位后的下一拍这些寄存器都是 0，并把这 4 种改法加进改错的 RTL，证明断言抓得到。
+    - 处理：`tb/pe_array_sva.sv` 加了第 3 条断言：复位后的下一拍，所有要复位的寄存器都必须是 0。覆盖接口的 valid、first、last，斜向控制的每一级，PE 的 `en_out`、`clr_out`、`last_out`、`last_q`、`acc`，以及读出控制的全部寄存器。以后新加要复位的寄存器，要同时加进这条断言。
+    - `acc` 漏复位原来也抓不到：acc 不复位版跑全部用例都通过，就是证明。所以一起覆盖；跑 `rtl_var/noreset/` 时自动不查 `acc`。
+    - 证明抓得到：`tb/mutants.py` 加了 5 种改错（m9～m13，上面 4 处加 `acc`）。旧测试台上前 4 种全部通过；现在 5 种都失败，而且失败原因都是这条断言。正常的 N = 2、3、8 和 acc 不复位版没有误报。
+    - `run_all.sh` 退出码 0：lint 4 项零 warning，13 种改错全被抓到。并行数改成按线程数和空闲内存自动算（至少 6），电脑端约 1 分钟。RTL 没有改，网表和 GDS 仍然有效。
+
+65. **规格 v0.9：补 7 处说明（用户同意）**
+    - 内容见规格的版本表。端口、拍数、签核定义和 RTL 都不变。
+    - 间隔规则那一处先用仿真确认过：N = 8 时两个 `in_last` 隔 22 拍没有问题；隔 21 拍数据仍然全对，但两条断言都报错；隔 20 拍有一行数据错。N = 3 的规律相同（7、6、5 拍）。
+    - 《阵列规格v0_已填写.md》是 v0.8 的拷贝，正文不跟着改。
+
+66. **签核改成零违例清单，加重做规则（用户 2026-12-29 定，写在 `CLAUDE.md`）**
+    - 用户点名的：skew、slew、天线、DRC、LVS、setup、hold。电脑端补的：max cap、没有约束的端点、没有寄生参数的线、XOR、非法重叠、电源网断开、关键脚悬空、latch、没映射的单元、综合检查错误、LibreLane 退出码。从下个版本起用。
+    - skew 本身没有“违例”的标准，工具只报数，所以要定上限。5% 周期是电脑端定的经验值，不是工艺要求：`r4_c10` 的 0.355 ns（max\_ss，布线后）能过，`r3_c10` 的 0.678 ns（ss，CTS 后估算，第 38 条）过不了。
+    - LibreLane 汇总的 `clock__skew__worst_setup` 不能用：`r4_c10` 是 0.337，等于 min\_ff 的值，而 max\_ss 是 0.484（都含 0.25 ns 不确定度）。
+    - 待办（duet，IHP 版开跑前；sky130A 版不用补）：`scripts/summarize_array.py` 现在只判 setup、hold、slew、cap、天线、DRC、LVS 和退出码。要加判 `metrics.json` 里已有的 `route__drc_errors`、`design__xor_difference__count`、`magic__illegal_overlap__count`、`design__power_grid_violation__count`、`design__critical_disconnected_pin__count`、`timing__unannotated_net_filtered__count`、`design__inferred_latch__count`、`design__instance_unmapped__count`、`synthesis__check_error__count`；另外两项 `metrics.json` 里没有，要自己从 STA 取：9 个 corner 的原始 skew（时钟延迟最大减最小），没有约束的端点数。每加一项都要用反例证明报得出来。
+    - `r4_c10` 有两项证据不全：原始 skew 只有 max\_ss 一个 corner 的记录；没有约束的端点没有工具的原始输出，只有验收报告第 137 行写了输入输出都有约束、没有 false path。换到 IHP 后 sky130A 版不再继续，所以不补，只记在这里。
+
+67. **工艺从 sky130A 换到 IHP SG13G2（用户 2026-12-29 定）**
+    - 原因：下一步要做片上 buffer，SRAM 占的面积最大，而 sky130 的 SRAM 宏又大又只有典型条件的时序库。下表来自两边的 LEF 和 liberty，IHP 的读数时间是 slow\_1p08V\_125C 库里时钟到 DOUT 的最小～最大值：
+
+      | 宏 | 口 | 容量 | 尺寸（µm） | mm²/KB | 慢条件读数时间（ns） |
+      | --- | --- | --- | --- | --- | --- |
+      | sky130\_sram\_2kbyte\_1rw1r\_32x512\_8 | 双口，32 位 | 2 KB | 683 × 417 | 0.142 | 没有库，只能推算 |
+      | RM\_IHPSG13\_1P\_256x64 | 单口，64 位 | 2 KB | 784 × 119 | 0.047 | 5.04～5.46 |
+      | RM\_IHPSG13\_1P\_512x64 | 单口，64 位 | 4 KB | 784 × 191 | 0.038 | 6.31～6.73 |
+      | RM\_IHPSG13\_1P\_1024x64 | 单口，64 位 | 8 KB | 784 × 336 | 0.033 | 7.16～7.58 |
+      | RM\_IHPSG13\_1P\_2048x64 | 单口，64 位 | 16 KB | 784 × 627 | 0.031 | 8.88～9.29 |
+      | RM\_IHPSG13\_2P\_512x32 | 双口，32 位 | 2 KB | 685 × 220 | 0.075 | 6.45～6.86 |
+
+    - 影响：RTL、测试台和仿真结果都不变。sky130A 的 `r4_c10` 作为阵列 v0 的结果保留；综合、布局布线、签核、网表验证要在 IHP 上全部重做，两种工艺的面积和频率不能直接比。
+    - **corner**：LibreLane 的 IHP 配置只开 nom 寄生的 3 个 corner，用的是 `IHP_rcx_patterns.rules`。PDK 同一目录里还有 `ihp-sg13g2.{min,nom,max}.magic.rules`（2026-01-14 加入）。比过内容，确实不同：中位数 min / nom 是耦合电容 0.90、边缘电容 0.85、电阻 0.83，max / nom 是 1.11、1.16、1.17。所以 9 个 corner 的要求不变。
+    - **待核实（duet）**：`nom.magic` 和默认的 `IHP_rcx_patterns` 对耦合、边缘电容的分法差很多（中位数 0.42 倍和 1.48 倍），要在小设计上各提取一次，比总电容和时序，再定签核用哪一套。三份 min、nom、max 的来历和准确度也没有查证。
+    - **单元库用 EZ130（用户 2026-12-29 定）**：LibreLane 直接支持的是 `sg13g2_stdcell`，但它没有不带复位的触发器，最小的触发器 49.0 µm²；镜像里另带的 EZ130 8T 是 22.6 µm²（sky130 是 20.0），但没有现成的 LibreLane 配置。按 `r4_c10` 的单元构成粗估，阵列综合面积是 sky130 的 1.8～2.1 倍（`sg13g2_stdcell`）或 1.1～1.4 倍（EZ130）。这是按几种门的面积比推的，没有综合过。IHP 版的规格在 `array_v1/阵列规格v1.md`。
+    - **PDK 版本**：镜像里的 IHP PDK 取自开发分支的最新状态，不是固定版本（IIC-OSIC-TOOLS 的 `KNOWN_ISSUES.md`）。报告里要写镜像版本和 PDK 目录旁边 `COMMIT` 文件的内容，中途不换镜像。
+    - **可以参考**：用户用 IHP 做到 GDS 的三发 RISC-V SoC，公开仓库 https://github.com/zlmy-kyz/advanced-projects ，提交 `fd3f821`，EZ130 单元库加 28 块 SRAM，用的是自己写的 OpenROAD 脚本。先看 `asic/README.md` 的“踩过的坑”和 `asic/REVIEW.md`。有用的脚本在 `asic/pnr/`：`rcfit.py`（拟合线参数）、`57_fill.sh` 和 `fill_act.py`（填充）、`61_drc_parts.sh`（分块跑 DRC，省内存）、`62_antenna.sh`、`63_density.sh`、`70_lvs.sh`、`46_ocv.tcl`（片上偏差）。那一版的有源层密度只有 35.78%，下限 35%，PDK 自带的填充不够密。
 
 ## 对照参考仓库 PITFALLS.md 第 0 节
 

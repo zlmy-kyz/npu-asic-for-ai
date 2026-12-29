@@ -2,7 +2,7 @@
 
 一个面向 AI 推理的 NPU，用开源工具链从 RTL 走到 GDSII。
 
-- 工艺：SkyWater sky130A，标准单元库 sky130_fd_sc_hd
+- 工艺：IHP SG13G2（130 nm），2026-12-29 起。PE v0、v1 和阵列 v0 用的是 SkyWater sky130A，标准单元库 sky130_fd_sc_hd
 - 工具：IIC-OSIC-TOOLS（LibreLane 3.1、Yosys + slang、OpenROAD、Verilator、cocotb、Icarus、Magic、KLayout）
 - 架构：INT8 output-stationary 脉动阵列，第一版计划 8×8
 
@@ -13,6 +13,7 @@
 | v0 | 单个 PE，1 级流水 | 完成：sky130A 签核 15 ns（66.7 MHz），PE 综合面积 5931 µm² |
 | v1 | 单个 PE，2 级流水，acc 复位 | 完成：按含 max slew / max cap 的签核定义，AREA 3 综合 + 调参流程 9 ns 签核（111.1 MHz），PE 综合面积 5036 µm² |
 | 阵列 v0 | 8×8 PE 阵列 | 10 ns 签核通过（100 MHz），布局后单元面积 0.646 mm²；门级仿真通过，8×8 的综合网表和最终网表都证明和 RTL 等价；独立验收通过 |
+| 阵列 v1 | 8×8 PE 阵列移到 IHP SG13G2，单元库 EZ130，RTL 不变 | 规格定稿，后端还没开始 |
 
 ## 目录
 
@@ -34,6 +35,7 @@
   - `reports/`：每次运行的各 corner setup/hold STA 报告、metrics 和综合统计，目录名和 sweep_summary.csv 的 run 列对应
   - `gds/`：几次签核运行的 GDS、网表、SDC 和 STA 汇总
   - `pe_wrap.bin`：d10 运行（DELAY 4，10 ns）的 GDS
+- `array_v1/`：8×8 PE 阵列移到 IHP SG13G2 的规格、任务说明（TASK.md）、问题记录；RTL 和测试台用 `array_v0/` 的
 - `array_v0/`：8×8 PE 阵列 v0 的规格、任务说明（TASK.md）、填好数据的规格、结果报告（RESULTS_array_v0.md）、问题记录（ISSUES_array_v0.md）、独立验收报告（验收报告_v0.md）
   - `rtl/`、`rtl_var/`、`tb/`：RTL、acc 不复位的变体、testbench 和仿真日志
   - `flow/`、`scripts/`、`formal/`、`reports/`：LibreLane 配置和日志、分析脚本、形式等价、每次运行的签核数据

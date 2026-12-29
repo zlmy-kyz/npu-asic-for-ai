@@ -34,6 +34,17 @@ MUTANTS = {
         ("pe_array.sv", "{last_q & valid_q, first_q & valid_q, valid_q}", "{last_q, first_q, valid_q}")]),
     "m8_readout_one_late": ("2N+1 delay stages in front of out_valid instead of 2N", [
         ("drain_ctrl.sv", "assign start = dly[2*N-1];", "always_ff @(posedge clk) start <= rst_n & dly[2*N-1];")]),
+    # ---- missing resets that do not show on the ports: only the reset assertions see them ----
+    "m9_skew_ctl_not_reset": ("the skewed control bits are not reset (all stages but the first)", [
+        ("skew_dly_rst.sv", "r[k] <= rst_n ? r[k-1] : '0;", "r[k] <= r[k-1];")]),
+    "m10_valid_q_not_reset": ("in_valid of the reset cycle gets into the array", [
+        ("pe_array.sv", "      valid_q <= 1'b0;", "      valid_q <= in_valid;")]),
+    "m11_en_out_not_reset": ("en of the PE is not reset", [
+        ("pe_os.sv", "      en_out  <= 1'b0;", "      en_out  <= en_in;")]),
+    "m12_last_out_not_reset": ("last of the PE is not reset", [
+        ("pe_os.sv", "      last_out <= 1'b0;", "      last_out <= last_in;")]),
+    "m13_acc_not_reset": ("acc is not reset", [
+        ("pe_os.sv", "if (!rst_n)      acc <= '0;                                  // acc reset\n    else if (en_out)", "if (en_out)")]),
 }
 
 

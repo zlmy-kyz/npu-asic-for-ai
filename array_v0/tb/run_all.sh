@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 # Hand-over check of the RTL: lint, A1-A10, mutants. Exit code 0 only if
 # everything is as it must be. Logs go to tb/logs/, the verdict to
-# tb/logs/summary.txt.   usage: tb/run_all.sh [parallel jobs, default 6]
+# tb/logs/summary.txt.   usage: tb/run_all.sh [parallel jobs]
+# Default: 3/4 of the CPU threads, 400 MB of free memory per job, at least 6.
 set -u
-TB=$(cd "$(dirname "$0")" && pwd); ROOT=$(dirname "$TB"); RTL=$ROOT/rtl; JOBS=${1:-6}
+TB=$(cd "$(dirname "$0")" && pwd); ROOT=$(dirname "$TB"); RTL=$ROOT/rtl
+cpu=$(( $(nproc) * 3 / 4 )); mem=$(( $(awk '/MemAvailable/{print $2}' /proc/meminfo) / 409600 ))
+JOBS=$(( cpu < mem ? cpu : mem )); JOBS=${1:-$(( JOBS > 6 ? JOBS : 6 ))}
 LOGS=$TB/logs; W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
 rm -rf "$LOGS"; mkdir -p "$LOGS" "$W/res"
 export TB RTL ROOT LOGS W

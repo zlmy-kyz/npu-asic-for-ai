@@ -1,11 +1,11 @@
 rm -f results.xml
 mkdir -p sim_build
-/opt/verilator-5.054/bin/verilator -cc --exe -Mdir sim_build --top-module pe_array -GN=8 --assert --x-initial unique --x-assign unique --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/opt/npu-venv/lib/python3.12/site-packages/cocotb/libs -L/opt/npu-venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator"  /tmp/tmp.jBSuQWKl3Z/mut/m4_row_order/pe_os.sv /tmp/tmp.jBSuQWKl3Z/mut/m4_row_order/skew_dly.sv /tmp/tmp.jBSuQWKl3Z/mut/m4_row_order/skew_dly_rst.sv /tmp/tmp.jBSuQWKl3Z/mut/m4_row_order/drain_ctrl.sv /tmp/tmp.jBSuQWKl3Z/mut/m4_row_order/pe_array.sv pe_array_sva.sv /opt/npu-venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+/opt/verilator-5.054/bin/verilator -cc --exe -Mdir sim_build --top-module pe_array -GN=8 --assert --x-initial unique --x-assign unique --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/opt/npu-venv/lib/python3.12/site-packages/cocotb/libs -L/opt/npu-venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator"  /tmp/tmp.bDGx5tvl2J/mut/m4_row_order/pe_os.sv /tmp/tmp.bDGx5tvl2J/mut/m4_row_order/skew_dly.sv /tmp/tmp.bDGx5tvl2J/mut/m4_row_order/skew_dly_rst.sv /tmp/tmp.bDGx5tvl2J/mut/m4_row_order/drain_ctrl.sv /tmp/tmp.bDGx5tvl2J/mut/m4_row_order/pe_array.sv pe_array_sva.sv /opt/npu-venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
 - V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261220
-- Verilator: Built from 0.119 MB sources in 9 modules, into 1.353 MB in 9 C++ files needing 0.000 MB
-- Verilator: Walltime 0.260 s (elab=0.015, cvt=0.230, bld=0.000); cpu 0.260 s on 1 threads; allocated 37.004 MB
+- Verilator: Built from 0.120 MB sources in 11 modules, into 1.745 MB in 9 C++ files needing 0.000 MB
+- Verilator: Walltime 1.375 s (elab=0.039, cvt=1.282, bld=0.000); cpu 1.375 s on 1 threads; allocated 40.113 MB
 make -C sim_build  -f Vtop.mk
-make[1]: Entering directory '/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/sim_build'
+make[1]: Entering directory '/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/sim_build'
 g++  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -Os  -c -o verilator.o /opt/npu-venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
 g++ -Os  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -c -o verilated.o /opt/verilator-5.054/share/verilator/include/verilated.cpp
 g++ -Os  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -c -o verilated_dpi.o /opt/verilator-5.054/share/verilator/include/verilated_dpi.cpp
@@ -15,7 +15,7 @@ python3 /opt/verilator-5.054/share/verilator/bin/verilator_includer -DVL_INCLUDE
 g++ -Os  -I.  -MMD -I/opt/verilator-5.054/share/verilator/include -I/opt/verilator-5.054/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -c -o Vtop__ALL.o Vtop__ALL.cpp
 g++    -rdynamic verilator.o verilated.o verilated_dpi.o verilated_vpi.o verilated_threads.o Vtop__ALL.a   -Wl,-rpath,/opt/npu-venv/lib/python3.12/site-packages/cocotb/libs -L/opt/npu-venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator  -pthread -lpthread -latomic -ldl   -o Vtop
 rm Vtop__ALL.verilator_deplist.tmp
-make[1]: Leaving directory '/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/sim_build'
+make[1]: Leaving directory '/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/sim_build'
 rm -f results.xml
 COCOTB_TEST_MODULES=test_array COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe_array TOPLEVEL_LANG=verilog       \
          sim_build/Vtop +verilator+rand+reset+2 +verilator+seed+20261220    
@@ -23,7 +23,7 @@ COCOTB_TEST_MODULES=test_array COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe_array TOPLEV
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/opt/npu-venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /opt/npu-venv/bin/python
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
-     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797786320
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798005059
      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /opt/npu-venv/lib/python3.12/site-packages/cocotb
      0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.054 2026-11-01
      0.00ns INFO     cocotb.regression                  Running tests
@@ -31,15 +31,15 @@ COCOTB_TEST_MODULES=test_array COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe_array TOPLEV
      0.00ns INFO     cocotb.regression                  running test_array.a02_k1_outer_product (2/10)
    215.00ns WARNING  cocotb.regression                  test_array.a02_k1_outer_product failed
                                                         Traceback (most recent call last):
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 183, in a02_k1_outer_product
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 197, in a02_k1_outer_product
                                                             await t.send(blk)
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 127, in send
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 130, in send
                                                             await self.idle(max(0, self.last_cycle + min_distance - (self.cyc + total)))
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 119, in idle
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 122, in idle
                                                             await self.cycle()
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 100, in cycle
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 103, in cycle
                                                             self._check()
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 87, in _check
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 90, in _check
                                                             assert got_row.is_resolvable and int(got_row) == row, \
                                                         AssertionError: cycle 21: out_row is 000, expected 7 (block 0)
                                                         assert (True and 0 == 7)
@@ -48,15 +48,15 @@ COCOTB_TEST_MODULES=test_array COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe_array TOPLEV
    215.00ns INFO     cocotb.regression                  running test_array.a03_single_block_latency (3/10)
    500.00ns WARNING  cocotb.regression                  test_array.a03_single_block_latency failed
                                                         Traceback (most recent call last):
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 198, in a03_single_block_latency
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 212, in a03_single_block_latency
                                                             await t.finish()
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 158, in finish
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 170, in finish
                                                             await self.idle(4 * N + 4)
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 119, in idle
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 122, in idle
                                                             await self.cycle()
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 100, in cycle
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 103, in cycle
                                                             self._check()
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 87, in _check
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 90, in _check
                                                             assert got_row.is_resolvable and int(got_row) == row, \
                                                         AssertionError: cycle 28: out_row is 000, expected 7 (block 0)
                                                         assert (True and 0 == 7)
@@ -65,13 +65,13 @@ COCOTB_TEST_MODULES=test_array COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe_array TOPLEV
    500.00ns INFO     cocotb.regression                  running test_array.a04_back_to_back (4/10)
    925.00ns WARNING  cocotb.regression                  test_array.a04_back_to_back failed
                                                         Traceback (most recent call last):
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 211, in a04_back_to_back
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 225, in a04_back_to_back
                                                             await t.send(rand_block(t.rng, GAP))
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 136, in send
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 139, in send
                                                             await self.cycle(blk.in_a[k], blk.in_b[k], 1, int(k == 0), int(k == blk.k - 1))
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 100, in cycle
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 103, in cycle
                                                             self._check()
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 87, in _check
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 90, in _check
                                                             assert got_row.is_resolvable and int(got_row) == row, \
                                                         AssertionError: cycle 42: out_row is 000, expected 7 (block 0)
                                                         assert (True and 0 == 7)
@@ -80,15 +80,15 @@ COCOTB_TEST_MODULES=test_array COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe_array TOPLEV
    925.00ns INFO     cocotb.regression                  running test_array.a05_short_blocks (5/10)
   1140.00ns WARNING  cocotb.regression                  test_array.a05_short_blocks failed
                                                         Traceback (most recent call last):
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 224, in a05_short_blocks
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 238, in a05_short_blocks
                                                             await t.send(rand_block(t.rng, k), bubbles=fill)
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 127, in send
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 130, in send
                                                             await self.idle(max(0, self.last_cycle + min_distance - (self.cyc + total)))
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 119, in idle
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 122, in idle
                                                             await self.cycle()
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 100, in cycle
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 103, in cycle
                                                             self._check()
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 87, in _check
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 90, in _check
                                                             assert got_row.is_resolvable and int(got_row) == row, \
                                                         AssertionError: cycle 21: out_row is 000, expected 7 (block 0)
                                                         assert (True and 0 == 7)
@@ -97,15 +97,15 @@ COCOTB_TEST_MODULES=test_array COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe_array TOPLEV
   1140.00ns INFO     cocotb.regression                  running test_array.a06_random_bubbles (6/10)
   1365.00ns WARNING  cocotb.regression                  test_array.a06_random_bubbles failed
                                                         Traceback (most recent call last):
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 236, in a06_random_bubbles
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 250, in a06_random_bubbles
                                                             await t.send(blk, bubbles=bubbles)
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 127, in send
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 130, in send
                                                             await self.idle(max(0, self.last_cycle + min_distance - (self.cyc + total)))
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 119, in idle
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 122, in idle
                                                             await self.cycle()
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 100, in cycle
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 103, in cycle
                                                             self._check()
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 87, in _check
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 90, in _check
                                                             assert got_row.is_resolvable and int(got_row) == row, \
                                                         AssertionError: cycle 22: out_row is 000, expected 7 (block 0)
                                                         assert (True and 0 == 7)
@@ -114,13 +114,13 @@ COCOTB_TEST_MODULES=test_array COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe_array TOPLEV
   1365.00ns INFO     cocotb.regression                  running test_array.a07_boundary_values (7/10)
   2210.01ns WARNING  cocotb.regression                  test_array.a07_boundary_values failed
                                                         Traceback (most recent call last):
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 246, in a07_boundary_values
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 260, in a07_boundary_values
                                                             await t.send(const_block(64, a, b))
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 136, in send
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 139, in send
                                                             await self.cycle(blk.in_a[k], blk.in_b[k], 1, int(k == 0), int(k == blk.k - 1))
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 100, in cycle
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 103, in cycle
                                                             self._check()
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 87, in _check
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 90, in _check
                                                             assert got_row.is_resolvable and int(got_row) == row, \
                                                         AssertionError: cycle 84: out_row is 000, expected 7 (block 0)
                                                         assert (True and 0 == 7)
@@ -130,13 +130,13 @@ COCOTB_TEST_MODULES=test_array COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe_array TOPLEV
                                                             Reset in every phase of a block: while terms arrive, while the read-out
   7455.01ns WARNING  cocotb.regression                  test_array.a08_reset_while_running failed
                                                         Traceback (most recent call last):
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 270, in a08_reset_while_running
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 284, in a08_reset_while_running
                                                             await t.reset(cycles)
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 115, in reset
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 118, in reset
                                                             await self.cycle(valid=1, rst_n=0)
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 100, in cycle
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 103, in cycle
                                                             self._check()
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 87, in _check
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 90, in _check
                                                             assert got_row.is_resolvable and int(got_row) == row, \
                                                         AssertionError: cycle 524: out_row is 000, expected 7 (block 15)
                                                         assert (True and 0 == 7)
@@ -145,15 +145,15 @@ COCOTB_TEST_MODULES=test_array COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe_array TOPLEV
   7455.01ns INFO     cocotb.regression                  running test_array.a09_gap_assertions (9/10)
   7670.01ns WARNING  cocotb.regression                  test_array.a09_gap_assertions failed
                                                         Traceback (most recent call last):
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 287, in a09_gap_assertions
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 301, in a09_gap_assertions
                                                             await t.send(rand_block(t.rng, 1))
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 127, in send
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 130, in send
                                                             await self.idle(max(0, self.last_cycle + min_distance - (self.cyc + total)))
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 119, in idle
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 122, in idle
                                                             await self.cycle()
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 100, in cycle
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 103, in cycle
                                                             self._check()
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 87, in _check
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 90, in _check
                                                             assert got_row.is_resolvable and int(got_row) == row, \
                                                         AssertionError: cycle 21: out_row is 000, expected 7 (block 0)
                                                         assert (True and 0 == 7)
@@ -162,13 +162,13 @@ COCOTB_TEST_MODULES=test_array COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe_array TOPLEV
   7670.01ns INFO     cocotb.regression                  running test_array.a10_random_regression (10/10)
  14185.01ns WARNING  cocotb.regression                  test_array.a10_random_regression failed
                                                         Traceback (most recent call last):
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 312, in a10_random_regression
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 326, in a10_random_regression
                                                             await t.send(blk, bubbles=r.choice((0, 0, 0, r.randint(0, 8), r.randint(0, k))))
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 136, in send
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 139, in send
                                                             await self.cycle(blk.in_a[k], blk.in_b[k], 1, int(k == 0), int(k == blk.k - 1))
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 100, in cycle
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 103, in cycle
                                                             self._check()
-                                                          File "/tmp/tmp.jBSuQWKl3Z/mut_m4_row_order/test_array.py", line 87, in _check
+                                                          File "/tmp/tmp.bDGx5tvl2J/mut_m4_row_order/test_array.py", line 90, in _check
                                                             assert got_row.is_resolvable and int(got_row) == row, \
                                                         AssertionError: cycle 651: out_row is 000, expected 7 (block 0)
                                                         assert (True and 0 == 7)
@@ -178,17 +178,17 @@ COCOTB_TEST_MODULES=test_array COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe_array TOPLEV
                                                         ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         *********************************************************************************************
                                                         ** test_array.a01_lecture_example        SKIP           0.00           0.00          -.--  **
-                                                        ** test_array.a02_k1_outer_product       FAIL         215.00           0.02       9452.96  **
-                                                        ** test_array.a03_single_block_latency   FAIL         285.00           0.01      39248.68  **
-                                                        ** test_array.a04_back_to_back           FAIL         425.00           0.01      34914.48  **
-                                                        ** test_array.a05_short_blocks           FAIL         215.00           0.01      32003.58  **
-                                                        ** test_array.a06_random_bubbles         FAIL         225.00           0.00     155071.24  **
-                                                        ** test_array.a07_boundary_values        FAIL         845.00           0.00     368338.58  **
-                                                        ** test_array.a08_reset_while_running    FAIL        5245.00           0.02     251893.58  **
-                                                        ** test_array.a09_gap_assertions         FAIL         215.00           0.00      98222.90  **
-                                                        ** test_array.a10_random_regression      FAIL        6515.00           0.02     276679.17  **
+                                                        ** test_array.a02_k1_outer_product       FAIL         215.00           0.02       9142.37  **
+                                                        ** test_array.a03_single_block_latency   FAIL         285.00           0.01      25214.45  **
+                                                        ** test_array.a04_back_to_back           FAIL         425.00           0.01      68620.60  **
+                                                        ** test_array.a05_short_blocks           FAIL         215.00           0.00      61820.28  **
+                                                        ** test_array.a06_random_bubbles         FAIL         225.00           0.00      67363.80  **
+                                                        ** test_array.a07_boundary_values        FAIL         845.00           0.01     125946.39  **
+                                                        ** test_array.a08_reset_while_running    FAIL        5245.00           0.07      78707.42  **
+                                                        ** test_array.a09_gap_assertions         FAIL         215.00           0.01      20553.24  **
+                                                        ** test_array.a10_random_regression      FAIL        6515.00           0.06     109293.91  **
                                                         *********************************************************************************************
-                                                        ** TESTS=10 PASS=0 FAIL=9 SKIP=1                    14185.01           0.11     125190.48  **
+                                                        ** TESTS=10 PASS=0 FAIL=9 SKIP=1                    14185.01           0.29      49762.50  **
                                                         *********************************************************************************************
 - (null):0: Verilog $finish
 make: *** [/opt/npu-venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:74: results.xml] Error 9

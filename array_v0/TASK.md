@@ -1,6 +1,6 @@
 # 阵列 v0 任务说明
 
-按 `array_v0/阵列规格v0.md`（v0.8）完成 8×8 PE 阵列的 RTL→GDS 全流程。规格正文不要改，需要改的地方写进结果报告。
+按 `array_v0/阵列规格v0.md`（v0.9）完成 8×8 PE 阵列的 RTL→GDS 全流程。规格正文不要改，需要改的地方写进结果报告。
 
 仓库：https://github.com/zlmy-kyz/npu-asic-for-ai ，以下路径都相对于仓库根目录。
 

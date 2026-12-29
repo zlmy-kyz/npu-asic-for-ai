@@ -60,10 +60,13 @@ class Bench:
         self.valid_cycles = []   # cycles with out_valid = 1 as seen on the DUT
         self.driven = {}
         self.sva_base = (0, 0)
+        self.rst_base = 0
 
     async def start(self):
         cocotb.start_soon(Clock(self.dut.clk, 10, unit="ns").start())
-        await self.reset(3)
+        await self.reset(1)      # drives rst_n = 0; no edge has seen it yet
+        self.rst_base = self._reset_count()
+        await self.reset(2)
         self.sva_base = self._sva_counts()
 
     def _put(self, name, value):
@@ -153,10 +156,21 @@ class Bench:
         The checkers count over the whole simulation, i.e. over all tests."""
         return tuple(x - y for x, y in zip(self._sva_counts(), self.sva_base))
 
+    def _reset_count(self):
+        if GLS:
+            return 0
+        d = self.dut
+        chk = [d.u_rst_sva, d.u_drain.u_rst_sva]
+        chk += [d.g_skew[i].g_dly.u_ctl.u_rst_sva.u_chk for i in range(1, N)]
+        chk += [d.g_row[i].g_col[j].u_pe.u_rst_sva for i in range(N) for j in range(N)]
+        return sum(int(c.err.value) for c in chk)
+
     async def finish(self, sva=True):
         """Wait for all results, then make sure nothing else comes out."""
         await self.idle(4 * N + 4)
         assert not self.exp, f"{len(self.exp)} rows never became due"
+        not_reset = self._reset_count() - self.rst_base
+        assert not_reset == 0, f"reset assertions failed {not_reset}x: a register is not 0 after a reset"
         if sva:
             assert self.sva_errors() == (0, 0), f"assertions failed (gap, load/drain): {self.sva_errors()}"
         self.dut._log.info(f"N={N}: {self.nblk} blocks, {self.rows_checked} rows compared, {self.cyc + 1} cycles")
