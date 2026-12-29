@@ -54,7 +54,7 @@ INT8 output-stationary 脉动阵列 NPU，用开源工具从 RTL 做到 GDS。�
 | 流程 | 流程退出码 |
 
 - max fanout 和 IR drop 只记录，不计入签核。
-- IHP 的 LibreLane 配置默认只开 nom 寄生的 3 个 corner。min、max 的提取规则在 PDK 的 `libs.tech/librelane/openrcx/` 里（`ihp-sg13g2.{min,nom,max}.magic.rules`），要自己加上。
+- IHP 的 LibreLane 配置默认只开 nom 寄生的 3 个 corner。min、max 要自己加上：用 PDK 的 `IHP_rcx_patterns.rules`，线间和对地电容都乘 0.85（min）和 1.16（max）。同一目录 `libs.tech/librelane/openrcx/` 里的 `ihp-sg13g2.{min,nom,max}.magic.rules` 不用，它们把线间电容算得太大（依据见 `array_v1/ISSUES_array_v1.md` 第 6、12 条）。
 - Magic 在 SRAM 宏内部报的违例，和宏单独检查的结果比，多出来的才算违例。
 - 有意让一部分单元（比如 SRAM）的时钟早到或晚到，要先写进规格、用户同意。这时 skew 按每一支时钟分别算 5%。
 - 某一项在 IHP 上没有工具能查，停下来问用户，不能自己跳过。
