@@ -1,0 +1,12 @@
+# worst pin for max_capacitance
+# corner max_ss_1p08v_125c
+# netlist /work/array_v1/flow/runs/n2_h10/final/nl/pe_array.nl.v
+# spef runs/n2_h10/final/spef/max/pe_array.max.spef
+# sdc /work/array_v1/flow/runs/n2_h10/57-openroad-stapostpnr/nom_tt_1p20v_25c/resolved.sdc
+# lib /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz
+max capacitance
+
+Pin                                      Limit       Cap     Slack
+------------------------------------------------------------------
+g_row[0].g_col[0].u_pe._1537_/Q         0.1050    0.0418    0.0632 (MET)
+
