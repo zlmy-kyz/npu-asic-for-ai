@@ -1,0 +1,31 @@
+Startpoint: u_drain._66_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: g_row[1].g_col[1].u_pe._1715_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.150    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.150    0.000    0.000 ^ u_drain._66_/CK (DFFQX1)
+  4097    6.231   89.040   66.201   66.201 ^ u_drain._66_/Q (DFFQX1)
+     1    0.001    8.453    8.903   75.104 v g_row[1].g_col[1].u_pe._1529_/Y (AOI211X1)
+     1    0.001    0.961    0.821   75.925 ^ g_row[1].g_col[1].u_pe._1530_/Y (AOI2B1X1)
+                   0.961    0.000   75.925 ^ g_row[1].g_col[1].u_pe._1715_/D (DFFQX1)
+                                    75.925   data arrival time
+
+                   0.150   10.000   10.000   clock clk (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.250    9.750   clock uncertainty
+                            0.000    9.750   clock reconvergence pessimism
+                                     9.750 ^ g_row[1].g_col[1].u_pe._1715_/CK (DFFQX1)
+                           -0.294    9.456   library setup time
+                                     9.456   data required time
+---------------------------------------------------------------------------------
+                                     9.456   data required time
+                                   -75.925   data arrival time
+---------------------------------------------------------------------------------
+                                   -66.470   slack (VIOLATED)
+
+

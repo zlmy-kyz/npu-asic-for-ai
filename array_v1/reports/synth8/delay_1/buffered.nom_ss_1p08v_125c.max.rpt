@@ -1,0 +1,32 @@
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[2].g_col[4].u_pe._1875_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.150    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                            2.000    2.000 ^ input external delay
+     1    0.002    0.042    0.009    2.009 ^ rst_n (in)
+  2085    3.187    8.472    6.329    8.339 ^ input132/Y (BUFX6)
+    14    0.021    1.769    2.360   10.699 v g_row[2].g_col[4].u_pe._1236_/Y (INVX1)
+     1    0.001    0.383    0.571   11.270 ^ g_row[2].g_col[4].u_pe._1706_/Y (OAOI211X1)
+                   0.383    0.000   11.270 ^ g_row[2].g_col[4].u_pe._1875_/D (DFFQX1)
+                                    11.270   data arrival time
+
+                   0.150   10.000   10.000   clock clk (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.250    9.750   clock uncertainty
+                            0.000    9.750   clock reconvergence pessimism
+                                     9.750 ^ g_row[2].g_col[4].u_pe._1875_/CK (DFFQX1)
+                           -0.161    9.589   library setup time
+                                     9.589   data required time
+---------------------------------------------------------------------------------
+                                     9.589   data required time
+                                   -11.270   data arrival time
+---------------------------------------------------------------------------------
+                                    -1.681   slack (VIOLATED)
+
+

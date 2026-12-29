@@ -1,0 +1,35 @@
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[0].g_col[0].u_pe._1793_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.150    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                            2.000    2.000 ^ input external delay
+     1    0.002    0.042    0.009    2.009 ^ rst_n (in)
+   547    0.983    2.626    2.046    4.055 ^ input132/Y (BUFX6)
+     2    0.003    0.424    0.522    4.577 v g_row[0].g_col[0].u_pe._1294_/Y (INVX1)
+    10    0.015    0.099    0.335    4.913 v g_row[0].g_col[0].u_pe._1295_/Y (BUFX3)
+    10    0.015    0.090    0.208    5.120 v g_row[0].g_col[0].u_pe._1301_/Y (BUFX3)
+     1    0.002    0.161    0.225    5.346 ^ g_row[0].g_col[0].u_pe._1473_/Y (OAOI211X1)
+     1    0.001    0.038    0.173    5.519 ^ g_row[0].g_col[0].u_pe._1474_/Y (BUFX3)
+                   0.038    0.000    5.519 ^ g_row[0].g_col[0].u_pe._1793_/D (DFFQX1)
+                                     5.519   data arrival time
+
+                   0.150   10.000   10.000   clock clk (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.250    9.750   clock uncertainty
+                            0.000    9.750   clock reconvergence pessimism
+                                     9.750 ^ g_row[0].g_col[0].u_pe._1793_/CK (DFFQX1)
+                           -0.081    9.669   library setup time
+                                     9.669   data required time
+---------------------------------------------------------------------------------
+                                     9.669   data required time
+                                    -5.519   data arrival time
+---------------------------------------------------------------------------------
+                                     4.150   slack (MET)
+
+

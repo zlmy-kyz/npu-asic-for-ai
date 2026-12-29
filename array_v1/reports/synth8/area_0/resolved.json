@@ -1,0 +1,639 @@
+{
+    "STD_CELL_LIBRARY": "sg13g2_stdcell",
+    "PAD_CELL_LIBRARY": "sg13g2_io",
+    "VDD_PIN": "VPWR",
+    "GND_PIN": "VGND",
+    "TECH_LEFS": {
+        "*": "/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lef/ez130_sg13g2_tech.lef"
+    },
+    "PRIMARY_GDSII_STREAMOUT_TOOL": "klayout",
+    "DEFAULT_MAX_TRAN": null,
+    "DEFAULT_CORNER": "nom_tt_1p20v_25c",
+    "STA_CORNERS": [
+        "min_ss_1p08v_125c",
+        "min_tt_1p20v_25c",
+        "min_ff_1p32v_m40c",
+        "nom_ss_1p08v_125c",
+        "nom_tt_1p20v_25c",
+        "nom_ff_1p32v_m40c",
+        "max_ss_1p08v_125c",
+        "max_tt_1p20v_25c",
+        "max_ff_1p32v_m40c"
+    ],
+    "RT_MIN_LAYER": "Metal2",
+    "RT_MAX_LAYER": "Metal5",
+    "SCL_GROUND_PINS": [
+        "VSS"
+    ],
+    "SCL_POWER_PINS": [
+        "VDD"
+    ],
+    "TRISTATE_CELLS": [
+        "TBUF*",
+        "TINV*"
+    ],
+    "FILL_CELLS": [
+        "FILLER16",
+        "FILLER8",
+        "FILLER4",
+        "FILLER2",
+        "FILLER1"
+    ],
+    "DECAP_CELLS": [
+        "DECAP32",
+        "DECAP16",
+        "DECAP8",
+        "DECAP4"
+    ],
+    "CELL_LIBS": {
+        "*_ss_1p08v_125c": [
+            "/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz"
+        ],
+        "*_tt_1p20v_25c": [
+            "/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz"
+        ],
+        "*_ff_1p32v_m40c": [
+            "/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz"
+        ]
+    },
+    "CELL_LEFS": [
+        "/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lef/ez130_8t.lef"
+    ],
+    "CELL_GDS": [
+        "/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/gds/ez130_8t.gds"
+    ],
+    "CELL_VERILOG_MODELS": [
+        "/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v"
+    ],
+    "CELL_BB_VERILOG_MODELS": null,
+    "CELL_SPICE_MODELS": [
+        "/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/cdl/ez130_8t.cdl"
+    ],
+    "CELL_CDLS": [
+        "/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/cdl/ez130_8t.cdl"
+    ],
+    "SYNTH_EXCLUDED_CELL_FILE": "/work/array_v1/flow/ez130_exclude.cells",
+    "PNR_EXCLUDED_CELL_FILE": "/work/array_v1/flow/ez130_exclude.cells",
+    "OUTPUT_CAP_LOAD": 33.442,
+    "MAX_FANOUT_CONSTRAINT": 10,
+    "MAX_TRANSITION_CONSTRAINT": 1,
+    "MAX_CAPACITANCE_CONSTRAINT": null,
+    "CLOCK_UNCERTAINTY_CONSTRAINT": 0.25,
+    "CLOCK_TRANSITION_CONSTRAINT": 0.15,
+    "TIME_DERATING_CONSTRAINT": 5,
+    "IO_DELAY_CONSTRAINT": 20,
+    "SYNTH_DRIVING_CELL": "BUFX4/Y",
+    "SYNTH_CLK_DRIVING_CELL": null,
+    "SYNTH_TIEHI_CELL": "TIEHI/Y",
+    "SYNTH_TIELO_CELL": "TIELO/Y",
+    "SYNTH_BUFFER_CELL": "BUFX2/A/Y",
+    "PLACE_SITE": "CoreSite",
+    "CELL_PAD_EXCLUDE": [
+        "FILLER*",
+        "DECAP*",
+        "WELLTAP",
+        "A*",
+        "C*",
+        "DFF*",
+        "DLY*",
+        "FAX*",
+        "H*",
+        "INV*",
+        "LAT*",
+        "M*",
+        "N*",
+        "O*",
+        "T*",
+        "X*"
+    ],
+    "DIODE_CELL": "ANTENNA2/A",
+    "WELLTAP_CELL": "WELLTAP",
+    "ENDCAP_CELL": "WELLTAP",
+    "DESIGN_DIR": "/work/array_v1/flow",
+    "PDK_ROOT": "/foss/pdks",
+    "DESIGN_NAME": "pe_array",
+    "PDK": "ihp-sg13g2",
+    "CLOCK_PERIOD": 10,
+    "CLOCK_PORT": "clk",
+    "CLOCK_NET": null,
+    "VDD_NETS": null,
+    "GND_NETS": null,
+    "DIE_AREA": [
+        0,
+        0,
+        950,
+        950
+    ],
+    "EXTRA_EXCLUDED_CELLS": null,
+    "MACROS": null,
+    "EXTRA_LEFS": null,
+    "EXTRA_VERILOG_MODELS": null,
+    "EXTRA_SPICE_MODELS": null,
+    "EXTRA_CDLS": null,
+    "EXTRA_LIBS": null,
+    "EXTRA_GDS": null,
+    "FALLBACK_SDC": "/usr/local/lib/python3.12/dist-packages/librelane/scripts/base.sdc",
+    "PAD_LIBS": {
+        "*_typ_1p20V_25C": [
+            "/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_io/lib/sg13g2_io_typ_1p2V_3p3V_25C.lib.gz"
+        ],
+        "*_fast_1p32V_m40C": [
+            "/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_io/lib/sg13g2_io_fast_1p32V_3p6V_m40C.lib.gz"
+        ],
+        "*_slow_1p08V_125C": [
+            "/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_io/lib/sg13g2_io_slow_1p08V_3p0V_125C.lib.gz"
+        ],
+        "*_fast_1p65V_m40C": [
+            "/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_io/lib/sg13g2_io_fast_1p65V_3p6V_m40C.lib.gz"
+        ],
+        "*_slow_1p35V_125C": [
+            "/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_io/lib/sg13g2_io_slow_1p35V_3p0V_125C.lib.gz"
+        ],
+        "*_typ_1p50V_25C": [
+            "/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_io/lib/sg13g2_io_typ_1p5V_3p3V_25C.lib.gz"
+        ]
+    },
+    "PAD_LEFS": [
+        "/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_io/lef/sg13g2_io.lef"
+    ],
+    "PAD_GDS": [
+        "/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_io/gds/sg13g2_io.gds"
+    ],
+    "PAD_VERILOG_MODELS": [
+        "/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_io/verilog/sg13g2_io.v"
+    ],
+    "PAD_SPICE_MODELS": [
+        "/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_io/spice/sg13g2_io.spice"
+    ],
+    "PAD_CDLS": [
+        "/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_io/cdl/sg13g2_io.cdl"
+    ],
+    "PAD_CORNER": [
+        "sg13g2_Corner"
+    ],
+    "PAD_FILLERS": [
+        "sg13g2_Filler10000",
+        "sg13g2_Filler4000",
+        "sg13g2_Filler2000",
+        "sg13g2_Filler1000",
+        "sg13g2_Filler400",
+        "sg13g2_Filler200"
+    ],
+    "PAD_SITE_NAME": "sg13g2_ioSite",
+    "PAD_CORNER_SITE_NAME": "sg13g2_cornerSite",
+    "PAD_FAKE_SITES": null,
+    "PAD_BONDPAD_NAME": "bondpad_70x70",
+    "PAD_BONDPAD_WIDTH": 70,
+    "PAD_BONDPAD_HEIGHT": 70,
+    "PAD_BONDPAD_OFFSETS": {
+        "sg13g2_IOPad*": [
+            5,
+            -70
+        ]
+    },
+    "PAD_PLACE_IO_TERMINALS": null,
+    "PAD_EDGE_SPACING": 140,
+    "PAD_ROTATION_HORIZONTAL": "R0",
+    "PAD_ROTATION_VERTICAL": "R0",
+    "PAD_ROTATION_CORNER": "R0",
+    "RUN_TAP_ENDCAP_INSERTION": true,
+    "RUN_POST_GPL_DESIGN_REPAIR": true,
+    "RUN_POST_GRT_DESIGN_REPAIR": true,
+    "RUN_CTS": true,
+    "RUN_POST_CTS_RESIZER_TIMING": true,
+    "RUN_POST_GRT_RESIZER_TIMING": true,
+    "RUN_HEURISTIC_DIODE_INSERTION": false,
+    "RUN_ANTENNA_REPAIR": true,
+    "RUN_DRT": true,
+    "RUN_FILL_INSERTION": true,
+    "RUN_MCSTA": true,
+    "RUN_SPEF_EXTRACTION": true,
+    "RUN_IRDROP_REPORT": true,
+    "RUN_LVS": false,
+    "RUN_MAGIC_STREAMOUT": true,
+    "RUN_KLAYOUT_STREAMOUT": true,
+    "RUN_MAGIC_WRITE_LEF": true,
+    "RUN_KLAYOUT_XOR": true,
+    "RUN_MAGIC_DRC": true,
+    "RUN_KLAYOUT_DRC": true,
+    "RUN_EQY": false,
+    "RUN_LINTER": true,
+    "VERILOG_FILES": [
+        "/work/array_v0/rtl/pe_os.sv",
+        "/work/array_v0/rtl/skew_dly.sv",
+        "/work/array_v0/rtl/skew_dly_rst.sv",
+        "/work/array_v0/rtl/drain_ctrl.sv",
+        "/work/array_v0/rtl/pe_array.sv"
+    ],
+    "VERILOG_INCLUDE_DIRS": null,
+    "VERILOG_POWER_DEFINE": "USE_POWER_PINS",
+    "LINTER_INCLUDE_PDK_MODELS": false,
+    "LINTER_RELATIVE_INCLUDES": true,
+    "LINTER_ERROR_ON_LATCH": true,
+    "LINTER_ERROR_ON_MULTIDRIVEN": true,
+    "VERILOG_DEFINES": null,
+    "LINTER_DEFINES": null,
+    "LINTER_DISABLE_WARNINGS": [
+        "DECLFILENAME",
+        "EOFNEWLINE"
+    ],
+    "LINTER_DISABLE_WARNINGS_BLACKBOX": [
+        "UNDRIVEN",
+        "UNUSEDSIGNAL"
+    ],
+    "LINTER_VLTS": null,
+    "ERROR_ON_LINTER_TIMING_CONSTRUCTS": true,
+    "ERROR_ON_LINTER_ERRORS": true,
+    "ERROR_ON_LINTER_WARNINGS": false,
+    "SYNTH_LATCH_MAP": null,
+    "SYNTH_TRISTATE_MAP": null,
+    "SYNTH_CSA_MAP": null,
+    "SYNTH_RCA_MAP": null,
+    "SYNTH_FA_MAP": null,
+    "SYNTH_CLOCKGATE_MIN_WIDTH": null,
+    "SYNTH_CLOCKGATE_POSEDGE_ICG": null,
+    "SYNTH_CLOCKGATE_NEGEDGE_ICG": null,
+    "SYNTH_CLOCKGATE_TIE_LO": null,
+    "YOSYS_LOG_LEVEL": "ALL",
+    "SYNTH_CORNER": null,
+    "SYNTH_SHOW": false,
+    "SYNTH_STAT_STDCELLS_ONLY": true,
+    "SYNTH_PARAMETERS": null,
+    "USE_SLANG": true,
+    "SLANG_ARGUMENTS": [
+        "--keep-hierarchy"
+    ],
+    "SYNTH_CHECKS_ALLOW_TRISTATE": true,
+    "SYNTH_AUTONAME": false,
+    "SYNTH_ABC_NEW": false,
+    "SYNTH_ABC_DFF": false,
+    "SYNTH_ABC_STRATEGY_SCRIPT": null,
+    "SYNTH_STRATEGY": "AREA 0",
+    "SYNTH_ABC_BUFFERING": false,
+    "SYNTH_ABC_LEGACY_REFACTOR": false,
+    "SYNTH_ABC_LEGACY_REWRITE": false,
+    "SYNTH_ABC_USE_MFS3": false,
+    "SYNTH_ABC_AREA_USE_NF": false,
+    "SYNTH_DIRECT_WIRE_BUFFERING": true,
+    "SYNTH_SPLITNETS": true,
+    "SYNTH_SIZING": false,
+    "SYNTH_HIERARCHY_MODE": "deferred_flatten",
+    "SYNTH_KEEP_HIERARCHY_MIN_COST": null,
+    "SYNTH_KEEP_HIERARCHY_INSTANCES": null,
+    "SYNTH_KEEP_HIERARCHY_MODULES": null,
+    "SYNTH_SHARE_RESOURCES": true,
+    "SYNTH_ADDER_TYPE": "YOSYS",
+    "SYNTH_EXTRA_MAPPING_FILE": null,
+    "SYNTH_ELABORATE_ONLY": false,
+    "SYNTH_MUL_BOOTH": true,
+    "SYNTH_TIE_UNDEFINED": "low",
+    "SYNTH_WRITE_NOATTR": true,
+    "SYNTH_NORMALIZE_SINGLE_BIT_VECTORS": true,
+    "SYNTH_ARITH_TREE": true,
+    "SYNTH_GENERIC_ABC": false,
+    "ERROR_ON_UNMAPPED_CELLS": true,
+    "ERROR_ON_SYNTH_CHECKS": true,
+    "ERROR_ON_NL_ASSIGN_STATEMENTS": true,
+    "PNR_SDC_FILE": "/work/array_v1/flow/ez130.sdc",
+    "SIGNOFF_SDC_FILE": "/work/array_v1/flow/ez130.sdc",
+    "PNR_CORNERS": [
+        "max_ss_1p08v_125c"
+    ],
+    "SET_RC_VERBOSE": false,
+    "LAYERS_RC": {
+        "*": {
+            "Metal1": {
+                "res": 0.000844,
+                "cap": 0.00019
+            },
+            "Metal2": {
+                "res": 0.000515,
+                "cap": 0.000189
+            },
+            "Metal3": {
+                "res": 0.000515,
+                "cap": 0.000188
+            },
+            "Metal4": {
+                "res": 0.000515,
+                "cap": 0.00019
+            },
+            "Metal5": {
+                "res": 0.000515,
+                "cap": 0.000165
+            }
+        }
+    },
+    "VIAS_R": {
+        "*": {
+            "Via1": {
+                "res": 0.02
+            },
+            "Via2": {
+                "res": 0.02
+            },
+            "Via3": {
+                "res": 0.02
+            },
+            "Via4": {
+                "res": 0.02
+            }
+        }
+    },
+    "SIGNAL_WIRE_RC_LAYERS": null,
+    "CLOCK_WIRE_RC_LAYERS": null,
+    "PDN_CONNECT_MACROS_TO_GRID": true,
+    "PDN_MACRO_CONNECTIONS": null,
+    "PDN_ENABLE_GLOBAL_CONNECTIONS": true,
+    "STA_EXTRA_CORNER_TCL_FILE": null,
+    "DEDUPLICATE_CORNERS": false,
+    "OPENROAD_THREADS": null,
+    "STA_MACRO_PRIORITIZE_NL": true,
+    "STA_MAX_VIOLATOR_COUNT": null,
+    "EXTRA_SPEFS": null,
+    "STA_THREADS": null,
+    "FP_FLIP_SITES": null,
+    "FP_TRACKS_INFO": "/work/array_v1/flow/tracks_ez130.info",
+    "FP_SIZING": "absolute",
+    "FP_ASPECT_RATIO": 1,
+    "FP_CORE_UTIL": 50,
+    "FP_OBSTRUCTIONS": null,
+    "PL_SOFT_OBSTRUCTIONS": null,
+    "CORE_AREA": null,
+    "BOTTOM_MARGIN_MULT": 4,
+    "TOP_MARGIN_MULT": 4,
+    "LEFT_MARGIN_MULT": 12,
+    "RIGHT_MARGIN_MULT": 12,
+    "EXTRA_SITES": null,
+    "MACRO_PLACEMENT_CFG": null,
+    "FP_MACRO_HORIZONTAL_HALO": 10,
+    "FP_MACRO_VERTICAL_HALO": 10,
+    "FP_PRUNE_THRESHOLD": null,
+    "FP_TAPCELL_DIST": 33,
+    "PDN_OBSTRUCTIONS": null,
+    "PDN_SKIPTRIM": false,
+    "PDN_CORE_RING": false,
+    "PDN_ENABLE_RAILS": true,
+    "PDN_HORIZONTAL_HALO": 10,
+    "PDN_VERTICAL_HALO": 10,
+    "PDN_MULTILAYER": true,
+    "PDN_RAIL_OFFSET": 0,
+    "PDN_VWIDTH": 2.2,
+    "PDN_HWIDTH": 2.2,
+    "PDN_VSPACING": 4,
+    "PDN_HSPACING": 4,
+    "PDN_VPITCH": 75.6,
+    "PDN_HPITCH": 75.6,
+    "PDN_VOFFSET": 13.6,
+    "PDN_HOFFSET": 13.6,
+    "PDN_CORE_RING_VWIDTH": 5,
+    "PDN_CORE_RING_HWIDTH": 5,
+    "PDN_CORE_RING_VSPACING": 2,
+    "PDN_CORE_RING_HSPACING": 2,
+    "PDN_CORE_RING_VOFFSET": 4.5,
+    "PDN_CORE_RING_HOFFSET": 4.5,
+    "PDN_CORE_RING_CONNECT_TO_PADS": false,
+    "PDN_CORE_RING_CONNECT_TO_PAD_LAYERS": null,
+    "PDN_CORE_RING_ALLOW_OUT_OF_DIE": true,
+    "PDN_RAIL_LAYER": "Metal1",
+    "PDN_RAIL_WIDTH": 0.32,
+    "PDN_HORIZONTAL_LAYER": "TopMetal2",
+    "PDN_VERTICAL_LAYER": "TopMetal1",
+    "PDN_CORE_HORIZONTAL_LAYER": null,
+    "PDN_CORE_VERTICAL_LAYER": null,
+    "PDN_EXTEND_TO": "core_ring",
+    "PDN_ENABLE_PINS": true,
+    "PDN_CFG": null,
+    "ROUTING_OBSTRUCTIONS": null,
+    "RT_CLOCK_MIN_LAYER": null,
+    "RT_CLOCK_MAX_LAYER": null,
+    "GRT_ADJUSTMENT": 0.3,
+    "GRT_MACRO_EXTENSION": 0,
+    "GRT_LAYER_ADJUSTMENTS": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+    ],
+    "PL_OPTIMIZE_MIRRORING": true,
+    "PL_MAX_DISPLACEMENT_X": 500,
+    "PL_MAX_DISPLACEMENT_Y": 100,
+    "DPL_CELL_PADDING": 2,
+    "RSZ_DONT_TOUCH_RX": "$^",
+    "RSZ_DONT_TOUCH_LIST": null,
+    "RSZ_CORNERS": null,
+    "PL_TARGET_DENSITY_PCT": 65,
+    "PL_SKIP_INITIAL_PLACEMENT": false,
+    "PL_WIRE_LENGTH_COEF": 0.25,
+    "PL_MIN_PHI_COEFFICIENT": null,
+    "PL_MAX_PHI_COEFFICIENT": null,
+    "GPL_CELL_PADDING": 0,
+    "PL_KEEP_RESIZE_BELOW_OVERFLOW": null,
+    "PL_GENERATE_GIF": false,
+    "PL_GENERATE_GIF_PAUSE": 100000,
+    "IO_PIN_PLACEMENT_MODE": "matching",
+    "IO_PIN_ORDER_CFG": "/work/array_v1/flow/pin_order_n8.cfg",
+    "FP_DEF_TEMPLATE": null,
+    "IO_PIN_H_LAYER": "Metal3",
+    "IO_PIN_V_LAYER": "Metal2",
+    "IO_PIN_V_EXTENSION": 0,
+    "IO_PIN_H_EXTENSION": 0,
+    "IO_PIN_V_THICKNESS_MULT": 2,
+    "IO_PIN_H_THICKNESS_MULT": 2,
+    "IO_PIN_V_LENGTH": null,
+    "IO_PIN_H_LENGTH": null,
+    "IO_PIN_CORNER_AVOIDANCE": null,
+    "IO_PIN_MIN_DISTANCE": null,
+    "IO_PIN_MIN_DISTANCE_IN_TRACKS": null,
+    "IO_EXCLUDE_PIN_REGION": null,
+    "ERRORS_ON_UNMATCHED_IO": "both",
+    "FP_TEMPLATE_MATCH_MODE": "strict",
+    "FP_TEMPLATE_COPY_POWER_PINS": false,
+    "PL_TIMING_DRIVEN": true,
+    "PL_ROUTABILITY_DRIVEN": true,
+    "PL_ROUTABILITY_OVERFLOW_THRESHOLD": null,
+    "ERROR_ON_PDN_VIOLATIONS": true,
+    "DIODE_PADDING": null,
+    "GRT_ALLOW_CONGESTION": false,
+    "GRT_ANTENNA_REPAIR_ITERS": 3,
+    "GRT_OVERFLOW_ITERS": 50,
+    "GRT_ANTENNA_REPAIR_MARGIN": 20,
+    "GRT_ANTENNA_REPAIR_JUMPER_ONLY": false,
+    "GRT_ANTENNA_REPAIR_DIODE_ONLY": false,
+    "DESIGN_REPAIR_BUFFER_INPUT_PORTS": true,
+    "DESIGN_REPAIR_BUFFER_OUTPUT_PORTS": true,
+    "DESIGN_REPAIR_TIE_FANOUT": true,
+    "DESIGN_REPAIR_TIE_SEPARATION": false,
+    "DESIGN_REPAIR_MAX_WIRE_LENGTH": 0,
+    "DESIGN_REPAIR_MAX_SLEW_PCT": 30,
+    "DESIGN_REPAIR_MAX_CAP_PCT": 30,
+    "DESIGN_REPAIR_REMOVE_BUFFERS": false,
+    "DESIGN_REPAIR_MAX_UTILIZATION": 0,
+    "DESIGN_REPAIR_PRE_PLACEMENT": false,
+    "MANUAL_GLOBAL_PLACEMENTS": null,
+    "CTS_BALANCE_LEVELS": null,
+    "CTS_SINK_BUFFER_MAX_CAP_DERATE_PCT": null,
+    "CTS_DELAY_BUFFER_DERATE_PCT": null,
+    "CTS_OBSTRUCTION_AWARE": null,
+    "CTS_SINK_CLUSTERING_ENABLE": true,
+    "CTS_SINK_CLUSTERING_SIZE": null,
+    "CTS_SINK_CLUSTERING_MAX_DIAMETER": null,
+    "CTS_MACRO_CLUSTERING_SIZE": null,
+    "CTS_MACRO_CLUSTERING_MAX_DIAMETER": null,
+    "CTS_CLK_MAX_WIRE_LENGTH": 0,
+    "CTS_DISABLE_POST_PROCESSING": false,
+    "CTS_DISTANCE_BETWEEN_BUFFERS": 0,
+    "CTS_CORNERS": null,
+    "CTS_ROOT_BUFFER": "BUFX16",
+    "CTS_CLK_BUFFERS": [
+        "BUFX16",
+        "BUFX12",
+        "BUFX8"
+    ],
+    "CTS_MAX_CAP": null,
+    "CTS_MAX_SLEW": null,
+    "CTS_APPLY_NDR": "half",
+    "PL_RESIZER_HOLD_SLACK_MARGIN": 0.05,
+    "PL_RESIZER_SETUP_SLACK_MARGIN": 0.4,
+    "PL_RESIZER_HOLD_MAX_BUFFER_PCT": 50,
+    "PL_RESIZER_SETUP_MAX_BUFFER_PCT": 50,
+    "PL_RESIZER_ALLOW_SETUP_VIOS": false,
+    "PL_RESIZER_SETUP_GATE_CLONING": true,
+    "PL_RESIZER_SETUP_BUFFERING": true,
+    "PL_RESIZER_SETUP_BUFFER_REMOVAL": true,
+    "PL_RESIZER_SETUP_REPAIR_TNS_PCT": null,
+    "PL_RESIZER_SETUP_MAX_UTIL_PCT": null,
+    "PL_RESIZER_HOLD_REPAIR_TNS_PCT": null,
+    "PL_RESIZER_HOLD_MAX_UTIL_PCT": null,
+    "PL_RESIZER_FIX_HOLD_FIRST": false,
+    "GRT_DESIGN_REPAIR_RUN_GRT": true,
+    "GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH": 0,
+    "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+    "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+    "GRT_DESIGN_REPAIR_MAX_UTILIZATION": 0,
+    "DIODE_ON_PORTS": "none",
+    "HEURISTIC_ANTENNA_THRESHOLD": 90,
+    "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.05,
+    "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.3,
+    "GRT_RESIZER_HOLD_MAX_BUFFER_PCT": 50,
+    "GRT_RESIZER_SETUP_MAX_BUFFER_PCT": 50,
+    "GRT_RESIZER_ALLOW_SETUP_VIOS": false,
+    "GRT_RESIZER_SETUP_GATE_CLONING": true,
+    "GRT_RESIZER_RUN_GRT": true,
+    "GRT_RESIZER_SETUP_BUFFERING": true,
+    "GRT_RESIZER_SETUP_BUFFER_REMOVAL": true,
+    "GRT_RESIZER_SETUP_REPAIR_TNS_PCT": null,
+    "GRT_RESIZER_SETUP_MAX_UTIL_PCT": null,
+    "GRT_RESIZER_HOLD_REPAIR_TNS_PCT": null,
+    "GRT_RESIZER_HOLD_MAX_UTIL_PCT": null,
+    "GRT_RESIZER_FIX_HOLD_FIRST": false,
+    "DRT_OPT_ITERS": 64,
+    "DRT_SAVE_SNAPSHOTS": false,
+    "DRT_ANTENNA_REPAIR_ITERS": 6,
+    "DRT_ANTENNA_REPAIR_MARGIN": 10,
+    "DRT_ANTENNA_REPAIR_JUMPER_ONLY": false,
+    "DRT_ANTENNA_REPAIR_DIODE_ONLY": false,
+    "DRT_SAVE_DRC_REPORT_ITERS": null,
+    "NON_DEFAULT_RULES": null,
+    "DRT_ASSIGN_NDR": null,
+    "DRT_DISABLE_AUTO_TAPER": null,
+    "ERROR_ON_TR_DRC": true,
+    "IGNORE_DISCONNECTED_MODULES": null,
+    "ERROR_ON_DISCONNECTED_PINS": true,
+    "ERROR_ON_LONG_WIRE": true,
+    "WIRE_LENGTH_THRESHOLD": null,
+    "RCX_MERGE_VIA_WIRE_RES": true,
+    "RCX_SDC_FILE": null,
+    "RCX_RULESETS": {
+        "min_*": "/work/array_v1/flow/rcx/patterns_min.rules",
+        "nom_*": "/foss/pdks/ihp-sg13g2/libs.tech/librelane/openrcx/IHP_rcx_patterns.rules",
+        "max_*": "/work/array_v1/flow/rcx/patterns_max.rules"
+    },
+    "VSRC_LOC_FILES": null,
+    "MAGIC_DEF_LABELS": false,
+    "MAGIC_GDS_POLYGON_SUBCELLS": false,
+    "MAGIC_GDS_MERGE": true,
+    "MAGIC_DEF_NO_BLOCKAGES": true,
+    "MAGIC_INCLUDE_GDS_POINTERS": false,
+    "MAGICRC": "/foss/pdks/ihp-sg13g2/libs.tech/magic/ihp-sg13g2.magicrc",
+    "MAGIC_TECH": "/foss/pdks/ihp-sg13g2/libs.tech/magic/ihp-sg13g2.tech",
+    "MAGIC_PDK_SETUP": "/foss/pdks/ihp-sg13g2/libs.tech/magic/ihp-sg13g2.tcl",
+    "CELL_MAGS": [],
+    "CELL_MAGLEFS": [],
+    "MAGIC_CAPTURE_ERRORS": true,
+    "MAGIC_ZEROIZE_ORIGIN": false,
+    "STREAMOUT_ISOLATE_SUBSTRATE": false,
+    "MAGIC_DISABLE_CIF_INFO": true,
+    "MAGIC_MACRO_STD_CELL_SOURCE": "macro",
+    "KLAYOUT_TECH": "/foss/pdks/ihp-sg13g2/libs.tech/klayout/tech/sg13g2.lyt",
+    "KLAYOUT_PROPERTIES": "/foss/pdks/ihp-sg13g2/libs.tech/klayout/tech/sg13g2.lyp",
+    "KLAYOUT_DEF_LAYER_MAP": "/foss/pdks/ihp-sg13g2/libs.tech/klayout/tech/sg13g2.map",
+    "KLAYOUT_ISOSUB_LAYER": [
+        40,
+        0
+    ],
+    "KLAYOUT_CONFLICT_RESOLUTION": "RenameCell",
+    "KLAYOUT_RENDER_GRID_VISBLE": false,
+    "KLAYOUT_RENDER_SHOW_RULER": false,
+    "KLAYOUT_RENDER_BACKGROUND_COLOR": "white",
+    "KLAYOUT_RENDER_TEXT_VISIBLE": false,
+    "KLAYOUT_RENDER_RESOLUTION": 1000,
+    "KLAYOUT_RENDER_OVERSAMPLING": 0,
+    "MAGIC_LEF_WRITE_USE_GDS": false,
+    "MAGIC_WRITE_FULL_LEF": false,
+    "MAGIC_WRITE_LEF_PINONLY": false,
+    "KLAYOUT_XOR_THREADS": null,
+    "KLAYOUT_XOR_IGNORE_LAYERS": null,
+    "KLAYOUT_XOR_TILE_SIZE": null,
+    "ERROR_ON_XOR_ERROR": true,
+    "MAGIC_DRC_USE_GDS": true,
+    "MAGIC_GDS_FLATGLOB": null,
+    "MAGIC_DRC_MAGLEFS": null,
+    "KLAYOUT_DRC_RUNSET": "/foss/pdks/ihp-sg13g2/libs.tech/klayout/tech/drc/ihp-sg13g2.drc",
+    "KLAYOUT_DRC_DEFINES": {
+        "no_recommended": "true",
+        "run_mode": "deep"
+    },
+    "KLAYOUT_DRC_THREADS": null,
+    "ERROR_ON_MAGIC_DRC": true,
+    "ERROR_ON_KLAYOUT_DRC": true,
+    "MAGIC_EXT_USE_GDS": false,
+    "MAGIC_EXT_ABSTRACT_CELLS": null,
+    "MAGIC_EXT_UNIQUE": "all",
+    "MAGIC_EXT_SHORT_RESISTOR": false,
+    "MAGIC_EXT_ABSTRACT": false,
+    "MAGIC_FEEDBACK_CONVERSION_THRESHOLD": 10000,
+    "ERROR_ON_ILLEGAL_OVERLAPS": true,
+    "NETGEN_SETUP": "/foss/pdks/ihp-sg13g2/libs.tech/netgen/ihp-sg13g2_setup.tcl",
+    "LVS_INCLUDE_MARCO_NETLISTS": false,
+    "LVS_FLATTEN_CELLS": null,
+    "LVS_IGNORE_CELLS": null,
+    "ERROR_ON_LVS_ERROR": true,
+    "EQY_SCRIPT": null,
+    "EQY_FORCE_ACCEPT_PDK": false,
+    "TIMING_VIOLATION_CORNERS": [
+        "*"
+    ],
+    "SETUP_VIOLATION_CORNERS": null,
+    "HOLD_VIOLATION_CORNERS": [
+        "*"
+    ],
+    "MAX_SLEW_VIOLATION_CORNERS": [
+        "*"
+    ],
+    "MAX_CAP_VIOLATION_CORNERS": [
+        "*"
+    ],
+    "meta": {
+        "version": 2,
+        "flow": "Classic",
+        "substituting_steps": {
+            "Yosys.Synthesis": "EZ130.Synthesis"
+        },
+        "step": null,
+        "librelane_version": "3.1.0.dev8"
+    }
+}

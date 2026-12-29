@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "version": 2,
+    "flow": "Classic",
+    "substituting_steps": {
+      "Yosys.Synthesis": "EZ130.Synthesis"
+    }
+  },
+  "DESIGN_NAME": "pe_array",
+  "VERILOG_FILES": [
+    "dir::../../array_v0/rtl/pe_os.sv",
+    "dir::../../array_v0/rtl/skew_dly.sv",
+    "dir::../../array_v0/rtl/skew_dly_rst.sv",
+    "dir::../../array_v0/rtl/drain_ctrl.sv",
+    "dir::../../array_v0/rtl/pe_array.sv"
+  ],
+  "USE_SLANG": true,
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 10,
+  "RUN_LINTER": true,
+  "SYNTH_HIERARCHY_MODE": "deferred_flatten",
+  "SLANG_ARGUMENTS": [
+    "--keep-hierarchy",
+    "-G",
+    "N=2"
+  ],
+  "SYNTH_STRATEGY": "AREA 3",
+  "FP_SIZING": "absolute",
+  "DIE_AREA": [
+    0,
+    0,
+    273,
+    273
+  ],
+  "PL_TARGET_DENSITY_PCT": 65,
+  "IO_PIN_ORDER_CFG": "dir::pin_order_n2.cfg",
+  "ERRORS_ON_UNMATCHED_IO": "both",
+  "PNR_CORNERS": [
+    "max_ss_1p08v_125c"
+  ],
+  "PL_TIMING_DRIVEN": true,
+  "RUN_POST_GRT_DESIGN_REPAIR": true,
+  "RUN_POST_GRT_RESIZER_TIMING": true,
+  "PL_RESIZER_SETUP_SLACK_MARGIN": 0.4,
+  "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.3,
+  "PL_RESIZER_HOLD_SLACK_MARGIN": 0.05,
+  "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.05,
+  "DESIGN_REPAIR_MAX_SLEW_PCT": 30,
+  "DESIGN_REPAIR_MAX_CAP_PCT": 30,
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+  "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+  "GRT_ANTENNA_REPAIR_MARGIN": 20,
+  "DRT_ANTENNA_REPAIR_ITERS": 6,
+  "SYNTH_GENERIC_ABC": true
+}

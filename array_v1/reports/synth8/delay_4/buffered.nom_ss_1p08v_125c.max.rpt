@@ -1,0 +1,44 @@
+Startpoint: g_skew[2].g_dly.u_b._11_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: g_row[0].g_col[2].u_pe._1929_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.150    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.150    0.000    0.000 ^ g_skew[2].g_dly.u_b._11_/CK (DFFQX1)
+     1    0.002    0.047    0.389    0.389 ^ g_skew[2].g_dly.u_b._11_/Q (DFFQX1)
+     5    0.011    0.100    0.169    0.557 ^ g_skew[2].g_dly.u_b._19_/Y (BUFX2)
+     7    0.011    0.210    0.309    0.867 ^ g_row[0].g_col[2].u_pe._1794_/Y (XOR2X2)
+     3    0.007    0.104    0.412    1.278 ^ g_row[0].g_col[2].u_pe._1089_/Y (AO31X2)
+     1    0.003    0.049    0.082    1.360 v g_row[0].g_col[2].u_pe._1090_/Y (NOR2X3)
+     5    0.008    0.122    0.479    1.839 v g_row[0].g_col[2].u_pe._1099_/Y (XNOR3X2)
+     1    0.002    0.087    0.203    2.042 v g_row[0].g_col[2].u_pe._1100_/Y (XNOR2X1)
+     2    0.006    0.101    0.490    2.532 ^ g_row[0].g_col[2].u_pe._1105_/Y (XNOR3X2)
+     7    0.013    0.146    0.435    2.967 ^ g_row[0].g_col[2].u_pe._1107_/Y (OA211X2)
+     2    0.006    0.196    0.251    3.217 v g_row[0].g_col[2].u_pe._1178_/Y (OAI211X2)
+     2    0.004    0.145    0.225    3.443 ^ g_row[0].g_col[2].u_pe._1218_/Y (AOAI211X2)
+     3    0.010    0.235    0.296    3.739 v g_row[0].g_col[2].u_pe._1224_/Y (AOAI211X2)
+     1    0.003    0.138    0.226    3.966 ^ g_row[0].g_col[2].u_pe._1225_/Y (AOI2B2BX2)
+     1    0.002    0.105    0.146    4.112 v g_row[0].g_col[2].u_pe._1235_/Y (OAI31X2)
+     1    0.001    0.036    0.166    4.277 v g_row[0].g_col[2].u_pe._1236_/Y (BUFX6)
+                   0.036    0.000    4.277 v g_row[0].g_col[2].u_pe._1929_/D (DFFQX1)
+                                     4.277   data arrival time
+
+                   0.150   10.000   10.000   clock clk (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.250    9.750   clock uncertainty
+                            0.000    9.750   clock reconvergence pessimism
+                                     9.750 ^ g_row[0].g_col[2].u_pe._1929_/CK (DFFQX1)
+                           -0.043    9.707   library setup time
+                                     9.707   data required time
+---------------------------------------------------------------------------------
+                                     9.707   data required time
+                                    -4.277   data arrival time
+---------------------------------------------------------------------------------
+                                     5.430   slack (MET)
+
+
