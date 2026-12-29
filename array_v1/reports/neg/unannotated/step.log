@@ -1,0 +1,112 @@
+$ python3 -m librelane.steps run -c /work/array_v1/flow/runs/n2/neg/unannotated/cfg.json -i /work/array_v1/flow/runs/n2/neg/unannotated/state_in.json -o /work/array_v1/flow/runs/n2/neg/unannotated/out
+────────────────────── Static Timing Analysis (Post-PnR) ───────────────────────
+[19:04:51] VERBOSE  Running 'OpenROAD.STAPostPNR' at                step.py:1140
+                    'runs/n2/neg/unannotated/out'…                              
+[19:04:51] INFO     Starting STA for the min_ss_1p08v_125c       openroad.py:810
+                    timing corner…                                              
+[19:04:51] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/unannotated/out/min_ss_1p08v_125c/             
+                    sta.log'…                                                   
+[19:04:51] INFO     Starting STA for the min_tt_1p20v_25c timing openroad.py:810
+                    corner…                                                     
+[19:04:51] INFO     Starting STA for the min_ff_1p32v_m40c       openroad.py:810
+                    timing corner…                                              
+[19:04:51] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/unannotated/out/min_tt_1p20v_25c/s             
+                    ta.log'…                                                    
+[19:04:51] INFO     Starting STA for the nom_ss_1p08v_125c       openroad.py:810
+                    timing corner…                                              
+[19:04:51] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/unannotated/out/min_ff_1p32v_m40c/             
+                    sta.log'…                                                   
+[19:04:51] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/unannotated/out/nom_ss_1p08v_125c/             
+                    sta.log'…                                                   
+[19:04:54] INFO     Finished STA for the min_ff_1p32v_m40c       openroad.py:825
+                    timing corner.                                              
+[19:04:54] INFO     Finished STA for the min_tt_1p20v_25c timing openroad.py:825
+                    corner.                                                     
+[19:04:55] INFO     Finished STA for the min_ss_1p08v_125c       openroad.py:825
+                    timing corner.                                              
+[19:04:55] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/unannotated/out/min_ff_1p32v_m40c/             
+                    filter_unannotated.log'…                                    
+[19:04:55] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/unannotated/out/min_tt_1p20v_25c/f             
+                    ilter_unannotated.log'…                                     
+[19:04:55] INFO     Finished STA for the nom_ss_1p08v_125c       openroad.py:825
+                    timing corner.                                              
+[19:04:55] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/unannotated/out/nom_ss_1p08v_125c/             
+                    filter_unannotated.log'…                                    
+[19:04:55] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/unannotated/out/min_ss_1p08v_125c/             
+                    filter_unannotated.log'…                                    
+[19:04:56] INFO     Starting STA for the nom_tt_1p20v_25c timing openroad.py:810
+                    corner…                                                     
+[19:04:56] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/unannotated/out/nom_tt_1p20v_25c/s             
+                    ta.log'…                                                    
+[19:04:56] INFO     Starting STA for the nom_ff_1p32v_m40c       openroad.py:810
+                    timing corner…                                              
+[19:04:56] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/unannotated/out/nom_ff_1p32v_m40c/             
+                    sta.log'…                                                   
+[19:04:56] INFO     Starting STA for the max_ss_1p08v_125c       openroad.py:810
+                    timing corner…                                              
+[19:04:56] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/unannotated/out/max_ss_1p08v_125c/             
+                    sta.log'…                                                   
+[19:04:56] INFO     Starting STA for the max_tt_1p20v_25c timing openroad.py:810
+                    corner…                                                     
+[19:04:56] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/unannotated/out/max_tt_1p20v_25c/s             
+                    ta.log'…                                                    
+[19:05:00] INFO     Finished STA for the nom_tt_1p20v_25c timing openroad.py:825
+                    corner.                                                     
+[19:05:00] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/unannotated/out/nom_tt_1p20v_25c/f             
+                    ilter_unannotated.log'…                                     
+[19:05:00] INFO     Starting STA for the max_ff_1p32v_m40c       openroad.py:810
+                    timing corner…                                              
+[19:05:00] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/unannotated/out/max_ff_1p32v_m40c/             
+                    sta.log'…                                                   
+[19:05:00] INFO     Finished STA for the max_tt_1p20v_25c timing openroad.py:825
+                    corner.                                                     
+[19:05:00] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/unannotated/out/max_tt_1p20v_25c/f             
+                    ilter_unannotated.log'…                                     
+[19:05:00] INFO     Finished STA for the max_ss_1p08v_125c       openroad.py:825
+                    timing corner.                                              
+[19:05:00] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/unannotated/out/max_ss_1p08v_125c/             
+                    filter_unannotated.log'…                                    
+[19:05:00] INFO     Finished STA for the nom_ff_1p32v_m40c       openroad.py:825
+                    timing corner.                                              
+[19:05:00] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/unannotated/out/nom_ff_1p32v_m40c/             
+                    filter_unannotated.log'…                                    
+[19:05:03] INFO     Finished STA for the max_ff_1p32v_m40c       openroad.py:825
+                    timing corner.                                              
+[19:05:03] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/unannotated/out/max_ff_1p32v_m40c/             
+                    filter_unannotated.log'…                                    
+┏━━━━━━━━━━━━━━━━━━━━━━┳━━━━┳━━━━┳━━━━┳━━━━┳━━━━┳━━━┳━━━━┳━━━┳━━━━┳━━━┳━━━━┳━━━┓
+┃                      ┃    ┃    ┃    ┃    ┃ of ┃   ┃    ┃   ┃    ┃ … ┃    ┃   ┃
+┃                      ┃    ┃ R… ┃    ┃    ┃ w… ┃   ┃ R… ┃   ┃    ┃ … ┃    ┃   ┃
+┃                      ┃ H… ┃ to ┃    ┃ H… ┃ r… ┃ … ┃ to ┃   ┃ S… ┃ … ┃ M… ┃ … ┃
+┃                      ┃ W… ┃ R… ┃ H… ┃ V… ┃ to ┃ … ┃ R… ┃ … ┃ V… ┃ … ┃ C… ┃ … ┃
+┃ Corner/Group         ┃ S… ┃ P… ┃ T… ┃ C… ┃ r… ┃ … ┃ P… ┃ … ┃ C… ┃ … ┃ V… ┃ … ┃
+┡━━━━━━━━━━━━━━━━━━━━━━╇━━━━╇━━━━╇━━━━╇━━━━╇━━━━╇━━━╇━━━━╇━━━╇━━━━╇━━━╇━━━━╇━━━┩
+│ Overall              │ 0… │ 0… │ 0… │ 0  │ 0  │ … │ 2… │ … │ 0  │ 0 │ 0  │ 0 │
+│ min_ss_1p08v_125c    │ 0… │ 0… │ 0… │ 0  │ 0  │ … │ 3… │ … │ 0  │ 0 │ 0  │ 0 │
+│ min_tt_1p20v_25c     │ 0… │ 0… │ 0… │ 0  │ 0  │ … │ 5… │ … │ 0  │ 0 │ 0  │ 0 │
+│ min_ff_1p32v_m40c    │ 0… │ 0… │ 0… │ 0  │ 0  │ … │ 7… │ … │ 0  │ 0 │ 0  │ 0 │
+│ nom_ss_1p08v_125c    │ 0… │ 0… │ 0… │ 0  │ 0  │ … │ 3… │ … │ 0  │ 0 │ 0  │ 0 │
+│ nom_tt_1p20v_25c     │ 0… │ 0… │ 0… │ 0  │ 0  │ … │ 5… │ … │ 0  │ 0 │ 0  │ 0 │
+│ nom_ff_1p32v_m40c    │ 0… │ 0… │ 0… │ 0  │ 0  │ … │ 7… │ … │ 0  │ 0 │ 0  │ 0 │
+│ max_ss_1p08v_125c    │ 0… │ 0… │ 0… │ 0  │ 0  │ … │ 2… │ … │ 0  │ 0 │ 0  │ 0 │
+│ max_tt_1p20v_25c     │ 0… │ 0… │ 0… │ 0  │ 0  │ … │ 5… │ … │ 0  │ 0 │ 0  │ 0 │
+│ max_ff_1p32v_m40c    │ 0… │ 0… │ 0… │ 0  │ 0  │ … │ 7… │ … │ 0  │ 0 │ 0  │ 0 │
+└──────────────────────┴────┴────┴────┴────┴────┴───┴────┴───┴────┴───┴────┴───┘

@@ -1,0 +1,31 @@
+{
+ "case": "unmapped",
+ "changed": [
+  "drain_ctrl.sv 里加一个三态门，映射文件里没有它，留下没映射的 $_TBUF_",
+  "LibreLane 退出码 2",
+  "网表里的 latch 单元 0 个"
+ ],
+ "expected": [
+  "没映射的单元",
+  "LibreLane 退出码"
+ ],
+ "caught": true,
+ "also_failed": [
+  "综合检查错误",
+  "lint 警告和错误（含没有驱动的线）",
+  "latch"
+ ],
+ "values": {
+  "没映射的单元": {
+   "clean": 0,
+   "broken": null,
+   "detail": "数据缺失"
+  },
+  "LibreLane 退出码": {
+   "clean": 0,
+   "broken": 2,
+   "detail": ""
+  }
+ },
+ "seconds": 3
+}

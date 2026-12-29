@@ -1,0 +1,135 @@
+$ python3 -m librelane.steps run -c /work/array_v1/flow/runs/n2/neg/spacing_magic/cfg.json -i /work/array_v1/flow/runs/n2/neg/spacing_magic/state_in.json -o /work/array_v1/flow/runs/n2/neg/spacing_magic/out
+────────────────────────────── Design Rule Checks ──────────────────────────────
+[19:07:06] VERBOSE  Running 'Magic.DRC' at                          step.py:1140
+                    'runs/n2/neg/spacing_magic/out'…                            
+[19:07:06] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/spacing_magic/out/magic-drc.log'…              
+                                                                                
+Magic 8.3 revision 715 - Compiled on Sat Dec 12 07:28:47 PM CET 2026.           
+Starting magic under Tcl interpreter                                            
+Using the terminal as the console.                                              
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime   
+issues [rlim_cur=20000]                                                         
+Using NULL graphics device.                                                     
+Processing system .magicrc file                                                 
+Switching to WIRING tool.                                                       
+Switching to NETLIST tool.                                                      
+Switching to PICK tool.                                                         
+Switching to BOX tool.                                                          
+Sourcing design .magicrc for technology ihp-sg13g2 ...                          
+2 Magic internal units = 1 Lambda                                               
+Input style sg13g2(): scaleFactor=2, multiplier=2                               
+The following types are not handled by extraction and will be treated as        
+non-electrical types:                                                           
+    pblock sealcont difffill nemitter hvnemitter hvisodiffres sealvia1 sealvia2 
+sealvia3 sealvia4 sealvia5 sealvia6 pillar solder seal glass thruvia inductor   
+Scaled tech values by 2 / 1 to match internal grid scaling                      
+Loading ihp-sg13g2 Device Generator Menu ...                                    
+Loading                                                                         
+"/usr/local/lib/python3.12/dist-packages/librelane/scripts/magic/wrapper.tcl"   
+from command line.                                                              
+Warning: Calma reading is not undoable!  I hope that's OK.                      
+Library written using GDS-II Release 6.0                                        
+Library name: LIB                                                               
+Reading "FILLER2".                                                              
+Reading "DECAP4".                                                               
+Reading "FILLER1".                                                              
+Reading "DECAP32".                                                              
+Reading "DECAP8".                                                               
+Reading "DECAP16".                                                              
+Reading "WELLTAP".                                                              
+Reading "NAND2X4".                                                              
+Reading "INVX6".                                                                
+Reading "NAND2X3".                                                              
+Reading "INVX3".                                                                
+Reading "DFFQX1".                                                               
+Reading "BUFX2".                                                                
+Reading "BUFX16".                                                               
+Reading "INVX1".                                                                
+Reading "BUFX1".                                                                
+Reading "XOR2X1".                                                               
+Reading "NAND2BX1".                                                             
+Reading "AND3BX1".                                                              
+Reading "NAND2X1".                                                              
+Reading "OR2X2".                                                                
+Reading "NOR2X1".                                                               
+Reading "AOI221X1".                                                             
+Reading "NAND3X1".                                                              
+Reading "OAI21X1".                                                              
+Reading "OAOI211X1".                                                            
+Reading "TIELO".                                                                
+Reading "NOR3X1".                                                               
+Reading "AOI21BX1".                                                             
+Reading "NOR2BX1".                                                              
+Reading "OA211X2".                                                              
+Reading "XNOR2X1".                                                              
+Reading "AOI21X1".                                                              
+Reading "INVX2".                                                                
+Reading "NOR2X2".                                                               
+Reading "AOI211X1".                                                             
+Reading "AOI2B1X1".                                                             
+Reading "AO21X2".                                                               
+Reading "AOAI211X1".                                                            
+Reading "AO211X2".                                                              
+Reading "AND2X1".                                                               
+Reading "NAND3BX1".                                                             
+Reading "AOI22X1".                                                              
+Reading "OAI211X1".                                                             
+Reading "XOR2X2".                                                               
+Reading "INVX8".                                                                
+Reading "NAND2BX4".                                                             
+Reading "NAND2X1P5".                                                            
+Reading "MUXI2X1".                                                              
+Reading "XNOR2X2".                                                              
+Reading "OAI21X2".                                                              
+Reading "OAI22X1".                                                              
+Reading "NOR2X3".                                                               
+Reading "NAND2BX2".                                                             
+Reading "NOR2BX2".                                                              
+Reading "NAND2X2".                                                              
+Reading "NAND2BX3".                                                             
+Reading "NOR3BX1".                                                              
+Reading "AOI21BX2".                                                             
+Reading "OAOI211X2".                                                            
+Reading "NOR2X4".                                                               
+Reading "AND3X2".                                                               
+Reading "AOI21X2".                                                              
+Reading "AOI221X2".                                                             
+Reading "BUFX3".                                                                
+Reading "BUFX6".                                                                
+Reading "BUFX4".                                                                
+Reading "NAND3X2".                                                              
+Reading "BUFX8".                                                                
+Reading "VIA_via6_7_2200_2200_1_1_1960_1960".                                   
+Reading "VIA_via5_6_2200_320_1_2_840_840".                                      
+Reading "VIA_via4_5_2200_320_1_5_410_410".                                      
+Reading "VIA_via3_4_2200_320_1_5_410_410".                                      
+Reading "VIA_via2_3_2200_320_1_5_410_410".                                      
+Reading "VIA_via1_2_2200_320_1_5_410_410".                                      
+Reading "VIA_Via2_XY_so".                                                       
+Reading "VIA_Via1_XY_so".                                                       
+Reading "VIA_Via1_YYS_so".                                                      
+Reading "VIA_Via3_XY_so".                                                       
+Reading "VIA_Via4_XY_so".                                                       
+Reading "VIA_Via1_YX_so".                                                       
+Reading "VIA_Via1_XXW_so".                                                      
+Reading "VIA_Via1_YXSW_so".                                                     
+Reading "pe_array".                                                             
+    5000 uses                                                                   
+    10000 uses                                                                  
+    15000 uses                                                                  
+    20000 uses                                                                  
+    25000 uses                                                                  
+    30000 uses                                                                  
+    35000 uses                                                                  
+[INFO] Loading pe_array                                                         
+                                                                                
+DRC style is now "drc(full)"                                                    
+Loading DRC CIF style.                                                          
+[INFO] COUNT: 4                                                                 
+[INFO] Should be divided by 3 or 4                                              
+[INFO] DRC Checking DONE                                                        
+(/work/array_v1/flow/runs/n2/neg/spacing_magic/out/reports/drc.magic.rpt)       
+[INFO] Saving mag view with DRC errors                                          
+(/work/array_v1/flow/runs/n2/neg/spacing_magic/out/views/pe_array.drc.mag)      
+[INFO] Saved                                                                    

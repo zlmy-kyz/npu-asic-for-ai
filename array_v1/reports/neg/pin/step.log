@@ -1,0 +1,17 @@
+$ python3 -m librelane.steps run -c /work/array_v1/flow/runs/n2/neg/pin/cfg.json -i /work/array_v1/flow/runs/n2/neg/pin/state_in.json -o /work/array_v1/flow/runs/n2/neg/pin/out
+─────────────────────────── Report Disconnected Pins ───────────────────────────
+[19:05:07] VERBOSE  Running 'Odb.ReportDisconnectedPins' at         step.py:1140
+                    'runs/n2/neg/pin/out'…                                      
+[19:05:08] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/pin/out/odb-reportdisconnectedpins             
+                    .log'…                                                      
+[19:05:08] ERROR    Some inputs of instance '_072_' are not connected- odb.py:74
+                    add it to IGNORE_DISCONNECTED_MODULES if this is            
+                    intentional                                                 
+Found 1 disconnected pin(s), of which 1 are critical.                           
+┏━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┓     
+┃ Macro/Instance ┃ Power Pins ┃ Disconnected ┃ Signal Pins ┃ Disconnected ┃     
+┡━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━┩     
+│ _072_          │ _072_/VDD  │              │ _072_/Y     │ _072_/A      │     
+│                │ _072_/VSS  │              │ _072_/B     │              │     
+└────────────────┴────────────┴──────────────┴─────────────┴──────────────┘     

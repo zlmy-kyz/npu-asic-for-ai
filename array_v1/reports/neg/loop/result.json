@@ -1,0 +1,28 @@
+{
+ "case": "loop",
+ "changed": [
+  "drain_ctrl.sv 里接出一个组合逻辑环",
+  "LibreLane 退出码 2",
+  "网表里的 latch 单元 0 个",
+  "指标：synthesis__check_error__count=1"
+ ],
+ "expected": [
+  "综合检查错误",
+  "LibreLane 退出码"
+ ],
+ "caught": true,
+ "also_failed": [],
+ "values": {
+  "综合检查错误": {
+   "clean": 0,
+   "broken": 1,
+   "detail": ""
+  },
+  "LibreLane 退出码": {
+   "clean": 0,
+   "broken": 2,
+   "detail": ""
+  }
+ },
+ "seconds": 3
+}

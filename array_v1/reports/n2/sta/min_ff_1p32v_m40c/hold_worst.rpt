@@ -1,0 +1,68 @@
+# worst hold path (sign-off SDC, derate and uncertainty included)
+# corner min_ff_1p32v_m40c
+# netlist /work/array_v1/flow/runs/n2/final/nl/pe_array.nl.v
+# spef /work/array_v1/flow/runs/n2/final/spef/min/pe_array.min.spef
+# sdc /work/array_v1/flow/runs/n2/57-openroad-stapostpnr/nom_tt_1p20v_25c/resolved.sdc
+# lib /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz
+Startpoint: g_row[0].g_col[1].u_pe._1565_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: g_row[1].g_col[1].u_pe._1565_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock clk (rise edge)
+                              0.0000    0.0000   clock source latency
+     1    0.0219    0.0434    0.0288    0.0288 ^ clk (in)
+                                                 clk (net)
+                    0.0435    0.0000    0.0288 ^ clkbuf_0_clk/A (BUFX16)
+     8    0.0877    0.0435    0.0783    0.1071 ^ clkbuf_0_clk/Y (BUFX16)
+                                                 clknet_0_clk (net)
+                    0.0480    0.0102    0.1173 ^ clkbuf_3_4__f_clk/A (BUFX16)
+     6    0.0593    0.0336    0.0753    0.1926 ^ clkbuf_3_4__f_clk/Y (BUFX16)
+                                                 clknet_3_4__leaf_clk (net)
+                    0.0341    0.0029    0.1955 ^ clkbuf_leaf_33_clk/A (BUFX16)
+    10    0.0294    0.0236    0.0633    0.2588 ^ clkbuf_leaf_33_clk/Y (BUFX16)
+                                                 clknet_leaf_33_clk (net)
+                    0.0236    0.0010    0.2597 ^ g_row[0].g_col[1].u_pe._1565_/CK (DFFQX1)
+     1    0.0018    0.0195    0.1330    0.3927 v g_row[0].g_col[1].u_pe._1565_/Q (DFFQX1)
+                                                 g_row[0].g_col[1].u_pe.sh_out[1] (net)
+                    0.0195    0.0001    0.3928 v hold1022/A (BUFX3)
+     2    0.0030    0.0171    0.0503    0.4431 v hold1022/Y (BUFX3)
+                                                 net1021 (net)
+                    0.0171    0.0001    0.4431 v g_row[1].g_col[1].u_pe._1143_/A (INVX1)
+     1    0.0057    0.0393    0.0356    0.4787 ^ g_row[1].g_col[1].u_pe._1143_/Y (INVX1)
+                                                 g_row[1].g_col[1].u_pe._0451_ (net)
+                    0.0394    0.0007    0.4795 ^ g_row[1].g_col[1].u_pe._1147_/C (AOI221X2)
+     1    0.0132    0.0443    0.0729    0.5523 v g_row[1].g_col[1].u_pe._1147_/Y (AOI221X2)
+                                                 g_row[1].g_col[1].u_pe._0454_ (net)
+                    0.0444    0.0012    0.5536 v g_row[1].g_col[1].u_pe._1565_/D (DFFQX1)
+                                        0.5536   data arrival time
+
+                              0.0000    0.0000   clock clk (rise edge)
+                              0.0000    0.0000   clock source latency
+     1    0.0240    0.0463    0.0345    0.0345 ^ clk (in)
+                                                 clk (net)
+                    0.0464    0.0000    0.0345 ^ clkbuf_0_clk/A (BUFX16)
+     8    0.1044    0.0498    0.0910    0.1255 ^ clkbuf_0_clk/Y (BUFX16)
+                                                 clknet_0_clk (net)
+                    0.0553    0.0134    0.1389 ^ clkbuf_3_4__f_clk/A (BUFX16)
+     6    0.0718    0.0382    0.0889    0.2278 ^ clkbuf_3_4__f_clk/Y (BUFX16)
+                                                 clknet_3_4__leaf_clk (net)
+                    0.0394    0.0054    0.2332 ^ clkbuf_leaf_31_clk/A (BUFX16)
+    10    0.0295    0.0236    0.0720    0.3052 ^ clkbuf_leaf_31_clk/Y (BUFX16)
+                                                 clknet_leaf_31_clk (net)
+                    0.0238    0.0015    0.3067 ^ g_row[1].g_col[1].u_pe._1565_/CK (DFFQX1)
+                              0.2500    0.5567   clock uncertainty
+                             -0.0352    0.5215   clock reconvergence pessimism
+                              0.0149    0.5364   library hold time
+                                        0.5364   data required time
+-------------------------------------------------------------------------------------
+                                        0.5364   data required time
+                                       -0.5536   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.0172   slack (MET)
+
+

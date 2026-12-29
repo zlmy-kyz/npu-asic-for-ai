@@ -1,0 +1,43 @@
+$ python3 -m librelane.steps run -c /work/array_v1/flow/runs/n2/neg/xor/cfg.json -i /work/array_v1/flow/runs/n2/neg/xor/state_in.json -o /work/array_v1/flow/runs/n2/neg/xor/out
+──────────────────────────── KLayout vs. Magic XOR ─────────────────────────────
+[19:01:19] VERBOSE  Running 'KLayout.XOR' at 'runs/n2/neg/xor/out'… step.py:1140
+[19:01:19] INFO     Running XOR with 4 threads…                   klayout.py:571
+[19:01:19] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/xor/out/klayout-xor.log'…                      
+[INFO] Using 4 threads…                                                         
+[INFO] Using a tile size of 500 µm (square)…                                    
+[INFO] Preparing layers for XOR…                                                
+[INFO] Starting XOR…                                                            
+[INFO] Processing XOR report…                                                   
+        8/0: 0 differences                                                      
+        14/0: 0 differences                                                     
+        31/0: 0 differences                                                     
+        1/0: 0 differences                                                      
+        5/0: 0 differences                                                      
+        235/4: 0 differences                                                    
+        8/2: 0 differences                                                      
+        8/25: 0 differences                                                     
+        189/4: 0 differences                                                    
+        6/0: 0 differences                                                      
+        19/0: 0 differences                                                     
+        10/0: 0 differences                                                     
+        29/0: 0 differences                                                     
+        30/0: 0 differences                                                     
+        49/0: 0 differences                                                     
+        50/0: 1 differences                                                     
+        66/0: 0 differences                                                     
+        67/0: 0 differences                                                     
+        125/0: 0 differences                                                    
+        126/0: 0 differences                                                    
+        133/0: 0 differences                                                    
+        134/0: 0 differences                                                    
+        134/25: 0 differences                                                   
+        134/2: 0 differences                                                    
+        126/25: 0 differences                                                   
+        126/2: 0 differences                                                    
+        30/25: 0 differences                                                    
+        30/2: 0 differences                                                     
+        10/25: 0 differences                                                    
+        10/2: 0 differences                                                     
+---                                                                             
+Total XOR differences: 1                                                        

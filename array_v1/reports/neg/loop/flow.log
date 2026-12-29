@@ -1,0 +1,743 @@
+[19:10:17] INFO     Starting a new run of the 'Classic' flow with    flow.py:654
+                    the tag 'neg_loop'.                                         
+[19:10:17] INFO     Starting…                                  sequential.py:339
+[19:10:17] INFO     Gating variable for step 'Verilator.Lint'  sequential.py:362
+                    set to 'False'- the step will be skipped.                   
+[19:10:17] INFO     Skipping step 'Verilator Lint'…            sequential.py:370
+[19:10:17] INFO     Gating variable for step                   sequential.py:362
+                    'Checker.LintTimingConstructs' set to                       
+                    'False'- the step will be skipped.                          
+[19:10:17] INFO     Skipping step 'Lint Timing Error Checker'… sequential.py:370
+[19:10:17] INFO     Gating variable for step                   sequential.py:362
+                    'Checker.LintErrors' set to 'False'- the                    
+                    step will be skipped.                                       
+[19:10:17] INFO     Skipping step 'Lint Errors Checker'…       sequential.py:370
+[19:10:17] INFO     Gating variable for step                   sequential.py:362
+                    'Checker.LintWarnings' set to 'False'- the                  
+                    step will be skipped.                                       
+[19:10:17] INFO     Skipping step 'Lint Warnings Checker'…     sequential.py:370
+───────────────────────────── Generate JSON Header ─────────────────────────────
+[19:10:17] VERBOSE  Running 'Yosys.JsonHeader' at                   step.py:1140
+                    'runs/neg_loop/01-yosys-jsonheader'…                        
+[19:10:17] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/neg_loop/01-yosys-jsonheader/yosys-jsonhe             
+                    ader.log'…                                                  
+                                                                                
+ /----------------------------------------------------------------------------\ 
+ |  yosys -- Yosys Open SYnthesis Suite                                       | 
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         | 
+ |  Distributed under an ISC-like license, type "license" to see terms        | 
+ \----------------------------------------------------------------------------/ 
+ Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)              
+                                                                                
+1. Executing Verilog-2005 frontend:                                             
+/work/array_v1/flow/runs/neg_loop/tmp/581336ab3e3144fc812540dc561f2668.bb.v     
+Parsing SystemVerilog input from                                                
+`/work/array_v1/flow/runs/neg_loop/tmp/581336ab3e3144fc812540dc561f2668.bb.v' to
+AST representation.                                                             
+Generating RTLIL representation for module `\AND2X1'.                           
+Generating RTLIL representation for module `\AND2X1P5'.                         
+Generating RTLIL representation for module `\AND2X2'.                           
+Generating RTLIL representation for module `\AND2X3'.                           
+Generating RTLIL representation for module `\AND3BX1'.                          
+Generating RTLIL representation for module `\AND3BX2'.                          
+Generating RTLIL representation for module `\AND3X1'.                           
+Generating RTLIL representation for module `\AND3X2'.                           
+Generating RTLIL representation for module `\AND4X1'.                           
+Generating RTLIL representation for module `\AND4X2'.                           
+Generating RTLIL representation for module `\ANTENNA2'.                         
+Generating RTLIL representation for module `\ANTENNA4'.                         
+Generating RTLIL representation for module `\ANTENNA8'.                         
+Generating RTLIL representation for module `\AO211X1'.                          
+Generating RTLIL representation for module `\AO211X2'.                          
+Generating RTLIL representation for module `\AO21X2'.                           
+Generating RTLIL representation for module `\AO22X1'.                           
+Generating RTLIL representation for module `\AO22X2'.                           
+Generating RTLIL representation for module `\AO31X1'.                           
+Generating RTLIL representation for module `\AO31X2'.                           
+Generating RTLIL representation for module `\AOAI211X1'.                        
+Generating RTLIL representation for module `\AOAI211X2'.                        
+Generating RTLIL representation for module `\AOI211X1'.                         
+Generating RTLIL representation for module `\AOI211X2'.                         
+Generating RTLIL representation for module `\AOI21BX1'.                         
+Generating RTLIL representation for module `\AOI21BX2'.                         
+Generating RTLIL representation for module `\AOI21X1'.                          
+Generating RTLIL representation for module `\AOI21X2'.                          
+Generating RTLIL representation for module `\AOI221X1'.                         
+Generating RTLIL representation for module `\AOI221X2'.                         
+Generating RTLIL representation for module `\AOI221X3'.                         
+Generating RTLIL representation for module `\AOI22X1'.                          
+Generating RTLIL representation for module `\AOI22X1P5'.                        
+Generating RTLIL representation for module `\AOI22X2'.                          
+Generating RTLIL representation for module `\AOI2B1X1'.                         
+Generating RTLIL representation for module `\AOI2B1X2'.                         
+Generating RTLIL representation for module `\AOI2B2BX1'.                        
+Generating RTLIL representation for module `\AOI2B2BX2'.                        
+Generating RTLIL representation for module `\AOI2B2X1'.                         
+Generating RTLIL representation for module `\AOI2B2X2'.                         
+Generating RTLIL representation for module `\AOI2BB2X1'.                        
+Generating RTLIL representation for module `\AOI2BB2X2'.                        
+Generating RTLIL representation for module `\AOI31X1'.                          
+Generating RTLIL representation for module `\AOI31X2'.                          
+Generating RTLIL representation for module `\BUFX1'.                            
+Generating RTLIL representation for module `\BUFX12'.                           
+Generating RTLIL representation for module `\BUFX16'.                           
+Generating RTLIL representation for module `\BUFX2'.                            
+Generating RTLIL representation for module `\BUFX24'.                           
+Generating RTLIL representation for module `\BUFX3'.                            
+Generating RTLIL representation for module `\BUFX32'.                           
+Generating RTLIL representation for module `\BUFX4'.                            
+Generating RTLIL representation for module `\BUFX44'.                           
+Generating RTLIL representation for module `\BUFX48'.                           
+Generating RTLIL representation for module `\BUFX6'.                            
+Generating RTLIL representation for module `\BUFX64'.                           
+Generating RTLIL representation for module `\BUFX8'.                            
+Generating RTLIL representation for module `\CGTSX1'.                           
+Generating RTLIL representation for module `\CGTSX1P5'.                         
+Generating RTLIL representation for module `\CGTSX2'.                           
+Generating RTLIL representation for module `\CGTSX3'.                           
+Generating RTLIL representation for module `\CGX1'.                             
+Generating RTLIL representation for module `\CGX2'.                             
+Generating RTLIL representation for module `\CGX3'.                             
+Generating RTLIL representation for module `\DECAP16'.                          
+Generating RTLIL representation for module `\DECAP32'.                          
+Generating RTLIL representation for module `\DECAP4'.                           
+Generating RTLIL representation for module `\DECAP8'.                           
+Generating RTLIL representation for module `\DFFMRQX2'.                         
+Generating RTLIL representation for module `\DFFQX1'.                           
+Generating RTLIL representation for module `\DFFQX1P5'.                         
+Generating RTLIL representation for module `\DFFQX2'.                           
+Generating RTLIL representation for module `\DFFQX3'.                           
+Generating RTLIL representation for module `\DFFQX4'.                           
+Generating RTLIL representation for module `\DFFQX6'.                           
+Generating RTLIL representation for module `\DFFRQ2X1'.                         
+Generating RTLIL representation for module `\DFFRQ2X1P5'.                       
+Generating RTLIL representation for module `\DFFRQ2X2'.                         
+Generating RTLIL representation for module `\DFFRQ2X3'.                         
+Generating RTLIL representation for module `\DFFRQ4X1'.                         
+Generating RTLIL representation for module `\DFFRQ4X1P5'.                       
+Generating RTLIL representation for module `\DFFRQ4X2'.                         
+Generating RTLIL representation for module `\DFFRQ4X3'.                         
+Generating RTLIL representation for module `\DFFRQX1'.                          
+Generating RTLIL representation for module `\DFFRQX1P5'.                        
+Generating RTLIL representation for module `\DFFRQX2'.                          
+Generating RTLIL representation for module `\DFFRQX3'.                          
+Generating RTLIL representation for module `\DFFRQX4'.                          
+Generating RTLIL representation for module `\DFFRQX6'.                          
+Generating RTLIL representation for module `\DFFRX1'.                           
+Generating RTLIL representation for module `\DFFRX1P5'.                         
+Generating RTLIL representation for module `\DFFRX2'.                           
+Generating RTLIL representation for module `\DFFRX3'.                           
+Generating RTLIL representation for module `\DFFRX4'.                           
+Generating RTLIL representation for module `\DFFRX6'.                           
+Generating RTLIL representation for module `\DLY1X2'.                           
+Generating RTLIL representation for module `\FAX1'.                             
+Generating RTLIL representation for module `\HAX2'.                             
+Generating RTLIL representation for module `\INVX1'.                            
+Generating RTLIL representation for module `\INVX14'.                           
+Generating RTLIL representation for module `\INVX16'.                           
+Generating RTLIL representation for module `\INVX2'.                            
+Generating RTLIL representation for module `\INVX3'.                            
+Generating RTLIL representation for module `\INVX32'.                           
+Generating RTLIL representation for module `\INVX4'.                            
+Generating RTLIL representation for module `\INVX6'.                            
+Generating RTLIL representation for module `\INVX64'.                           
+Generating RTLIL representation for module `\INVX8'.                            
+Generating RTLIL representation for module `\LATNQX1'.                          
+Generating RTLIL representation for module `\LATNQX2'.                          
+Generating RTLIL representation for module `\LATNQX3'.                          
+Generating RTLIL representation for module `\LATNRX1'.                          
+Generating RTLIL representation for module `\LATNRX1P5'.                        
+Generating RTLIL representation for module `\LATNRX2'.                          
+Generating RTLIL representation for module `\LATNRX3'.                          
+Generating RTLIL representation for module `\LATQX1'.                           
+Generating RTLIL representation for module `\LATQX2'.                           
+Generating RTLIL representation for module `\LATQX3'.                           
+Generating RTLIL representation for module `\LATRX1'.                           
+Generating RTLIL representation for module `\LATRX1P5'.                         
+Generating RTLIL representation for module `\LATRX2'.                           
+Generating RTLIL representation for module `\LATRX3'.                           
+Generating RTLIL representation for module `\MIN3X1'.                           
+Generating RTLIL representation for module `\MIN3X1P5'.                         
+Generating RTLIL representation for module `\MIN3X2'.                           
+Generating RTLIL representation for module `\MUX2X1'.                           
+Generating RTLIL representation for module `\MUX2X2'.                           
+Generating RTLIL representation for module `\MUX4X1'.                           
+Generating RTLIL representation for module `\MUX4X1P5'.                         
+Generating RTLIL representation for module `\MUX4X2'.                           
+Generating RTLIL representation for module `\MUX4X3'.                           
+Generating RTLIL representation for module `\MUXI2X1'.                          
+Generating RTLIL representation for module `\MUXI2X2'.                          
+Generating RTLIL representation for module `\NAND2BX1'.                         
+Generating RTLIL representation for module `\NAND2BX1P5'.                       
+Generating RTLIL representation for module `\NAND2BX2'.                         
+Generating RTLIL representation for module `\NAND2BX3'.                         
+Generating RTLIL representation for module `\NAND2BX4'.                         
+Generating RTLIL representation for module `\NAND2X1'.                          
+Generating RTLIL representation for module `\NAND2X1P5'.                        
+Generating RTLIL representation for module `\NAND2X2'.                          
+Generating RTLIL representation for module `\NAND2X3'.                          
+Generating RTLIL representation for module `\NAND2X4'.                          
+Generating RTLIL representation for module `\NAND3BX1'.                         
+Generating RTLIL representation for module `\NAND3BX2'.                         
+Generating RTLIL representation for module `\NAND3BX3'.                         
+Generating RTLIL representation for module `\NAND3X1'.                          
+Generating RTLIL representation for module `\NAND3X2'.                          
+Generating RTLIL representation for module `\NAND4BBX1'.                        
+Generating RTLIL representation for module `\NAND4BBX2'.                        
+Generating RTLIL representation for module `\NAND4BX1'.                         
+Generating RTLIL representation for module `\NAND4BX2'.                         
+Generating RTLIL representation for module `\NAND4X2'.                          
+Generating RTLIL representation for module `\NOR2BX1'.                          
+Generating RTLIL representation for module `\NOR2BX2'.                          
+Generating RTLIL representation for module `\NOR2X1'.                           
+Generating RTLIL representation for module `\NOR2X2'.                           
+Generating RTLIL representation for module `\NOR2X3'.                           
+Generating RTLIL representation for module `\NOR2X4'.                           
+Generating RTLIL representation for module `\NOR3BX1'.                          
+Generating RTLIL representation for module `\NOR3BX1P5'.                        
+Generating RTLIL representation for module `\NOR3BX2'.                          
+Generating RTLIL representation for module `\NOR3BX3'.                          
+Generating RTLIL representation for module `\NOR3X1'.                           
+Generating RTLIL representation for module `\NOR3X2'.                           
+Generating RTLIL representation for module `\NOR4BBX1'.                         
+Generating RTLIL representation for module `\NOR4BBX2'.                         
+Generating RTLIL representation for module `\NOR4BX1'.                          
+Generating RTLIL representation for module `\NOR4BX2'.                          
+Generating RTLIL representation for module `\NOR4X1'.                           
+Generating RTLIL representation for module `\NOR4X2'.                           
+Generating RTLIL representation for module `\OA211X1'.                          
+Generating RTLIL representation for module `\OA211X2'.                          
+Generating RTLIL representation for module `\OA21X2'.                           
+Generating RTLIL representation for module `\OAI211X1'.                         
+Generating RTLIL representation for module `\OAI211X2'.                         
+Generating RTLIL representation for module `\OAI21X1'.                          
+Generating RTLIL representation for module `\OAI21X2'.                          
+Generating RTLIL representation for module `\OAI221X1'.                         
+Generating RTLIL representation for module `\OAI221X2'.                         
+Generating RTLIL representation for module `\OAI22X1'.                          
+Generating RTLIL representation for module `\OAI22X2'.                          
+Generating RTLIL representation for module `\OAI2B2BX1'.                        
+Generating RTLIL representation for module `\OAI2B2BX1P5'.                      
+Generating RTLIL representation for module `\OAI2B2BX2'.                        
+Generating RTLIL representation for module `\OAI2B2BX3'.                        
+Generating RTLIL representation for module `\OAI2BB2X2'.                        
+Generating RTLIL representation for module `\OAI31X1'.                          
+Generating RTLIL representation for module `\OAI31X2'.                          
+Generating RTLIL representation for module `\OAOI211X1'.                        
+Generating RTLIL representation for module `\OAOI211X2'.                        
+Generating RTLIL representation for module `\OR2X1'.                            
+Generating RTLIL representation for module `\OR2X2'.                            
+Generating RTLIL representation for module `\OR2X3'.                            
+Generating RTLIL representation for module `\OR3BX1'.                           
+Generating RTLIL representation for module `\OR3BX2'.                           
+Generating RTLIL representation for module `\OR3X1'.                            
+Generating RTLIL representation for module `\OR3X2'.                            
+Generating RTLIL representation for module `\OR4X1'.                            
+Generating RTLIL representation for module `\OR4X2'.                            
+Generating RTLIL representation for module `\TBUFX1'.                           
+Generating RTLIL representation for module `\TBUFX2'.                           
+Generating RTLIL representation for module `\TIEHI'.                            
+Generating RTLIL representation for module `\TIELO'.                            
+Generating RTLIL representation for module `\TINVX1'.                           
+Generating RTLIL representation for module `\TINVX2'.                           
+Generating RTLIL representation for module `\XNOR2X1'.                          
+Generating RTLIL representation for module `\XNOR2X2'.                          
+Generating RTLIL representation for module `\XNOR3X1'.                          
+Generating RTLIL representation for module `\XNOR3X2'.                          
+Generating RTLIL representation for module `\XOR2X1'.                           
+Generating RTLIL representation for module `\XOR2X2'.                           
+Generating RTLIL representation for module `\XOR3X1'.                           
+Generating RTLIL representation for module `\XOR3X2'.                           
+Successfully finished Verilog frontend.                                         
+                                                                                
+2. Executing Verilog-2005 frontend:                                             
+/work/array_v1/flow/runs/neg_loop/tmp/91577a3b188e417982596b7edbb75c6e.bb.v     
+Parsing SystemVerilog input from                                                
+`/work/array_v1/flow/runs/neg_loop/tmp/91577a3b188e417982596b7edbb75c6e.bb.v' to
+AST representation.                                                             
+Generating RTLIL representation for module `\sg13g2_Corner'.                    
+Generating RTLIL representation for module `\sg13g2_Filler1000'.                
+Generating RTLIL representation for module `\sg13g2_Filler10000'.               
+Generating RTLIL representation for module `\sg13g2_Filler200'.                 
+Generating RTLIL representation for module `\sg13g2_Filler2000'.                
+Generating RTLIL representation for module `\sg13g2_Filler400'.                 
+Generating RTLIL representation for module `\sg13g2_Filler4000'.                
+Generating RTLIL representation for module `\sg13g2_IOPadAnalog'.               
+Generating RTLIL representation for module `\sg13g2_IOPadIOVdd'.                
+Generating RTLIL representation for module `\sg13g2_IOPadIOVss'.                
+Generating RTLIL representation for module `\sg13g2_IOPadIn'.                   
+Generating RTLIL representation for module `\sg13g2_IOPadInOut16mA'.            
+Generating RTLIL representation for module `\sg13g2_IOPadInOut30mA'.            
+Generating RTLIL representation for module `\sg13g2_IOPadInOut4mA'.             
+Generating RTLIL representation for module `\sg13g2_IOPadOut16mA'.              
+Generating RTLIL representation for module `\sg13g2_IOPadOut30mA'.              
+Generating RTLIL representation for module `\sg13g2_IOPadOut4mA'.               
+Generating RTLIL representation for module `\sg13g2_IOPadTriOut16mA'.           
+Generating RTLIL representation for module `\sg13g2_IOPadTriOut30mA'.           
+Generating RTLIL representation for module `\sg13g2_IOPadTriOut4mA'.            
+Generating RTLIL representation for module `\sg13g2_IOPadVdd'.                  
+Generating RTLIL representation for module `\sg13g2_IOPadVss'.                  
+Generating RTLIL representation for module `\sg13g2_Powercut1000'.              
+Generating RTLIL representation for module `\sg13g2_Powercut10000'.             
+Generating RTLIL representation for module `\sg13g2_Powercut2000'.              
+Generating RTLIL representation for module `\sg13g2_Powercut4000'.              
+Generating RTLIL representation for module `\sg13g2_PowercutIOVdd1000'.         
+Generating RTLIL representation for module `\sg13g2_PowercutIOVdd10000'.        
+Generating RTLIL representation for module `\sg13g2_PowercutIOVdd2000'.         
+Generating RTLIL representation for module `\sg13g2_PowercutIOVdd4000'.         
+Generating RTLIL representation for module `\sg13g2_PowercutVdd1000'.           
+Generating RTLIL representation for module `\sg13g2_PowercutVdd10000'.          
+Generating RTLIL representation for module `\sg13g2_PowercutVdd2000'.           
+Generating RTLIL representation for module `\sg13g2_PowercutVdd4000'.           
+Successfully finished Verilog frontend.                                         
+                                                                                
+3. Executing SLANG frontend.                                                    
+Top level design units:                                                         
+    pe_array                                                                    
+                                                                                
+                                                                                
+Build succeeded: 0 errors, 0 warnings                                           
+                                                                                
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).     
+Found and cleaned up 1 empty switch in `\drain_ctrl$pe_array.u_drain.$5'.       
+Found and cleaned up 1 empty switch in                                          
+`\pe_os$pe_array.g_row[1].g_col[1].u_pe.$12'.                                   
+Found and cleaned up 1 empty switch in                                          
+`\pe_os$pe_array.g_row[1].g_col[1].u_pe.$1'.                                    
+Found and cleaned up 1 empty switch in                                          
+`\pe_os$pe_array.g_row[1].g_col[0].u_pe.$12'.                                   
+Found and cleaned up 1 empty switch in                                          
+`\pe_os$pe_array.g_row[1].g_col[0].u_pe.$1'.                                    
+Found and cleaned up 1 empty switch in                                          
+`\pe_os$pe_array.g_row[0].g_col[1].u_pe.$12'.                                   
+Found and cleaned up 1 empty switch in                                          
+`\pe_os$pe_array.g_row[0].g_col[1].u_pe.$1'.                                    
+Found and cleaned up 1 empty switch in                                          
+`\pe_os$pe_array.g_row[0].g_col[0].u_pe.$12'.                                   
+Found and cleaned up 1 empty switch in                                          
+`\pe_os$pe_array.g_row[0].g_col[0].u_pe.$1'.                                    
+Found and cleaned up 1 empty switch in                                          
+`\skew_dly$pe_array.g_skew[1].g_dly.u_b.$0'.                                    
+Found and cleaned up 1 empty switch in                                          
+`\skew_dly_rst$pe_array.g_skew[1].g_dly.u_ctl.$0'.                              
+Found and cleaned up 1 empty switch in                                          
+`\skew_dly$pe_array.g_skew[1].g_dly.u_a.$0'.                                    
+Found and cleaned up 1 empty switch in `\pe_array.$0'.                          
+Cleaned up 13 empty switches.                                                   
+                                                                                
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).     
+Marked 5 switch rules as full_case in process $5 in module                      
+drain_ctrl$pe_array.u_drain.                                                    
+Marked 4 switch rules as full_case in process $12 in module                     
+pe_os$pe_array.g_row[1].g_col[1].u_pe.                                          
+Marked 4 switch rules as full_case in process $1 in module                      
+pe_os$pe_array.g_row[1].g_col[1].u_pe.                                          
+Marked 4 switch rules as full_case in process $12 in module                     
+pe_os$pe_array.g_row[1].g_col[0].u_pe.                                          
+Marked 4 switch rules as full_case in process $1 in module                      
+pe_os$pe_array.g_row[1].g_col[0].u_pe.                                          
+Marked 4 switch rules as full_case in process $12 in module                     
+pe_os$pe_array.g_row[0].g_col[1].u_pe.                                          
+Marked 4 switch rules as full_case in process $1 in module                      
+pe_os$pe_array.g_row[0].g_col[1].u_pe.                                          
+Marked 4 switch rules as full_case in process $12 in module                     
+pe_os$pe_array.g_row[0].g_col[0].u_pe.                                          
+Marked 4 switch rules as full_case in process $1 in module                      
+pe_os$pe_array.g_row[0].g_col[0].u_pe.                                          
+Marked 1 switch rules as full_case in process $0 in module pe_array.            
+Removed a total of 0 dead cases.                                                
+                                                                                
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).     
+Removed 37 redundant assignments.                                               
+Promoted 3 assignments to connections.                                          
+                                                                                
+3.4. Executing PROC_INIT pass (extract init attributes).                        
+                                                                                
+3.5. Executing PROC_ROM pass (convert switches to ROMs).                        
+Converted 0 switches.                                                           
+<suppressed ~46 debug messages>                                                 
+                                                                                
+3.6. Executing PROC_MUX pass (convert decision trees to multiplexers).          
+Creating decoders for process `\drain_ctrl$pe_array.u_drain.$5'.                
+     1/10: $out_row$12                                                          
+     2/10: $out_valid$11                                                        
+     3/10: $drain$10                                                            
+     4/10: $out_row$15                                                          
+     5/10: $out_valid$14                                                        
+     6/10: $drain$13                                                            
+     7/10: $dly$19                                                              
+     8/10: $out_row$18                                                          
+     9/10: $out_valid$17      
+... (cut) ...
+[1].g_col[0].u_pe.sh_out[6]  
+-> \out_c [6]                                                                   
+Add pe_array/$auto$insbuf.cc:97:execute$487: \g_row[1].g_col[0].u_pe.sh_out[7]  
+-> \out_c [7]                                                                   
+Add pe_array/$auto$insbuf.cc:97:execute$488: \g_row[1].g_col[0].u_pe.sh_out[8]  
+-> \out_c [8]                                                                   
+Add pe_array/$auto$insbuf.cc:97:execute$489: \g_row[1].g_col[0].u_pe.sh_out[9]  
+-> \out_c [9]                                                                   
+Add pe_array/$auto$insbuf.cc:97:execute$490: \g_row[1].g_col[0].u_pe.sh_out[10] 
+-> \out_c [10]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$491: \g_row[1].g_col[0].u_pe.sh_out[11] 
+-> \out_c [11]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$492: \g_row[1].g_col[0].u_pe.sh_out[12] 
+-> \out_c [12]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$493: \g_row[1].g_col[0].u_pe.sh_out[13] 
+-> \out_c [13]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$494: \g_row[1].g_col[0].u_pe.sh_out[14] 
+-> \out_c [14]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$495: \g_row[1].g_col[0].u_pe.sh_out[15] 
+-> \out_c [15]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$496: \g_row[1].g_col[0].u_pe.sh_out[16] 
+-> \out_c [16]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$497: \g_row[1].g_col[0].u_pe.sh_out[17] 
+-> \out_c [17]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$498: \g_row[1].g_col[0].u_pe.sh_out[18] 
+-> \out_c [18]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$499: \g_row[1].g_col[0].u_pe.sh_out[19] 
+-> \out_c [19]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$500: \g_row[1].g_col[0].u_pe.sh_out[20] 
+-> \out_c [20]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$501: \g_row[1].g_col[0].u_pe.sh_out[21] 
+-> \out_c [21]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$502: \g_row[1].g_col[0].u_pe.sh_out[22] 
+-> \out_c [22]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$503: \g_row[1].g_col[0].u_pe.sh_out[23] 
+-> \out_c [23]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$504: \g_row[1].g_col[0].u_pe.sh_out[24] 
+-> \out_c [24]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$505: \g_row[1].g_col[0].u_pe.sh_out[25] 
+-> \out_c [25]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$506: \g_row[1].g_col[0].u_pe.sh_out[26] 
+-> \out_c [26]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$507: \g_row[1].g_col[0].u_pe.sh_out[27] 
+-> \out_c [27]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$508: \g_row[1].g_col[0].u_pe.sh_out[28] 
+-> \out_c [28]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$509: \g_row[1].g_col[0].u_pe.sh_out[29] 
+-> \out_c [29]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$510: \g_row[1].g_col[0].u_pe.sh_out[30] 
+-> \out_c [30]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$511: \g_row[1].g_col[0].u_pe.sh_out[31] 
+-> \out_c [31]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$512: \g_row[1].g_col[1].u_pe.sh_out[0]  
+-> \out_c [32]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$513: \g_row[1].g_col[1].u_pe.sh_out[1]  
+-> \out_c [33]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$514: \g_row[1].g_col[1].u_pe.sh_out[2]  
+-> \out_c [34]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$515: \g_row[1].g_col[1].u_pe.sh_out[3]  
+-> \out_c [35]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$516: \g_row[1].g_col[1].u_pe.sh_out[4]  
+-> \out_c [36]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$517: \g_row[1].g_col[1].u_pe.sh_out[5]  
+-> \out_c [37]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$518: \g_row[1].g_col[1].u_pe.sh_out[6]  
+-> \out_c [38]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$519: \g_row[1].g_col[1].u_pe.sh_out[7]  
+-> \out_c [39]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$520: \g_row[1].g_col[1].u_pe.sh_out[8]  
+-> \out_c [40]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$521: \g_row[1].g_col[1].u_pe.sh_out[9]  
+-> \out_c [41]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$522: \g_row[1].g_col[1].u_pe.sh_out[10] 
+-> \out_c [42]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$523: \g_row[1].g_col[1].u_pe.sh_out[11] 
+-> \out_c [43]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$524: \g_row[1].g_col[1].u_pe.sh_out[12] 
+-> \out_c [44]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$525: \g_row[1].g_col[1].u_pe.sh_out[13] 
+-> \out_c [45]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$526: \g_row[1].g_col[1].u_pe.sh_out[14] 
+-> \out_c [46]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$527: \g_row[1].g_col[1].u_pe.sh_out[15] 
+-> \out_c [47]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$528: \g_row[1].g_col[1].u_pe.sh_out[16] 
+-> \out_c [48]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$529: \g_row[1].g_col[1].u_pe.sh_out[17] 
+-> \out_c [49]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$530: \g_row[1].g_col[1].u_pe.sh_out[18] 
+-> \out_c [50]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$531: \g_row[1].g_col[1].u_pe.sh_out[19] 
+-> \out_c [51]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$532: \g_row[1].g_col[1].u_pe.sh_out[20] 
+-> \out_c [52]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$533: \g_row[1].g_col[1].u_pe.sh_out[21] 
+-> \out_c [53]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$534: \g_row[1].g_col[1].u_pe.sh_out[22] 
+-> \out_c [54]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$535: \g_row[1].g_col[1].u_pe.sh_out[23] 
+-> \out_c [55]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$536: \g_row[1].g_col[1].u_pe.sh_out[24] 
+-> \out_c [56]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$537: \g_row[1].g_col[1].u_pe.sh_out[25] 
+-> \out_c [57]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$538: \g_row[1].g_col[1].u_pe.sh_out[26] 
+-> \out_c [58]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$539: \g_row[1].g_col[1].u_pe.sh_out[27] 
+-> \out_c [59]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$540: \g_row[1].g_col[1].u_pe.sh_out[28] 
+-> \out_c [60]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$541: \g_row[1].g_col[1].u_pe.sh_out[29] 
+-> \out_c [61]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$542: \g_row[1].g_col[1].u_pe.sh_out[30] 
+-> \out_c [62]                                                                  
+Add pe_array/$auto$insbuf.cc:97:execute$543: \g_row[1].g_col[1].u_pe.sh_out[31] 
+-> \out_c [63]                                                                  
+                                                                                
+146. Executing CHECK pass (checking for obvious problems).                      
+Checking module pe_array...                                                     
+Found and reported 0 problems.                                                  
+{                                                                               
+   "creator": "Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++        
+13.3.0)",                                                                       
+   "invocation": "stat -json -liberty                                           
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz ",     
+   "modules": {                                                                 
+      "\\pe_array": {                                                           
+         "num_wires":         3601,                                             
+         "num_wire_bits":     3694,                                             
+         "num_pub_wires":     3601,                                             
+         "num_pub_wire_bits": 3694,                                             
+         "num_ports":         10,                                               
+         "num_port_bits":     103,                                              
+         "num_memories":      0,                                                
+         "num_memory_bits":   0,                                                
+         "num_processes":     0,                                                
+         "num_cells":         3657,                                             
+         "num_submodules":       0,                                             
+         "area":              32384.217600,                                     
+         "sequential_area":    9686.476800,                                     
+         "num_cells_by_type": {                                                 
+            "AND2X1": 41,                                                       
+            "AND3BX1": 78,                                                      
+            "AND3X2": 3,                                                        
+            "AO211X2": 10,                                                      
+            "AO21X2": 21,                                                       
+            "AOAI211X1": 4,                                                     
+            "AOI211X1": 12,                                                     
+            "AOI21BX1": 20,                                                     
+            "AOI21BX2": 8,                                                      
+            "AOI21X1": 73,                                                      
+            "AOI221X1": 165,                                                    
+            "AOI22X1": 50,                                                      
+            "AOI2B1X1": 64,                                                     
+            "BUFX12": 4,                                                        
+            "BUFX2": 68,                                                        
+            "BUFX3": 367,                                                       
+            "BUFX6": 3,                                                         
+            "DFFQX1": 429,                                                      
+            "INVX1": 402,                                                       
+            "INVX2": 25,                                                        
+            "INVX3": 22,                                                        
+            "INVX6": 7,                                                         
+            "INVX8": 4,                                                         
+            "MUXI2X1": 31,                                                      
+            "NAND2BX1": 40,                                                     
+            "NAND2BX2": 4,                                                      
+            "NAND2BX3": 4,                                                      
+            "NAND2BX4": 4,                                                      
+            "NAND2X1": 419,                                                     
+            "NAND2X1P5": 8,                                                     
+            "NAND2X2": 3,                                                       
+            "NAND2X3": 39,                                                      
+            "NAND2X4": 18,                                                      
+            "NAND3BX1": 4,                                                      
+            "NAND3X1": 51,                                                      
+            "NAND3X2": 3,                                                       
+            "NOR2BX1": 43,                                                      
+            "NOR2BX2": 4,                                                       
+            "NOR2X1": 164,                                                      
+            "NOR2X2": 3,                                                        
+            "NOR2X3": 10,                                                       
+            "NOR2X4": 4,                                                        
+            "NOR3BX1": 4,                                                       
+            "NOR3X1": 70,                                                       
+            "OA211X2": 4,                                                       
+            "OAI211X1": 10,                                                     
+            "OAI21X1": 137,                                                     
+            "OAI21X2": 12,                                                      
+            "OAI22X1": 80,                                                      
+            "OAOI211X1": 49,                                                    
+            "OAOI211X2": 4,                                                     
+            "OR2X2": 33,                                                        
+            "TIELO": 64,                                                        
+            "XNOR2X1": 205,                                                     
+            "XNOR2X2": 12,                                                      
+            "XOR2X1": 185,                                                      
+            "XOR2X2": 52                                                        
+         }                                                                      
+      }                                                                         
+   },                                                                           
+      "design": {                                                               
+         "num_wires":         3601,                                             
+         "num_wire_bits":     3694,                                             
+         "num_pub_wires":     3601,                                             
+         "num_pub_wire_bits": 3694,                                             
+         "num_ports":         10,                                               
+         "num_port_bits":     103,                                              
+         "num_memories":      0,                                                
+         "num_memory_bits":   0,                                                
+         "num_processes":     0,                                                
+         "num_cells":         3657,                                             
+         "num_submodules":       0,                                             
+         "area":              32384.217600,                                     
+         "sequential_area":    9686.476800,                                     
+         "num_cells_by_type": {                                                 
+            "AND2X1": 41,                                                       
+            "AND3BX1": 78,                                                      
+            "AND3X2": 3,                                                        
+            "AO211X2": 10,                                                      
+            "AO21X2": 21,                                                       
+            "AOAI211X1": 4,                                                     
+            "AOI211X1": 12,                                                     
+            "AOI21BX1": 20,                                                     
+            "AOI21BX2": 8,                                                      
+            "AOI21X1": 73,                                                      
+            "AOI221X1": 165,                                                    
+            "AOI22X1": 50,                                                      
+            "AOI2B1X1": 64,                                                     
+            "BUFX12": 4,                                                        
+            "BUFX2": 68,                                                        
+            "BUFX3": 367,                                                       
+            "BUFX6": 3,                                                         
+            "DFFQX1": 429,                                                      
+            "INVX1": 402,                                                       
+            "INVX2": 25,                                                        
+            "INVX3": 22,                                                        
+            "INVX6": 7,                                                         
+            "INVX8": 4,                                                         
+            "MUXI2X1": 31,                                                      
+            "NAND2BX1": 40,                                                     
+            "NAND2BX2": 4,                                                      
+            "NAND2BX3": 4,                                                      
+            "NAND2BX4": 4,                                                      
+            "NAND2X1": 419,                                                     
+            "NAND2X1P5": 8,                                                     
+            "NAND2X2": 3,                                                       
+            "NAND2X3": 39,                                                      
+            "NAND2X4": 18,                                                      
+            "NAND3BX1": 4,                                                      
+            "NAND3X1": 51,                                                      
+            "NAND3X2": 3,                                                       
+            "NOR2BX1": 43,                                                      
+            "NOR2BX2": 4,                                                       
+            "NOR2X1": 164,                                                      
+            "NOR2X2": 3,                                                        
+            "NOR2X3": 10,                                                       
+            "NOR2X4": 4,                                                        
+            "NOR3BX1": 4,                                                       
+            "NOR3X1": 70,                                                       
+            "OA211X2": 4,                                                       
+            "OAI211X1": 10,                                                     
+            "OAI21X1": 137,                                                     
+            "OAI21X2": 12,                                                      
+            "OAI22X1": 80,                                                      
+            "OAOI211X1": 49,                                                    
+            "OAOI211X2": 4,                                                     
+            "OR2X2": 33,                                                        
+            "TIELO": 64,                                                        
+            "XNOR2X1": 205,                                                     
+            "XNOR2X2": 12,                                                      
+            "XOR2X1": 185,                                                      
+            "XOR2X2": 52                                                        
+         }                                                                      
+      }                                                                         
+}                                                                               
+                                                                                
+147. Printing statistics.                                                       
+                                                                                
+=== pe_array ===                                                                
+                                                                                
+        +----------Local Count, excluding submodules.                           
+        |        +-Local Area, excluding submodules.                            
+        |        |                                                              
+     3601        - wires                                                        
+     3694        - wire bits                                                    
+     3601        - public wires                                                 
+     3694        - public wire bits                                             
+       10        - ports                                                        
+      103        - port bits                                                    
+     3657 3.24E+04 cells                                                        
+       41  289.296   AND2X1                                                     
+       78  660.442   AND3BX1                                                    
+        3   25.402   AND3X2                                                     
+       10   98.784   AO211X2                                                    
+       21  207.446   AO21X2                                                     
+        4   39.514   AOAI211X1                                                  
+       12  101.606   AOI211X1                                                   
+       20  169.344   AOI21BX1                                                   
+        8   79.027   AOI21BX2                                                   
+       73  515.088   AOI21X1                                                    
+      165 1.63E+03   AOI221X1                                                   
+       50   493.92   AOI22X1                                                    
+       64  541.901   AOI2B1X1                                                   
+        4   45.158   BUFX12                                                     
+       68  383.846   BUFX2                                                      
+      367 2.07E+03   BUFX3                                                      
+        3   21.168   BUFX6                                                      
+      429 9.69E+03   DFFQX1                                                     
+      402  1.7E+03   INVX1                                                      
+       25   105.84   INVX2                                                      
+       22   93.139   INVX3                                                      
+        7   39.514   INVX6                                                      
+        4   28.224   INVX8                                                      
+       31  349.978   MUXI2X1                                                    
+       40   282.24   NAND2BX1                                                   
+        4   28.224   NAND2BX2                                                   
+        4   28.224   NAND2BX3                                                   
+        4   45.158   NAND2BX4                                                   
+      419 2.37E+03   NAND2X1                                                    
+        8   45.158   NAND2X1P5                                                  
+        3   16.934   NAND2X2                                                    
+       39  220.147   NAND2X3                                                    
+       18  177.811   NAND2X4                                                    
+        4   39.514   NAND3BX1                                                   
+       51  359.856   NAND3X1                                                    
+        3   21.168   NAND3X2                                                    
+       43  303.408   NOR2BX1                                                    
+        4   28.224   NOR2BX2                                                    
+      164  925.747   NOR2X1                                                     
+        3   16.934   NOR2X2                                                     
+       10   56.448   NOR2X3                                                     
+        4   39.514   NOR2X4                                                     
+        4   33.869   NOR3BX1                                                    
+       70   493.92   NOR3X1                                                     
+        4   39.514   OA211X2                                                    
+       10   84.672   OAI211X1                                                   
+      137  966.672   OAI21X1                                                    
+       12   84.672   OAI21X2                                                    
+       80  790.272   OAI22X1                                                    
+       49  484.042   OAOI211X1                                                  
+        4   39.514   OAOI211X2                                                  
+       33  232.848   OR2X2                                                      
+       64   270.95   TIELO                                                      
+      205 2.03E+03   XNOR2X1                                                    
+       12  118.541   XNOR2X2                                                    
+      185 1.83E+03   XOR2X1                                                     
+       52  513.677   XOR2X2                                                     
+                                                                                
+   Chip area for module '\pe_array': 32384.217600                               
+     of which used for sequential elements: 9686.476800 (29.91%)                
+                                                                                
+148. Executing Verilog backend.                                                 
+Dumping module `\pe_array'.                                                     
+                                                                                
+149. Executing JSON backend.                                                    
+[19:10:20] VERBOSE  Parsing synthesis checks…                       pyosys.py:63
+[19:10:20] VERBOSE  Parsing synthesis checks…                       pyosys.py:63
+──────────────────────────── Unmapped Cells Checker ────────────────────────────
+[19:10:20] VERBOSE  Running 'Checker.YosysUnmappedCells' at         step.py:1140
+                    'runs/neg_loop/03-checker-yosysunmappedcells'…              
+[19:10:20] INFO     Check for Unmapped Yosys instances clear.     checker.py:131
+────────────────────────────── Yosys Synth Checks ──────────────────────────────
+[19:10:20] VERBOSE  Running 'Checker.YosysSynthChecks' at           step.py:1140
+                    'runs/neg_loop/04-checker-yosyssynthchecks'…                
+[19:10:20] ERROR    1 Yosys check errors found.                   checker.py:127
+Classic - Stage 8 - Yosys Synth Checks ━━                           7/80 0:00:02
+[19:10:20] ERROR    The following error was encountered while    __main__.py:189
+                    running the flow:                                           
+                    1 Yosys check errors found.                                 
+[19:10:20] ERROR    LibreLane will now quit.                     __main__.py:190

@@ -1,0 +1,24 @@
+{
+ "case": "antenna",
+ "changed": [
+  "60 x 60 um Metal3 plate outside the die on input clk, joined at (0.2, 111.300); net has no diode"
+ ],
+ "expected": [
+  "天线（KLayout）"
+ ],
+ "caught": true,
+ "also_failed": [
+  "KLayout DRC 主规则（含推荐规则）",
+  "KLayout DRC maximal（含推荐规则）",
+  "密度",
+  "LVS"
+ ],
+ "values": {
+  "天线（KLayout）": {
+   "clean": 0,
+   "broken": 20,
+   "detail": "Ant.b_Metal3: 4, Ant.b_Metal4: 4, Ant.b_Metal5: 4, Ant.b_TopMetal1: 4, Ant.b_TopMetal2: 4"
+  }
+ },
+ "seconds": 37
+}

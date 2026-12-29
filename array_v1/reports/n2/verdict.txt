@@ -1,0 +1,35 @@
+过	时序	setup 最差	2.9605	≥ 0 ns	max_ss_1p08v_125c
+过	时序	hold 最差	0.0172	≥ 0 ns	min_ff_1p32v_m40c
+过	时序	没有约束的端点	0	0	min_ss_1p08v_125c
+过	时序	没有时钟的触发器	0	0	min_ss_1p08v_125c
+过	时序	没有输入延迟的输入口	0	0	min_ss_1p08v_125c
+过	时序	没有寄生参数的线	0	0	LibreLane 过滤后 0，自己的 STA 0
+过	时钟	skew 最差	0.0330	≤ 0.5 ns	max_ss_1p08v_125c
+过	时钟	没有时钟到达时间的触发器	0	0	min_ss_1p08v_125c
+过	电气	max slew（数据 1.0 / 时钟 0.60 ns）	0	0	min_ss_1p08v_125c
+过	电气	max cap（单元库上限）	0	0	min_ss_1p08v_125c
+过	版图	布线 DRC	0	0	
+过	版图	Magic DRC	0	0	
+过	版图	非法重叠	0	0	
+过	版图	两份 GDS 的 XOR	0	0	
+过	版图	天线（布线工具）	0	0	
+过	连接	电源网断开（LibreLane）	0	0	
+过	连接	关键脚悬空	0	0	
+过	综合	没映射的单元	0	0	
+过	综合	综合检查错误	0	0	
+过	综合	lint 警告和错误（含没有驱动的线）	0	0	
+过	综合	latch	0	0	lint 推断 0，网表里的 latch 和时钟门控单元 0
+过	连接	电源网断开（最终版图）	0	0	{'VPWR': 0, 'VGND': 0}
+过	版图	填充前后除填充层外的差别	0	0	
+过	版图	KLayout DRC 主规则（含推荐规则）	0	0	
+过	版图	KLayout DRC maximal（含推荐规则）	0	0	
+过	版图	KLayout 宽线间距补查	0	0	
+过	版图	密度	0	0	
+过	版图	天线（KLayout）	0	0	
+过	版图	没跑到的 KLayout 规则	0	0	
+过	连接	LVS	0	0	Circuits match uniquely.
+过	流程	LibreLane 退出码	0	0	
+记录	max fanout 违例（最多的 corner）	0
+记录	IR drop 最差 (V)	0.000816
+记录	功耗 (W)	0.0037339823320508003
+SIGNOFF CLEAN

@@ -1,0 +1,20 @@
+{
+ "case": "unannotated",
+ "changed": [
+  "SPEF：删掉内部信号线 _000_ 的整段寄生",
+  "指标：timing__unannotated_net__count=12, timing__unannotated_net__count__corner:max_ff_1p32v_m40c=12, timing__unannotated_net__count__corner:max_ss_1p08v_125c=12, timing__unannotated_net__count__corner:max_tt_1p20v_25c=12, timing__unannotated_net__count__corner:min_ff_1p32v_m40c=12, timing__unannotated_ne"
+ ],
+ "expected": [
+  "没有寄生参数的线"
+ ],
+ "caught": true,
+ "also_failed": [],
+ "values": {
+  "没有寄生参数的线": {
+   "clean": 0,
+   "broken": 1,
+   "detail": "LibreLane 过滤后 0，自己的 STA 1"
+  }
+ },
+ "seconds": 17
+}

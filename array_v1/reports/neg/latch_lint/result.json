@@ -1,0 +1,25 @@
+{
+ "case": "latch_lint",
+ "changed": [
+  "drain_ctrl.sv 里用 always @* 漏写 else，推断出 latch（开 lint）",
+  "LibreLane 退出码 2",
+  "没有产出网表",
+  "指标：design__inferred_latch__count=1, design__lint_error__count=1"
+ ],
+ "expected": [
+  "latch"
+ ],
+ "caught": true,
+ "also_failed": [
+  "lint 警告和错误（含没有驱动的线）",
+  "LibreLane 退出码"
+ ],
+ "values": {
+  "latch": {
+   "clean": 0,
+   "broken": null,
+   "detail": "lint 推断 1，网表里的 latch 和时钟门控单元 None"
+  }
+ },
+ "seconds": 1
+}

@@ -1,0 +1,33 @@
+# Cells synthesis and P&R may not pick. Same set as the user's SoC list
+# (advanced-projects fd3f821, asic/syn/ez_exclude.cells), except that DFF* is
+# written out so that DFFQX1 (no reset) stays available to dfflibmap; every
+# reset / scan flip-flop and every other DFFQ size is still excluded.
+# Used for SYNTH_ and PNR_EXCLUDED_CELL_FILE; cells that a step names itself
+# (tie, tap, filler, antenna, clock buffers) are unaffected.
+CG*
+DFFR*
+DFFMRQ*
+DFFQX1P5
+DFFQX2
+DFFQX3
+DFFQX4
+DFFQX6
+LAT*
+TBUF*
+TINV*
+DLY*
+ANTENNA*
+DECAP*
+FILL*
+WELLTAP
+TIE*
+FAX*
+HAX*
+MIN3*
+BUFX48
+BUFX64
+INVX64
+OR4*
+OR3*
+NOR4*
+AND4*

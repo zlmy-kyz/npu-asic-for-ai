@@ -1,0 +1,39 @@
+{
+ "case": "miss_corner",
+ "changed": [
+  "max 寄生的 SPEF 不给，9 个 corner 只剩 6 个"
+ ],
+ "expected": [
+  "setup 最差",
+  "hold 最差",
+  "skew 最差"
+ ],
+ "caught": true,
+ "also_failed": [
+  "没有约束的端点",
+  "没有时钟的触发器",
+  "没有输入延迟的输入口",
+  "没有寄生参数的线",
+  "没有时钟到达时间的触发器",
+  "max slew（数据 1.0 / 时钟 0.60 ns）",
+  "max cap（单元库上限）"
+ ],
+ "values": {
+  "setup 最差": {
+   "clean": 2.9605430056558095,
+   "broken": null,
+   "detail": "缺 corner: max_ss_1p08v_125c,max_tt_1p20v_25c,max_ff_1p32v_m40c"
+  },
+  "hold 最差": {
+   "clean": 0.01716760115991664,
+   "broken": null,
+   "detail": "缺 corner: max_ss_1p08v_125c,max_tt_1p20v_25c,max_ff_1p32v_m40c"
+  },
+  "skew 最差": {
+   "clean": 0.03295800000000004,
+   "broken": null,
+   "detail": "缺 corner: max_ss_1p08v_125c,max_tt_1p20v_25c,max_ff_1p32v_m40c"
+  }
+ },
+ "seconds": 2
+}

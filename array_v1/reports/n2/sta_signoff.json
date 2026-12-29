@@ -1,0 +1,378 @@
+{
+ "netlist": "/work/array_v1/flow/runs/n2/final/nl/pe_array.nl.v",
+ "netlist_sha256": "890c8e747f38e40b9175b92e6db30cb22bcee3d1aec3c891c1e1edc673526b48",
+ "sdc": "/work/array_v1/flow/runs/n2/57-openroad-stapostpnr/nom_tt_1p20v_25c/resolved.sdc",
+ "sdc_sha256": "f4352a841e7f7d738d164dcc557efafde03d2ad173a955845bdfbb68921b3ad1",
+ "extra": null,
+ "corners": {
+  "min_ss_1p08v_125c": {
+   "complete": true,
+   "setup_ws": 3.390217980084597,
+   "hold_ws": 0.3978745778793163,
+   "skew": 0.02720199999999995,
+   "slew_vio": 0,
+   "cap_vio": 0,
+   "ffs": 429,
+   "ffs_no_arrival": 0,
+   "unannotated_real": 0,
+   "unannotated_idle": 11,
+   "clk_first": {
+    "time": 0.64185,
+    "pin": "g_row[0].g_col[1].u_pe._1545_/CK"
+   },
+   "clk_last": {
+    "time": 0.669052,
+    "pin": "g_row[0].g_col[1].u_pe._1617_/CK"
+   },
+   "unconstrained": 0,
+   "no_clock": 0,
+   "no_input_delay": 0,
+   "loops": 0,
+   "multiple_clock": 0,
+   "unannotated_drivers": 11,
+   "partially_unannotated_drivers": 0,
+   "unannotated_list": [
+    "clkload0/Y",
+    "clkload1/Y",
+    "clkload10/Y",
+    "clkload2/Y",
+    "clkload3/Y",
+    "clkload4/Y",
+    "clkload5/Y",
+    "clkload6/Y",
+    "clkload7/Y",
+    "clkload8/Y",
+    "clkload9/Y"
+   ],
+   "check_setup_other": []
+  },
+  "min_tt_1p20v_25c": {
+   "complete": true,
+   "setup_ws": 5.81813769186181,
+   "hold_ws": 0.15553558881068355,
+   "skew": 0.020830000000000015,
+   "slew_vio": 0,
+   "cap_vio": 0,
+   "ffs": 429,
+   "ffs_no_arrival": 0,
+   "unannotated_real": 0,
+   "unannotated_idle": 11,
+   "clk_first": {
+    "time": 0.408763,
+    "pin": "g_row[0].g_col[1].u_pe._1545_/CK"
+   },
+   "clk_last": {
+    "time": 0.429593,
+    "pin": "g_row[0].g_col[1].u_pe._1578_/CK"
+   },
+   "unconstrained": 0,
+   "no_clock": 0,
+   "no_input_delay": 0,
+   "loops": 0,
+   "multiple_clock": 0,
+   "unannotated_drivers": 11,
+   "partially_unannotated_drivers": 0,
+   "unannotated_list": [
+    "clkload0/Y",
+    "clkload1/Y",
+    "clkload10/Y",
+    "clkload2/Y",
+    "clkload3/Y",
+    "clkload4/Y",
+    "clkload5/Y",
+    "clkload6/Y",
+    "clkload7/Y",
+    "clkload8/Y",
+    "clkload9/Y"
+   ],
+   "check_setup_other": []
+  },
+  "min_ff_1p32v_m40c": {
+   "complete": true,
+   "setup_ws": 6.674995856092443,
+   "hold_ws": 0.01716760115991664,
+   "skew": 0.017876000000000003,
+   "slew_vio": 0,
+   "cap_vio": 0,
+   "ffs": 429,
+   "ffs_no_arrival": 0,
+   "unannotated_real": 0,
+   "unannotated_idle": 11,
+   "clk_first": {
+    "time": 0.276338,
+    "pin": "g_row[0].g_col[0].u_pe._1554_/CK"
+   },
+   "clk_last": {
+    "time": 0.294214,
+    "pin": "g_row[1].g_col[0].u_pe._1588_/CK"
+   },
+   "unconstrained": 0,
+   "no_clock": 0,
+   "no_input_delay": 0,
+   "loops": 0,
+   "multiple_clock": 0,
+   "unannotated_drivers": 11,
+   "partially_unannotated_drivers": 0,
+   "unannotated_list": [
+    "clkload0/Y",
+    "clkload1/Y",
+    "clkload10/Y",
+    "clkload2/Y",
+    "clkload3/Y",
+    "clkload4/Y",
+    "clkload5/Y",
+    "clkload6/Y",
+    "clkload7/Y",
+    "clkload8/Y",
+    "clkload9/Y"
+   ],
+   "check_setup_other": []
+  },
+  "nom_ss_1p08v_125c": {
+   "complete": true,
+   "setup_ws": 3.160633622061642,
+   "hold_ws": 0.4244346105820466,
+   "skew": 0.0305129999999999,
+   "slew_vio": 0,
+   "cap_vio": 0,
+   "ffs": 429,
+   "ffs_no_arrival": 0,
+   "unannotated_real": 0,
+   "unannotated_idle": 11,
+   "clk_first": {
+    "time": 0.663514,
+    "pin": "g_row[0].g_col[1].u_pe._1545_/CK"
+   },
+   "clk_last": {
+    "time": 0.694027,
+    "pin": "g_row[0].g_col[1].u_pe._1617_/CK"
+   },
+   "unconstrained": 0,
+   "no_clock": 0,
+   "no_input_delay": 0,
+   "loops": 0,
+   "multiple_clock": 0,
+   "unannotated_drivers": 11,
+   "partially_unannotated_drivers": 0,
+   "unannotated_list": [
+    "clkload0/Y",
+    "clkload1/Y",
+    "clkload10/Y",
+    "clkload2/Y",
+    "clkload3/Y",
+    "clkload4/Y",
+    "clkload5/Y",
+    "clkload6/Y",
+    "clkload7/Y",
+    "clkload8/Y",
+    "clkload9/Y"
+   ],
+   "check_setup_other": []
+  },
+  "nom_tt_1p20v_25c": {
+   "complete": true,
+   "setup_ws": 5.674739505588807,
+   "hold_ws": 0.1717904200850897,
+   "skew": 0.02323599999999998,
+   "slew_vio": 0,
+   "cap_vio": 0,
+   "ffs": 429,
+   "ffs_no_arrival": 0,
+   "unannotated_real": 0,
+   "unannotated_idle": 11,
+   "clk_first": {
+    "time": 0.422618,
+    "pin": "g_row[0].g_col[1].u_pe._1545_/CK"
+   },
+   "clk_last": {
+    "time": 0.445854,
+    "pin": "g_row[0].g_col[1].u_pe._1578_/CK"
+   },
+   "unconstrained": 0,
+   "no_clock": 0,
+   "no_input_delay": 0,
+   "loops": 0,
+   "multiple_clock": 0,
+   "unannotated_drivers": 11,
+   "partially_unannotated_drivers": 0,
+   "unannotated_list": [
+    "clkload0/Y",
+    "clkload1/Y",
+    "clkload10/Y",
+    "clkload2/Y",
+    "clkload3/Y",
+    "clkload4/Y",
+    "clkload5/Y",
+    "clkload6/Y",
+    "clkload7/Y",
+    "clkload8/Y",
+    "clkload9/Y"
+   ],
+   "check_setup_other": []
+  },
+  "nom_ff_1p32v_m40c": {
+   "complete": true,
+   "setup_ws": 6.620260083073551,
+   "hold_ws": 0.027900404998268607,
+   "skew": 0.01915699999999998,
+   "slew_vio": 0,
+   "cap_vio": 0,
+   "ffs": 429,
+   "ffs_no_arrival": 0,
+   "unannotated_real": 0,
+   "unannotated_idle": 11,
+   "clk_first": {
+    "time": 0.285324,
+    "pin": "g_row[0].g_col[0].u_pe._1554_/CK"
+   },
+   "clk_last": {
+    "time": 0.304481,
+    "pin": "g_row[0].g_col[1].u_pe._1578_/CK"
+   },
+   "unconstrained": 0,
+   "no_clock": 0,
+   "no_input_delay": 0,
+   "loops": 0,
+   "multiple_clock": 0,
+   "unannotated_drivers": 11,
+   "partially_unannotated_drivers": 0,
+   "unannotated_list": [
+    "clkload0/Y",
+    "clkload1/Y",
+    "clkload10/Y",
+    "clkload2/Y",
+    "clkload3/Y",
+    "clkload4/Y",
+    "clkload5/Y",
+    "clkload6/Y",
+    "clkload7/Y",
+    "clkload8/Y",
+    "clkload9/Y"
+   ],
+   "check_setup_other": []
+  },
+  "max_ss_1p08v_125c": {
+   "complete": true,
+   "setup_ws": 2.9605430056558095,
+   "hold_ws": 0.4452235373061037,
+   "skew": 0.03295800000000004,
+   "slew_vio": 0,
+   "cap_vio": 0,
+   "ffs": 429,
+   "ffs_no_arrival": 0,
+   "unannotated_real": 0,
+   "unannotated_idle": 11,
+   "clk_first": {
+    "time": 0.681927,
+    "pin": "g_row[0].g_col[1].u_pe._1545_/CK"
+   },
+   "clk_last": {
+    "time": 0.714885,
+    "pin": "g_row[0].g_col[1].u_pe._1578_/CK"
+   },
+   "unconstrained": 0,
+   "no_clock": 0,
+   "no_input_delay": 0,
+   "loops": 0,
+   "multiple_clock": 0,
+   "unannotated_drivers": 11,
+   "partially_unannotated_drivers": 0,
+   "unannotated_list": [
+    "clkload0/Y",
+    "clkload1/Y",
+    "clkload10/Y",
+    "clkload2/Y",
+    "clkload3/Y",
+    "clkload4/Y",
+    "clkload5/Y",
+    "clkload6/Y",
+    "clkload7/Y",
+    "clkload8/Y",
+    "clkload9/Y"
+   ],
+   "check_setup_other": []
+  },
+  "max_tt_1p20v_25c": {
+   "complete": true,
+   "setup_ws": 5.55252970429542,
+   "hold_ws": 0.18570473462393802,
+   "skew": 0.02494799999999997,
+   "slew_vio": 0,
+   "cap_vio": 0,
+   "ffs": 429,
+   "ffs_no_arrival": 0,
+   "unannotated_real": 0,
+   "unannotated_idle": 11,
+   "clk_first": {
+    "time": 0.434346,
+    "pin": "g_row[0].g_col[1].u_pe._1545_/CK"
+   },
+   "clk_last": {
+    "time": 0.459294,
+    "pin": "g_row[0].g_col[1].u_pe._1578_/CK"
+   },
+   "unconstrained": 0,
+   "no_clock": 0,
+   "no_input_delay": 0,
+   "loops": 0,
+   "multiple_clock": 0,
+   "unannotated_drivers": 11,
+   "partially_unannotated_drivers": 0,
+   "unannotated_list": [
+    "clkload0/Y",
+    "clkload1/Y",
+    "clkload10/Y",
+    "clkload2/Y",
+    "clkload3/Y",
+    "clkload4/Y",
+    "clkload5/Y",
+    "clkload6/Y",
+    "clkload7/Y",
+    "clkload8/Y",
+    "clkload9/Y"
+   ],
+   "check_setup_other": []
+  },
+  "max_ff_1p32v_m40c": {
+   "complete": true,
+   "setup_ws": 6.573986874276898,
+   "hold_ws": 0.0367194618437985,
+   "skew": 0.020369000000000026,
+   "slew_vio": 0,
+   "cap_vio": 0,
+   "ffs": 429,
+   "ffs_no_arrival": 0,
+   "unannotated_real": 0,
+   "unannotated_idle": 11,
+   "clk_first": {
+    "time": 0.292848,
+    "pin": "g_row[0].g_col[1].u_pe._1545_/CK"
+   },
+   "clk_last": {
+    "time": 0.313217,
+    "pin": "g_row[0].g_col[1].u_pe._1578_/CK"
+   },
+   "unconstrained": 0,
+   "no_clock": 0,
+   "no_input_delay": 0,
+   "loops": 0,
+   "multiple_clock": 0,
+   "unannotated_drivers": 11,
+   "partially_unannotated_drivers": 0,
+   "unannotated_list": [
+    "clkload0/Y",
+    "clkload1/Y",
+    "clkload10/Y",
+    "clkload2/Y",
+    "clkload3/Y",
+    "clkload4/Y",
+    "clkload5/Y",
+    "clkload6/Y",
+    "clkload7/Y",
+    "clkload8/Y",
+    "clkload9/Y"
+   ],
+   "check_setup_other": []
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "case": "latch_mapped",
+ "changed": [
+  "同上，但给 latch 配了映射，综合能做完",
+  "LibreLane 退出码 0",
+  "网表里的 latch 单元 1 个",
+  "指标："
+ ],
+ "expected": [
+  "latch"
+ ],
+ "caught": true,
+ "also_failed": [],
+ "values": {
+  "latch": {
+   "clean": 0,
+   "broken": 1,
+   "detail": "lint 推断 0，网表里的 latch 和时钟门控单元 1"
+  }
+ },
+ "seconds": 4
+}

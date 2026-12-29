@@ -1,0 +1,743 @@
+[19:10:08] INFO     Starting a new run of the 'Classic' flow with    flow.py:654
+                    the tag 'neg_latch'.                                        
+[19:10:08] INFO     Starting…                                  sequential.py:339
+[19:10:08] INFO     Gating variable for step 'Verilator.Lint'  sequential.py:362
+                    set to 'False'- the step will be skipped.                   
+[19:10:08] INFO     Skipping step 'Verilator Lint'…            sequential.py:370
+[19:10:08] INFO     Gating variable for step                   sequential.py:362
+                    'Checker.LintTimingConstructs' set to                       
+                    'False'- the step will be skipped.                          
+[19:10:08] INFO     Skipping step 'Lint Timing Error Checker'… sequential.py:370
+[19:10:08] INFO     Gating variable for step                   sequential.py:362
+                    'Checker.LintErrors' set to 'False'- the                    
+                    step will be skipped.                                       
+[19:10:08] INFO     Skipping step 'Lint Errors Checker'…       sequential.py:370
+[19:10:08] INFO     Gating variable for step                   sequential.py:362
+                    'Checker.LintWarnings' set to 'False'- the                  
+                    step will be skipped.                                       
+[19:10:08] INFO     Skipping step 'Lint Warnings Checker'…     sequential.py:370
+───────────────────────────── Generate JSON Header ─────────────────────────────
+[19:10:08] VERBOSE  Running 'Yosys.JsonHeader' at                   step.py:1140
+                    'runs/neg_latch/01-yosys-jsonheader'…                       
+[19:10:08] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/neg_latch/01-yosys-jsonheader/yosys-jsonh             
+                    eader.log'…                                                 
+                                                                                
+ /----------------------------------------------------------------------------\ 
+ |  yosys -- Yosys Open SYnthesis Suite                                       | 
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         | 
+ |  Distributed under an ISC-like license, type "license" to see terms        | 
+ \----------------------------------------------------------------------------/ 
+ Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)              
+                                                                                
+1. Executing Verilog-2005 frontend:                                             
+/work/array_v1/flow/runs/neg_latch/tmp/2efda68e78f84744b53d647730215d5d.bb.v    
+Parsing SystemVerilog input from                                                
+`/work/array_v1/flow/runs/neg_latch/tmp/2efda68e78f84744b53d647730215d5d.bb.v'  
+to AST representation.                                                          
+Generating RTLIL representation for module `\AND2X1'.                           
+Generating RTLIL representation for module `\AND2X1P5'.                         
+Generating RTLIL representation for module `\AND2X2'.                           
+Generating RTLIL representation for module `\AND2X3'.                           
+Generating RTLIL representation for module `\AND3BX1'.                          
+Generating RTLIL representation for module `\AND3BX2'.                          
+Generating RTLIL representation for module `\AND3X1'.                           
+Generating RTLIL representation for module `\AND3X2'.                           
+Generating RTLIL representation for module `\AND4X1'.                           
+Generating RTLIL representation for module `\AND4X2'.                           
+Generating RTLIL representation for module `\ANTENNA2'.                         
+Generating RTLIL representation for module `\ANTENNA4'.                         
+Generating RTLIL representation for module `\ANTENNA8'.                         
+Generating RTLIL representation for module `\AO211X1'.                          
+Generating RTLIL representation for module `\AO211X2'.                          
+Generating RTLIL representation for module `\AO21X2'.                           
+Generating RTLIL representation for module `\AO22X1'.                           
+Generating RTLIL representation for module `\AO22X2'.                           
+Generating RTLIL representation for module `\AO31X1'.                           
+Generating RTLIL representation for module `\AO31X2'.                           
+Generating RTLIL representation for module `\AOAI211X1'.                        
+Generating RTLIL representation for module `\AOAI211X2'.                        
+Generating RTLIL representation for module `\AOI211X1'.                         
+Generating RTLIL representation for module `\AOI211X2'.                         
+Generating RTLIL representation for module `\AOI21BX1'.                         
+Generating RTLIL representation for module `\AOI21BX2'.                         
+Generating RTLIL representation for module `\AOI21X1'.                          
+Generating RTLIL representation for module `\AOI21X2'.                          
+Generating RTLIL representation for module `\AOI221X1'.                         
+Generating RTLIL representation for module `\AOI221X2'.                         
+Generating RTLIL representation for module `\AOI221X3'.                         
+Generating RTLIL representation for module `\AOI22X1'.                          
+Generating RTLIL representation for module `\AOI22X1P5'.                        
+Generating RTLIL representation for module `\AOI22X2'.                          
+Generating RTLIL representation for module `\AOI2B1X1'.                         
+Generating RTLIL representation for module `\AOI2B1X2'.                         
+Generating RTLIL representation for module `\AOI2B2BX1'.                        
+Generating RTLIL representation for module `\AOI2B2BX2'.                        
+Generating RTLIL representation for module `\AOI2B2X1'.                         
+Generating RTLIL representation for module `\AOI2B2X2'.                         
+Generating RTLIL representation for module `\AOI2BB2X1'.                        
+Generating RTLIL representation for module `\AOI2BB2X2'.                        
+Generating RTLIL representation for module `\AOI31X1'.                          
+Generating RTLIL representation for module `\AOI31X2'.                          
+Generating RTLIL representation for module `\BUFX1'.                            
+Generating RTLIL representation for module `\BUFX12'.                           
+Generating RTLIL representation for module `\BUFX16'.                           
+Generating RTLIL representation for module `\BUFX2'.                            
+Generating RTLIL representation for module `\BUFX24'.                           
+Generating RTLIL representation for module `\BUFX3'.                            
+Generating RTLIL representation for module `\BUFX32'.                           
+Generating RTLIL representation for module `\BUFX4'.                            
+Generating RTLIL representation for module `\BUFX44'.                           
+Generating RTLIL representation for module `\BUFX48'.                           
+Generating RTLIL representation for module `\BUFX6'.                            
+Generating RTLIL representation for module `\BUFX64'.                           
+Generating RTLIL representation for module `\BUFX8'.                            
+Generating RTLIL representation for module `\CGTSX1'.                           
+Generating RTLIL representation for module `\CGTSX1P5'.                         
+Generating RTLIL representation for module `\CGTSX2'.                           
+Generating RTLIL representation for module `\CGTSX3'.                           
+Generating RTLIL representation for module `\CGX1'.                             
+Generating RTLIL representation for module `\CGX2'.                             
+Generating RTLIL representation for module `\CGX3'.                             
+Generating RTLIL representation for module `\DECAP16'.                          
+Generating RTLIL representation for module `\DECAP32'.                          
+Generating RTLIL representation for module `\DECAP4'.                           
+Generating RTLIL representation for module `\DECAP8'.                           
+Generating RTLIL representation for module `\DFFMRQX2'.                         
+Generating RTLIL representation for module `\DFFQX1'.                           
+Generating RTLIL representation for module `\DFFQX1P5'.                         
+Generating RTLIL representation for module `\DFFQX2'.                           
+Generating RTLIL representation for module `\DFFQX3'.                           
+Generating RTLIL representation for module `\DFFQX4'.                           
+Generating RTLIL representation for module `\DFFQX6'.                           
+Generating RTLIL representation for module `\DFFRQ2X1'.                         
+Generating RTLIL representation for module `\DFFRQ2X1P5'.                       
+Generating RTLIL representation for module `\DFFRQ2X2'.                         
+Generating RTLIL representation for module `\DFFRQ2X3'.                         
+Generating RTLIL representation for module `\DFFRQ4X1'.                         
+Generating RTLIL representation for module `\DFFRQ4X1P5'.                       
+Generating RTLIL representation for module `\DFFRQ4X2'.                         
+Generating RTLIL representation for module `\DFFRQ4X3'.                         
+Generating RTLIL representation for module `\DFFRQX1'.                          
+Generating RTLIL representation for module `\DFFRQX1P5'.                        
+Generating RTLIL representation for module `\DFFRQX2'.                          
+Generating RTLIL representation for module `\DFFRQX3'.                          
+Generating RTLIL representation for module `\DFFRQX4'.                          
+Generating RTLIL representation for module `\DFFRQX6'.                          
+Generating RTLIL representation for module `\DFFRX1'.                           
+Generating RTLIL representation for module `\DFFRX1P5'.                         
+Generating RTLIL representation for module `\DFFRX2'.                           
+Generating RTLIL representation for module `\DFFRX3'.                           
+Generating RTLIL representation for module `\DFFRX4'.                           
+Generating RTLIL representation for module `\DFFRX6'.                           
+Generating RTLIL representation for module `\DLY1X2'.                           
+Generating RTLIL representation for module `\FAX1'.                             
+Generating RTLIL representation for module `\HAX2'.                             
+Generating RTLIL representation for module `\INVX1'.                            
+Generating RTLIL representation for module `\INVX14'.                           
+Generating RTLIL representation for module `\INVX16'.                           
+Generating RTLIL representation for module `\INVX2'.                            
+Generating RTLIL representation for module `\INVX3'.                            
+Generating RTLIL representation for module `\INVX32'.                           
+Generating RTLIL representation for module `\INVX4'.                            
+Generating RTLIL representation for module `\INVX6'.                            
+Generating RTLIL representation for module `\INVX64'.                           
+Generating RTLIL representation for module `\INVX8'.                            
+Generating RTLIL representation for module `\LATNQX1'.                          
+Generating RTLIL representation for module `\LATNQX2'.                          
+Generating RTLIL representation for module `\LATNQX3'.                          
+Generating RTLIL representation for module `\LATNRX1'.                          
+Generating RTLIL representation for module `\LATNRX1P5'.                        
+Generating RTLIL representation for module `\LATNRX2'.                          
+Generating RTLIL representation for module `\LATNRX3'.                          
+Generating RTLIL representation for module `\LATQX1'.                           
+Generating RTLIL representation for module `\LATQX2'.                           
+Generating RTLIL representation for module `\LATQX3'.                           
+Generating RTLIL representation for module `\LATRX1'.                           
+Generating RTLIL representation for module `\LATRX1P5'.                         
+Generating RTLIL representation for module `\LATRX2'.                           
+Generating RTLIL representation for module `\LATRX3'.                           
+Generating RTLIL representation for module `\MIN3X1'.                           
+Generating RTLIL representation for module `\MIN3X1P5'.                         
+Generating RTLIL representation for module `\MIN3X2'.                           
+Generating RTLIL representation for module `\MUX2X1'.                           
+Generating RTLIL representation for module `\MUX2X2'.                           
+Generating RTLIL representation for module `\MUX4X1'.                           
+Generating RTLIL representation for module `\MUX4X1P5'.                         
+Generating RTLIL representation for module `\MUX4X2'.                           
+Generating RTLIL representation for module `\MUX4X3'.                           
+Generating RTLIL representation for module `\MUXI2X1'.                          
+Generating RTLIL representation for module `\MUXI2X2'.                          
+Generating RTLIL representation for module `\NAND2BX1'.                         
+Generating RTLIL representation for module `\NAND2BX1P5'.                       
+Generating RTLIL representation for module `\NAND2BX2'.                         
+Generating RTLIL representation for module `\NAND2BX3'.                         
+Generating RTLIL representation for module `\NAND2BX4'.                         
+Generating RTLIL representation for module `\NAND2X1'.                          
+Generating RTLIL representation for module `\NAND2X1P5'.                        
+Generating RTLIL representation for module `\NAND2X2'.                          
+Generating RTLIL representation for module `\NAND2X3'.                          
+Generating RTLIL representation for module `\NAND2X4'.                          
+Generating RTLIL representation for module `\NAND3BX1'.                         
+Generating RTLIL representation for module `\NAND3BX2'.                         
+Generating RTLIL representation for module `\NAND3BX3'.                         
+Generating RTLIL representation for module `\NAND3X1'.                          
+Generating RTLIL representation for module `\NAND3X2'.                          
+Generating RTLIL representation for module `\NAND4BBX1'.                        
+Generating RTLIL representation for module `\NAND4BBX2'.                        
+Generating RTLIL representation for module `\NAND4BX1'.                         
+Generating RTLIL representation for module `\NAND4BX2'.                         
+Generating RTLIL representation for module `\NAND4X2'.                          
+Generating RTLIL representation for module `\NOR2BX1'.                          
+Generating RTLIL representation for module `\NOR2BX2'.                          
+Generating RTLIL representation for module `\NOR2X1'.                           
+Generating RTLIL representation for module `\NOR2X2'.                           
+Generating RTLIL representation for module `\NOR2X3'.                           
+Generating RTLIL representation for module `\NOR2X4'.                           
+Generating RTLIL representation for module `\NOR3BX1'.                          
+Generating RTLIL representation for module `\NOR3BX1P5'.                        
+Generating RTLIL representation for module `\NOR3BX2'.                          
+Generating RTLIL representation for module `\NOR3BX3'.                          
+Generating RTLIL representation for module `\NOR3X1'.                           
+Generating RTLIL representation for module `\NOR3X2'.                           
+Generating RTLIL representation for module `\NOR4BBX1'.                         
+Generating RTLIL representation for module `\NOR4BBX2'.                         
+Generating RTLIL representation for module `\NOR4BX1'.                          
+Generating RTLIL representation for module `\NOR4BX2'.                          
+Generating RTLIL representation for module `\NOR4X1'.                           
+Generating RTLIL representation for module `\NOR4X2'.                           
+Generating RTLIL representation for module `\OA211X1'.                          
+Generating RTLIL representation for module `\OA211X2'.                          
+Generating RTLIL representation for module `\OA21X2'.                           
+Generating RTLIL representation for module `\OAI211X1'.                         
+Generating RTLIL representation for module `\OAI211X2'.                         
+Generating RTLIL representation for module `\OAI21X1'.                          
+Generating RTLIL representation for module `\OAI21X2'.                          
+Generating RTLIL representation for module `\OAI221X1'.                         
+Generating RTLIL representation for module `\OAI221X2'.                         
+Generating RTLIL representation for module `\OAI22X1'.                          
+Generating RTLIL representation for module `\OAI22X2'.                          
+Generating RTLIL representation for module `\OAI2B2BX1'.                        
+Generating RTLIL representation for module `\OAI2B2BX1P5'.                      
+Generating RTLIL representation for module `\OAI2B2BX2'.                        
+Generating RTLIL representation for module `\OAI2B2BX3'.                        
+Generating RTLIL representation for module `\OAI2BB2X2'.                        
+Generating RTLIL representation for module `\OAI31X1'.                          
+Generating RTLIL representation for module `\OAI31X2'.                          
+Generating RTLIL representation for module `\OAOI211X1'.                        
+Generating RTLIL representation for module `\OAOI211X2'.                        
+Generating RTLIL representation for module `\OR2X1'.                            
+Generating RTLIL representation for module `\OR2X2'.                            
+Generating RTLIL representation for module `\OR2X3'.                            
+Generating RTLIL representation for module `\OR3BX1'.                           
+Generating RTLIL representation for module `\OR3BX2'.                           
+Generating RTLIL representation for module `\OR3X1'.                            
+Generating RTLIL representation for module `\OR3X2'.                            
+Generating RTLIL representation for module `\OR4X1'.                            
+Generating RTLIL representation for module `\OR4X2'.                            
+Generating RTLIL representation for module `\TBUFX1'.                           
+Generating RTLIL representation for module `\TBUFX2'.                           
+Generating RTLIL representation for module `\TIEHI'.                            
+Generating RTLIL representation for module `\TIELO'.                            
+Generating RTLIL representation for module `\TINVX1'.                           
+Generating RTLIL representation for module `\TINVX2'.                           
+Generating RTLIL representation for module `\XNOR2X1'.                          
+Generating RTLIL representation for module `\XNOR2X2'.                          
+Generating RTLIL representation for module `\XNOR3X1'.                          
+Generating RTLIL representation for module `\XNOR3X2'.                          
+Generating RTLIL representation for module `\XOR2X1'.                           
+Generating RTLIL representation for module `\XOR2X2'.                           
+Generating RTLIL representation for module `\XOR3X1'.                           
+Generating RTLIL representation for module `\XOR3X2'.                           
+Successfully finished Verilog frontend.                                         
+                                                                                
+2. Executing Verilog-2005 frontend:                                             
+/work/array_v1/flow/runs/neg_latch/tmp/02db83a9ac874b678218684c5f206574.bb.v    
+Parsing SystemVerilog input from                                                
+`/work/array_v1/flow/runs/neg_latch/tmp/02db83a9ac874b678218684c5f206574.bb.v'  
+to AST representation.                                                          
+Generating RTLIL representation for module `\sg13g2_Corner'.                    
+Generating RTLIL representation for module `\sg13g2_Filler1000'.                
+Generating RTLIL representation for module `\sg13g2_Filler10000'.               
+Generating RTLIL representation for module `\sg13g2_Filler200'.                 
+Generating RTLIL representation for module `\sg13g2_Filler2000'.                
+Generating RTLIL representation for module `\sg13g2_Filler400'.                 
+Generating RTLIL representation for module `\sg13g2_Filler4000'.                
+Generating RTLIL representation for module `\sg13g2_IOPadAnalog'.               
+Generating RTLIL representation for module `\sg13g2_IOPadIOVdd'.                
+Generating RTLIL representation for module `\sg13g2_IOPadIOVss'.                
+Generating RTLIL representation for module `\sg13g2_IOPadIn'.                   
+Generating RTLIL representation for module `\sg13g2_IOPadInOut16mA'.            
+Generating RTLIL representation for module `\sg13g2_IOPadInOut30mA'.            
+Generating RTLIL representation for module `\sg13g2_IOPadInOut4mA'.             
+Generating RTLIL representation for module `\sg13g2_IOPadOut16mA'.              
+Generating RTLIL representation for module `\sg13g2_IOPadOut30mA'.              
+Generating RTLIL representation for module `\sg13g2_IOPadOut4mA'.               
+Generating RTLIL representation for module `\sg13g2_IOPadTriOut16mA'.           
+Generating RTLIL representation for module `\sg13g2_IOPadTriOut30mA'.           
+Generating RTLIL representation for module `\sg13g2_IOPadTriOut4mA'.            
+Generating RTLIL representation for module `\sg13g2_IOPadVdd'.                  
+Generating RTLIL representation for module `\sg13g2_IOPadVss'.                  
+Generating RTLIL representation for module `\sg13g2_Powercut1000'.              
+Generating RTLIL representation for module `\sg13g2_Powercut10000'.             
+Generating RTLIL representation for module `\sg13g2_Powercut2000'.              
+Generating RTLIL representation for module `\sg13g2_Powercut4000'.              
+Generating RTLIL representation for module `\sg13g2_PowercutIOVdd1000'.         
+Generating RTLIL representation for module `\sg13g2_PowercutIOVdd10000'.        
+Generating RTLIL representation for module `\sg13g2_PowercutIOVdd2000'.         
+Generating RTLIL representation for module `\sg13g2_PowercutIOVdd4000'.         
+Generating RTLIL representation for module `\sg13g2_PowercutVdd1000'.           
+Generating RTLIL representation for module `\sg13g2_PowercutVdd10000'.          
+Generating RTLIL representation for module `\sg13g2_PowercutVdd2000'.           
+Generating RTLIL representation for module `\sg13g2_PowercutVdd4000'.           
+Successfully finished Verilog frontend.                                         
+                                                                                
+3. Executing SLANG frontend.                                                    
+Top level design units:                                                         
+    pe_array                                                                    
+                                                                                
+                                                                                
+Build succeeded: 0 errors, 0 warnings                                           
+                                                                                
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).     
+Found and cleaned up 1 empty switch in `\drain_ctrl$pe_array.u_drain.$6'.       
+Found and cleaned up 1 empty switch in `\drain_ctrl$pe_array.u_drain.$0'.       
+Found and cleaned up 1 empty switch in                                          
+`\pe_os$pe_array.g_row[1].g_col[1].u_pe.$12'.                                   
+Found and cleaned up 1 empty switch in                                          
+`\pe_os$pe_array.g_row[1].g_col[1].u_pe.$1'.                                    
+Found and cleaned up 1 empty switch in                                          
+`\pe_os$pe_array.g_row[1].g_col[0].u_pe.$12'.                                   
+Found and cleaned up 1 empty switch in                                          
+`\pe_os$pe_array.g_row[1].g_col[0].u_pe.$1'.                                    
+Found and cleaned up 1 empty switch in                                          
+`\pe_os$pe_array.g_row[0].g_col[1].u_pe.$12'.                                   
+Found and cleaned up 1 empty switch in                                          
+`\pe_os$pe_array.g_row[0].g_col[1].u_pe.$1'.                                    
+Found and cleaned up 1 empty switch in                                          
+`\pe_os$pe_array.g_row[0].g_col[0].u_pe.$12'.                                   
+Found and cleaned up 1 empty switch in                                          
+`\pe_os$pe_array.g_row[0].g_col[0].u_pe.$1'.                                    
+Found and cleaned up 1 empty switch in                                          
+`\skew_dly$pe_array.g_skew[1].g_dly.u_b.$0'.                                    
+Found and cleaned up 1 empty switch in                                          
+`\skew_dly_rst$pe_array.g_skew[1].g_dly.u_ctl.$0'.                              
+Found and cleaned up 1 empty switch in                                          
+`\skew_dly$pe_array.g_skew[1].g_dly.u_a.$0'.                                    
+Found and cleaned up 1 empty switch in `\pe_array.$0'.                          
+Cleaned up 14 empty switches.                                                   
+                                                                                
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).     
+Marked 5 switch rules as full_case in process $6 in module                      
+drain_ctrl$pe_array.u_drain.                                                    
+Marked 4 switch rules as full_case in process $12 in module                     
+pe_os$pe_array.g_row[1].g_col[1].u_pe.                                          
+Marked 4 switch rules as full_case in process $1 in module                      
+pe_os$pe_array.g_row[1].g_col[1].u_pe.                                          
+Marked 4 switch rules as full_case in process $12 in module                     
+pe_os$pe_array.g_row[1].g_col[0].u_pe.                                          
+Marked 4 switch rules as full_case in process $1 in module                      
+pe_os$pe_array.g_row[1].g_col[0].u_pe.                                          
+Marked 4 switch rules as full_case in process $12 in module                     
+pe_os$pe_array.g_row[0].g_col[1].u_pe.                                          
+Marked 4 switch rules as full_case in process $1 in module                      
+pe_os$pe_array.g_row[0].g_col[1].u_pe.                                          
+Marked 4 switch rules as full_case in process $12 in module                     
+pe_os$pe_array.g_row[0].g_col[0].u_pe.                                          
+Marked 4 switch rules as full_case in process $1 in module                      
+pe_os$pe_array.g_row[0].g_col[0].u_pe.                                          
+Marked 1 switch rules as full_case in process $0 in module pe_array.            
+Removed a total of 0 dead cases.                                                
+                                                                                
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).     
+Removed 37 redundant assignments.                                               
+Promoted 3 assignments to connections.                                          
+                                                                                
+3.4. Executing PROC_INIT pass (extract init attributes).                        
+                                                                                
+3.5. Executing PROC_ROM pass (convert switches to ROMs).                        
+Converted 0 switches.                                                           
+<suppressed ~47 debug messages>                                                 
+                                                                                
+3.6. Executing PROC_MUX pass (convert decision trees to multiplexers).          
+Creating decoders for process `\drain_ctrl$pe_array.u_drain.$6'.                
+     1/10: $out_row$13                                                          
+     2/10: $out_valid$12                                                        
+     3/10: $drain$11                                                            
+     4/10: $out_row$16                                                          
+     5/10: $out_valid$15                                                        
+     6/10: $drain$14                                                            
+     7/10: $dly$20                                                              
+     8/10: $out_row$19        
+... (cut) ...
+                             
+   Area for cell type $_NAND_ is unknown!                                       
+   Area for cell type $_NOR_ is unknown!                                        
+   Area for cell type $_NOT_ is unknown!                                        
+   Area for cell type $_ORNOT_ is unknown!                                      
+   Area for cell type $_OR_ is unknown!                                         
+   Area for cell type $_SDFFE_PN0P_ is unknown!                                 
+   Area for cell type $_SDFF_PN0_ is unknown!                                   
+   Area for cell type $_XNOR_ is unknown!                                       
+   Area for cell type $_XOR_ is unknown!                                        
+                                                                                
+=== pe_os$pe_array.g_row[0].g_col[0].u_pe ===                                   
+                                                                                
+        +----------Local Count, excluding submodules.                           
+        |                                                                       
+      522 wires                                                                 
+      762 wire bits                                                             
+       18 public wires                                                          
+      170 public wire bits                                                      
+       15 ports                                                                 
+      105 port bits                                                             
+      647 cells                                                                 
+       11   $_ANDNOT_                                                           
+       74   $_AND_                                                              
+       32   $_DFFE_PP_                                                          
+       32   $_DFF_P_                                                            
+       81   $_MUX_                                                              
+      182   $_NAND_                                                             
+        3   $_NOR_                                                              
+        1   $_NOT_                                                              
+       20   $_ORNOT_                                                            
+       28   $_OR_                                                               
+       32   $_SDFFE_PN0P_                                                       
+        4   $_SDFF_PN0_                                                         
+       49   $_XNOR_                                                             
+       98   $_XOR_                                                              
+                                                                                
+   Area for cell type $_ANDNOT_ is unknown!                                     
+   Area for cell type $_AND_ is unknown!                                        
+   Area for cell type $_DFFE_PP_ is unknown!                                    
+   Area for cell type $_DFF_P_ is unknown!                                      
+   Area for cell type $_MUX_ is unknown!                                        
+   Area for cell type $_NAND_ is unknown!                                       
+   Area for cell type $_NOR_ is unknown!                                        
+   Area for cell type $_NOT_ is unknown!                                        
+   Area for cell type $_ORNOT_ is unknown!                                      
+   Area for cell type $_OR_ is unknown!                                         
+   Area for cell type $_SDFFE_PN0P_ is unknown!                                 
+   Area for cell type $_SDFF_PN0_ is unknown!                                   
+   Area for cell type $_XNOR_ is unknown!                                       
+   Area for cell type $_XOR_ is unknown!                                        
+                                                                                
+=== pe_os$pe_array.g_row[0].g_col[1].u_pe ===                                   
+                                                                                
+        +----------Local Count, excluding submodules.                           
+        |                                                                       
+      522 wires                                                                 
+      762 wire bits                                                             
+       18 public wires                                                          
+      170 public wire bits                                                      
+       15 ports                                                                 
+      105 port bits                                                             
+      647 cells                                                                 
+       11   $_ANDNOT_                                                           
+       74   $_AND_                                                              
+       32   $_DFFE_PP_                                                          
+       32   $_DFF_P_                                                            
+       81   $_MUX_                                                              
+      182   $_NAND_                                                             
+        3   $_NOR_                                                              
+        1   $_NOT_                                                              
+       20   $_ORNOT_                                                            
+       28   $_OR_                                                               
+       32   $_SDFFE_PN0P_                                                       
+        4   $_SDFF_PN0_                                                         
+       49   $_XNOR_                                                             
+       98   $_XOR_                                                              
+                                                                                
+   Area for cell type $_ANDNOT_ is unknown!                                     
+   Area for cell type $_AND_ is unknown!                                        
+   Area for cell type $_DFFE_PP_ is unknown!                                    
+   Area for cell type $_DFF_P_ is unknown!                                      
+   Area for cell type $_MUX_ is unknown!                                        
+   Area for cell type $_NAND_ is unknown!                                       
+   Area for cell type $_NOR_ is unknown!                                        
+   Area for cell type $_NOT_ is unknown!                                        
+   Area for cell type $_ORNOT_ is unknown!                                      
+   Area for cell type $_OR_ is unknown!                                         
+   Area for cell type $_SDFFE_PN0P_ is unknown!                                 
+   Area for cell type $_SDFF_PN0_ is unknown!                                   
+   Area for cell type $_XNOR_ is unknown!                                       
+   Area for cell type $_XOR_ is unknown!                                        
+                                                                                
+=== pe_os$pe_array.g_row[1].g_col[0].u_pe ===                                   
+                                                                                
+        +----------Local Count, excluding submodules.                           
+        |                                                                       
+      522 wires                                                                 
+      762 wire bits                                                             
+       18 public wires                                                          
+      170 public wire bits                                                      
+       15 ports                                                                 
+      105 port bits                                                             
+      647 cells                                                                 
+       11   $_ANDNOT_                                                           
+       74   $_AND_                                                              
+       32   $_DFFE_PP_                                                          
+       32   $_DFF_P_                                                            
+       81   $_MUX_                                                              
+      182   $_NAND_                                                             
+        3   $_NOR_                                                              
+        1   $_NOT_                                                              
+       20   $_ORNOT_                                                            
+       28   $_OR_                                                               
+       32   $_SDFFE_PN0P_                                                       
+        4   $_SDFF_PN0_                                                         
+       49   $_XNOR_                                                             
+       98   $_XOR_                                                              
+                                                                                
+   Area for cell type $_ANDNOT_ is unknown!                                     
+   Area for cell type $_AND_ is unknown!                                        
+   Area for cell type $_DFFE_PP_ is unknown!                                    
+   Area for cell type $_DFF_P_ is unknown!                                      
+   Area for cell type $_MUX_ is unknown!                                        
+   Area for cell type $_NAND_ is unknown!                                       
+   Area for cell type $_NOR_ is unknown!                                        
+   Area for cell type $_NOT_ is unknown!                                        
+   Area for cell type $_ORNOT_ is unknown!                                      
+   Area for cell type $_OR_ is unknown!                                         
+   Area for cell type $_SDFFE_PN0P_ is unknown!                                 
+   Area for cell type $_SDFF_PN0_ is unknown!                                   
+   Area for cell type $_XNOR_ is unknown!                                       
+   Area for cell type $_XOR_ is unknown!                                        
+                                                                                
+=== pe_os$pe_array.g_row[1].g_col[1].u_pe ===                                   
+                                                                                
+        +----------Local Count, excluding submodules.                           
+        |                                                                       
+      522 wires                                                                 
+      762 wire bits                                                             
+       18 public wires                                                          
+      170 public wire bits                                                      
+       15 ports                                                                 
+      105 port bits                                                             
+      647 cells                                                                 
+       11   $_ANDNOT_                                                           
+       74   $_AND_                                                              
+       32   $_DFFE_PP_                                                          
+       32   $_DFF_P_                                                            
+       81   $_MUX_                                                              
+      182   $_NAND_                                                             
+        3   $_NOR_                                                              
+        1   $_NOT_                                                              
+       20   $_ORNOT_                                                            
+       28   $_OR_                                                               
+       32   $_SDFFE_PN0P_                                                       
+        4   $_SDFF_PN0_                                                         
+       49   $_XNOR_                                                             
+       98   $_XOR_                                                              
+                                                                                
+   Area for cell type $_ANDNOT_ is unknown!                                     
+   Area for cell type $_AND_ is unknown!                                        
+   Area for cell type $_DFFE_PP_ is unknown!                                    
+   Area for cell type $_DFF_P_ is unknown!                                      
+   Area for cell type $_MUX_ is unknown!                                        
+   Area for cell type $_NAND_ is unknown!                                       
+   Area for cell type $_NOR_ is unknown!                                        
+   Area for cell type $_NOT_ is unknown!                                        
+   Area for cell type $_ORNOT_ is unknown!                                      
+   Area for cell type $_OR_ is unknown!                                         
+   Area for cell type $_SDFFE_PN0P_ is unknown!                                 
+   Area for cell type $_SDFF_PN0_ is unknown!                                   
+   Area for cell type $_XNOR_ is unknown!                                       
+   Area for cell type $_XOR_ is unknown!                                        
+                                                                                
+=== skew_dly$pe_array.g_skew[1].g_dly.u_a ===                                   
+                                                                                
+        +----------Local Count, excluding submodules.                           
+        |                                                                       
+        3 wires                                                                 
+       17 wire bits                                                             
+        3 public wires                                                          
+       17 public wire bits                                                      
+        3 ports                                                                 
+       17 port bits                                                             
+        8 cells                                                                 
+        8   $_DFF_P_                                                            
+                                                                                
+   Area for cell type $_DFF_P_ is unknown!                                      
+                                                                                
+=== skew_dly$pe_array.g_skew[1].g_dly.u_b ===                                   
+                                                                                
+        +----------Local Count, excluding submodules.                           
+        |                                                                       
+        3 wires                                                                 
+       17 wire bits                                                             
+        3 public wires                                                          
+       17 public wire bits                                                      
+        3 ports                                                                 
+       17 port bits                                                             
+        8 cells                                                                 
+        8   $_DFF_P_                                                            
+                                                                                
+   Area for cell type $_DFF_P_ is unknown!                                      
+                                                                                
+=== skew_dly_rst$pe_array.g_skew[1].g_dly.u_ctl ===                             
+                                                                                
+        +----------Local Count, excluding submodules.                           
+        |                                                                       
+        4 wires                                                                 
+        8 wire bits                                                             
+        4 public wires                                                          
+        8 public wire bits                                                      
+        4 ports                                                                 
+        8 port bits                                                             
+        3 cells                                                                 
+        3   $_SDFF_PN0_                                                         
+                                                                                
+   Area for cell type $_SDFF_PN0_ is unknown!                                   
+                                                                                
+=== design hierarchy ===                                                        
+                                                                                
+        +----------Count including submodules.                                  
+        |                                                                       
+     2655 pe_array                                                              
+       11 drain_ctrl$pe_array.u_drain                                           
+      647 pe_os$pe_array.g_row[0].g_col[0].u_pe                                 
+      647 pe_os$pe_array.g_row[0].g_col[1].u_pe                                 
+      647 pe_os$pe_array.g_row[1].g_col[0].u_pe                                 
+      647 pe_os$pe_array.g_row[1].g_col[1].u_pe                                 
+        8 skew_dly$pe_array.g_skew[1].g_dly.u_a                                 
+        8 skew_dly$pe_array.g_skew[1].g_dly.u_b                                 
+        3 skew_dly_rst$pe_array.g_skew[1].g_dly.u_ctl                           
+                                                                                
+        +----------Count including submodules.                                  
+        |                                                                       
+     2130 wires                                                                 
+     3552 wire bits                                                             
+      111 public wires                                                          
+     1181 public wire bits                                                      
+       86 ports                                                                 
+      571 port bits                                                             
+        - memories                                                              
+        - memory bits                                                           
+        - processes                                                             
+     2655 cells                                                                 
+       44   $_ANDNOT_                                                           
+      298   $_AND_                                                              
+      128   $_DFFE_PP_                                                          
+      176   $_DFF_P_                                                            
+        1   $_DLATCH_P_                                                         
+      324   $_MUX_                                                              
+      728   $_NAND_                                                             
+       12   $_NOR_                                                              
+        5   $_NOT_                                                              
+       80   $_ORNOT_                                                            
+      114   $_OR_                                                               
+      130   $_SDFFE_PN0P_                                                       
+       27   $_SDFF_PN0_                                                         
+      196   $_XNOR_                                                             
+      392   $_XOR_                                                              
+        8 submodules                                                            
+        1   drain_ctrl$pe_array.u_drain                                         
+        1   pe_os$pe_array.g_row[0].g_col[0].u_pe                               
+        1   pe_os$pe_array.g_row[0].g_col[1].u_pe                               
+        1   pe_os$pe_array.g_row[1].g_col[0].u_pe                               
+        1   pe_os$pe_array.g_row[1].g_col[1].u_pe                               
+        1   skew_dly$pe_array.g_skew[1].g_dly.u_a                               
+        1   skew_dly$pe_array.g_skew[1].g_dly.u_b                               
+        1   skew_dly_rst$pe_array.g_skew[1].g_dly.u_ctl                         
+                                                                                
+   Area for cell type $_ANDNOT_ is unknown!                                     
+   Area for cell type $_AND_ is unknown!                                        
+   Area for cell type $_DFFE_PP_ is unknown!                                    
+   Area for cell type $_DFF_P_ is unknown!                                      
+   Area for cell type $_DLATCH_P_ is unknown!                                   
+   Area for cell type $_MUX_ is unknown!                                        
+   Area for cell type $_NAND_ is unknown!                                       
+   Area for cell type $_NOR_ is unknown!                                        
+   Area for cell type $_NOT_ is unknown!                                        
+   Area for cell type $_ORNOT_ is unknown!                                      
+   Area for cell type $_OR_ is unknown!                                         
+   Area for cell type $_SDFFE_PN0P_ is unknown!                                 
+   Area for cell type $_SDFF_PN0_ is unknown!                                   
+   Area for cell type $_XNOR_ is unknown!                                       
+   Area for cell type $_XOR_ is unknown!                                        
+                                                                                
+123. Executing DFFLIBMAP pass (mapping DFF/DLATCH cells to sequential cells from
+liberty file).                                                                  
+  cell DFFQX1 (noninv, pins=3, area=22.58) is a direct match for cell type      
+$_DFF_P_.                                                                       
+  final dff/dlatch cell mappings:                                               
+    unmapped dff/dlatch cell: $_DFF_N_                                          
+    \DFFQX1 _DFF_P_ (.CK( C), .D( D), .Q( Q));                                  
+    unmapped dff/dlatch cell: $_DFF_NN0_                                        
+    unmapped dff/dlatch cell: $_DFF_NN1_                                        
+    unmapped dff/dlatch cell: $_DFF_NP0_                                        
+    unmapped dff/dlatch cell: $_DFF_NP1_                                        
+    unmapped dff/dlatch cell: $_DFF_PN0_                                        
+    unmapped dff/dlatch cell: $_DFF_PN1_                                        
+    unmapped dff/dlatch cell: $_DFF_PP0_                                        
+    unmapped dff/dlatch cell: $_DFF_PP1_                                        
+    unmapped dff/dlatch cell: $_DFFE_NN_                                        
+    unmapped dff/dlatch cell: $_DFFE_NP_                                        
+    unmapped dff/dlatch cell: $_DFFE_PN_                                        
+    unmapped dff/dlatch cell: $_DFFE_PP_                                        
+    unmapped dff/dlatch cell: $_DFFSR_NNN_                                      
+    unmapped dff/dlatch cell: $_DFFSR_NNP_                                      
+    unmapped dff/dlatch cell: $_DFFSR_NPN_                                      
+    unmapped dff/dlatch cell: $_DFFSR_NPP_                                      
+    unmapped dff/dlatch cell: $_DFFSR_PNN_                                      
+    unmapped dff/dlatch cell: $_DFFSR_PNP_                                      
+    unmapped dff/dlatch cell: $_DFFSR_PPN_                                      
+    unmapped dff/dlatch cell: $_DFFSR_PPP_                                      
+    unmapped dff/dlatch cell: $_DLATCH_N_                                       
+    unmapped dff/dlatch cell: $_DLATCH_P_                                       
+    unmapped dff/dlatch cell: $_DLATCH_NN0_                                     
+    unmapped dff/dlatch cell: $_DLATCH_NN1_                                     
+    unmapped dff/dlatch cell: $_DLATCH_NP0_                                     
+    unmapped dff/dlatch cell: $_DLATCH_NP1_                                     
+    unmapped dff/dlatch cell: $_DLATCH_PN0_                                     
+    unmapped dff/dlatch cell: $_DLATCH_PN1_                                     
+    unmapped dff/dlatch cell: $_DLATCH_PP0_                                     
+    unmapped dff/dlatch cell: $_DLATCH_PP1_                                     
+    unmapped dff/dlatch cell: $_DLATCHSR_NNN_                                   
+    unmapped dff/dlatch cell: $_DLATCHSR_NNP_                                   
+    unmapped dff/dlatch cell: $_DLATCHSR_NPN_                                   
+    unmapped dff/dlatch cell: $_DLATCHSR_NPP_                                   
+    unmapped dff/dlatch cell: $_DLATCHSR_PNN_                                   
+    unmapped dff/dlatch cell: $_DLATCHSR_PNP_                                   
+    unmapped dff/dlatch cell: $_DLATCHSR_PPN_                                   
+    unmapped dff/dlatch cell: $_DLATCHSR_PPP_                                   
+                                                                                
+123.1. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by
+the target).                                                                    
+ERROR: FF drain_ctrl$pe_array.u_drain.$auto$ff.cc:337:slice$6439 (type          
+$_DLATCH_P_) cannot be legalized: D latches are not supported                   
+[19:10:09] ERROR    Subprocess had a non-zero exit.                 step.py:1385
+[19:10:09] ERROR    Last 10 line(s):                                step.py:1390
+                        unmapped dff/dlatch cell: $_DLATCHSR_NNP_               
+                        unmapped dff/dlatch cell: $_DLATCHSR_NPN_               
+                        unmapped dff/dlatch cell: $_DLATCHSR_NPP_               
+                        unmapped dff/dlatch cell: $_DLATCHSR_PNN_               
+                        unmapped dff/dlatch cell: $_DLATCHSR_PNP_               
+                        unmapped dff/dlatch cell: $_DLATCHSR_PPN_               
+                        unmapped dff/dlatch cell: $_DLATCHSR_PPP_               
+                                                                                
+                    123.1. Executing DFFLEGALIZE pass (convert FFs              
+                    and LATCHes to types supported by the target).              
+                    ERROR: FF                                                   
+                    drain_ctrl$pe_array.u_drain.$auto$ff.cc:337:sli             
+                    ce$6439 (type $_DLATCH_P_) cannot be legalized:             
+                    D latches are not supported                                 
+                                                                                
+[19:10:09] ERROR    Full log file:                                  step.py:1393
+                    'runs/neg_latch/02-yosys-synthesis/yosys-synthe             
+                    sis.log'                                                    
+Classic - Stage 6 - Synthesis ━━                                    5/80 0:00:01
+[19:10:09] ERROR    The following error was encountered while    __main__.py:189
+                    running the flow:                                           
+                    Synthesis: subprocess (1, ['yosys', '-y',                   
+                    '/usr/local/lib/python3.12/dist-packages/lib                
+                    relane/scripts/pyosys/synthesize.py', '--',                 
+                    '--config-in',                                              
+                    '/work/array_v1/flow/runs/neg_latch/02-yosys                
+                    -synthesis/config.json', '--extra-in',                      
+                    '/work/array_v1/flow/runs/neg_latch/02-yosys                
+                    -synthesis/extra.json', '--output',                         
+                    '/work/array_v1/flow/runs/neg_latch/02-yosys                
+                    -synthesis/pe_array.nl.v']) failed                          
+[19:10:09] ERROR    LibreLane will now quit.                     __main__.py:190

@@ -1,0 +1,742 @@
+$ python3 -m librelane.steps run -c /work/array_v1/flow/runs/n2/neg/overlap/cfg.json -i /work/array_v1/flow/runs/n2/neg/overlap/state_in.json -o /work/array_v1/flow/runs/n2/neg/overlap/out
+──────────────────────────── SPICE Model Extraction ────────────────────────────
+[19:01:15] VERBOSE  Running 'Magic.SpiceExtraction' at              step.py:1140
+                    'runs/n2/neg/overlap/out'…                                  
+[19:01:15] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/overlap/out/magic-spiceextraction.             
+                    log'…                                                       
+                                                                                
+Magic 8.3 revision 715 - Compiled on Sat Dec 12 07:28:47 PM CET 2026.           
+Starting magic under Tcl interpreter                                            
+Using the terminal as the console.                                              
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime   
+issues [rlim_cur=20000]                                                         
+Using NULL graphics device.                                                     
+Processing system .magicrc file                                                 
+Switching to WIRING tool.                                                       
+Switching to NETLIST tool.                                                      
+Switching to PICK tool.                                                         
+Switching to BOX tool.                                                          
+Sourcing design .magicrc for technology ihp-sg13g2 ...                          
+2 Magic internal units = 1 Lambda                                               
+Input style sg13g2(): scaleFactor=2, multiplier=2                               
+The following types are not handled by extraction and will be treated as        
+non-electrical types:                                                           
+    pblock sealcont difffill nemitter hvnemitter hvisodiffres sealvia1 sealvia2 
+sealvia3 sealvia4 sealvia5 sealvia6 pillar solder seal glass thruvia inductor   
+Scaled tech values by 2 / 1 to match internal grid scaling                      
+Loading ihp-sg13g2 Device Generator Menu ...                                    
+Loading                                                                         
+"/usr/local/lib/python3.12/dist-packages/librelane/scripts/magic/wrapper.tcl"   
+from command line.                                                              
+> lef read /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lef/ez130_sg13g2_tech.lef    
+Reading LEF data from file                                                      
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lef/ez130_sg13g2_tech.lef.              
+This action cannot be undone.                                                   
+LEF read, Line 87 (Message): Unknown keyword "MINWIDTH" in LEF file; ignoring.  
+LEF read, Line 91 (Message): Unknown keyword "MAXIMUMDENSITY" in LEF file;      
+ignoring.                                                                       
+LEF read, Line 92 (Message): Unknown keyword "DENSITYCHECKSTEP" in LEF file;    
+ignoring.                                                                       
+LEF read, Line 93 (Message): Unknown keyword "DENSITYCHECKWINDOW" in LEF file;  
+ignoring.                                                                       
+LEF read, Line 99 (Message): Unknown keyword "MINIMUMCUT" in LEF file; ignoring.
+LEF read, Line 103 (Message): Unknown keyword "ANTENNACUMAREARATIO" in LEF file;
+ignoring.                                                                       
+LEF read, Line 104 (Message): Unknown keyword "ANTENNACUMDIFFAREARATIO" in LEF  
+file; ignoring.                                                                 
+LEF read, Line 131 (Message): Unknown keyword "MINWIDTH" in LEF file; ignoring. 
+LEF read, Line 134 (Message): Unknown keyword "MAXIMUMDENSITY" in LEF file;     
+ignoring.                                                                       
+LEF read, Line 135 (Message): Unknown keyword "DENSITYCHECKSTEP" in LEF file;   
+ignoring.                                                                       
+LEF read, Line 136 (Message): Unknown keyword "DENSITYCHECKWINDOW" in LEF file; 
+ignoring.                                                                       
+LEF read, Line 142 (Message): Unknown keyword "MINIMUMCUT" in LEF file;         
+ignoring.                                                                       
+LEF read, Line 147 (Message): Unknown keyword "ANTENNACUMAREARATIO" in LEF file;
+ignoring.                                                                       
+LEF read, Line 148 (Message): Unknown keyword "ANTENNACUMDIFFAREARATIO" in LEF  
+file; ignoring.                                                                 
+LEF read, Line 175 (Message): Unknown keyword "MINWIDTH" in LEF file; ignoring. 
+LEF read, Line 177 (Message): Unknown keyword "MAXIMUMDENSITY" in LEF file;     
+ignoring.                                                                       
+LEF read, Line 178 (Message): Unknown keyword "DENSITYCHECKSTEP" in LEF file;   
+ignoring.                                                                       
+LEF read, Line 179 (Message): Unknown keyword "DENSITYCHECKWINDOW" in LEF file; 
+ignoring.                                                                       
+LEF read, Line 185 (Message): Unknown keyword "MINIMUMCUT" in LEF file;         
+ignoring.                                                                       
+LEF read, Line 190 (Message): Unknown keyword "ANTENNACUMAREARATIO" in LEF file;
+ignoring.                                                                       
+LEF read, Line 191 (Message): Unknown keyword "ANTENNACUMDIFFAREARATIO" in LEF  
+file; ignoring.                                                                 
+LEF read, Line 218 (Message): Unknown keyword "MINWIDTH" in LEF file; ignoring. 
+LEF read, Line 220 (Message): Unknown keyword "MAXIMUMDENSITY" in LEF file;     
+ignoring.                                                                       
+LEF read, Line 221 (Message): Unknown keyword "DENSITYCHECKSTEP" in LEF file;   
+ignoring.                                                                       
+LEF read, Line 222 (Message): Unknown keyword "DENSITYCHECKWINDOW" in LEF file; 
+ignoring.                                                                       
+LEF read, Line 228 (Message): Unknown keyword "MINIMUMCUT" in LEF file;         
+ignoring.                                                                       
+LEF read, Line 233 (Message): Unknown keyword "ANTENNACUMAREARATIO" in LEF file;
+ignoring.                                                                       
+LEF read, Line 234 (Message): Unknown keyword "ANTENNACUMDIFFAREARATIO" in LEF  
+file; ignoring.                                                                 
+LEF read, Line 260 (Message): Unknown keyword "MINWIDTH" in LEF file; ignoring. 
+LEF read, Line 262 (Message): Unknown keyword "MAXIMUMDENSITY" in LEF file;     
+ignoring.                                                                       
+LEF read, Line 263 (Message): Unknown keyword "DENSITYCHECKSTEP" in LEF file;   
+ignoring.                                                                       
+LEF read, Line 264 (Message): Unknown keyword "DENSITYCHECKWINDOW" in LEF file; 
+ignoring.                                                                       
+LEF read, Line 270 (Message): Unknown keyword "MINIMUMCUT" in LEF file;         
+ignoring.                                                                       
+LEF read, Line 275 (Message): Unknown keyword "ANTENNACUMAREARATIO" in LEF file;
+ignoring.                                                                       
+LEF read, Line 276 (Message): Unknown keyword "ANTENNACUMDIFFAREARATIO" in LEF  
+file; ignoring.                                                                 
+LEF read, Line 301 (Message): Unknown keyword "MINWIDTH" in LEF file; ignoring. 
+LEF read, Line 303 (Message): Unknown keyword "MAXIMUMDENSITY" in LEF file;     
+ignoring.                                                                       
+LEF read, Line 304 (Message): Unknown keyword "DENSITYCHECKSTEP" in LEF file;   
+ignoring.                                                                       
+LEF read, Line 305 (Message): Unknown keyword "DENSITYCHECKWINDOW" in LEF file; 
+ignoring.                                                                       
+LEF read, Line 310 (Message): Unknown keyword "ANTENNACUMAREARATIO" in LEF file;
+ignoring.                                                                       
+LEF read, Line 311 (Message): Unknown keyword "ANTENNACUMDIFFAREARATIO" in LEF  
+file; ignoring.                                                                 
+LEF read, Line 336 (Message): Unknown keyword "MINWIDTH" in LEF file; ignoring. 
+LEF read, Line 338 (Message): Unknown keyword "MAXIMUMDENSITY" in LEF file;     
+ignoring.                                                                       
+LEF read, Line 339 (Message): Unknown keyword "DENSITYCHECKSTEP" in LEF file;   
+ignoring.                                                                       
+LEF read, Line 340 (Message): Unknown keyword "DENSITYCHECKWINDOW" in LEF file; 
+ignoring.                                                                       
+LEF read, Line 345 (Message): Unknown keyword "ANTENNACUMAREARATIO" in LEF file;
+ignoring.                                                                       
+LEF read, Line 346 (Message): Unknown keyword "ANTENNACUMDIFFAREARATIO" in LEF  
+file; ignoring.                                                                 
+LEF read: Processed 3681 lines.                                                 
+> lef read /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lef/ez130_8t.lef             
+Reading LEF data from file                                                      
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lef/ez130_8t.lef.                       
+This action cannot be undone.                                                   
+LEF read: Processed 20864 lines.                                                
+> lef read /foss/pdks/ihp-sg13g2/libs.ref/sg13g2_io/lef/sg13g2_io.lef           
+Reading LEF data from file                                                      
+/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_io/lef/sg13g2_io.lef.                     
+This action cannot be undone.                                                   
+LEF read: Processed 6168 lines.                                                 
+> def read /work/array_v1/flow/runs/n2/neg/overlap/broken.def -noblockage       
+Reading DEF data from file /work/array_v1/flow/runs/n2/neg/overlap/broken.def.  
+This action cannot be undone.                                                   
+  Processed 6 vias total.                                                       
+  Processed 1 non-default rules total.                                          
+  Processed 10193 subcell instances total.                                      
+  Processed 105 pins total.                                                     
+  Processed 2 special nets total.                                               
+  Processed 4606 nets total.                                                    
+DEF read: Processed 72053 lines.                                                
+> spice read /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/cdl/ez130_8t.cdl           
+Annotating port orders from                                                     
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/cdl/ez130_8t.cdl                        
+Annotating cell WELLTAP                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell WELLTAP port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AND2X1                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AND2X1 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AND2X1P5                                                        
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AND2X1P5 port order was modified.                                          
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AND2X2                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AND2X2 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AND2X3                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AND2X3 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AND3X1                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AND3X1 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AND3X2                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AND3X2 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AND3BX1                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AND3BX1 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AND3BX2                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AND3BX2 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AND4X1                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AND4X1 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AND4X2                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AND4X2 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell ANTENNA2                                                        
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell ANTENNA2 port order was modified.                                          
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell ANTENNA4                                                        
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell ANTENNA4 port order was modified.                                          
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell ANTENNA8                                                        
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell ANTENNA8 port order was modified.                                          
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AO22X1                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AO22X1 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AO22X2                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AO22X2 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AO21X2                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AO21X2 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AO211X1                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AO211X1 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AO211X2                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AO211X2 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AO31X1                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AO31X1 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AO31X2                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AO31X2 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AOI2B1X1                                                        
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AOI2B1X1 port order was modified.                                          
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AOI2B1X2                                                        
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AOI2B1X2 port order was modified.                                          
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AOI21BX1                                                        
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AOI21BX1 port order was modified.                                          
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AOI21BX2                                                        
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AOI21BX2 port order was modified.                                          
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AOI21X1                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AOI21X1 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AOI21X2                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AOI21X2 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AOI211X1                                                        
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AOI211X1 port order was modified.                                          
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AOI211X2                                                        
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AOI211X2 port order was modified.                                          
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AOI221X1                                                        
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AOI221X1 port order was modified.                                          
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AOI221X2                                                        
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AOI221X2 port order was modified.                                          
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AOI221X3                                                        
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AOI221X3 port order was modified.                                          
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AOI22X1                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AOI22X1 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AOI22X1P5                                                       
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AOI22X1P5 port order was modified.                                         
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AOI22X2                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AOI22X2 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AOI2B2X1                                                        
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AOI2B2X1 port order was modified.                                          
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AOI2B2X2                                                        
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell AOI2B2X2 port order was modified.                                          
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell AOI2BB2X1                                                       
+Couldn't find label VNW                                                         
+Cou
+... (cut) ...
+                             
+No port found with name VPW.                                                    
+Annotating cell NOR4BX1                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell NOR4BX1 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell NOR4BX2                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell NOR4BX2 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell NOR4BBX1                                                        
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell NOR4BBX1 port order was modified.                                          
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell NOR4BBX2                                                        
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell NOR4BBX2 port order was modified.                                          
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell NOR4X1                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell NOR4X1 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell NOR4X2                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell NOR4X2 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OA21X2                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OA21X2 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OA211X1                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OA211X1 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OA211X2                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OA211X2 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OAI2B2BX1                                                       
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OAI2B2BX1 port order was modified.                                         
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OAI2B2BX1P5                                                     
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OAI2B2BX1P5 port order was modified.                                       
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OAI2B2BX2                                                       
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OAI2B2BX2 port order was modified.                                         
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OAI2B2BX3                                                       
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OAI2B2BX3 port order was modified.                                         
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OAI2BB2X2                                                       
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OAI2BB2X2 port order was modified.                                         
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OAI21X1                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OAI21X1 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OAI21X2                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OAI21X2 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OAI211X1                                                        
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OAI211X1 port order was modified.                                          
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OAI211X2                                                        
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OAI211X2 port order was modified.                                          
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OAI22X1                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OAI22X1 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OAI22X2                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OAI22X2 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OAI221X1                                                        
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OAI221X1 port order was modified.                                          
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OAI221X2                                                        
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OAI221X2 port order was modified.                                          
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OAOI211X1                                                       
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OAOI211X1 port order was modified.                                         
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OAOI211X2                                                       
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OAOI211X2 port order was modified.                                         
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OAI31X1                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OAI31X1 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OAI31X2                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OAI31X2 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OR2X1                                                           
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OR2X1 port order was modified.                                             
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OR2X2                                                           
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OR2X2 port order was modified.                                             
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OR2X3                                                           
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OR2X3 port order was modified.                                             
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OR3X1                                                           
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OR3X1 port order was modified.                                             
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OR3X2                                                           
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OR3X2 port order was modified.                                             
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OR4X1                                                           
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OR4X1 port order was modified.                                             
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OR4X2                                                           
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OR4X2 port order was modified.                                             
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OR3BX1                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OR3BX1 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell OR3BX2                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell OR3BX2 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell TBUFX1                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell TBUFX1 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell TBUFX2                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell TBUFX2 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell TIEHI                                                           
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell TIEHI port order was modified.                                             
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell TIELO                                                           
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell TIELO port order was modified.                                             
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell TINVX1                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell TINVX1 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell TINVX2                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell TINVX2 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell XNOR2X1                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell XNOR2X1 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell XNOR2X2                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell XNOR2X2 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell XNOR3X1                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell XNOR3X1 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell XNOR3X2                                                         
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell XNOR3X2 port order was modified.                                           
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell XOR2X1                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell XOR2X1 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell XOR2X2                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell XOR2X2 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell XOR3X1                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell XOR3X1 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Annotating cell XOR3X2                                                          
+Couldn't find label VNW                                                         
+Couldn't find label VPW                                                         
+Cell XOR3X2 port order was modified.                                            
+No port found with name VNW.                                                    
+No port found with name VPW.                                                    
+Warning:  Extract option "do unique" disabled because "extract unique" was run. 
+Processing pe_array                                                             
+Extracting FILLER1 into FILLER1.ext:                                            
+Extracting DECAP32 into DECAP32.ext:                                            
+Extracting DECAP16 into DECAP16.ext:                                            
+Extracting WELLTAP into WELLTAP.ext:                                            
+Extracting BUFX2 into BUFX2.ext:                                                
+Extracting DFFQX1 into DFFQX1.ext:                                              
+Extracting NAND2X1P5 into NAND2X1P5.ext:                                        
+Extracting BUFX3 into BUFX3.ext:                                                
+Extracting FILLER2 into FILLER2.ext:                                            
+Extracting DECAP4 into DECAP4.ext:                                              
+Extracting INVX3 into INVX3.ext:                                                
+Extracting NAND3X2 into NAND3X2.ext:                                            
+Extracting INVX1 into INVX1.ext:                                                
+Extracting NOR3X1 into NOR3X1.ext:                                              
+Extracting TIELO into TIELO.ext:                                                
+Extracting AOI221X1 into AOI221X1.ext:                                          
+Extracting OAI21X1 into OAI21X1.ext:                                            
+Extracting NAND2X1 into NAND2X1.ext:                                            
+Extracting NAND2X4 into NAND2X4.ext:                                            
+Extracting DECAP8 into DECAP8.ext:                                              
+Extracting BUFX16 into BUFX16.ext:                                              
+Extracting NAND2BX1 into NAND2BX1.ext:                                          
+Extracting NAND3X1 into NAND3X1.ext:                                            
+Extracting AO21X2 into AO21X2.ext:                                              
+Extracting XOR2X1 into XOR2X1.ext:                                              
+Extracting AND2X1 into AND2X1.ext:                                              
+Extracting NOR2BX1 into NOR2BX1.ext:                                            
+Extracting OR2X2 into OR2X2.ext:                                                
+Extracting AND3X2 into AND3X2.ext:                                              
+Extracting AOI21X1 into AOI21X1.ext:                                            
+Extracting OAOI211X1 into OAOI211X1.ext:                                        
+Extracting OA211X2 into OA211X2.ext:                                            
+Extracting NOR2X2 into NOR2X2.ext:                                              
+Extracting AOAI211X1 into AOAI211X1.ext:                                        
+Extracting AO211X2 into AO211X2.ext:                                            
+Extracting NOR2X1 into NOR2X1.ext:                                              
+Extracting BUFX6 into BUFX6.ext:                                                
+Extracting BUFX4 into BUFX4.ext:                                                
+Extracting AOI21BX1 into AOI21BX1.ext:                                          
+Extracting AOI211X1 into AOI211X1.ext:                                          
+Extracting AOI2B1X1 into AOI2B1X1.ext:                                          
+Extracting NAND3BX1 into NAND3BX1.ext:                                          
+Extracting AND3BX1 into AND3BX1.ext:                                            
+Extracting XNOR2X1 into XNOR2X1.ext:                                            
+Extracting BUFX1 into BUFX1.ext:                                                
+Extracting AOI221X2 into AOI221X2.ext:                                          
+Extracting AOI21X2 into AOI21X2.ext:                                            
+Extracting BUFX8 into BUFX8.ext:                                                
+Extracting INVX2 into INVX2.ext:                                                
+Extracting INVX6 into INVX6.ext:                                                
+Extracting NOR3BX1 into NOR3BX1.ext:                                            
+Extracting NAND2X3 into NAND2X3.ext:                                            
+Extracting AOI22X1 into AOI22X1.ext:                                            
+Extracting OAI211X1 into OAI211X1.ext:                                          
+Extracting MUXI2X1 into MUXI2X1.ext:                                            
+Extracting NOR2X3 into NOR2X3.ext:                                              
+Extracting NOR2X4 into NOR2X4.ext:                                              
+Extracting XOR2X2 into XOR2X2.ext:                                              
+Extracting NOR2BX2 into NOR2BX2.ext:                                            
+Extracting NAND2BX3 into NAND2BX3.ext:                                          
+Extracting XNOR2X2 into XNOR2X2.ext:                                            
+Extracting OAOI211X2 into OAOI211X2.ext:                                        
+Extracting AOI21BX2 into AOI21BX2.ext:                                          
+Extracting OAI21X2 into OAI21X2.ext:                                            
+Extracting NAND2X2 into NAND2X2.ext:                                            
+Extracting OAI22X1 into OAI22X1.ext:                                            
+Extracting INVX8 into INVX8.ext:                                                
+Extracting NAND2BX4 into NAND2BX4.ext:                                          
+Extracting NAND2BX2 into NAND2BX2.ext:                                          
+Extracting pe_array into pe_array.ext:                                          
+pe_array: 4 errors                                                              
+Total of 4 errors (check feedback entries).                                     
+exttospice finished.                                                            

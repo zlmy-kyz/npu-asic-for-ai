@@ -1,0 +1,35 @@
+{
+ "case": "stale_gds",
+ "changed": [
+  "Metal4 square 0.20 x 0.20 um at (100, 100)",
+  "DRC、LVS 的结果仍是改动前那份 GDS 的（sha256 对不上）"
+ ],
+ "expected": [
+  "LVS",
+  "密度",
+  "天线（KLayout）"
+ ],
+ "caught": true,
+ "also_failed": [
+  "KLayout DRC 主规则（含推荐规则）",
+  "KLayout DRC maximal（含推荐规则）"
+ ],
+ "values": {
+  "LVS": {
+   "clean": 0,
+   "broken": null,
+   "detail": "查的不是填充后的那份 GDS"
+  },
+  "密度": {
+   "clean": 0,
+   "broken": null,
+   "detail": "查的不是填充后的那份 GDS"
+  },
+  "天线（KLayout）": {
+   "clean": 0,
+   "broken": null,
+   "detail": "查的不是填充后的那份 GDS"
+  }
+ },
+ "seconds": 0
+}

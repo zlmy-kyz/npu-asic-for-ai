@@ -1,0 +1,77 @@
+# worst setup path (sign-off SDC, derate and uncertainty included)
+# corner max_ff_1p32v_m40c
+# netlist /work/array_v1/flow/runs/n2/final/nl/pe_array.nl.v
+# spef /work/array_v1/flow/runs/n2/final/spef/max/pe_array.max.spef
+# sdc /work/array_v1/flow/runs/n2/57-openroad-stapostpnr/nom_tt_1p20v_25c/resolved.sdc
+# lib /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[0].g_col[0].u_pe._1615_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock clk (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              2.0000    2.0000 ^ input external delay
+     1    0.0028    0.0185    0.0051    2.0051 ^ rst_n (in)
+                                                 rst_n (net)
+                    0.0185    0.0000    2.0051 ^ input252/A (BUFX2)
+     2    0.0438    0.1351    0.1328    2.1379 ^ input252/Y (BUFX2)
+                                                 net252 (net)
+                    0.1357    0.0077    2.1456 ^ fanout4/A (BUFX1)
+     6    0.0256    0.1548    0.1744    2.3201 ^ fanout4/Y (BUFX1)
+                                                 net4 (net)
+                    0.1549    0.0025    2.3225 ^ fanout3/A (BUFX2)
+    10    0.0611    0.1857    0.2113    2.5338 ^ fanout3/Y (BUFX2)
+                                                 net3 (net)
+                    0.1863    0.0086    2.5424 ^ fanout2/A (BUFX1)
+     2    0.0083    0.0565    0.1137    2.6562 ^ fanout2/Y (BUFX1)
+                                                 net2 (net)
+                    0.0565    0.0007    2.6569 ^ wire321/A (BUFX8)
+     9    0.0560    0.0519    0.1026    2.7595 ^ wire321/Y (BUFX8)
+                                                 net321 (net)
+                    0.0520    0.0019    2.7614 ^ g_row[0].g_col[0].u_pe._1231_/A (INVX1)
+     7    0.0285    0.1503    0.1373    2.8987 v g_row[0].g_col[0].u_pe._1231_/Y (INVX1)
+                                                 g_row[0].g_col[0].u_pe._0117_ (net)
+                    0.1503    0.0015    2.9002 v place213/A (BUFX3)
+     8    0.0348    0.0716    0.1457    3.0458 v place213/Y (BUFX3)
+                                                 net213 (net)
+                    0.0725    0.0065    3.0523 v place212/A (BUFX3)
+     9    0.0415    0.0824    0.1287    3.1811 v place212/Y (BUFX3)
+                                                 net212 (net)
+                    0.0832    0.0066    3.1877 v g_row[0].g_col[0].u_pe._0923_/E (AOI221X1)
+     1    0.0024    0.1065    0.1346    3.3222 ^ g_row[0].g_col[0].u_pe._0923_/Y (AOI221X1)
+                                                 g_row[0].g_col[0].u_pe._0291_ (net)
+                    0.1065    0.0002    3.3224 ^ hold902/A (BUFX3)
+     1    0.0050    0.0243    0.0863    3.4087 ^ hold902/Y (BUFX3)
+                                                 net901 (net)
+                    0.0243    0.0004    3.4091 ^ g_row[0].g_col[0].u_pe._1615_/D (DFFQX1)
+                                        3.4091   data arrival time
+
+                             10.0000   10.0000   clock clk (rise edge)
+                              0.0000   10.0000   clock source latency
+     1    0.0266    0.0499    0.0340   10.0340 ^ clk (in)
+                                                 clk (net)
+                    0.0500    0.0000   10.0340 ^ clkbuf_0_clk/A (BUFX16)
+     8    0.1011    0.0486    0.0831   10.1171 ^ clkbuf_0_clk/Y (BUFX16)
+                                                 clknet_0_clk (net)
+                    0.0545    0.0124   10.1294 ^ clkbuf_3_0__f_clk/A (BUFX16)
+     6    0.0561    0.0326    0.0776   10.2070 ^ clkbuf_3_0__f_clk/Y (BUFX16)
+                                                 clknet_3_0__leaf_clk (net)
+                    0.0328    0.0011   10.2081 ^ clkbuf_leaf_42_clk/A (BUFX16)
+    10    0.0286    0.0233    0.0624   10.2706 ^ clkbuf_leaf_42_clk/Y (BUFX16)
+                                                 clknet_leaf_42_clk (net)
+                    0.0233    0.0010   10.2716 ^ g_row[0].g_col[0].u_pe._1615_/CK (DFFQX1)
+                             -0.2500   10.0216   clock uncertainty
+                              0.0000   10.0216   clock reconvergence pessimism
+                             -0.0384    9.9831   library setup time
+                                        9.9831   data required time
+-------------------------------------------------------------------------------------
+                                        9.9831   data required time
+                                       -3.4091   data arrival time
+-------------------------------------------------------------------------------------
+                                        6.5740   slack (MET)
+
+

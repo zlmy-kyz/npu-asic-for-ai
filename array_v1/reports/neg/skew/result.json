@@ -1,0 +1,23 @@
+{
+ "case": "skew",
+ "changed": [
+  "SPEF：时钟末级线 clknet_leaf_0_clk 多加 3 pF"
+ ],
+ "expected": [
+  "skew 最差"
+ ],
+ "caught": true,
+ "also_failed": [
+  "hold 最差",
+  "max slew（数据 1.0 / 时钟 0.60 ns）",
+  "max cap（单元库上限）"
+ ],
+ "values": {
+  "skew 最差": {
+   "clean": 0.03295800000000004,
+   "broken": 1.912461,
+   "detail": "max_ss_1p08v_125c"
+  }
+ },
+ "seconds": 3
+}

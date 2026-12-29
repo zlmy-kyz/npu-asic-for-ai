@@ -1,0 +1,742 @@
+$ python3 -m librelane.steps run -c /work/array_v1/flow/runs/n2/neg/pdn/cfg.json -i /work/array_v1/flow/runs/n2/neg/pdn/state_in.json -o /work/array_v1/flow/runs/n2/neg/pdn/out
+──────────────────── Power Distribution Network Generation ─────────────────────
+[19:05:04] VERBOSE  Running 'OpenROAD.GeneratePDN' at               step.py:1140
+                    'runs/n2/neg/pdn/out'…                                      
+[19:05:04] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[19:05:04] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n2/neg/pdn/out/openroad-generatepdn.log'…             
++ define_corners max_ss_1p08v_125c                                              
+Reading timing models for corner max_ss_1p08v_125c…                             
+Reading timing library for the 'max_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner max_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+Reading OpenROAD database at                                                    
+'/work/array_v1/flow/runs/n2/19-openroad-tapendcapinsertion/pe_array.odb'…      
++ read_db                                                                       
+/work/array_v1/flow/runs/n2/19-openroad-tapendcapinsertion/pe_array.odb         
++ read_current_sdc                                                              
+Reading design constraints file at '/work/array_v1/flow/ez130.sdc'…             
++ read_sdc /work/array_v1/flow/ez130.sdc                                        
+[INFO] Using clock clk                                                          
+[INFO] Setting output delay to: 2.0                                             
+[INFO] Setting input delay to: 2.0                                              
+[INFO] Setting load to: 0.033442                                                
+[INFO] Setting clock uncertainty to: 0.25                                       
+[INFO] Setting clock transition to: 0.15                                        
+[INFO] Setting timing derate to: 5.0%                                           
+[19:05:04] WARNING  [STA-0122] cell 'FILL*' not found.           openroad.py:323
+[19:05:04] WARNING  [STA-0122] cell 'WELLTAP' not found.         openroad.py:323
+[INFO] Setting global connections...                                            
+[INFO ODB-0403] 0 connections made, 0 conflicts skipped.                        
+[19:05:05] WARNING  [PDN-1051] No instances found for grid       openroad.py:323
+                    (macro).                                                    
++ pdngen                                                                        
+[INFO PDN-0001] Inserting grid: stdcell_grid                                    
+[INFO PDN-0500] Runtime: 0.02s                                                  
+Setting global connections for newly added cells…                               
+[INFO] Setting global connections...                                            
+[INFO ODB-0403] 0 connections made, 0 conflicts skipped.                        
+Updating metrics…                                                               
+Cell type report:                       Count       Area                        
+  Tap cell                                408    1727.31                        
+  Tie cell                                 64     270.95                        
+  Buffer                                  441    2518.99                        
+  Inverter                                459    1964.39                        
+  Sequential cell                         429    9686.48                        
+  Multi-Input combinational cell         2258   17916.60                        
+  Total                                  4059   34084.71                        
+Writing OpenROAD database to                                                    
+'/work/array_v1/flow/runs/n2/neg/pdn/out/pe_array.odb'…                         
+Writing netlist to '/work/array_v1/flow/runs/n2/neg/pdn/out/pe_array.nl.v'…     
+Writing powered netlist to                                                      
+'/work/array_v1/flow/runs/n2/neg/pdn/out/pe_array.pnl.v'…                       
+Writing layout to '/work/array_v1/flow/runs/n2/neg/pdn/out/pe_array.def'…       
+Writing timing constraints to                                                   
+'/work/array_v1/flow/runs/n2/neg/pdn/out/pe_array.sdc'…                         
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 16.640um) - (5.590um, 16.960um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 15.650um) - (5.750um, 17.950um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 23.360um) - (5.590um, 23.680um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 22.370um) - (5.750um, 24.670um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 30.080um) - (5.590um, 30.400um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 29.090um) - (5.750um, 31.390um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 36.800um) - (5.590um, 37.120um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 35.810um) - (5.750um, 38.110um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 43.520um) - (5.590um, 43.840um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 42.530um) - (5.750um, 44.830um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 50.240um) - (5.590um, 50.560um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 49.250um) - (5.750um, 51.550um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 56.960um) - (5.590um, 57.280um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 55.970um) - (5.750um, 58.270um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 63.680um) - (5.590um, 64.000um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 62.690um) - (5.750um, 64.990um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 69.410um) - (5.750um, 71.710um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 70.400um) - (5.590um, 70.720um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 77.120um) - (5.590um, 77.440um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 76.130um) - (5.750um, 78.430um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 83.840um) - (5.590um, 84.160um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 82.850um) - (5.750um, 85.150um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 90.560um) - (5.590um, 90.880um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 89.570um) - (5.750um, 91.870um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 97.280um) - (5.590um, 97.600um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 96.290um) - (5.750um, 98.590um),                  
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 104.000um) - (5.590um, 104.320um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 103.010um) - (5.750um, 105.310um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 110.720um) - (5.590um, 111.040um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 109.730um) - (5.750um, 112.030um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 117.440um) - (5.590um, 117.760um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 116.450um) - (5.750um, 118.750um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 124.160um) - (5.590um, 124.480um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 123.170um) - (5.750um, 125.470um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 130.880um) - (5.590um, 131.200um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 129.890um) - (5.750um, 132.190um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 137.600um) - (5.590um, 137.920um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 136.610um) - (5.750um, 138.910um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 144.320um) - (5.590um, 144.640um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 143.330um) - (5.750um, 145.630um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 151.040um) - (5.590um, 151.360um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 150.050um) - (5.750um, 152.350um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 157.760um) - (5.590um, 158.080um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 156.770um) - (5.750um, 159.070um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 163.490um) - (5.750um, 165.790um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 164.480um) - (5.590um, 164.800um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 170.210um) - (5.750um, 172.510um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 171.200um) - (5.590um, 171.520um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 177.920um) - (5.590um, 178.240um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 176.930um) - (5.750um, 179.230um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 183.650um) - (5.750um, 185.950um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 184.640um) - (5.590um, 184.960um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 191.360um) - (5.590um, 191.680um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 190.370um) - (5.750um, 192.670um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 198.080um) - (5.590um, 198.400um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 197.090um) - (5.750um, 199.390um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 204.800um) - (5.590um, 205.120um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 203.810um) - (5.750um, 206.110um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 211.520um) - (5.590um, 211.840um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 210.530um) - (5.750um, 212.830um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 218.240um) - (5.590um, 218.560um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 217.250um) - (5.750um, 219.550um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 224.960um) - (5.590um, 225.280um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 223.970um) - (5.750um, 226.270um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 231.680um) - (5.590um, 232.000um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 230.690um) - (5.750um, 232.990um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 238.400um) - (5.590um, 238.720um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 237.410um) - (5.750um, 239.710um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 245.120um) - (5.590um, 245.440um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 244.130um) - (5.750um, 246.430um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 251.840um) - (5.590um, 252.160um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 250.850um) - (5.750um, 253.150um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.040um, 258.560um) - (5.590um, 258.880um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.590um, 257.570um) - (5.750um, 258.880um),                
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 16.640um) - (38.350um, 16.960um),                 
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 23.360um) - (38.350um, 23.680um),                 
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 30.080um) - (38.350um, 30.400um),                 
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 36.800um) - (38.350um, 37.120um),                 
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 43.520um) - (38.350um, 43.840um),                 
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 50.240um) - (38.350um, 50.560um),                 
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 56.960um) - (38.350um, 57.280um),                 
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 63.680um) - (38.350um, 64.000um),                 
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 70.400um) - (38.350um, 70.720um),                 
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 77.120um) - (38.350um, 77.440um),                 
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 83.840um) - (38.350um, 84.160um),                 
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 90.560um) - (38.350um, 90.880um),                 
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 97.280um) - (38.350um, 97.600um),                 
+                    layer: Metal1.                                              
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 104.000um) - (38.350um,                           
+                    104.320um), layer: Metal1.                                  
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 110.720um) - (38.350um,                           
+                    111.040um), layer: Metal1.                                  
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 117.440um) - (38.350um,                           
+                    117.760um), layer: Metal1.                                  
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 124.160um) - (38.350um,                           
+                    124.480um), layer: Metal1.                                  
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 130.880um) - (38.350um,                           
+                    131.200um), layer: Metal1.                                  
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 137.600um) - (38.350um,                           
+                    137.920um), layer: Metal1.                                  
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 144.320um) - (38.350um,                           
+                    144.640um), layer: Metal1.                                  
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 151.040um) - (38.350um,                           
+                    151.360um), layer: Metal1.                                  
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 157.760um) - (38.350um,                           
+                    158.080um), layer: Metal1.                                  
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 164.480um) - (38.350um,                           
+                    164.800um), layer: Metal1.                                  
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 171.200um) - (38.350um,                           
+                    171.520um), layer: Metal1.                                  
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 177.920um) - (38.350um,                           
+                    178.240um), layer: Metal1.                                  
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 184.640um) - (38.350um,                           
+                    184.960um), layer: Metal1.                                  
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 191.360um) - (38.350um,                           
+                    191.680um), layer: Metal1.                                  
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 198.080um) - (38.350um,                           
+                    198.400um), layer: Metal1.                                  
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 204.800um) - (38.350um,                           
+                    205.120um), layer: Metal1.                                  
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+                    (5.750um, 211.520um) - (38.350um,                           
+                    211.840um), layer: Metal1.                                  
+[19:05:05] WARNING  [PSM-0038] Unconnected shape on net VPWR at  openroad.py:323
+               
+... (cut) ...
+ocation                      
+                    (202.230um, 181.192um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_51_330/VSS at location                      
+                    (202.230um, 187.912um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_53_337/VSS at location                      
+                    (202.230um, 194.632um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_55_344/VSS at location                      
+                    (202.230um, 201.352um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_57_351/VSS at location                      
+                    (202.230um, 208.072um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_59_358/VSS at location                      
+                    (202.230um, 214.792um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_61_365/VSS at location                      
+                    (202.230um, 221.512um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_63_372/VSS at location                      
+                    (202.230um, 228.232um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_65_379/VSS at location                      
+                    (202.230um, 234.952um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_67_386/VSS at location                      
+                    (202.230um, 241.672um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_69_393/VSS at location                      
+                    (202.230um, 248.392um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_71_400/VSS at location                      
+                    (202.230um, 255.112um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_72_406/VSS at location                      
+                    (202.230um, 255.607um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_0_152/VSS at location                       
+                    (234.990um, 13.687um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_2_159/VSS at location                       
+                    (234.990um, 20.407um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_4_166/VSS at location                       
+                    (234.990um, 27.127um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_6_173/VSS at location                       
+                    (234.990um, 33.847um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_8_180/VSS at location                       
+                    (234.990um, 40.567um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_10_187/VSS at location                      
+                    (234.990um, 47.287um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_12_194/VSS at location                      
+                    (234.990um, 54.007um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_14_201/VSS at location                      
+                    (234.990um, 60.727um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_16_208/VSS at location                      
+                    (234.990um, 67.447um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_18_215/VSS at location                      
+                    (234.990um, 74.167um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_20_222/VSS at location                      
+                    (234.990um, 80.887um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_22_229/VSS at location                      
+                    (234.990um, 87.607um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_24_236/VSS at location                      
+                    (234.990um, 94.327um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_26_243/VSS at location                      
+                    (234.990um, 101.047um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_28_250/VSS at location                      
+                    (234.990um, 107.767um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_30_257/VSS at location                      
+                    (234.990um, 114.487um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_32_264/VSS at location                      
+                    (234.990um, 121.207um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_34_271/VSS at location                      
+                    (234.990um, 127.927um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_36_278/VSS at location                      
+                    (234.990um, 134.647um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_38_285/VSS at location                      
+                    (234.990um, 141.367um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_40_292/VSS at location                      
+                    (234.990um, 148.087um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_42_299/VSS at location                      
+                    (234.990um, 154.807um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_44_306/VSS at location                      
+                    (234.990um, 161.527um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_46_313/VSS at location                      
+                    (234.990um, 168.247um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_48_320/VSS at location                      
+                    (234.990um, 174.967um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_50_327/VSS at location                      
+                    (234.990um, 181.687um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_52_334/VSS at location                      
+                    (234.990um, 188.407um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_54_341/VSS at location                      
+                    (234.990um, 195.127um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_56_348/VSS at location                      
+                    (234.990um, 201.847um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_58_355/VSS at location                      
+                    (234.990um, 208.567um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_60_362/VSS at location                      
+                    (234.990um, 215.287um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_62_369/VSS at location                      
+                    (234.990um, 222.007um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_64_376/VSS at location                      
+                    (234.990um, 228.727um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_66_383/VSS at location                      
+                    (234.990um, 235.447um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_68_390/VSS at location                      
+                    (234.990um, 242.167um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_70_397/VSS at location                      
+                    (234.990um, 248.887um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    TAP_TAPCELL_ROW_72_407/VSS at location                      
+                    (234.990um, 255.607um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_0_Right_0/VSS at location                      
+                    (267.330um, 13.687um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_1_Right_1/VSS at location                      
+                    (267.330um, 19.912um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_2_Right_2/VSS at location                      
+                    (267.330um, 20.407um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_3_Right_3/VSS at location                      
+                    (267.330um, 26.632um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_4_Right_4/VSS at location                      
+                    (267.330um, 27.127um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_5_Right_5/VSS at location                      
+                    (267.330um, 33.352um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_6_Right_6/VSS at location                      
+                    (267.330um, 33.847um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_7_Right_7/VSS at location                      
+                    (267.330um, 40.072um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_8_Right_8/VSS at location                      
+                    (267.330um, 40.567um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_9_Right_9/VSS at location                      
+                    (267.330um, 46.792um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_10_Right_10/VSS at location                    
+                    (267.330um, 47.287um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_11_Right_11/VSS at location                    
+                    (267.330um, 53.512um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_12_Right_12/VSS at location                    
+                    (267.330um, 54.007um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_13_Right_13/VSS at location                    
+                    (267.330um, 60.232um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_14_Right_14/VSS at location                    
+                    (267.330um, 60.727um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_15_Right_15/VSS at location                    
+                    (267.330um, 66.952um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_16_Right_16/VSS at location                    
+                    (267.330um, 67.447um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_17_Right_17/VSS at location                    
+                    (267.330um, 73.672um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_18_Right_18/VSS at location                    
+                    (267.330um, 74.167um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_19_Right_19/VSS at location                    
+                    (267.330um, 80.392um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_20_Right_20/VSS at location                    
+                    (267.330um, 80.887um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_21_Right_21/VSS at location                    
+                    (267.330um, 87.112um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_22_Right_22/VSS at location                    
+                    (267.330um, 87.607um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_23_Right_23/VSS at location                    
+                    (267.330um, 93.832um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_24_Right_24/VSS at location                    
+                    (267.330um, 94.327um).                                      
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_25_Right_25/VSS at location                    
+                    (267.330um, 100.552um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_26_Right_26/VSS at location                    
+                    (267.330um, 101.047um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_27_Right_27/VSS at location                    
+                    (267.330um, 107.272um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_28_Right_28/VSS at location                    
+                    (267.330um, 107.767um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_29_Right_29/VSS at location                    
+                    (267.330um, 113.992um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_30_Right_30/VSS at location                    
+                    (267.330um, 114.487um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_31_Right_31/VSS at location                    
+                    (267.330um, 120.712um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_32_Right_32/VSS at location                    
+                    (267.330um, 121.207um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_33_Right_33/VSS at location                    
+                    (267.330um, 127.432um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_34_Right_34/VSS at location                    
+                    (267.330um, 127.927um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_35_Right_35/VSS at location                    
+                    (267.330um, 134.152um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_36_Right_36/VSS at location                    
+                    (267.330um, 134.647um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_37_Right_37/VSS at location                    
+                    (267.330um, 140.872um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_38_Right_38/VSS at location                    
+                    (267.330um, 141.367um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_39_Right_39/VSS at location                    
+                    (267.330um, 147.592um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_40_Right_40/VSS at location                    
+                    (267.330um, 148.087um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_41_Right_41/VSS at location                    
+                    (267.330um, 154.312um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_42_Right_42/VSS at location                    
+                    (267.330um, 154.807um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_43_Right_43/VSS at location                    
+                    (267.330um, 161.032um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_44_Right_44/VSS at location                    
+                    (267.330um, 161.527um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_45_Right_45/VSS at location                    
+                    (267.330um, 167.752um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_46_Right_46/VSS at location                    
+                    (267.330um, 168.247um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_47_Right_47/VSS at location                    
+                    (267.330um, 174.472um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_48_Right_48/VSS at location                    
+                    (267.330um, 174.967um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_49_Right_49/VSS at location                    
+                    (267.330um, 181.192um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_50_Right_50/VSS at location                    
+                    (267.330um, 181.687um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_51_Right_51/VSS at location                    
+                    (267.330um, 187.912um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_52_Right_52/VSS at location                    
+                    (267.330um, 188.407um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_53_Right_53/VSS at location                    
+                    (267.330um, 194.632um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_54_Right_54/VSS at location                    
+                    (267.330um, 195.127um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_55_Right_55/VSS at location                    
+                    (267.330um, 201.352um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_56_Right_56/VSS at location                    
+                    (267.330um, 201.847um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_57_Right_57/VSS at location                    
+                    (267.330um, 208.072um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_58_Right_58/VSS at location                    
+                    (267.330um, 208.567um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_59_Right_59/VSS at location                    
+                    (267.330um, 214.792um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_60_Right_60/VSS at location                    
+                    (267.330um, 215.287um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_61_Right_61/VSS at location                    
+                    (267.330um, 221.512um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_62_Right_62/VSS at location                    
+                    (267.330um, 222.007um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_63_Right_63/VSS at location                    
+                    (267.330um, 228.232um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_64_Right_64/VSS at location                    
+                    (267.330um, 228.727um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_65_Right_65/VSS at location                    
+                    (267.330um, 234.952um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_66_Right_66/VSS at location                    
+                    (267.330um, 235.447um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_67_Right_67/VSS at location                    
+                    (267.330um, 241.672um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_68_Right_68/VSS at location                    
+                    (267.330um, 242.167um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_69_Right_69/VSS at location                    
+                    (267.330um, 248.392um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_70_Right_70/VSS at location                    
+                    (267.330um, 248.887um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_71_Right_71/VSS at location                    
+                    (267.330um, 255.112um).                                     
+[19:05:07] WARNING  [PSM-0039] Unconnected instance              openroad.py:323
+                    PHY_EDGE_ROW_72_Right_72/VSS at location                    
+                    (267.330um, 255.607um).                                     
+[19:05:07] ERROR    [PSM-0069] Check connectivity failed on      openroad.py:321
+                    VGND.                                                       
+[19:05:07] WARNING  Grid check for VGND failed: PSM-0069         openroad.py:323

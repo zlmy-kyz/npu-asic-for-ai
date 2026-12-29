@@ -1,0 +1,22 @@
+#!/bin/bash
+# usage (container): func_checks.sh <run tag> <part>      parts: lec_syn lec_fin lec_mut lec_clk gls gls_mut
+# Formal equivalence and gate-level simulation of one N = 2 run and their
+# counter-examples. Mutants are made from the final netlist.
+cd "$(dirname "$0")/.."; A=$PWD; t=$1; R=flow/runs/$t; fin=$A/$(ls $R/final/nl/*.nl.v); syn=$A/$(ls $R/*-yosys-synthesis/pe_array.nl.v); W=$A/$R/func; mkdir -p $W reports/formal reports/gls
+gate=$(grep -oE '^ *XNOR2X1 \\g_row\[0\]\.g_col\[0\]\.u_pe\._[0-9]+_' $fin | head -1 | awk '{print $2}')
+lec() { ( cd formal; bash cut_lec.sh $1 $2 2; r=$?; mv cut_$1.* ../reports/formal/; echo "$1 exit $r"; exit $r ); }
+case $2 in
+ lec_syn) lec ${t}_syn $syn;;
+ lec_fin) lec ${t}_final $fin;;
+ lec_mut) python3 formal/mutate_netlist.py $fin $W/mut.v "$gate" XNOR2X1 XOR2X1 | tee $W/mut.txt; lec ${t}_neg_gate $W/mut.v; [ $? = 1 ];;
+ lec_clk) python3 - $fin $W/clk.v <<'P'
+import re, sys
+t = open(sys.argv[1]).read(); m = re.search(r"\n\s*DFFQX1 (\S+)\s*\((.*?)\);", t, re.S); ck = re.search(r"\.CK\s*\(\s*(.*?)\s*\)", m[2])
+b = m[0].replace(ck[0], ".CK(neg_clk_n)", 1); t = t.replace(m[0], f"\n  wire neg_clk_n;\n  INVX1 neg_clk_inv (.A({ck[1]} ), .Y(neg_clk_n));{b}", 1)
+open(sys.argv[2], "w").write(t); print("clock of", m[1], "inverted (was", ck[1] + ")")
+P
+  lec ${t}_neg_clock $W/clk.v; [ $? = 2 ];;
+ gls) bash scripts/run_gls.sh ${t}_final $fin 2 a03,a04,a07,a10 100;;
+ gls_mut) python3 formal/mutate_netlist.py $fin $W/mutg.v "$gate" XNOR2X1 XOR2X1; bash scripts/run_gls.sh ${t}_neg_gate $W/mutg.v 2 a03,a04,a07; [ $? != 0 ];;
+esac
+r=$?; echo "$2 as expected: $([ $r = 0 ] && echo yes || echo NO)"; exit $r

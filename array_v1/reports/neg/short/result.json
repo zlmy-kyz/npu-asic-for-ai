@@ -1,0 +1,24 @@
+{
+ "case": "short",
+ "changed": [
+  "Metal2 bar x 6.510-6.930 y 111.930 joins nets net226 and clknet_leaf_2_clk"
+ ],
+ "expected": [
+  "LVS"
+ ],
+ "caught": true,
+ "also_failed": [
+  "KLayout DRC 主规则（含推荐规则）",
+  "KLayout DRC maximal（含推荐规则）",
+  "密度",
+  "天线（KLayout）"
+ ],
+ "values": {
+  "LVS": {
+   "clean": 0,
+   "broken": 2,
+   "detail": "Netlists do not match."
+  }
+ },
+ "seconds": 15
+}

@@ -1,0 +1,25 @@
+{
+ "case": "slew_cap",
+ "changed": [
+  "SPEF：信号线 _000_ 多加 1 pF"
+ ],
+ "expected": [
+  "max slew（数据 1.0 / 时钟 0.60 ns）",
+  "max cap（单元库上限）"
+ ],
+ "caught": true,
+ "also_failed": [],
+ "values": {
+  "max slew（数据 1.0 / 时钟 0.60 ns）": {
+   "clean": 0,
+   "broken": 2,
+   "detail": "min_ss_1p08v_125c"
+  },
+  "max cap（单元库上限）": {
+   "clean": 0,
+   "broken": 1,
+   "detail": "min_ss_1p08v_125c"
+  }
+ },
+ "seconds": 3
+}

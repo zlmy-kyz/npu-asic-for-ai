@@ -1,0 +1,5 @@
+source("/runs/tm2.gds")
+deep if $mode=="deep"
+t=input(134,0); w=t.sized(-2.5.um).sized(2.5.um); m=input(10,0); v=m.sized(-0.195.um).sized(0.195.um)
+p=projection_limits(50.001.um,nil); q=projection_limits(1.001.um,nil)
+puts "#{$mode} TM2 sep #{t.sep(w,5.0.um,p).count} transparent #{t.sep(w,5.0.um,p,transparent).count}; M2 wide #{v.count} sep #{m.sep(v,0.24.um,q).count} transparent #{m.sep(v,0.24.um,q,transparent).count}"

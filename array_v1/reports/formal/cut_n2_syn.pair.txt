@@ -1,0 +1,11 @@
+# netlist /work/array_v1/flow/runs/n2/06-yosys-synthesis/pe_array.nl.v
+# netlist sha256 9f30c2a28e305182a5aad9341d0ddf8b4327643da8c7c666a8edeb6ebbe60814
+# rtl sha256 (5 files in read order) 5445e7267c8aed0d91e60e313bc0f4d2e4c51d66ea3fd6bc719e5a6a53f73ffc
+gold: clock pins checked 46, not fed by clk or inverted 0
+gate: clock pins checked 429, not fed by clk or inverted 0
+flip-flop bits: gold 429, gate 429
+pairs: 429
+gold: 0 flip-flop bits never reach an output and are dropped
+gate: 0 flip-flop bits never reach an output and are dropped
+cut: 429 flip-flop bits on each side, 429 distinct pair names
+OK

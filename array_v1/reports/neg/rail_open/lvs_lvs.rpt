@@ -1,0 +1,788 @@
+
+Circuit 1 cell sg13_lv_pmos and Circuit 2 cell sg13_lv_pmos are black boxes.
+
+Subcircuit pins:
+Circuit 1: sg13_lv_pmos                    |Circuit 2: sg13_lv_pmos                    
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sg13_lv_pmos and sg13_lv_pmos are equivalent.
+
+Circuit 1 cell sg13_lv_nmos and Circuit 2 cell sg13_lv_nmos are black boxes.
+
+Subcircuit pins:
+Circuit 1: sg13_lv_nmos                    |Circuit 2: sg13_lv_nmos                    
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sg13_lv_nmos and sg13_lv_nmos are equivalent.
+
+Subcircuit summary:
+Circuit 1: BUFX3                           |Circuit 2: BUFX3                           
+-------------------------------------------|-------------------------------------------
+sg13_lv_pmos (2)                           |sg13_lv_pmos (2)                           
+sg13_lv_nmos (2)                           |sg13_lv_nmos (2)                           
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 7                          |Number of nets: 7                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: BUFX3                           |Circuit 2: BUFX3                           
+-------------------------------------------|-------------------------------------------
+Y                                          |Y                                          
+VDD                                        |VDD                                        
+w_n41_292#                                 |VNW **Mismatch**                           
+A                                          |A                                          
+VSS                                        |VSS                                        
+sub                                        |VPW **Mismatch**                           
+---------------------------------------------------------------------------------------
+Cell pin lists for BUFX3 and BUFX3 altered to match.
+Device classes BUFX3 and BUFX3 are equivalent.
+
+Subcircuit summary:
+Circuit 1: AOI221X1                        |Circuit 2: AOI221X1                        
+-------------------------------------------|-------------------------------------------
+sg13_lv_pmos (5)                           |sg13_lv_pmos (5)                           
+sg13_lv_nmos (5)                           |sg13_lv_nmos (5)                           
+Number of devices: 10                      |Number of devices: 10                      
+Number of nets: 14                         |Number of nets: 14                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: AOI221X1                        |Circuit 2: AOI221X1                        
+-------------------------------------------|-------------------------------------------
+Y                                          |Y                                          
+sub                                        |VPW **Mismatch**                           
+w_n41_292#                                 |VNW **Mismatch**                           
+VSS                                        |VSS                                        
+E                                          |E                                          
+C                                          |C                                          
+A                                          |A                                          
+D                                          |D                                          
+B                                          |B                                          
+VDD                                        |VDD                                        
+---------------------------------------------------------------------------------------
+Cell pin lists for AOI221X1 and AOI221X1 altered to match.
+Device classes AOI221X1 and AOI221X1 are equivalent.
+
+Subcircuit summary:
+Circuit 1: DFFQX1                          |Circuit 2: DFFQX1                          
+-------------------------------------------|-------------------------------------------
+sg13_lv_pmos (12)                          |sg13_lv_pmos (12)                          
+sg13_lv_nmos (12)                          |sg13_lv_nmos (12)                          
+Number of devices: 24                      |Number of devices: 24                      
+Number of nets: 19                         |Number of nets: 19                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: DFFQX1                          |Circuit 2: DFFQX1                          
+-------------------------------------------|-------------------------------------------
+w_n41_292#                                 |VNW **Mismatch**                           
+sub                                        |VPW **Mismatch**                           
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+Q                                          |Q                                          
+CK                                         |CK                                         
+D                                          |D                                          
+---------------------------------------------------------------------------------------
+Cell pin lists for DFFQX1 and DFFQX1 altered to match.
+Device classes DFFQX1 and DFFQX1 are equivalent.
+
+Subcircuit summary:
+Circuit 1: INVX1                           |Circuit 2: INVX1                           
+-------------------------------------------|-------------------------------------------
+sg13_lv_pmos (1)                           |sg13_lv_pmos (1)                           
+sg13_lv_nmos (1)                           |sg13_lv_nmos (1)                           
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: INVX1                           |Circuit 2: INVX1                           
+-------------------------------------------|-------------------------------------------
+VSS                                        |VSS                                        
+sub                                        |VPW **Mismatch**                           
+VDD                                        |VDD                                        
+w_n41_292#                                 |VNW **Mismatch**                           
+Y                                          |Y                                          
+A                                          |A                                          
+---------------------------------------------------------------------------------------
+Cell pin lists for INVX1 and INVX1 altered to match.
+Device classes INVX1 and INVX1 are equivalent.
+
+Subcircuit summary:
+Circuit 1: DECAP4                          |Circuit 2: DECAP4                          
+-------------------------------------------|-------------------------------------------
+sg13_lv_nmos (1)                           |sg13_lv_nmos (1)                           
+sg13_lv_pmos (1)                           |sg13_lv_pmos (1)                           
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: DECAP4                          |Circuit 2: DECAP4                          
+-------------------------------------------|-------------------------------------------
+VSS                                        |VSS                                        
+sub                                        |VPW **Mismatch**                           
+VDD                                        |VDD                                        
+w_n41_292#                                 |VNW **Mismatch**                           
+---------------------------------------------------------------------------------------
+Cell pin lists for DECAP4 and DECAP4 altered to match.
+Device classes DECAP4 and DECAP4 are equivalent.
+
+Subcircuit summary:
+Circuit 1: XOR2X1                          |Circuit 2: XOR2X1                          
+-------------------------------------------|-------------------------------------------
+sg13_lv_pmos (5)                           |sg13_lv_pmos (5)                           
+sg13_lv_nmos (5)                           |sg13_lv_nmos (5)                           
+Number of devices: 10                      |Number of devices: 10                      
+Number of nets: 11                         |Number of nets: 11                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: XOR2X1                          |Circuit 2: XOR2X1                          
+-------------------------------------------|-------------------------------------------
+VDD                                        |VDD                                        
+sub                                        |VPW **Mismatch**                           
+w_n41_292#                                 |VNW **Mismatch**                           
+A                                          |A                                          
+VSS                                        |VSS                                        
+Y                                          |Y                                          
+B                                          |B                                          
+---------------------------------------------------------------------------------------
+Cell pin lists for XOR2X1 and XOR2X1 altered to match.
+Device classes XOR2X1 and XOR2X1 are equivalent.
+
+Subcircuit summary:
+Circuit 1: AO21X2                          |Circuit 2: AO21X2                          
+-------------------------------------------|-------------------------------------------
+sg13_lv_pmos (4)                           |sg13_lv_pmos (4)                           
+sg13_lv_nmos (4)                           |sg13_lv_nmos (4)                           
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 11                         |Number of nets: 11                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: AO21X2                          |Circuit 2: AO21X2                          
+-------------------------------------------|-------------------------------------------
+VSS                                        |VSS                                        
+sub                                        |VPW **Mismatch**                           
+w_n41_292#                                 |VNW **Mismatch**                           
+C                                          |C                                          
+A                                          |A                                          
+B                                          |B                                          
+Y                                          |Y                                          
+VDD                                        |VDD                                        
+---------------------------------------------------------------------------------------
+Cell pin lists for AO21X2 and AO21X2 altered to match.
+Device classes AO21X2 and AO21X2 are equivalent.
+
+Subcircuit summary:
+Circuit 1: AOI22X1                         |Circuit 2: AOI22X1                         
+-------------------------------------------|-------------------------------------------
+sg13_lv_pmos (4)                           |sg13_lv_pmos (4)                           
+sg13_lv_nmos (4)                           |sg13_lv_nmos (4)                           
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 12                         |Number of nets: 12                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: AOI22X1                         |Circuit 2: AOI22X1                         
+-------------------------------------------|-------------------------------------------
+sub                                        |VPW **Mismatch**                           
+Y                                          |Y                                          
+w_n41_292#                                 |VNW **Mismatch**                           
+C                                          |C                                          
+VSS                                        |VSS                                        
+D                                          |D                                          
+A                                          |A                                          
+B                                          |B                                          
+VDD                                        |VDD                                        
+---------------------------------------------------------------------------------------
+Cell pin lists for AOI22X1 and AOI22X1 altered to match.
+Device classes AOI22X1 and AOI22X1 are equivalent.
+
+Subcircuit summary:
+Circuit 1: AO211X2                         |Circuit 2: AO211X2                         
+-------------------------------------------|-------------------------------------------
+sg13_lv_nmos (5)                           |sg13_lv_nmos (5)                           
+sg13_lv_pmos (5)                           |sg13_lv_pmos (5)                           
+Number of devices: 10                      |Number of devices: 10                      
+Number of nets: 13                         |Number of nets: 13                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: AO211X2                         |Circuit 2: AO211X2                         
+-------------------------------------------|-------------------------------------------
+sub                                        |VPW **Mismatch**                           
+w_n41_292#                                 |VNW **Mismatch**                           
+C                                          |C                                          
+D                                          |D                                          
+B                                          |B                                          
+A                                          |A                                          
+Y                                          |Y                                          
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists for AO211X2 and AO211X2 altered to match.
+Device classes AO211X2 and AO211X2 are equivalent.
+
+Subcircuit summary:
+Circuit 1: NAND2X1                         |Circuit 2: NAND2X1                         
+-------------------------------------------|-------------------------------------------
+sg13_lv_pmos (2)                           |sg13_lv_pmos (2)                           
+sg13_lv_nmos (2)                           |sg13_lv_nmos (2)                           
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 8                          |Number of nets: 8                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: NAND2X1                         |Circuit 2: NAND2X1                         
+-------------------------------------------|-------------------------------------------
+VSS                                        |VSS                                        
+B                                          |B                                          
+VDD                                        |VDD                                        
+w_n41_292#                                 |VNW **Mismatch**                           
+A                                          |A                                          
+sub                                        |VPW **Mismatch**                           
+Y                                          |Y                                          
+---------------------------------------------------------------------------------------
+Cell pin lists for NAND2X1 and NAND2X1 altered to match.
+Device classes NAND2X1 and NAND2X1 are equivalent.
+
+Subcircuit summary:
+Circuit 1: NAND2BX1                        |Circuit 2: NAND2BX1                        
+-------------------------------------------|-------------------------------------------
+sg13_lv_nmos (3)                           |sg13_lv_nmos (3)                           
+sg13_lv_pmos (3)                           |sg13_lv_pmos (3)                           
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 9                          |Number of nets: 9                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: NAND2BX1                        |Circuit 2: NAND2BX1                        
+-------------------------------------------|-------------------------------------------
+VDD                                        |VDD                                        
+w_n41_292#                                 |VNW **Mismatch**                           
+Y                                          |Y                                          
+sub                                        |VPW **Mismatch**                           
+AB                                         |AB                                         
+B                                          |B                                          
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists for NAND2BX1 and NAND2BX1 altered to match.
+Device classes NAND2BX1 and NAND2BX1 are equivalent.
+
+Subcircuit summary:
+Circuit 1: NOR2BX1                         |Circuit 2: NOR2BX1                         
+-------------------------------------------|-------------------------------------------
+sg13_lv_pmos (3)                           |sg13_lv_pmos (3)                           
+sg13_lv_nmos (3)                           |sg13_lv_nmos (3)                           
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 9                          |Number of nets: 9                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: NOR2BX1                         |Circuit 2: NOR2BX1                         
+-------------------------------------------|-------------------------------------------
+AB                                         |AB                                         
+VDD                                        |VDD                                        
+B                                          |B                                          
+w_n41_292#                                 |VNW **Mismatch**                           
+Y                                          |Y                                          
+VSS                                        |VSS                                        
+sub                                        |VPW **Mismatch**                           
+---------------------------------------------------------------------------------------
+Cell pin lists for NOR2BX1 and NOR2BX1 altered to match.
+Device classes NOR2BX1 and NOR2BX1 are equivalent.
+
+Subcircuit summary:
+Circuit 1: AND3BX1                         |Circuit 2: AND3BX1                         
+-------------------------------------------|-------------------------------------------
+sg13_lv_pmos (4)                           |sg13_lv_pmos (4)                           
+sg13_lv_nmos (4)                           |sg13_lv_nmos (4)                           
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 11                         |Number of nets: 11                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: AND3BX1                         |Circuit 2: AND3BX1                         
+-------------------------------------------|-------------------------------------------
+w_n41_292#                                 |VNW **Mismatch**                           
+sub                                        |VPW **Mismatch**                           
+VDD                                        |VDD                                        
+Y                                          |Y                                          
+VSS                                        |VSS                                        
+C                                          |C                                          
+B                                          |B                                          
+AB                                         |AB                                         
+---------------------------------------------------------------------------------------
+Cell pin lists for AND3BX1 and AND3BX1 altered to match.
+Device classes AND3BX1 and AND3BX1 are equivalent.
+
+Subcircuit summary:
+Circuit 1: OAI22X1                         |Circuit 2: OAI22X1                         
+-------------------------------------------|-------------------------------------------
+sg13_lv_pmos (4)                           |sg13_lv_pmos (4)                           
+sg13_lv_nmos (4)                           |sg13_lv_nmos (4)                           
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 12                         |Number of nets: 12                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: OAI22X1                         |Circuit 2: OAI22X1                         
+-------------------------------------------|-------------------------------------------
+Y                                          |Y                                          
+sub                                        |VPW **Mismatch**                           
+w_n41_292#                                 |VNW **Mismatch**                           
+D                                          |D                                          
+C                                          |C                                          
+B                                          |B                                          
+VSS                                        |VSS                                        
+A                                          |A                                          
+VDD                                        |VDD                                        
+---------------------------------------------------------------------------------------
+Cell pin lists for OAI22X1 and OAI22X1 altered to match.
+Device classes OAI22X1 and OAI22X1 are equivalent.
+
+Subcircuit summary:
+Circuit 1: DECAP16                         |Circuit 2: DECAP16                         
+-------------------------------------------|-------------------------------------------
+sg13_lv_pmos (2)                           |sg13_lv_pmos (2)                           
+sg13_lv_nmos (2)                           |sg13_lv_nmos (2)                           
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: DECAP16                         |Circuit 2: DECAP16                         
+-------------------------------------------|-------------------------------------------
+sub                                        |VPW **Mismatch**                           
+w_n41_292#                                 |VNW **Mismatch**                           
+VSS                                        |VSS                                        
+VDD                                        |VDD                                        
+---------------------------------------------------------------------------------------
+Cell pin lists for DECAP16 and DECAP16 altered to match.
+Device classes DECAP16 and DECAP16 are equivalent.
+
+Subcircuit summary:
+Circuit 1: TIELO                           |Circuit 2: TIELO                           
+-------------------------------------------|-------------------------------------------
+sg13_lv_nmos (1)                           |sg13_lv_nmos (1)                           
+sg13_lv_pmos (1)                           |sg13_lv_pmos (1)                           
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: TIELO                           |Circuit 2: TIELO                           
+-------------------------------------------|-------------------------------------------
+VDD                                        |VDD                                        
+w_n41_292#                                 |VNW **Mismatch**                           
+VSS                                        |VSS                                        
+Y                                          |Y                                          
+sub                                        |VPW **Mismatch**                           
+---------------------------------------------------------------------------------------
+Cell pin lists for TIELO and TIELO altered to match.
+Device classes TIELO and TIELO are equivalent.
+
+Subcircuit summary:
+Circuit 1: DECAP8                          |Circuit 2: DECAP8                          
+-------------------------------------------|-------------------------------------------
+sg13_lv_pmos (2)                           |sg13_lv_pmos (2)                           
+sg13_lv_nmos (2)                           |sg13_lv_nmos (2)                           
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: DECAP8                          |Circuit 2: DECAP8                          
+-------------------------------------------|-------------------------------------------
+sub                                        |VPW **Mismatch**                           
+w_n41_292#                                 |VNW **Mismatch**                           
+VSS                                        |VSS                                        
+VDD                                        |VDD                                        
+---------------------------------------------------------------------------------------
+Cell pin lists for DECAP8 and DECAP8 altered to match.
+Device classes DECAP8 and DECAP8 are equivalent.
+
+Class NAND2X4 (0):  Merged 4 parallel devices.
+Subcircuit summary:
+Circuit 1: NAND2X4                         |Circuit 2: NAND2X4                         
+------------------
+... (cut) ...
+                         |BUFX8 (4)                                  
+INVX8 (4)                                  |INVX8 (4)                                  
+NOR3X1 (70)                                |NOR3X1 (70)                                
+AOI2B1X1 (64)                              |AOI2B1X1 (64)                              
+BUFX16 (57)                                |BUFX16 (57)                                
+OAI21X2 (12)                               |OAI21X2 (12)                               
+AOI21BX1 (20)                              |AOI21BX1 (20)                              
+NAND2BX4 (4)                               |NAND2BX4 (4)                               
+BUFX6 (8)                                  |BUFX6 (8)                                  
+INVX6 (7)                                  |INVX6 (7)                                  
+NOR3BX1 (4)                                |NOR3BX1 (4)                                
+OAOI211X1 (49)                             |OAOI211X1 (49)                             
+NAND3X1 (51)                               |NAND3X1 (51)                               
+AOI21X1 (71)                               |AOI21X1 (71)                               
+NAND2BX2 (4)                               |NAND2BX2 (4)                               
+BUFX4 (2)                                  |BUFX4 (2)                                  
+AND2X1 (41)                                |AND2X1 (41)                                
+NOR2X3 (10)                                |NOR2X3 (10)                                
+XNOR2X2 (12)                               |XNOR2X2 (12)                               
+DECAP32 (99)                               |DECAP32 (99)                               
+AOI211X1 (12)                              |AOI211X1 (12)                              
+NAND2X3 (36)                               |NAND2X3 (36)                               
+XOR2X2 (52)                                |XOR2X2 (52)                                
+NOR2X1 (162)                               |NOR2X1 (162)                               
+NAND3BX1 (4)                               |NAND3BX1 (4)                               
+AOI221X2 (1)                               |AOI221X2 (1)                               
+AND3X2 (3)                                 |AND3X2 (3)                                 
+AOI21BX2 (8)                               |AOI21BX2 (8)                               
+OAOI211X2 (4)                              |OAOI211X2 (4)                              
+NAND3X2 (2)                                |NAND3X2 (2)                                
+NAND2BX3 (4)                               |NAND2BX3 (4)                               
+OAI211X1 (10)                              |OAI211X1 (10)                              
+NOR2X4 (4)                                 |NOR2X4 (4)                                 
+AOI21X2 (2)                                |AOI21X2 (2)                                
+OA211X2 (4)                                |OA211X2 (4)                                
+NOR2X2 (5)                                 |NOR2X2 (5)                                 
+BUFX1 (3)                                  |BUFX1 (3)                                  
+NOR2BX2 (4)                                |NOR2BX2 (4)                                
+NAND2X2 (1)                                |NAND2X2 (1)                                
+Number of devices: 6115                    |Number of devices: 6115                    
+Number of nets: 4620 **Mismatch**          |Number of nets: 4619 **Mismatch**          
+---------------------------------------------------------------------------------------
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: pe_array                        |Circuit 2: pe_array                        
+
+---------------------------------------------------------------------------------------
+Net: VPWR                                  |Net: VPWR                                  
+  BUFX3/VDD = 1074                         |  BUFX3/VDD = 1118                         
+  BUFX3/w_n41_292# = 1074                  |  DECAP4/VNW = 894                         
+  AOI221X1/VDD = 164                       |  AOI221X1/VDD = 164                       
+  AOI221X1/w_n41_292# = 164                |  DECAP32/VNW = 99                         
+  DFFQX1/VDD = 411                         |  DFFQX1/VDD = 429                         
+  DFFQX1/w_n41_292# = 411                  |  DECAP8/VNW = 401                         
+  DECAP4/VDD = 875                         |  DECAP4/VDD = 894                         
+  DECAP4/w_n41_292# = 875                  |  DECAP16/VNW = 141                        
+  XOR2X1/VDD = 181                         |  XOR2X1/VDD = 185                         
+  XOR2X1/w_n41_292# = 181                  |  NAND2X4/VNW = 19                         
+  AO21X2/VDD = 21                          |  AO21X2/VDD = 21                          
+  AO21X2/w_n41_292# = 21                   |  INVX6/VNW = 7                            
+  AOI22X1/VDD = 42                         |  AOI22X1/VDD = 50                         
+  AOI22X1/w_n41_292# = 42                  |  NAND2X3/VNW = 36                         
+  INVX1/VDD = 397                          |  INVX1/VDD = 406                          
+  INVX1/w_n41_292# = 397                   |  INVX3/VNW = 24                           
+  AO211X2/VDD = 10                         |  AO211X2/VDD = 10                         
+  AO211X2/w_n41_292# = 10                  |  DFFQX1/VNW = 429                         
+  NAND2X1/VDD = 401                        |  NAND2X1/VDD = 419                        
+  NAND2X1/w_n41_292# = 401                 |  BUFX2/VNW = 171                          
+  NAND2BX1/VDD = 40                        |  NAND2BX1/VDD = 40                        
+  NAND2BX1/w_n41_292# = 40                 |  BUFX16/VNW = 57                          
+  NOR2BX1/VDD = 43                         |  NOR2BX1/VDD = 43                         
+  NOR2BX1/w_n41_292# = 43                  |  INVX1/VNW = 406                          
+  AND3BX1/VDD = 74                         |  AND3BX1/VDD = 78                         
+  AND3BX1/w_n41_292# = 74                  |  BUFX1/VNW = 3                            
+  OAI22X1/VDD = 80                         |  OAI22X1/VDD = 80                         
+  OAI22X1/w_n41_292# = 80                  |  XOR2X1/VNW = 185                         
+  DECAP16/VDD = 139                        |  DECAP16/VDD = 141                        
+  DECAP16/w_n41_292# = 139                 |  NAND2BX1/VNW = 40                        
+  TIELO/VDD = 63                           |  TIELO/VDD = 64                           
+  TIELO/w_n41_292# = 63                    |  AND3BX1/VNW = 78                         
+  DECAP8/VDD = 393                         |  DECAP8/VDD = 401                         
+  DECAP8/w_n41_292# = 393                  |  NAND2X1/VNW = 419                        
+  NAND2X4/VDD = 19                         |  NAND2X4/VDD = 19                         
+  NAND2X4/w_n41_292# = 19                  |  OR2X2/VNW = 33                           
+  INVX2/VDD = 25                           |  INVX2/VDD = 25                           
+  INVX2/w_n41_292# = 25                    |  NOR2X1/VNW = 162                         
+  OAI21X1/VDD = 135                        |  OAI21X1/VDD = 137                        
+  OAI21X1/w_n41_292# = 135                 |  AOI221X1/VNW = 164                       
+  MUXI2X1/VDD = 31                         |  MUXI2X1/VDD = 31                         
+  MUXI2X1/w_n41_292# = 31                  |  NAND3X1/VNW = 51                         
+  NAND2X1P5/VDD = 9                        |  NAND2X1P5/VDD = 9                        
+  NAND2X1P5/w_n41_292# = 9                 |  OAI21X1/VNW = 137                        
+  INVX3/VDD = 23                           |  INVX3/VDD = 24                           
+  INVX3/w_n41_292# = 23                    |  OAOI211X1/VNW = 49                       
+  BUFX2/VDD = 170                          |  BUFX2/VDD = 171                          
+  BUFX2/w_n41_292# = 170                   |  TIELO/VNW = 64                           
+  AOAI211X1/VDD = 4                        |  AOAI211X1/VDD = 4                        
+  AOAI211X1/w_n41_292# = 4                 |  NOR3X1/VNW = 70                          
+  OR2X2/VDD = 31                           |  OR2X2/VDD = 33                           
+  OR2X2/w_n41_292# = 31                    |  AOI21BX1/VNW = 20                        
+  XNOR2X1/VDD = 205                        |  XNOR2X1/VDD = 205                        
+  XNOR2X1/w_n41_292# = 205                 |  NOR2BX1/VNW = 43                         
+  BUFX8/VDD = 4                            |  BUFX8/VDD = 4                            
+  BUFX8/w_n41_292# = 4                     |  OA211X2/VNW = 4                          
+  INVX8/VDD = 4                            |  INVX8/VDD = 4                            
+  INVX8/w_n41_292# = 4                     |  XNOR2X1/VNW = 205                        
+  NOR3X1/VDD = 69                          |  NOR3X1/VDD = 70                          
+  NOR3X1/w_n41_292# = 69                   |  AOI21X1/VNW = 71                         
+  AOI2B1X1/VDD = 59                        |  AOI2B1X1/VDD = 64                        
+  AOI2B1X1/w_n41_292# = 59                 |  INVX2/VNW = 25                           
+  BUFX16/VDD = 57                          |  BUFX16/VDD = 57                          
+  BUFX16/w_n41_292# = 57                   |  NOR2X2/VNW = 5                           
+  OAI21X2/VDD = 12                         |  OAI21X2/VDD = 12                         
+  OAI21X2/w_n41_292# = 12                  |  AOI211X1/VNW = 12                        
+  AOI21BX1/VDD = 19                        |  AOI21BX1/VDD = 20                        
+  AOI21BX1/w_n41_292# = 19                 |  AOI2B1X1/VNW = 64                        
+  NAND2BX4/VDD = 4                         |  NAND2BX4/VDD = 4                         
+  NAND2BX4/w_n41_292# = 4                  |  AO21X2/VNW = 21                          
+  BUFX6/VDD = 8                            |  BUFX6/VDD = 8                            
+  BUFX6/w_n41_292# = 8                     |  AOAI211X1/VNW = 4                        
+  INVX6/VDD = 7                            |  INVX6/VDD = 7                            
+  INVX6/w_n41_292# = 7                     |  AO211X2/VNW = 10                         
+  NOR3BX1/VDD = 4                          |  NOR3BX1/VDD = 4                          
+  NOR3BX1/w_n41_292# = 4                   |  AND2X1/VNW = 41                          
+  OAOI211X1/VDD = 41                       |  OAOI211X1/VDD = 49                       
+  OAOI211X1/w_n41_292# = 41                |  NAND3BX1/VNW = 4                         
+  NAND3X1/VDD = 50                         |  NAND3X1/VDD = 51                         
+  NAND3X1/w_n41_292# = 50                  |  AOI22X1/VNW = 50                         
+  NAND2BX2/VDD = 4                         |  NAND2BX2/VDD = 4                         
+  NAND2BX2/w_n41_292# = 4                  |  OAI211X1/VNW = 10                        
+  BUFX4/VDD = 2                            |  BUFX4/VDD = 2                            
+  BUFX4/w_n41_292# = 2                     |  XOR2X2/VNW = 52                          
+  AOI21X1/VDD = 69                         |  AOI21X1/VDD = 71                         
+  AOI21X1/w_n41_292# = 69                  |  INVX8/VNW = 4                            
+  AND2X1/VDD = 39                          |  AND2X1/VDD = 41                          
+  AND2X1/w_n41_292# = 39                   |  NAND2BX4/VNW = 4                         
+  NOR2X3/VDD = 10                          |  NOR2X3/VDD = 10                          
+  NOR2X3/w_n41_292# = 10                   |  NAND2X1P5/VNW = 9                        
+  XNOR2X2/VDD = 12                         |  XNOR2X2/VDD = 12                         
+  XNOR2X2/w_n41_292# = 12                  |  MUXI2X1/VNW = 31                         
+  DECAP32/VDD = 98                         |  DECAP32/VDD = 99                         
+  DECAP32/w_n41_292# = 98                  |  XNOR2X2/VNW = 12                         
+  AOI211X1/VDD = 12                        |  AOI211X1/VDD = 12                        
+  AOI211X1/w_n41_292# = 12                 |  OAI21X2/VNW = 12                         
+  NAND2X3/VDD = 36                         |  NAND2X3/VDD = 36                         
+  NAND2X3/w_n41_292# = 36                  |  OAI22X1/VNW = 80                         
+  XOR2X2/VDD = 52                          |  XOR2X2/VDD = 52                          
+  XOR2X2/w_n41_292# = 52                   |  NOR2X3/VNW = 10                          
+  NOR2X1/VDD = 157                         |  NOR2X1/VDD = 162                         
+  NOR2X1/w_n41_292# = 157                  |  NAND2BX2/VNW = 4                         
+  NAND3BX1/VDD = 4                         |  NAND3BX1/VDD = 4                         
+  NAND3BX1/w_n41_292# = 4                  |  NOR2BX2/VNW = 4                          
+  AOI221X2/VDD = 1                         |  AOI221X2/VDD = 1                         
+  AOI221X2/w_n41_292# = 1                  |  NAND2X2/VNW = 1                          
+  AND3X2/VDD = 3                           |  AND3X2/VDD = 3                           
+  AND3X2/w_n41_292# = 3                    |  NAND2BX3/VNW = 4                         
+  AOI21BX2/VDD = 8                         |  AOI21BX2/VDD = 8                         
+  AOI21BX2/w_n41_292# = 8                  |  NOR3BX1/VNW = 4                          
+  OAOI211X2/VDD = 4                        |  OAOI211X2/VDD = 4                        
+  OAOI211X2/w_n41_292# = 4                 |  AOI21BX2/VNW = 8                         
+  NAND3X2/VDD = 2                          |  NAND3X2/VDD = 2                          
+  NAND3X2/w_n41_292# = 2                   |  OAOI211X2/VNW = 4                        
+  NAND2BX3/VDD = 4                         |  NAND2BX3/VDD = 4                         
+  NAND2BX3/w_n41_292# = 4                  |  NOR2X4/VNW = 4                           
+  OAI211X1/VDD = 8                         |  OAI211X1/VDD = 10                        
+  OAI211X1/w_n41_292# = 8                  |  AND3X2/VNW = 3                           
+  NOR2X4/VDD = 4                           |  NOR2X4/VDD = 4                           
+  NOR2X4/w_n41_292# = 4                    |  AOI21X2/VNW = 2                          
+  AOI21X2/VDD = 2                          |  AOI21X2/VDD = 2                          
+  AOI21X2/w_n41_292# = 2                   |  AOI221X2/VNW = 1                         
+  OA211X2/VDD = 4                          |  OA211X2/VDD = 4                          
+  OA211X2/w_n41_292# = 4                   |  BUFX3/VNW = 1118                         
+  NOR2X2/VDD = 5                           |  NOR2X2/VDD = 5                           
+  NOR2X2/w_n41_292# = 5                    |  BUFX6/VNW = 8                            
+  BUFX1/VDD = 3                            |  BUFX1/VDD = 3                            
+  BUFX1/w_n41_292# = 3                     |  BUFX4/VNW = 2                            
+  NOR2BX2/VDD = 4                          |  NOR2BX2/VDD = 4                          
+  NOR2BX2/w_n41_292# = 4                   |  NAND3X2/VNW = 2                          
+  NAND2X2/VDD = 1                          |  NAND2X2/VDD = 1                          
+  NAND2X2/w_n41_292# = 1                   |  BUFX8/VNW = 4                            
+                                           |                                           
+Net: TIELO_63/VDD                          |(no matching net)                          
+  BUFX3/VDD = 44                           |                                           
+  BUFX3/w_n41_292# = 44                    |                                           
+  INVX1/VDD = 9                            |                                           
+  INVX1/w_n41_292# = 9                     |                                           
+  AOI22X1/VDD = 8                          |                                           
+  AOI22X1/w_n41_292# = 8                   |                                           
+  NAND2X1/VDD = 18                         |                                           
+  NAND2X1/w_n41_292# = 18                  |                                           
+  DECAP4/VDD = 19                          |                                           
+  DECAP4/w_n41_292# = 19                   |                                           
+  DFFQX1/VDD = 18                          |                                           
+  DFFQX1/w_n41_292# = 18                   |                                           
+  XOR2X1/VDD = 4                           |                                           
+  XOR2X1/w_n41_292# = 4                    |                                           
+  OR2X2/VDD = 2                            |                                           
+  OR2X2/w_n41_292# = 2                     |                                           
+  AOI2B1X1/VDD = 5                         |                                           
+  AOI2B1X1/w_n41_292# = 5                  |                                           
+  DECAP8/VDD = 8                           |                                           
+  DECAP8/w_n41_292# = 8                    |                                           
+  AOI21X1/VDD = 2                          |                                           
+  AOI21X1/w_n41_292# = 2                   |                                           
+  OAI21X1/VDD = 2                          |                                           
+  OAI21X1/w_n41_292# = 2                   |                                           
+  AND3BX1/VDD = 4                          |                                           
+  AND3BX1/w_n41_292# = 4                   |                                           
+  DECAP16/VDD = 2                          |                                           
+  DECAP16/w_n41_292# = 2                   |                                           
+  AND2X1/VDD = 2                           |                                           
+  AND2X1/w_n41_292# = 2                    |                                           
+  DECAP32/VDD = 1                          |                                           
+  DECAP32/w_n41_292# = 1                   |                                           
+  NOR3X1/VDD = 1                           |                                           
+  NOR3X1/w_n41_292# = 1                    |                                           
+  NOR2X1/VDD = 5                           |                                           
+  NOR2X1/w_n41_292# = 5                    |                                           
+  INVX3/VDD = 1                            |                                           
+  INVX3/w_n41_292# = 1                     |                                           
+  OAOI211X1/VDD = 8                        |                                           
+  OAOI211X1/w_n41_292# = 8                 |                                           
+  NAND3X1/VDD = 1                          |                                           
+  NAND3X1/w_n41_292# = 1                   |                                           
+  TIELO/VDD = 1                            |                                           
+  TIELO/w_n41_292# = 1                     |                                           
+  OAI211X1/VDD = 2                         |                                           
+  OAI211X1/w_n41_292# = 2                  |                                           
+  AOI21BX1/VDD = 1                         |                                           
+  AOI21BX1/w_n41_292# = 1                  |                                           
+  BUFX2/VDD = 1                            |                                           
+  BUFX2/w_n41_292# = 1                     |                                           
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Port matching may fail to disambiguate symmetries.
+
+Subcircuit pins:
+Circuit 1: pe_array                        |Circuit 2: pe_array                        
+-------------------------------------------|-------------------------------------------
+VPWR                                       |VPWR                                       
+VGND                                       |VGND                                       
+clk                                        |clk                                        
+in_b[14]                                   |in_b[14]                                   
+in_first                                   |in_first                                   
+in_last                                    |in_last                                    
+in_valid                                   |in_valid                                   
+in_b[0]                                    |in_b[0]                                    
+in_b[1]                                    |in_b[1]                                    
+in_a[1]                                    |in_a[1]                                    
+in_a[0]                                    |in_a[0]                                    
+in_b[6]                                    |in_b[6]                                    
+in_b[5]                                    |in_b[5]                                    
+in_a[15]                                   |in_a[15]                                   
+in_a[14]                                   |in_a[14]                                   
+in_a[13]                                   |in_a[13]                                   
+in_a[12]                                   |in_a[12]                                   
+in_a[7]                                    |in_a[7]                                    
+in_a[8]                                    |in_a[8]                                    
+in_a[10]                                   |in_a[10]                                   
+in_a[11]                                   |in_a[11]                                   
+in_a[9]                                    |in_a[9]                                    
+in_b[12]                                   |in_b[12]                                   
+in_b[13]                                   |in_b[13]                                   
+in_b[15]                                   |in_b[15]                                   
+in_b[3]                                    |in_b[3]                                    
+in_b[7]                                    |in_b[7]                                    
+in_b[11]                                   |in_b[11]                                   
+in_b[10]                                   |in_b[10]                                   
+in_b[9]                                    |in_b[9]                                    
+in_b[8]                                    |in_b[8]                                    
+in_a[2]                                    |in_a[2]                                    
+in_a[3]                                    |in_a[3]                                    
+in_a[4]                                    |in_a[4]                                    
+in_a[5]                                    |in_a[5]                                    
+in_a[6]                                    |in_a[6]                                    
+in_b[2]                                    |in_b[2]                                    
+in_b[4]                                    |in_b[4]                                    
+rst_n                                      |rst_n                                      
+out_c[1]                                   |out_c[1]                                   
+out_c[33]                                  |out_c[33]                                  
+out_c[0]                                   |out_c[0]                                   
+out_c[48]                                  |out_c[48]                                  
+out_c[37]                                  |out_c[37]                                  
+out_c[29]                                  |out_c[29]                                  
+out_c[51]                                  |out_c[51]                                  
+out_c[54]                                  |out_c[54]                                  
+out_c[39]                                  |out_c[39]                                  
+out_c[55]                                  |out_c[55]                                  
+out_c[57]                                  |out_c[57]                                  
+out_c[60]                                  |out_c[60]                                  
+out_c[43]                                  |out_c[43]                                  
+out_c[52]                                  |out_c[52]                                  
+out_c[53]                                  |out_c[53]                                  
+out_c[56]                                  |out_c[56]                                  
+out_c[59]                                  |out_c[59]                                  
+out_c[61]                                  |out_c[61]                                  
+out_c[58]                                  |out_c[58]                                  
+out_c[24]                                  |out_c[24]                                  
+out_c[45]                                  |out_c[45]                                  
+out_c[49]                                  |out_c[49]                                  
+out_c[46]                                  |out_c[46]                                  
+out_c[47]                                  |out_c[47]                                  
+out_c[50]                                  |out_c[50]                                  
+out_c[62]                                  |out_c[62]                                  
+out_c[63]                                  |out_c[63]                                  
+out_c[11]                                  |out_c[11]                                  
+out_c[16]                                  |out_c[16]                                  
+out_c[15]                                  |out_c[15]                                  
+out_c[13]                                  |out_c[13]                                  
+out_c[26]                                  |out_c[26]                                  
+out_c[27]                                  |out_c[27]                                  
+out_c[32]                                  |out_c[32]                                  
+out_c[17]                                  |out_c[17]                                  
+out_c[25]                                  |out_c[25]                                  
+out_c[23]                                  |out_c[23]                                  
+out_c[28]                                  |out_c[28]                                  
+out_c[30]                                  |out_c[30]                                  
+out_c[31]                                  |out_c[31]                                  
+out_c[19]                                  |out_c[19]                                  
+out_c[18]                                  |out_c[18]                                  
+out_c[20]                                  |out_c[20]                                  
+out_c[21]                                  |out_c[21]                                  
+out_c[22]                                  |out_c[22]                                  
+out_c[3]                                   |out_c[3]                                   
+out_c[7]                                   |out_c[7]                                   
+out_c[35]                                  |out_c[35]                                  
+out_c[36]                                  |out_c[36]                                  
+out_c[44]                                  |out_c[44]                                  
+out_c[38]                                  |out_c[38]                                  
+out_c[40]                                  |out_c[40]                                  
+out_c[42]                                  |out_c[42]                                  
+out_c[41]                                  |out_c[41]                                  
+out_c[34]                                  |out_c[34]                                  
+out_c[12]                                  |out_c[12]                                  
+out_c[14]                                  |out_c[14]                                  
+out_c[2]                                   |out_c[2]                                   
+out_c[4]                                   |out_c[4]                                   
+out_c[8]                                   |out_c[8]                                   
+out_c[10]                                  |out_c[10]                                  
+out_c[5]                                   |out_c[5]                                   
+out_c[9]                                   |out_c[9]                                   
+out_c[6]                                   |out_c[6]                                   
+out_row                                    |out_row                                    
+out_valid                                  |out_valid                                  
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+
+Final result: Netlists do not match.
+Port matching may fail to disambiguate symmetries.

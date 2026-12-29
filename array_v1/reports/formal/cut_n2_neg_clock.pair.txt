@@ -1,0 +1,11 @@
+# netlist /work/array_v1/flow/runs/n2/func/clk.v
+# netlist sha256 07f96cbbae7a4e45cd566880b2da7b35b8d42293362f3c5ded9bd35902578a20
+# rtl sha256 (5 files in read order) 5445e7267c8aed0d91e60e313bc0f4d2e4c51d66ea3fd6bc719e5a6a53f73ffc
+gold: clock pins checked 46, not fed by clk or inverted 0
+gate: clock pins checked 429, not fed by clk or inverted 1
+flip-flop bits: gold 429, gate 429
+pairs: 429
+gold: 0 flip-flop bits never reach an output and are dropped
+gate: 0 flip-flop bits never reach an output and are dropped
+1 problems:
+  gate: flip-flop _082_: clock is inverted

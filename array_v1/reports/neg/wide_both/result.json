@@ -1,0 +1,25 @@
+{
+ "case": "wide_both",
+ "changed": [
+  "two Metal2 plates 1 x 20 um, 0.21 um apart, at (283.000, 0.000), outside the array"
+ ],
+ "expected": [
+  "KLayout 宽线间距补查"
+ ],
+ "caught": true,
+ "also_failed": [
+  "KLayout DRC 主规则（含推荐规则）",
+  "KLayout DRC maximal（含推荐规则）",
+  "密度",
+  "天线（KLayout）",
+  "LVS"
+ ],
+ "values": {
+  "KLayout 宽线间距补查": {
+   "clean": 0,
+   "broken": 2,
+   "detail": "M2.e: 2"
+  }
+ },
+ "seconds": 6
+}
