@@ -1,0 +1,23 @@
+# Delivery of n8_r3 (array v1, RTL 7a300d0, spec v1.3 4758248). sha256 of the uncompressed contents (zcat X.gz | sha256sum).
+# pe_array.gds             layout before density fill (final/gds)
+# pe_array.filled.gds      layout after density fill: the one signed off by KLayout and LVS
+# pe_array.synth.nl.v      synthesis netlist
+# pe_array.nl.v            final netlist without power pins (final/nl)
+# pe_array.pnl.v           final netlist with power pins (final/pnl)
+# pe_array.def             final DEF
+# pe_array.sdc             SDC written by place and route (final/sdc)
+# pe_array.signoff.sdc     SDC as the sign-off STA resolved it
+# pe_array.min.spef        extracted parasitics, min
+# pe_array.nom.spef        extracted parasitics, nom
+# pe_array.max.spef        extracted parasitics, max
+8c017152fb7142e71b7e20fb6e9a6eb9c52eda5ac6ea484f870a54d0ec4bbe71  pe_array.gds
+8d19351e4c400cd4a351b6c820916f1e65060556c4f16bceddf8f248d2df74d6  pe_array.filled.gds
+e36f352ad4822a9ddfff8ace27fe09ca76dbbb6de4b21b2de22ccaa96e1bbfb0  pe_array.synth.nl.v
+6345a820c0d5678d0fa9065413a62f7d96fd0a097a75a4187b5a4e07cbdef1bf  pe_array.nl.v
+bd254d8244fb3c4e88d7897b8076c97eb161e65df48ca6a25037a272c5fca13d  pe_array.pnl.v
+57508ced549ad6aa2e8aeffbe22f7ee7860ebe578b7331ea9be7189460c4b228  pe_array.def
+2c55e607023b63fcdd9a04c792d98c11486fb43115133e5f8aad03e3bf55fa09  pe_array.sdc
+36babcd29208e3c3f8f23b4a89a1b7ee7352ef0516e231bca036b98937a69747  pe_array.signoff.sdc
+b6706e044f1ba9a25eccf495fb3b6c3cc41eef6f3d4256c93e6a15eec3858056  pe_array.min.spef
+97b25117297db4b9d6d75438218075fe9a5ef365c76a04fee9c42c1fb4f5c672  pe_array.nom.spef
+8c71ac95d7954bf8ee900b10b22f1e875fff79b0e54bfc04d350d25f2a98ef6c  pe_array.max.spef

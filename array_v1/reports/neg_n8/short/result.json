@@ -1,0 +1,25 @@
+{
+ "case": "short",
+ "changed": [
+  "Metal2 bar x 0.630-1.470 y 513.450 joins nets clk and in_valid"
+ ],
+ "expected": [
+  "LVS"
+ ],
+ "caught": true,
+ "also_failed": [
+  "KLayout DRC 主规则（含推荐规则）",
+  "KLayout DRC maximal（含推荐规则）",
+  "KLayout 宽线间距补查",
+  "密度",
+  "天线（KLayout）"
+ ],
+ "values": {
+  "LVS": {
+   "clean": 0,
+   "broken": 4,
+   "detail": "Netlists do not match."
+  }
+ },
+ "seconds": 298
+}
