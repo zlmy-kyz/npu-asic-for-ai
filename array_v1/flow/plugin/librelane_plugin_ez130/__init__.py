@@ -1,4 +1,8 @@
-"""LibreLane plugin: EZ130.Synthesis = Yosys.Synthesis without the generic abc pass.
+"""LibreLane plugin with two steps.
+
+EZ130.AntennaMargin: antenna repair after detailed routing with a stricter limit, see antenna_margin.tcl.
+
+EZ130.Synthesis = Yosys.Synthesis without the generic abc pass.
 
 LibreLane's synthesis script runs a technology-independent `abc` (with dc2)
 between gate-level techmap and the real mapping. It rewrites the parallel-prefix
@@ -10,8 +14,10 @@ code it expects.
 SYNTH_GENERIC_ABC: true puts the pass back (before / after comparison only).
 """
 import os
+from decimal import Decimal
 from librelane.config import Variable
 from librelane.steps import Step
+from librelane.steps.openroad import DetailedRouting
 from librelane.steps.pyosys import Synthesis
 
 
@@ -25,3 +31,15 @@ class EZ130Synthesis(Synthesis):
 
     def get_script_path(self):
         return os.path.join(os.path.dirname(os.path.abspath(__file__)), "synthesize_ez130.py")
+
+
+@Step.factory.register()
+class EZ130AntennaMargin(DetailedRouting):
+    id = "EZ130.AntennaMargin"
+    name = "Antenna Repair with Margin"
+    config_vars = DetailedRouting.config_vars + [
+        Variable("EZ_ANTENNA_LIMIT_MARGIN", Decimal, "How much stricter than the LEF the cumulative metal antenna limit is in this step.", default=5, units="%"),
+    ]
+
+    def get_script_path(self):
+        return os.path.join(os.path.dirname(os.path.abspath(__file__)), "antenna_margin.tcl")

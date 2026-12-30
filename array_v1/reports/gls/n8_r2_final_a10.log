@@ -1,0 +1,115 @@
+# netlist /work/array_v1/flow/runs/n8_r2/55-openroad-fillinsertion/pe_array.nl.v
+# netlist sha256 f7e2b7115d6d65bfe652d068ec0f2eb02161df4fcdbfed4bd6cc33fdc4370a11
+# cell model /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v sha256 030ab84b191b8d1ad236a773d083c993b045565fa7a42d954100da58a3ab5b12
+# N=8 TESTS=a10 A10_BLOCKS=100
+rm -f results.xml
+mkdir -p sim_build
+/foss/tools/bin/iverilog -o sim_build/sim.vvp -s pe_array -g2012 -g2012 -f sim_build/cmds.f  /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v /work/array_v1/scripts/ez130_physical_stubs.v /work/array_v1/flow/runs/n8_r2/55-openroad-fillinsertion/pe_array.nl.v
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:2338: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:2639: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:2645: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:2703: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:2709: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:2767: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:2773: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:2831: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:2837: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:2907: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:2913: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:2919: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:2925: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3003: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3009: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3015: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3021: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3099: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3105: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3111: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3117: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3195: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3201: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3207: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3213: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3282: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3343: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3404: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3465: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3526: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3587: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3651: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3659: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3723: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3731: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3795: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3803: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3867: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3875: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3939: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:3947: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:4011: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:4019: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:4489: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:4490: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:4500: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:4561: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:4562: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:4572: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:4633: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:4634: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:4644: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:4705: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:4706: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:4716: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:4884: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:4885: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:4895: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:4955: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:4956: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:4966: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:5026: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:5027: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:5037: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:5097: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:5098: sorry: ifnone with an edge-sensitive path is not supported.
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v:5108: sorry: ifnone with an edge-sensitive path is not supported.
+rm -f results.xml
+COCOTB_TEST_MODULES=test_array COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pe_array TOPLEVEL_LANG=verilog       \
+	 /foss/tools/bin/vvp -m /usr/local/lib/python3.12/dist-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/usr/local/lib/python3.12/dist-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798611574
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  skipping test_array.a01_lecture_example (1/10)
+     0.00ns INFO     cocotb.regression                  skipping test_array.a02_k1_outer_product (2/10)
+     0.00ns INFO     cocotb.regression                  skipping test_array.a03_single_block_latency (3/10)
+     0.00ns INFO     cocotb.regression                  skipping test_array.a04_back_to_back (4/10)
+     0.00ns INFO     cocotb.regression                  skipping test_array.a05_short_blocks (5/10)
+     0.00ns INFO     cocotb.regression                  skipping test_array.a06_random_bubbles (6/10)
+     0.00ns INFO     cocotb.regression                  skipping test_array.a07_boundary_values (7/10)
+     0.00ns INFO     cocotb.regression                  skipping test_array.a08_reset_while_running (8/10)
+                                                            Reset in every phase of a block: while terms arrive, while the read-out
+     0.00ns INFO     cocotb.regression                  skipping test_array.a09_gap_assertions (9/10)
+     0.00ns INFO     cocotb.regression                  running test_array.a10_random_regression (10/10)
+348705.00ns INFO     cocotb.pe_array                    N=8: 100 blocks, 800 rows compared, 34871 cycles
+348705.00ns INFO     cocotb.regression                  test_array.a10_random_regression passed
+348705.00ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test_array.a01_lecture_example        SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a02_k1_outer_product       SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a03_single_block_latency   SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a04_back_to_back           SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a05_short_blocks           SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a06_random_bubbles         SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a07_boundary_values        SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a08_reset_while_running    SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a09_gap_assertions         SKIP           0.00           0.00          -.--  **
+                                                        ** test_array.a10_random_regression      PASS      348705.00        3136.08        111.19  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=10 PASS=1 FAIL=0 SKIP=9                   348705.00        3136.08        111.19  **
+                                                        *********************************************************************************************
+# run_gls.sh n8_r2_final_a10 rc=0 wall=3151s

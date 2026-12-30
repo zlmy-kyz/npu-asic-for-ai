@@ -1,0 +1,981 @@
+[08:39:51] INFO     Using existing run at 'n8_r3' with the           flow.py:604
+                    'Classic'' flow.                                            
+[08:39:51] INFO     Starting…                                  sequential.py:339
+[08:39:51] INFO     Skipping step 'Verilator Lint'…            sequential.py:370
+[08:39:51] INFO     Skipping step 'Lint Timing Error Checker'… sequential.py:370
+[08:39:51] INFO     Skipping step 'Lint Errors Checker'…       sequential.py:370
+[08:39:51] INFO     Skipping step 'Lint Warnings Checker'…     sequential.py:370
+[08:39:51] INFO     Skipping step 'Generate JSON Header'…      sequential.py:370
+[08:39:51] INFO     Skipping step 'Synthesis'…                 sequential.py:370
+[08:39:51] INFO     Skipping step 'Unmapped Cells Checker'…    sequential.py:370
+[08:39:51] INFO     Skipping step 'Yosys Synth Checks'…        sequential.py:370
+[08:39:51] INFO     Skipping step 'Netlist Assign Statement    sequential.py:370
+                    Checker'…                                                   
+[08:39:51] INFO     Skipping step 'Check SDC Files'…           sequential.py:370
+[08:39:51] INFO     Skipping step 'Check Macro Instances'…     sequential.py:370
+[08:39:51] INFO     Skipping step 'STA (Pre-PnR)'…             sequential.py:370
+[08:39:51] INFO     Skipping step 'Floorplan Init'…            sequential.py:370
+[08:39:51] INFO     Skipping step 'Dump RC Values'…            sequential.py:370
+[08:39:51] INFO     Skipping step 'Check Antenna Properties of sequential.py:370
+                    Macros Pins in Their LEF Views'…                            
+[08:39:51] INFO     Skipping step 'Set Power Connections'…     sequential.py:370
+[08:39:51] INFO     Skipping step 'Manual Macro Placement'…    sequential.py:370
+[08:39:51] INFO     Skipping step 'Cut Rows'…                  sequential.py:370
+[08:39:51] INFO     Skipping step 'Tap/Decap Insertion'…       sequential.py:370
+[08:39:52] INFO     Skipping step 'Add PDN obstructions'…      sequential.py:370
+[08:39:52] INFO     Skipping step 'Generate PDN'…              sequential.py:370
+[08:39:52] INFO     Skipping step 'Remove PDN obstructions'…   sequential.py:370
+[08:39:52] INFO     Skipping step 'Add Obstructions'…          sequential.py:370
+[08:39:52] INFO     Skipping step 'Global Placement Skip IO'…  sequential.py:370
+[08:39:52] INFO     Skipping step 'I/O Placement'…             sequential.py:370
+[08:39:52] INFO     Skipping step 'Custom I/O Placement'…      sequential.py:370
+[08:39:52] INFO     Skipping step 'Apply DEF Template'…        sequential.py:370
+[08:39:52] INFO     Skipping step 'Global Placement'…          sequential.py:370
+[08:39:52] INFO     Skipping step 'Write Verilog Header'…      sequential.py:370
+[08:39:52] INFO     Skipping step 'Power Grid Violation        sequential.py:370
+                    Checker'…                                                   
+[08:39:52] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[08:39:52] INFO     Skipping step 'Repair Design (Post-Global  sequential.py:370
+                    Placement)'…                                                
+[08:39:52] INFO     Skipping step 'Manual Global Placement'…   sequential.py:370
+[08:39:52] INFO     Skipping step 'Detailed Placement'…        sequential.py:370
+[08:39:52] INFO     Skipping step 'Clock Tree Synthesis'…      sequential.py:370
+[08:39:52] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[08:39:52] INFO     Skipping step 'Resizer Timing              sequential.py:370
+                    Optimizations (Post-Clock Tree                              
+                    Synthesis)'…                                                
+[08:39:52] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[08:39:52] INFO     Skipping step 'Global Routing'…            sequential.py:370
+[08:39:52] INFO     Skipping step 'Check Antennas'…            sequential.py:370
+[08:39:52] INFO     Skipping step 'Repair Design (Post-Global  sequential.py:370
+                    Routing)'…                                                  
+[08:39:52] INFO     Skipping step 'Diodes on Ports'…           sequential.py:370
+[08:39:52] INFO     Gating variable for step                   sequential.py:362
+                    'Odb.HeuristicDiodeInsertion' set to                        
+                    'False'- the step will be skipped.                          
+[08:39:52] INFO     Skipping step 'Heuristic Diode Insertion'… sequential.py:370
+[08:39:52] INFO     Skipping step 'Antenna Repair'…            sequential.py:370
+[08:39:52] INFO     Skipping step 'Resizer Timing              sequential.py:370
+                    Optimizations (Post-Global Routing)'…                       
+[08:39:52] INFO     Skipping step 'Antenna Repair'…            sequential.py:370
+[08:39:52] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[08:39:52] INFO     Skipping step 'Detailed Routing'…          sequential.py:370
+────────────────────────── Antenna Repair with Margin ──────────────────────────
+[08:39:52] VERBOSE  Running 'EZ130.AntennaMargin' at                step.py:1140
+                    'runs/n8_r3/48-ez130-antennamargin'…                        
+[08:39:52] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[08:39:52] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/48-ez130-antennamargin/ez130-antenn             
+                    amargin.log'…                                               
++ define_corners max_ss_1p08v_125c                                              
+Reading timing models for corner max_ss_1p08v_125c…                             
+Reading timing library for the 'max_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner max_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+Reading OpenROAD database at                                                    
+'/work/array_v1/flow/runs/n8_r2/47-openroad-detailedrouting/pe_array.odb'…      
++ read_db                                                                       
+/work/array_v1/flow/runs/n8_r2/47-openroad-detailedrouting/pe_array.odb         
++ read_current_sdc                                                              
+Reading design constraints file at '/work/array_v1/flow/ez130_h10.sdc'…         
++ read_sdc /work/array_v1/flow/ez130_h10.sdc                                    
+[INFO] Using clock clk                                                          
+[INFO] Setting output delay to: 2.0                                             
+[INFO] Setting input delay to: 2.0                                              
+[INFO] Setting load to: 0.033442                                                
+[INFO] Setting clock uncertainty to: 0.25                                       
+[INFO] Setting clock transition to: 0.15                                        
+[INFO] Setting timing derate to: 5.0%                                           
+[08:39:53] WARNING  [STA-0122] cell 'FILL*' not found.           openroad.py:323
+[08:39:53] WARNING  [STA-0122] cell 'WELLTAP' not found.         openroad.py:323
++ set_routing_layers -signal Metal2-Metal5 -clock Metal2-Metal5                 
+[INFO] metal area x 1.0526315789473684: a cumulative limit of 190.0 instead of  
+200                                                                             
++ check_antennas                                                                
+[INFO ANT-0002] Found 4 net violations.                                         
+[INFO ANT-0001] Found 5 pin violations.                                         
+[INFO] Running antenna repair iteration 1 (limit 190.0)…                        
++ repair_antennas ANTENNA2 -ratio_margin 20                                     
+[INFO GRT-0012] Found 4 antenna violations.                                     
+[INFO DPL-0501] Legalized with 0 moves: displacement total 0.0 u, max 0.0 u;    
+HPWL 1537132.0 -> 1537132.0 u (+0.0 %).                                         
+[INFO DPL-0500] Runtime: 0.51s                                                  
+[INFO GRT-0015] Inserted 8 diodes.                                              
++ detailed_route -droute_end_iter 64 -or_seed 42 -verbose 1 -output_drc         
+/work/array_v1/flow/runs/n8_r3/48-ez130-antennamargin/drt-run-1/pe_array.drc    
+[INFO DRT-0149] Reading tech and libs.                                          
+[08:40:12] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:323
+                    is not supported. Skipping for layer Cont                   
+[08:40:12] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:323
+                    is not supported. Skipping for layer Via1                   
+[08:40:12] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:323
+                    is not supported. Skipping for layer Via1                   
+[08:40:12] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:323
+                    is not supported. Skipping for layer Via2                   
+[08:40:12] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:323
+                    is not supported. Skipping for layer Via3                   
+[08:40:12] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:323
+                    is not supported. Skipping for layer Via4                   
+[08:40:12] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:323
+                    is not supported. Skipping for layer TopVia1                
+[08:40:12] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:323
+                    is not supported. Skipping for layer TopVia1                
+[08:40:12] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:323
+                    is not supported. Skipping for layer TopVia2                
+[08:40:12] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:323
+                    is not supported. Skipping for layer TopVia2                
+                                                                                
+Units:                1000                                                      
+Number of layers:     15                                                        
+Number of macros:     254                                                       
+Number of vias:       306                                                       
+Number of viarulegen: 6                                                         
+                                                                                
+[INFO DRT-0150] Reading design.                                                 
+                                                                                
+Design:                   pe_array                                              
+Die area:                 ( 0 0 ) ( 1082000 1082000 )                           
+Number of track patterns: 14                                                    
+Number of DEF vias:       0                                                     
+Number of components:     90717                                                 
+Number of terminals:      395                                                   
+Number of snets:          2                                                     
+Number of nets:           85517                                                 
+                                                                                
+[INFO DRT-0167] List of default vias:                                           
+  Layer Via2                                                                    
+    default via: Via2_XY_so                                                     
+  Layer Via3                                                                    
+    default via: Via3_XY_so                                                     
+  Layer Via4                                                                    
+    default via: Via4_XY_so                                                     
+  Layer TopVia1                                                                 
+    default via: TopVia1EWNS                                                    
+  Layer TopVia2                                                                 
+    default via: TopVia2EWNS                                                    
+[INFO DRT-0162] Library cell analysis.                                          
+[INFO DRT-0163] Instance analysis.                                              
+[INFO DRT-0164] Number of unique instances = 137.                               
+[INFO DRT-0168] Init region query.                                              
+[INFO DRT-0024]   Complete GatPoly.                                             
+[INFO DRT-0024]   Complete Cont.                                                
+[INFO DRT-0024]   Complete Metal1.                                              
+[INFO DRT-0024]   Complete Via1.                                                
+[INFO DRT-0024]   Complete Metal2.                                              
+[INFO DRT-0024]   Complete Via2.                                                
+[INFO DRT-0024]   Complete Metal3.                                              
+[INFO DRT-0024]   Complete Via3.                                                
+[INFO DRT-0024]   Complete Metal4.                                              
+[INFO DRT-0024]   Complete Via4.                                                
+[INFO DRT-0024]   Complete Metal5.                                              
+[INFO DRT-0024]   Complete TopVia1.                                             
+[INFO DRT-0024]   Complete TopMetal1.                                           
+[INFO DRT-0024]   Complete TopVia2.                                             
+[INFO DRT-0024]   Complete TopMetal2.                                           
+[INFO DRT-0033] GatPoly shape region query size = 0.                            
+[INFO DRT-0033] Cont shape region query size = 0.                               
+[INFO DRT-0033] Metal1 shape region query size = 1558301.                       
+[INFO DRT-0033] Via1 shape region query size = 21070.                           
+[INFO DRT-0033] Metal2 shape region query size = 8752.                          
+[INFO DRT-0033] Via2 shape region query size = 21070.                           
+[INFO DRT-0033] Metal3 shape region query size = 8497.                          
+[INFO DRT-0033] Via3 shape region query size = 21070.                           
+[INFO DRT-0033] Metal4 shape region query size = 8428.                          
+[INFO DRT-0033] Via4 shape region query size = 21070.                           
+[INFO DRT-0033] Metal5 shape region query size = 12642.                         
+[INFO DRT-0033] TopVia1 shape region query size = 8428.                         
+[INFO DRT-0033] TopMetal1 shape region query size = 4662.                       
+[INFO DRT-0033] TopVia2 shape region query size = 392.                          
+[INFO DRT-0033] TopMetal2 shape region query size = 448.                        
+[INFO DRT-0165] Start pin access.                                               
+[INFO DRT-0078]   Complete 723 pins.                                            
+[INFO DRT-0079]   Complete 100 unique inst patterns.                            
+[INFO DRT-0081]   Complete 137 unique inst patterns.                            
+[INFO DRT-0082]   Complete 10000 groups.                                        
+[INFO DRT-0082]   Complete 20000 groups.                                        
+[INFO DRT-0082]   Complete 30000 groups.                                        
+[INFO DRT-0082]   Complete 40000 groups.                                        
+[INFO DRT-0082]   Complete 50000 groups.                                        
+[INFO DRT-0082]   Complete 60000 groups.                                        
+[INFO DRT-0084]   Complete 66361 groups.                                        
+#scanned instances     = 90717                                                  
+#unique  instances     = 137                                                    
+#stdCellGenAp          = 3874                                                   
+#stdCellValidPlanarAp  = 0                                                      
+#stdCellValidViaAp     = 2768                                                   
+#stdCellPinNoAp        = 0                                                      
+#stdCellPinCnt         = 245669                                                 
+#instTermValidViaApCnt = 0                                                      
+#macroGenAp            = 0                                                      
+#macroValidPlanarAp    = 0                                                      
+#macroValidViaAp       = 0                                                      
+#macroNoAp             = 0                                                      
+[INFO DRT-0166] Complete pin access.                                            
+[INFO DRT-0267] cpu time = 00:05:51, elapsed time = 00:01:50, memory = 1285.99  
+(MB), peak = 1295.76 (MB)                                                       
+[INFO DRT-0156] guideIn read 100000 guides.                                     
+[INFO DRT-0156] guideIn read 200000 guides.                                     
+[INFO DRT-0156] guideIn read 300000 guides.                                     
+[INFO DRT-0156] guideIn read 400000 guides.                                     
+[INFO DRT-0156] guideIn read 500000 guides.                                     
+                                                                                
+[INFO DRT-0157] Number of guides:     510777                                    
+                                                                                
+[INFO DRT-0169] Post process guides.                                            
+[INFO DRT-0176] GCELLGRID X 0 DO 171 STEP 6300 ;                                
+[INFO DRT-0177] GCELLGRID Y 0 DO 171 STEP 6300 ;                                
+[INFO DRT-0026]   Complete 100000 origin guides.                                
+[INFO DRT-0026]   Complete 200000 origin guides.                                
+[INFO DRT-0026]   Complete 300000 origin guides.                                
+[INFO DRT-0026]   Complete 400000 origin guides.                                
+[INFO DRT-0026]   Complete 500000 origin guides.                                
+[INFO DRT-0028]   Complete GatPoly.                                             
+[INFO DRT-0028]   Complete Cont.                                                
+[INFO DRT-0028]   Complete Metal1.                                              
+[INFO DRT-0028]   Complete Via1.                                                
+[INFO DRT-0028]   Complete Metal2.                                              
+[INFO DRT-0028]   Complete Via2.                                                
+[INFO DRT-0028]   Complete Metal3.                                              
+[INFO DRT-0028]   Complete Via3.                                                
+[INFO DRT-0028]   Complete Metal4.                                              
+[INFO DRT-0028]   Complete Via4.                                                
+[INFO DRT-0028]   Complete Metal5.                                              
+[INFO DRT-0028]   Complete TopVia1.                                             
+[INFO DRT-0028]   Complete TopMetal1.                                           
+[INFO DRT-0028]   Complete TopVia2.                                             
+[INFO DRT-0028]   Complete TopMetal2.                                           
+[INFO DRT-0178] Init guide query.                                               
+[INFO DRT-0035]   Complete GatPoly (guide).                                     
+[INFO DRT-0035]   Complete Cont (guide).                                        
+[INFO DRT-0035]   Complete Metal1 (guide).                                      
+[INFO DRT-0035]   Complete Via1 (guide).                                        
+[INFO DRT-0035]   Complete Metal2 (guide).                                      
+[INFO DRT-0035]   Complete Via2 (guide).                                        
+[INFO DRT-0035]   Complete Metal3 (guide).                                      
+[INFO DRT-0035]   Complete Via3 (guide).                                        
+[INFO DRT-0035]   Complete Metal4 (guide).                                      
+[INFO DRT-0035]   Complete Via4 (guide).                                        
+[INFO DRT-0035]   Complete Metal5 (guide).                                      
+[INFO DRT-0035]   Complete TopVia1 (guide).                                     
+[INFO DRT-0035]   Complete TopMetal1 (guide).                                   
+[INFO DRT-0035]   Complete TopVia2 (guide).                                     
+[INFO DRT-0035]   Complete TopMetal2 (guide).                                   
+[INFO DRT-0036] GatPoly guide region query size = 0.                            
+[INFO DRT-0036] Cont guide region query size = 0.                               
+[INFO DRT-0036] Metal1 guide region query size = 200346.                        
+[INFO DRT-0036] Via1 guide region query size = 0.                               
+[INFO DRT-0036] Metal2 guide region query size = 159465.                        
+[INFO DRT-0036] Via2 guide region query size = 0.                               
+[INFO DRT-0036] Metal3 guide region query size = 72007.                         
+[INFO DRT-0036] Via3 guide region query size = 0.                               
+[INFO DRT-0036] Metal4 guide region query size = 2282.                          
+[INFO DRT-0036] Via4 guide region query size = 0.                               
+[INFO DRT-0036] Metal5 guide region query size = 224.                           
+[INFO DRT-0036] TopVia1 guide region query size = 0.                            
+[INFO DRT-0036] TopMetal1 guide region query size = 0.                          
+[INFO DRT-0036] TopVia2 guide region query size = 0.                            
+[INFO DRT-0036] TopMetal2 guide region query size = 0.                          
+[INFO DRT-0179] Init gr pin query.                                              
+[INFO DRT-0267] cpu time = 00:00:01, elapsed time = 00:00:00, memory = 1473.30  
+(MB), peak = 1472.89 (MB)                                                       
+[INFO DRT-0245] skipped writing guide updates to database.                      
+[INFO DRT-0181] Start track assignment.                                         
+[INFO DRT-0184] Done with 161747 vertical wires in 4 frboxes and 272577         
+horizontal wires in 4 frboxes.                                                  
+[INFO DRT-0186] Done with 48818 vertical wires in 4 frboxes and 34597 horizontal
+wires in 4 frboxes.                                                             
+[INFO DRT-0182] Complete track assignment.                                      
+[INFO DRT-0267] cpu time = 00:00:30, elapsed time = 00:00:11, memory = 2222.87  
+(MB), peak = 2222.47 (MB)                                                       
+[INFO DRT-0187] Start routing data preparation.                                 
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2222.89  
+(MB), peak = 2222.47 (MB)                                                       
+[INFO DRT-0194] Start detail routing.                                           
+[INFO DRT-0195] Start 0th optimization iteration.                               
+    Completing 10% with 0 violations.                                           
+    elapsed time = 00:00:12, memory = 2313.80 (MB).                             
+    Completing 20% with 0 violations.                                           
+    elapsed time = 00:00:24, memory = 2637.89 (MB).                             
+    Completing 30% with 42 violations.                                          
+    elapsed time = 00:00:34, memory = 2968.99 (MB).                             
+    Completing 40% with 42 violations.                                          
+    elapsed time = 00:00:50, memory = 2988.72 (MB).                             
+    Completing 50% with 42 violations.                                          
+    elapsed time = 00:01:06, memory = 3011.63 (MB).                             
+    Completing 60% with 85 violations.                                          
+    elapsed time = 00:01:19, memory = 3030.36 (MB).                             
+    Completing 70% with 85 violations.                                          
+    elapsed time = 00:01:36, memory = 3046.71 (MB).                             
+    Completing 80% with 137 violations.                                         
+    elapsed time = 00:01:53, memory = 3080.05 (MB).                             
+    Completing 90% with 137 violations.                                         
+    elapsed time = 00:02:12, memory = 3080.48 (MB).                             
+    Completing 100% with 157 violations.                                        
+    elapsed time = 00:02:30, memory = 3060.81 (MB).                             
+[INFO DRT-0199]   Number of violations = 165.                                   
+Viol/Layer      Metal1 Metal2 Metal3                                            
+Metal Spacing      104     20      0                                            
+Recheck              0      5      3                                            
+Short                0     32      1                                            
+[INFO DRT-0267] cpu time = 00:07:45, elapsed time = 00:02:31, memory = 3060.85  
+(MB), peak = 3117.01 (MB)                                                       
+Total wire length = 1707103 um.                                                 
+Total wire length on LAYER Metal1 = 0 um.                                       
+Total wire length on LAYER Metal2 = 846652 um.                                  
+Total wire length on LAYER Metal3 = 639718 um.                                  
+Total wire length on LAYER Metal4 = 212902 um.                                  
+Total wire length on LAYER Metal5 = 7830 um.                                    
+Total wire length on LAYER TopMetal1 = 0 um.                                    
+Total wire length on LAYER TopMetal2 = 0 um.                                    
+Total number of vias = 478156.                                                  
+Up-via summary (total 478156):                                                  
+                                                                                
+--------------------                                                            
+   GatPoly         0                                                            
+    Metal1    246635                                                            
+    Metal2    210195                                                            
+    Metal3     20643                                                            
+    Metal4       683                                                            
+    Metal5         0                                                            
+ TopMetal1         0                                                            
+--------------------                                                            
+          478156                                                                
+                                                                                
+                                                                                
+[INFO DRT-0195] Start 1st optimization iteration.                               
+    Completing 10% with 165 violations.                                         
+    elapsed time = 00:00:14, memory = 3082.47 (MB).                             
+    Completing 20% with 165 violations.                                         
+    elapsed time = 00:00:32, memory = 3095.20 (MB).                             
+    Completing 30% with 162 violations.                                         
+    elapsed time = 00:00:45, memory = 3136.49 (MB).                             
+    Completing 40% with 162 violations.                                         
+    elapsed time = 00:01:01, memory = 3078.79 (MB).                             
+    Completing 50% with 162 violations.                                         
+    elapsed time = 00:01:15, memory = 3098.23 (MB).                             
+    Completing 60% with 159 violations.                                         
+    elapsed time = 00:01:26, memory = 3059.89 (MB).                             
+    Completing 70% with 159 violations.                                         
+    elapsed time = 00:01:42, memory = 3149.47 (MB).                             
+    Completing 80% with 157 violations.                                         
+    elapsed time = 00:01:59, memory = 3130.56 (MB).                             
+    Completing 90% with 157 violations.                                         
+    elapsed time = 00:02:17, memory = 3130.56 (MB).                             
+    Completing 100% with 146 violations.                                        
+    elapsed time = 00:02:36, memory = 3130.56 (MB).                             
+[INFO DRT-0199]   Number of violations = 146.                                   
+Viol/Layer      Metal1 Metal2                                                   
+Metal Spacing      104     22                                                   
+Short                0     20                                                   
+[INFO DRT-0267] cpu time = 00:08:05, elapsed time = 00:02:37, memory = 3130.56  
+(MB), peak = 3169.38 (MB)                                                       
+Total wire length = 1707101 um.                                                 
+Total wire length on LAYER Metal1 = 0 um.                                       
+Total wire length on LAYER Metal2 = 846634 um.                                  
+Total wire length on LAYER Metal3 = 639712 um.                                  
+Total wire length on LAYER Metal4 = 212923 um.                                  
+Total wire length on LAYER Metal5 = 7830 um.                                    
+Total wire length on LAYER TopMetal1 = 0 um.                                    
+Total wire length on LAYER TopMetal2 = 0 um.                                    
+Total number of vias = 478155.                                                  
+Up-via summary (total 478155):                                                  
+                                                                                
+--------------------                                                            
+   GatPoly         0                                                            
+    Metal1    246635                                                            
+    Metal2    210192                                                            
+    Metal3     20645                                                            
+    Metal4       683                                                            
+    Metal5         0                                                            
+ TopMetal1         0                                                            
+--------------------                                                            
+          478155                                                                
+                                                                                
+                                                                                
+[INFO DRT-0195] Start 2nd optimization iteration.                               
+    Completing 10% with 146 violations.                                         
+    elapsed time = 00:00:00, memory = 3130.56 (MB).                             
+    Completing 20% with 146 violations.                                         
+    elapsed time = 00:00:01, memory = 3130.56 (MB).                             
+    Completing 30% with 146 violations.                                         
+    elapsed time = 00:00:03, memory = 3130.56 (MB).                             
+    Completing 40% with 146 violations.                                         
+    elapsed time = 00:00:07, memory = 3130.56 (MB).                             
+    Completing 50% with 146 violations.                                         
+    elapsed time = 00:00:10, memory = 3130.56 (MB).                             
+    Completing 60% with 144 violations.                                         
+    elapsed time = 00:00:12, memory = 3130.56 (MB).                             
+    Completing 70% with 144 violations.                                         
+    elapsed time = 00:00:14, memory = 3130.56 (MB).                             
+    Completing 80% with 145 violations.                                         
+    elapsed time = 00:00:15, memory = 3130.56 (MB).                             
+    Completing 90% with 145 violations.                                         
+    elapsed time = 00:00:17, memory = 3130.56 (MB).                             
+    Completing 100% with 144 violations.                                        
+    elapsed time = 00:00:20, memory = 3130.56 (MB).                             
+[INFO DRT-0199]   Number of violations = 144.                                   
+Viol/Layer      Metal1 Metal2                                                   
+Metal Spacing      104     20                                                   
+Short                0     20                                                   
+[INFO DRT-0267] cpu time = 00:00:57, elapsed time = 00:00:20, memory = 3130.56  
+(MB), peak = 3169.38 (MB)                                                       
+Total wire length = 1707099 um.                                                 
+Total wire length on LAYER Metal1 = 0 um.                                       
+Total wire length on LAYER Metal2 = 846632 um.                                  
+Total wire length on LAYER Metal3 = 639710 um.                                  
+Total wire length on LAYER Metal4 = 212926 um.                                  
+Total wire length on LAYER Metal5 = 7830 um.                                    
+Total wire length on LAYER TopMetal1 = 0 um.                                    
+Total wire length on LAYER TopMetal2 = 0 um.                                    
+Total number of vias = 478156.                                                  
+Up-via summary (total 478156):                                                  
+                                                                                
+--------------------                                                            
+   GatPoly         0                                                            
+    Metal1    246635                                                            
+    Metal2    210191                                                            
+    Metal3     20647                                                            
+    Metal4       683                                                            
+    Metal5         0                                                            
+ TopMetal1         0                                                            
+--------------------                                                            
+          478156                                                                
+                                                                                
+                                                                                
+[INFO DRT-0195] Start 3rd optimization iteration.                               
+    Completing 10% with 144 violations.                                         
+    elapsed time = 00:00:02, memory = 3130.56 (MB).                             
+    Completing 20% with 144 violations.                                         
+    elapsed time = 00:00:04, memory = 3130.56 (MB).                             
+    Completing 30% with 113 violations.                                         
+    elapsed time = 00:00:05, memory = 3130.56 (MB).                             
+    Completing 40% with 113 violations.                                         
+    elapsed time = 00:00:08, memory = 3130.56 (MB).                             
+    Completing 50% with 113 violations.                                         
+    elapsed time = 00:00:10, memory = 3130.56 (MB).                             
+    Completing 60% with 66 violations.                                          
+    elapsed time = 00:00:12, memory = 3130.56 (MB).                             
+    Completing 70% with 66 violations.                                          
+    elapsed time = 00:00:15, memory = 3130.56 (MB).                             
+    Completing 80% with 25 violations.                                          
+    elapsed time = 00:00:19, memory = 3130.56 (MB).                             
+    Completing 90% with 25 violations.                                          
+    elapsed time = 00:00:19, memory = 3130.56 (MB).                             
+    Completing 100% with 0 violations.                                          
+    elapsed time = 00:00:21, memory = 3130.56 (MB).                             
+[INFO DRT-0199]   Number of violations = 0.                                     
+[INFO DRT-0267] cpu time = 00:01:02, elapsed time = 00:00:21, memory = 3130.56  
+(MB), peak = 3169.38 (MB)                                                       
+Total wire length = 1707098 um.                                                 
+Total wire length on LAYER Metal1 = 0 um.                                       
+Total wire length on LAYER Metal2 = 846341 um.                                  
+Total wire length on LAYER Metal3 = 639686 um.                                  
+Total wire length on LAYER Metal4 = 213206 um.                                  
+Total wire length on LAYER Metal5 = 7862 um.                                    
+Total wire length on LAYER TopMetal1 = 0 um.                                    
+Total wire length on LAYER TopMetal2 = 0 um.                                    
+Total number of vias = 478181.                                                  
+Up-via summary (total 478181):                                                  
+                                                                                
+--------------------                                                            
+   GatPoly         0                                                            
+    Metal1    246633                                                            
+    Metal2    210181                                                            
+    Metal3     20680                                                            
+    Metal4       687                                                            
+    Metal5         0                                                            
+ TopMetal1         0                                                            
+--------------------                                                            
+          478181                                                                
+                                                                                
+                                                                                
+[INFO DRT-0198] Complete detail routing.                                        
+Total wire length = 1707098 um.                                                 
+Total wire length on LAYER Metal1 = 0 um.                                       
+Total wire length on LAYER Metal2 = 846341 um.                                  
+Total wire length on LAYER Metal3 = 639686 um.                                  
+Total wire length on LAYER Metal4 = 213206 um.                                  
+Total wire length on LAYER Metal5 = 7862 um.                                    
+Total wire length on LAYER TopMetal1 = 0 um.                                    
+Total wire length on LAYER TopMetal2 = 0 um.                                    
+Total number of vias = 478181.                                                  
+Up-via summary (total 478181):                                                  
+                                                                                
+--------------------                                                            
+   GatPoly         0                                                            
+    Metal1    246633                                                            
+    Metal2    210181                                                            
+    Metal3     20680                                                            
+    Metal4       687                                                            
+    Metal5         0                                                            
+ TopMetal1         0                                                            
+--------------------                                                            
+          478181                                                                
+                                                                                
+                                                                                
+[INFO DRT-0267] cpu time = 00:17:52, elapsed time = 00:05:50, memory = 3130.57  
+(MB), peak = 3169.38 (MB)                                                       
+                                                                                
+[INFO DRT-0180] Post processing.                                                
+[INFO DRT-0501] Runtime: 476.61s                                                
++ check_antennas                                                                
+[INFO ANT-0002] Found 0 net violations.                                         
+[INFO ANT-0001] Found 0 pin violations.                                         
+[INFO] nets above 190.0 at the end: 0                                           
+Setting global connections for newly added cells…                               
+[INFO] Setting global connections...                                            
+[INFO ODB-0403] 16 connections made, 0 conflicts skipped.                       
+Updating metrics…                                                               
+Cell type report:                       Count        Area                       
+  Tap cell                               5130    21718.37                       
+  Antenna cell                             32       90.32                       
+  Tie cell                                256     1083.80                       
+  Buffer                                  267     1642.64                       
+  Clock buffer                            965    14979.89                       
+  Timing Repair Buffer                  27993   160614.32                       
+  Inverter                               8365    35518.49                       
+  Clock inverter                          120      522.14                       
+  Sequential cell                        6956   157060.92                       
+  Multi-Input combinational cell        40633   327902.20                       
+  Total                                 90717   721133.08                       
+Writing OpenROAD database to                                                    
+'/work/array_v1/flow/runs/n8_r3/48-ez130-antennamargin/pe_array.odb'…           
+Writing netlist to                                                              
+'/work/array_v1/flow/runs/n8_r3/48-ez130-antennamargin/pe_array.nl.v'…          
+Writing powered netlist to                                                      
+'/work/array_v1/flow/runs/n8_r3/48-ez130-antennamargin/pe_array.pnl.v'…         
+Writing layout to                                                               
+'/work/array_v1/flow/runs/n8_r3/48-ez130-antennamargin/pe_array.def'…           
+Writing timing constraints to                                                   
+'/work/array_v1/flow/runs/n8_r3/48-ez130-antennamargin/pe_array.sdc'…           
+───────────────────────────── Remove Obstructions ──────────────────────────────
+[08:48:19] VERBOSE  Running 'Odb.RemoveRoutingObstructions' at      step.py:1140
+                    'runs/n8_r3/49-odb-removeroutingobstructions'…              
+[08:48:19] INFO     'ROUTING_OBSTRUCTIONS' is not defined. Skipping   odb.py:589
+                    'Odb.RemoveRoutingObstructions'…                            
+──────────────────────────────── Check Antennas ────────────────────────────────
+[08:48:19] VERBOSE  Running 'OpenROAD.CheckAntennas-1' at           step.py:1140
+                    'runs/n8_r3/50-openroad-checkantennas-1'…                   
+[08:48:19] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[08:48:19] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/50-openroad-checkantennas-1/openroa             
+                    d-checkantennas-1.log'…                                     
++ define_corners max_ss_1p08v_125c                                              
+Reading timing models for corner max_ss_1p08v_125c…                             
+Reading timing library for the 'max_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner max_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+Reading OpenROAD database at                                                    
+'/work/array_v1/flow/runs/n8_r3/48-ez130-antennamargin/pe_array.odb'…           
++ read_db /work/array_v1/flow/runs/n8_r3/48-ez130-antennamargin/pe_array.odb    
++ read_current_sdc                                                              
+Reading design constraints file at '/work/array_v1/flow/ez130_h10.sdc'…         
++ read_sdc /work/array_v1/flow/ez130_h10.sdc                                    
+[INFO] Using clock clk                                                          
+[INFO] Setting output delay to: 2.0                                             
+[INFO] Setting input delay to: 2.0                                              
+[INFO] Setting load to: 0.033442                                                
+[INFO] Setting clock uncertainty to: 0.25                                       
+[INFO] Setting clock transition to: 0.15                                        
+[INFO] Setting timing derate to: 5.0%                                           
+[08:48:20] WARNING  [STA-0122] cell 'FILL*' not found.           openroad.py:323
+[08:48:20] WARNING  [STA-0122] cell 'WELLTAP' not found.         openroad.py:323
+───────────────────────── Routing Design Rule Checker ──────────────────────────
+[08:48:28] VERBOSE  Running 'Checker.TrDRC' at                      step.py:1140
+                    'runs/n8_r3/51-checker-trdrc'…                              
+[08:48:28] INFO     Check for Routing DRC errors clear.           checker.py:131
+─────────────────────────── Report Disconnected Pins ───────────────────────────
+[08:48:28] VERBOSE  Running 'Odb.ReportDisconnectedPins' at         step.py:1140
+                    'runs/n8_r3/52-odb-reportdisconnectedpins'…                 
+[08:48:29] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/52-odb-reportdisconnectedpins/odb-r             
+                    eportdisconnectedpins.log'…                                 
+Found 0 disconnected pin(s), of which 0 are critical.                           
+────────────────────────── Disconnected Pins Checker ───────────────────────────
+[08:48:32] VERBOSE  Running 'Checker.DisconnectedPins' at           step.py:1140
+                    'runs/n8_r3/53-checker-disconnectedpins'…                   
+[08:48:32] INFO     Check for critical disconnected pins clear.   checker.py:131
+────────────────────────────── Report Wire Length ──────────────────────────────
+[08:48:32] VERBOSE  Running 'Odb.ReportWireLength' at               step.py:1140
+                    'runs/n8_r3/54-odb-reportwirelength'…                       
+[08:48:32] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/54-odb-reportwirelength/odb-reportw             
+                    irelength.log'…                                             
+──────────────────────── Wire Length Threshold Checker ─────────────────────────
+[08:48:33] VERBOSE  Running 'Checker.WireLength' at                 step.py:1140
+                    'runs/n8_r3/55-checker-wirelength'…                         
+[08:48:33] WARNING  Threshold for Threshold-surpassing long wires checker.py:108
+                    is not set. The checker will be skipped.                    
+──────────────────────────────── Fill Insertion ────────────────────────────────
+[08:48:33] VERBOSE  Running 'OpenROAD.FillInsertion' at             step.py:1140
+                    'runs/n8_r3/56-openroad-fillinsertion'…                     
+[08:48:33] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[08:48:33] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/56-openroad-fillinsertion/openroad-             
+                    fillinsertion.log'…                                         
++ define_corners max_ss_1p08v_125c                                              
+Reading timing models for corner max_ss_1p08v_125c…                             
+Reading timing library for the 'max_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner max_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+Reading OpenROAD database at                                                    
+'/work/array_v1/flow/runs/n8_r3/52-odb-reportdisconnectedpins/pe_array.odb'…    
++ read_db                                                                       
+/work/array_v1/flow/runs/n8_r3/52-odb-reportdisconnectedpins/pe_array.odb       
++ read_current_sdc                                                              
+Reading design constraints file at '/work/array_v1/flow/ez130_h10.sdc'…         
++ read_sdc /work/array_v1/flow/ez130_h10.sdc                                    
+[INFO] Using clock clk                                                          
+[INFO] Setting output delay to: 2.0                                             
+[INFO] Setting input delay to: 2.0                                              
+[INFO] Setting load to: 0.033442                                                
+[INFO] Setting clock uncertainty to: 0.25                                       
+[INFO] Setting clock transition to: 0.15                                        
+[INFO] Setting timing derate to: 5.0%                                           
+[08:48:34] WARNING  [STA-0122] cell 'FILL*' not found.           openroad.py:323
+[08:48:34] WARNING  [STA-0122] cell 'WELLTAP' not found.         openroad.py:323
+DECAP32 DECAP16 DECAP8 DECAP4 FILLER16 FILLER8 FILLER4 FILLER2 FILLER1          
+[INFO DPL-0001] Placed 91117 filler instances.                                  
+Setting global connections for newly added cells…                               
+[INFO] Setting global connections...                                            
+[INFO ODB-0403] 182234 connections made, 0 conflicts skipped.                   
+Updating metrics…                                                               
+Cell type report:                        Count         Area                     
+  Fill cell                              91117    296624.36                     
+  Tap cell                                5130     21718.37                     
+  Antenna cell                              32        90.32                     
+  Tie cell                                 256      1083.80                     
+  Buffer                                   267      1642.64                     
+  Clock buffer                             965     14979.89                     
+  Timing Repair Buffer                   27993    160614.32                     
+  Inverter                                8365     35518.49                     
+  Clock inverter                           120       522.14                     
+  Sequential cell                         6956    157060.92                     
+  Multi-Input combinational cell         40633    327902.20                     
+  Total                                 181834   1017757.44                     
+Writing OpenROAD database to                                                    
+'/work/array_v1/flow/runs/n8_r3/56-openroad-fillinsertion/pe_array.odb'…        
+Writing netlist to                                                              
+'/work/array_v1/flow/runs/n8_r3/56-openroad-fillinsertion/pe_array.nl.v'…       
+Writing powered netlist to                                                      
+'/work/array_v1/flow/runs/n8_r3/56-openroad-fillinsertion/pe_array.pnl.v'…      
+Writing layout to                                                               
+'/work/array_v1/flow/runs/n8_r3/56-openroad-fillinsertion/pe_array.def'…        
+Writing timing constraints to                                                   
+'/work/array_v1/flow/runs/n8_r3/56-openroad-fillinsertion/pe_array.sdc'…        
+──────────────────────── Generate Cell Frequency Tables ────────────────────────
+[08:48:37] VERBOSE  Running 'Odb.CellFrequencyTables' at            step.py:1140
+                    'runs/n8_r3/57-odb-cellfrequencytables'…                    
+[08:48:37] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/57-odb-cellfrequencytables/buffer_l             
+                    ist.txt'…                                                   
+BUFX1                                                                           
+BUFX12                                                                          
+BUFX16                                                                          
+BUFX2                                                                           
+BUFX24                                                                          
+BUFX3                                                                           
+BUFX32                                                                          
+BUFX4                                                                           
+BUFX44                                                                          
+BUFX48                                                                          
+BUFX6                                                                           
+BUFX64                                                                          
+BUFX8                                                                           
+DLY1X2                                                                          
+[08:48:38] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/57-odb-cellfrequencytables/odb-cell             
+                    frequencytables.log'…                                       
+                                Cells by Master                                 
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Cell                                           ┃ Count                       ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ AND2X1                                         │ 192                         │
+│ AND3BX1                                        │ 576                         │
+│ AND3BX2                                        │ 64                          │
+│ ANTENNA2                                       │ 32                          │
+│ AO31X2                                         │ 64                          │
+│ AOAI211X1                                      │ 192                         │
+│ AOI211X1                                       │ 128                         │
+│ AOI21BX1                                       │ 705                         │
+│ AOI21BX2                                       │ 192                         │
+│ AOI21X1                                        │ 1920                        │
+│ AOI21X2                                        │ 512                         │
+│ AOI221X1                                       │ 2112                        │
+│ AOI22X1                                        │ 512                         │
+│ AOI2B1X1                                       │ 192                         │
+│ AOI2B1X2                                       │ 128                         │
+│ AOI31X1                                        │ 256                         │
+│ BUFX1                                          │ 198                         │
+│ BUFX12                                         │ 83                          │
+│ BUFX16                                         │ 1051                        │
+│ BUFX2                                          │ 2037                        │
+│ BUFX24                                         │ 8                           │
+│ BUFX3                                          │ 25243                       │
+│ BUFX4                                          │ 5                           │
+│ BUFX44                                         │ 1                           │
+│ BUFX6                                          │ 505                         │
+│ BUFX8                                          │ 94                          │
+│ DECAP16                                        │ 679                         │
+│ DECAP32                                        │ 118                         │
+│ DECAP4                                         │ 15505                       │
+│ DECAP8                                         │ 4373                        │
+│ DFFQX1                                         │ 6956                        │
+│ FILLER1                                        │ 42335                       │
+│ FILLER2                                        │ 28107                       │
+│ INVX1                                          │ 7557                        │
+│ INVX2                                          │ 345                         │
+│ INVX3                                          │ 500                         │
+│ INVX4                                          │ 9                           │
+│ INVX6                                          │ 73                          │
+│ INVX8                                          │ 1                           │
+│ MUXI2X1                                        │ 896                         │
+│ NAND2BX1                                       │ 576                         │
+│ NAND2X1                                        │ 7523                        │
+│ NAND2X1P5                                      │ 192                         │
+│ NAND2X2                                        │ 320                         │
+│ NAND2X3                                        │ 655                         │
+│ NAND2X4                                        │ 124                         │
+│ NAND3BX1                                       │ 128                         │
+│ NAND3X1                                        │ 1088                        │
+│ NAND3X2                                        │ 448                         │
+│ NAND4X2                                        │ 64                          │
+│ NOR2BX1                                        │ 448                         │
+│ NOR2X1                                         │ 3267                        │
+│ NOR2X2                                         │ 449                         │
+│ NOR2X3                                         │ 257                         │
+│ NOR2X4                                         │ 130                         │
+│ NOR3BX1                                        │ 128                         │
+│ NOR3X1                                         │ 1647                        │
+│ NOR3X2                                         │ 275                         │
+│ OA21X2                                         │ 128                         │
+│ OAI211X1                                       │ 576                         │
+│ OAI21X1                                        │ 3072                        │
+│ OAI21X2                                        │ 512                         │
+│ OAI22X1                                        │ 1088                        │
+│ OAI31X1                                        │ 64                          │
+│ OAOI211X1                                      │ 832                         │
+│ OAOI211X2                                      │ 1                           │
+│ OR2X2                                          │ 64                          │
+│ TIELO                                          │ 256                         │
+│ WELLTAP                                        │ 5130                        │
+│ XNOR2X1                                        │ 2624                        │
+│ XNOR2X2                                        │ 1216                        │
+│ XNOR3X1                                        │ 64                          │
+│ XOR2X1                                         │ 2368                        │
+│ XOR2X2                                         │ 576                         │
+│ XOR3X1                                         │ 1088                        │
+└────────────────────────────────────────────────┴─────────────────────────────┘
+                               Cells by Function                                
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Cell Function                                       ┃ Count                  ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+└─────────────────────────────────────────────────────┴────────────────────────┘
+                                  Cells by SCL                                  
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ SCL                             ┃ Count                                      ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+└─────────────────────────────────┴────────────────────────────────────────────┘
+                             Buffers by Cell Master                             
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Buffer                                   ┃ Count                             ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ BUFX1                                    │ 198                               │
+│ BUFX12                                   │ 83                                │
+│ BUFX16                                   │ 1051                              │
+│ BUFX2                                    │ 2037                              │
+│ BUFX24                                   │ 8                                 │
+│ BUFX3                                    │ 25243                             │
+│ BUFX4                                    │ 5                                 │
+│ BUFX44                                   │ 1                                 │
+│ BUFX6                                    │ 505                               │
+│ BUFX8                                    │ 94                                │
+└──────────────────────────────────────────┴───────────────────────────────────┘
+───────────────── Parasitic Resistance/Capacitance Extraction ──────────────────
+[08:48:40] VERBOSE  Running 'OpenROAD.RCX' at                       step.py:1140
+                    'runs/n8_r3/58-openroad-rcx'…                               
+[08:48:40] INFO     Running RCX for corners matching min_*      openroad.py:2252
+                    (/work/array_v1/flow/runs/n8_r3/58-openroad                 
+                    -rcx/min/rcx.log)…                                          
+[08:48:40] INFO     Running RCX for corners matching nom_*      openroad.py:2252
+                    (/work/array_v1/flow/runs/n8_r3/58-openroad                 
+                    -rcx/nom/rcx.log)…                                          
+[08:48:40] INFO     Running RCX for corners matching max_*      openroad.py:2252
+                    (/work/array_v1/flow/runs/n8_r3/58-openroad                 
+                    -rcx/max/rcx.log)…                                          
+[08:48:40] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[08:48:40] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[08:48:40] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[08:48:40] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/58-openroad-rcx/max/rcx.log'…                   
+[08:48:40] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/58-openroad-rcx/nom/rcx.log'…                   
+[08:48:40] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/58-openroad-rcx/min/rcx.log'…                   
+[08:48:55] INFO     Finished RCX for corners matching min_*.    openroad.py:2261
+[08:48:57] INFO     Finished RCX for corners matching nom_*.    openroad.py:2261
+[08:48:58] INFO     Finished RCX for corners matching max_*.    openroad.py:2261
+────────────────────── Static Timing Analysis (Post-PnR) ───────────────────────
+[08:48:58] VERBOSE  Running 'OpenROAD.STAPostPNR' at                step.py:1140
+                    'runs/n8_r3/59-openroad-stapostpnr'…                        
+[08:48:58] INFO     Starting STA for the min_ss_1p08v_125c       openroad.py:810
+                    timing corner…                                              
+[08:48:58] INFO     Starting STA for the min_tt_1p20v_25c timing openroad.py:810
+                    corner…                                                     
+[08:48:58] INFO     Starting STA for the min_ff_1p32v_m40c       openroad.py:810
+                    timing corner…                                              
+[08:48:58] INFO     Starting STA for the nom_ss_1p08v_125c       openroad.py:810
+                    timing corner…                                              
+[08:48:58] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/59-openroad-stapostpnr/min_tt_1p20v             
+                    _25c/sta.log'…                                              
+[08:48:58] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/59-openroad-stapostpnr/min_ss_1p08v             
+                    _125c/sta.log'…                                             
+[08:48:58] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/59-openroad-stapostpnr/min_ff_1p32v             
+                    _m40c/sta.log'…                                             
+[08:48:58] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/59-openroad-stapostpnr/nom_ss_1p08v             
+                    _125c/sta.log'…                                             
+[08:49:36] INFO     Finished STA for the min_ss_1p08v_125c       openroad.py:825
+                    timing corner.                                              
+[08:49:36] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/59-openroad-stapostpnr/min_ss_1p08v             
+                    _125c/filter_unannotated.log'…                              
+[08:49:37] INFO     Finished STA for the min_ff_1p32v_m40c       openroad.py:825
+                    timing corner.                                              
+[08:49:37] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/59-openroad-stapostpnr/min_ff_1p32v             
+                    _m40c/filter_unannotated.log'…                              
+[08:49:37] INFO     Finished STA for the nom_ss_1p08v_125c       openroad.py:825
+                    timing corner.                                              
+[08:49:37] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/59-openroad-stapostpnr/nom_ss_1p08v             
+                    _125c/filter_unannotated.log'…                              
+[08:49:38] INFO     Finished STA for the min_tt_1p20v_25c timing openroad.py:825
+                    corner.                                                     
+[08:49:38] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/59-openroad-stapostpnr/min_tt_1p20v             
+                    _25c/filter_unannotated.log'…                               
+[08:49:38] INFO     Starting STA for the nom_tt_1p20v_25c timing openroad.py:810
+                    corner…                                                     
+[08:49:38] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/59-openroad-stapostpnr/nom_tt_1p20v             
+                    _25c/sta.log'…                                              
+[08:49:38] INFO     Starting STA for the nom_ff_1p32v_m40c       openroad.py:810
+                    timing corner…                                              
+[08:49:38] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/59-openroad-stapostpnr/nom_ff_1p32v             
+                    _m40c/sta.log'…                                             
+[08:49:39] INFO     Starting STA for the max_ss_1p08v_125c       openroad.py:810
+                    timing corner…                                              
+[08:49:39] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/59-openroad-stapostpnr/max_ss_1p08v             
+                    _125c/sta.log'…                                             
+[08:49:40] INFO     Starting STA for the max_tt_1p20v_25c timing openroad.py:810
+                    corner…                                                     
+[08:49:40] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/59-openroad-stapostpnr/max_tt_1p20v             
+                    _25c/sta.log'…                                              
+[08:50:17] INFO     Finished STA for the max_tt_1p20v_25c timing openroad.py:825
+                    corner.                                                     
+[08:50:17] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/59-openroad-stapostpnr/max_tt_1p20v             
+                    _25c/filter_unannotated.log'…                               
+[08:50:18] INFO     Finished STA for the nom_ff_1p32v_m40c       openroad.py:825
+                    timing corner.                                              
+[08:50:18] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/59-openroad-stapostpnr/nom_ff_1p32v             
+                    _m40c/filter_unannotated.log'…                              
+[08:50:18] INFO     Finished STA for the nom_tt_1p20v_25c timing openroad.py:825
+                    corner.                                                     
+[08:50:18] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/59-openroad-stapostpnr/nom_tt_1p20v             
+                    _25c/filter_unannotated.log'…                               
+[08:50:19] INFO     Finished STA for the max_ss_1p08v_125c       openroad.py:825
+                    timing corner.                                              
+[08:50:19] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/59-openroad-stapostpnr/max_ss_1p08v             
+                    _125c/filter_unannotated.log'…                              
+[08:50:19] INFO     Starting STA for the max_ff_1p32v_m40c       openroad.py:810
+                    timing corner…                                              
+[08:50:19] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/59-openroad-stapostpnr/max_ff_1p32v             
+                    _m40c/sta.log'…                                             
+[08:50:50] INFO     Finished STA for the max_ff_1p32v_m40c       openroad.py:825
+                    timing corner.                                              
+[08:50:50] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_r3/59-openroad-stapostpnr/max_ff_1p32v             
+                    _m40c/filter_unannotated.log'…                              
+┏━━━━━━━━━━━━━━━━━━━━━━┳━━━━┳━━━━┳━━━━┳━━━━┳━━━━┳━━━┳━━━━┳━━━┳━━━━┳━━━┳━━━━┳━━━┓
+┃                      ┃    ┃    ┃    ┃    ┃ of ┃   ┃    ┃   ┃    ┃ … ┃    ┃   ┃
+┃                      ┃    ┃ R… ┃    ┃    ┃ w… ┃   ┃ R… ┃   ┃    ┃ … ┃    ┃   ┃
+┃                      ┃ H… ┃ to ┃    ┃ H… ┃ r… ┃ … ┃ to ┃   ┃ S… ┃ … ┃ M… ┃ … ┃
+┃                      ┃ W… ┃ R… ┃ H… ┃ V… ┃ to ┃ … ┃ R… ┃ … ┃ V… ┃ … ┃ C… ┃ … ┃
+┃ Corner/Group         ┃ S… ┃ P… ┃ T… ┃ C… ┃ r… ┃ … ┃ P… ┃ … ┃ C… ┃ … ┃ V… ┃ … ┃
+┡━━━━━━━━━━━━━━━━━━━━━━╇━━━━╇━━━━╇━━━━╇━━━━╇━━━━╇━━━╇━━━━╇━━━╇━━━━╇━━━╇━━━━╇━━━┩
+│ Overall              │ 0… │ 0… │ 0… │ 0  │ 0  │ … │ 1… │ … │ 0  │ 0 │ 0  │ 0 │
+│ min_ss_1p08v_125c    │ 0… │ 0… │ 0… │ 0  │ 0  │ … │ 2… │ … │ 0  │ 0 │ 0  │ 0 │
+│ min_tt_1p20v_25c     │ 0… │ 0… │ 0… │ 0  │ 0  │ … │ 5… │ … │ 0  │ 0 │ 0  │ 0 │
+│ min_ff_1p32v_m40c    │ 0… │ 0… │ 0… │ 0  │ 0  │ … │ 7… │ … │ 0  │ 0 │ 0  │ 0 │
+│ nom_ss_1p08v_125c    │ 0… │ 0… │ 0… │ 0  │ 0  │ … │ 2… │ … │ 0  │ 0 │ 0  │ 0 │
+│ nom_tt_1p20v_25c     │ 0… │ 0… │ 0… │ 0  │ 0  │ … │ 5… │ … │ 0  │ 0 │ 0  │ 0 │
+│ nom_ff_1p32v_m40c    │ 0… │ 0… │ 0… │ 0  │ 0  │ … │ 6… │ … │ 0  │ 0 │ 0  │ 0 │
+│ max_ss_1p08v_125c    │ 0… │ 0… │ 0… │ 0  │ 0  │ … │ 1… │ … │ 0  │ 0 │ 0  │ 0 │
+│ max_tt_1p20v_25c     │ 0… │ 0… │ 0… │ 0  │ 0  │ … │ 4… │ … │ 0  │ 0 │ 0  │ 0 │
+│ max_ff_1p32v_m40c    │ 0… │ 0… │ 0… │ 0  │ 0  │ … │ 6… │ … │ 0  │ 0 │ 0  │ 0 │
+└──────────────────────┴────┴────┴────┴────┴────┴───┴────┴───┴────┴───┴────┴───┘
+[08:50:52] INFO     Skipping step 'IR Drop Report'…            sequential.py:370
+[08:50:52] INFO     Skipping step 'GDSII Stream Out (Magic)'…  sequential.py:370
+[08:50:52] INFO     Skipping step 'GDSII Stream Out            sequential.py:370
+                    (KLayout)'…                                                 
+[08:50:52] INFO     Skipping step 'Render Image (w/ KLayout)'… sequential.py:370
+[08:50:52] INFO     Skipping step 'Write LEF (Magic)'…         sequential.py:370
+[08:50:52] INFO     Skipping step 'Check Antenna Properties of sequential.py:370
+                    Pins in The Generated Design LEF view'…                     
+[08:50:52] INFO     Skipping step 'KLayout vs. Magic XOR'…     sequential.py:370
+[08:50:52] INFO     Skipping step 'XOR Difference Checker'…    sequential.py:370
+[08:50:52] INFO     Skipping step 'DRC'…                       sequential.py:370
+[08:50:52] INFO     Skipping step 'Design Rule Check           sequential.py:370
+                    (KLayout)'…                                                 
+[08:50:52] INFO     Skipping step 'Magic DRC Checker'…         sequential.py:370
+[08:50:52] INFO     Skipping step 'KLayout DRC Checker'…       sequential.py:370
+[08:50:52] INFO     Skipping step 'SPICE Extraction'…          sequential.py:370
+[08:50:52] INFO     Skipping step 'Illegal Overlap Checker'…   sequential.py:370
+[08:50:52] INFO     Gating variable for step 'Netgen.LVS' set  sequential.py:362
+                    to 'False'- the step will be skipped.                       
+[08:50:52] INFO     Skipping step 'Netgen LVS'…                sequential.py:370
+[08:50:52] INFO     Gating variable for step 'Checker.LVS' set sequential.py:362
+                    to 'False'- the step will be skipped.                       
+[08:50:52] INFO     Skipping step 'LVS Error Checker'…         sequential.py:370
+[08:50:52] INFO     Gating variable for step 'Yosys.EQY' set   sequential.py:362
+                    to 'False'- the step will be skipped.                       
+[08:50:52] INFO     Skipping step 'Equivalence Check'…         sequential.py:370
+[08:50:52] INFO     Skipping step 'Setup Timing Violations     sequential.py:370
+                    Checker'…                                                   
+[08:50:52] INFO     Skipping step 'Hold Timing Violations      sequential.py:370
+                    Checker'…                                                   
+[08:50:52] INFO     Skipping step 'Max Slew Violations         sequential.py:370
+                    Checker'…                                                   
+[08:50:52] INFO     Skipping step 'Max Cap Violations          sequential.py:370
+                    Checker'…                                                   
+[08:50:52] INFO     Skipping step 'Report Manufacturability'…  sequential.py:370
+[08:50:52] INFO     Saving views to                                 state.py:209
+                    '/work/array_v1/flow/runs/n8_r3/final'…                     
+[08:50:53] INFO     Flow complete.                             sequential.py:413
+Classic' - Stage 82 - Report Manufacturability ━━━━━━━━━━━━━━━━━━━ 82/82 0:11:01
+
+[08:50:53] WARNING  The following warnings were generated by the     flow.py:699
+                    flow:                                                       
+[08:50:53] WARNING  [EZ130.AntennaMargin] [STA-0122] cell 'FILL*'    flow.py:701
+                    not found. (and 5 similar warnings)                         
+[08:50:53] WARNING  [EZ130.AntennaMargin] [DRT-0349] LEF58_ENCLOSURE flow.py:701
+                    with no CUTCLASS is not supported. Skipping for             
+                    layer Cont (and 9 similar warnings)                         
+[08:50:53] WARNING  [Checker.WireLength] Threshold for               flow.py:701
+                    Threshold-surpassing long wires is not set. The             
+                    checker will be skipped.                                    
