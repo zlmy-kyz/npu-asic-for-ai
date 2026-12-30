@@ -23,64 +23,12 @@ import tflite_ref as ref
 from check_timing import FLOW
 from model import Layer, resnet8
 from tflite_file import load
+from tflite_ref import RELU, limits, multipliers, one, run_graph, weights
 
 FILE = Path(__file__).resolve().parents[1] / "model" / "pretrainedResnet_quant.tflite"
 # layer of the hardware: (convolution, addition) as positions in the operator list
 OPS = {"conv1": (0, None), "s1_a": (1, None), "s1_b": (2, 3), "s2_a": (4, None), "s2_1x1": (6, None), "s2_b": (5, 7),
        "s3_a": (8, None), "s3_1x1": (10, None), "s3_b": (9, 11), "pool": (12, None), "fc": (14, None)}
-RELU, NONE = 1, 0
-
-
-def one(t):
-    """scale and zero point of a tensor with one of each"""
-    assert len(t["scale"]) == 1
-    return float(t["scale"][0]), int(t["zp"][0])
-
-
-def limits(act, zp):
-    assert act in (RELU, NONE)
-    return (max(-128, zp) if act == RELU else -128), 127
-
-
-def weights(tensors, op):
-    w = tensors[op["inputs"][1]]
-    d = w["data"].astype(np.int64)
-    assert w["dtype"] == np.int8 and not w["zp"].any() and w["axis"] == 0
-    if op["op"] == "FULLY_CONNECTED":
-        d = d[:, None, None, :]
-    return d.transpose(0, 3, 1, 2)                          # (cout, cin, kh, kw)
-
-
-def multipliers(tensors, op, cout):
-    si, so = one(tensors[op["inputs"][0]])[0], one(tensors[op["outputs"][0]])[0]
-    sw = np.broadcast_to(tensors[op["inputs"][1]]["scale"], cout)
-    p = [ref.quantize_multiplier(si * float(s) / so) for s in sw]
-    return [a for a, _ in p], [b for _, b in p]
-
-
-def run_graph(tensors, ops, img):
-    """all maps, by tensor number; the operators in the order of the file"""
-    v = {0: img}
-    for op in ops[:-1]:                                     # not the softmax
-        i, o = op["inputs"], op["outputs"][0]
-        zo = one(tensors[o])[1]
-        if op["op"] in ("CONV_2D", "FULLY_CONNECTED"):
-            w = weights(tensors, op)
-            b = tensors[i[2]]["data"].astype(np.int64)
-            assert op["op"] != "CONV_2D" or (op["padding"], op["dil_w"], op["dil_h"]) == (0, 1, 1)
-            v[o] = ref.conv(v[i[0]], w, b, one(tensors[i[0]])[1], op.get("stride_w", 1),
-                            *multipliers(tensors, op, len(w)), zo, *limits(op["act"], zo))
-        elif op["op"] == "ADD":
-            (s1, z1), (s2, z2) = one(tensors[i[0]]), one(tensors[i[1]])
-            v[o] = ref.add(v[i[0]], v[i[1]], z1, z2, ref.add_params(s1, s2, one(tensors[o])[0]), zo,
-                           *limits(op["act"], zo))
-        elif op["op"] == "AVERAGE_POOL_2D":
-            assert v[i[0]].shape[1:] == (op["kh"], op["kw"]) and one(tensors[i[0]]) == one(tensors[o])
-            v[o] = ref.average_pool(v[i[0]]).reshape(-1, 1, 1)
-        else:
-            assert op["op"] == "RESHAPE" and v[i[0]].shape[1:] == (1, 1)
-            v[o] = v[i[0]]
-    return v
 
 
 def build(tensors, ops):

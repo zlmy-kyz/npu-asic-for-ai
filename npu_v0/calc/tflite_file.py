@@ -60,7 +60,8 @@ class Table:
 def load(path):
     """returns (tensors, operators, inputs, outputs) of the only subgraph"""
     d = Path(path).read_bytes()
-    assert d[4:8] == b"TFL3", "not a .tflite file"
+    if d[4:8] != b"TFL3":
+        raise ValueError("not a .tflite file")
     model = Table(d, struct.unpack_from("<I", d, 0)[0])
     codes = [max(c.num(0, "b", 0), c.num(3, "<i", 0)) for c in model.tables(1)]
     buffers = [b.vec(0, np.uint8) for b in model.tables(4)]
@@ -69,7 +70,9 @@ def load(path):
     for t in graph.tables(0):
         q = t.table(4)
         shape, raw = t.vec(0, "<i4").tolist(), buffers[t.num(2, "<I", 0)]
-        kind = TYPES[t.num(1, "b", 0)]
+        kind = TYPES.get(t.num(1, "b", 0))
+        if kind is None:
+            raise ValueError(f"tensor of unknown type {t.num(1, 'b', 0)}")
         tensors.append(dict(
             name=t.vec(3, np.uint8).tobytes().decode(), shape=shape, dtype=kind,
             data=raw.tobytes() and np.frombuffer(raw.tobytes(), kind).reshape(shape),
@@ -77,7 +80,8 @@ def load(path):
             axis=q.num(6, "<i", 0) if q else 0))
     ops = []
     for o in graph.tables(3):
-        name, opt = OPS[codes[o.num(0, "<I", 0)]], o.table(4)
+        code, opt = codes[o.num(0, "<I", 0)], o.table(4)
+        name = OPS.get(code, f"operator {code}")
         ops.append(dict(op=name, inputs=o.vec(1, "<i4").tolist(), outputs=o.vec(2, "<i4").tolist(),
                         **{k: opt.num(*v) if opt else v[2] for k, v in OPTIONS.get(name, {}).items()}))
     return tensors, ops, graph.vec(1, "<i4").tolist(), graph.vec(2, "<i4").tolist()

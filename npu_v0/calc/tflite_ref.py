@@ -78,3 +78,59 @@ def average_pool(x):
     n = x.shape[1] * x.shape[2]
     acc = x.astype(np.int64).sum((1, 2))
     return np.where(acc > 0, (acc + n // 2) // n, -((-acc + n // 2) // n))
+
+
+# ------------------------------------------------------------------ a whole graph, see tflite_file.load()
+RELU, NONE = 1, 0
+
+
+def one(t):
+    """scale and zero point of a tensor with one of each"""
+    assert len(t["scale"]) == 1
+    return float(t["scale"][0]), int(t["zp"][0])
+
+
+def limits(act, zp):
+    assert act in (RELU, NONE)
+    return (max(-128, zp) if act == RELU else -128), 127
+
+
+def weights(tensors, op):
+    w = tensors[op["inputs"][1]]
+    d = w["data"].astype(np.int64)
+    assert w["dtype"] == np.int8 and not w["zp"].any() and w["axis"] == 0
+    if op["op"] == "FULLY_CONNECTED":
+        d = d[:, None, None, :]
+    return d.transpose(0, 3, 1, 2)                          # (cout, cin, kh, kw)
+
+
+def multipliers(tensors, op, cout):
+    si, so = one(tensors[op["inputs"][0]])[0], one(tensors[op["outputs"][0]])[0]
+    sw = np.broadcast_to(tensors[op["inputs"][1]]["scale"], cout)
+    p = [quantize_multiplier(si * float(s) / so) for s in sw]
+    return [a for a, _ in p], [b for _, b in p]
+
+
+def run_graph(tensors, ops, img):
+    """all maps, by tensor number; the operators in the order of the file"""
+    v = {0: img}
+    for op in ops[:-1]:                                     # not the softmax
+        i, o = op["inputs"], op["outputs"][0]
+        zo = one(tensors[o])[1]
+        if op["op"] in ("CONV_2D", "FULLY_CONNECTED"):
+            w = weights(tensors, op)
+            b = tensors[i[2]]["data"].astype(np.int64)
+            assert op["op"] != "CONV_2D" or (op["padding"], op["dil_w"], op["dil_h"]) == (0, 1, 1)
+            v[o] = conv(v[i[0]], w, b, one(tensors[i[0]])[1], op.get("stride_w", 1),
+                        *multipliers(tensors, op, len(w)), zo, *limits(op["act"], zo))
+        elif op["op"] == "ADD":
+            (s1, z1), (s2, z2) = one(tensors[i[0]]), one(tensors[i[1]])
+            v[o] = add(v[i[0]], v[i[1]], z1, z2, add_params(s1, s2, one(tensors[o])[0]), zo,
+                       *limits(op["act"], zo))
+        elif op["op"] == "AVERAGE_POOL_2D":
+            assert v[i[0]].shape[1:] == (op["kh"], op["kw"]) and one(tensors[i[0]]) == one(tensors[o])
+            v[o] = average_pool(v[i[0]]).reshape(-1, 1, 1)
+        else:
+            assert op["op"] == "RESHAPE" and v[i[0]].shape[1:] == (1, 1)
+            v[o] = v[i[0]]
+    return v
