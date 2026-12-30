@@ -4,7 +4,7 @@ runs, put its raw result into a copy of the clean report directory and let
 judge_v1.py decide. A case passes only if the judge reports the expected item.
 
 usage (in the container): run_neg.py <run tag> [case ...]     (no case: list)
-Work files: runs/<tag>/neg/<case>/   kept: ../reports/neg/<case>/
+Work files: runs/<tag>/neg/<case>/   kept: ../reports/neg/<case>/ (NEG_DIR=neg_n8 for the N = 8 run)
 """
 import glob, hashlib, json, os, re, shutil, subprocess, sys, time
 F = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = os.path.dirname(F)
@@ -234,7 +234,7 @@ def main():
         old = {i["item"]: i["value"] for i in json.load(open(GOOD + "/verdict.json"))["items"]}; new = {i["item"]: (i["value"], i["detail"]) for i in j["items"]}
         # caught: every wanted item fails now; if it failed before as well, its number must have grown
         ok = all(w in fails and (w not in ref or (new[w][0] or 0) > (old[w] or 0) or new[w][0] is None) for w in want)
-        d = f"{A}/reports/neg/{n}"; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+        d = f"{A}/reports/{os.environ.get('NEG_DIR', 'neg')}/{n}"; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
         r = {"case": n, "changed": c.note, "expected": want, "caught": ok, "also_failed": [x for x in fails if x not in want and x not in ref],
              "values": {w: {"clean": old.get(w), "broken": new[w][0], "detail": new[w][1]} for w in want}, "seconds": round(time.time() - t)}
         json.dump(r, open(d + "/result.json", "w"), indent=1, ensure_ascii=False)

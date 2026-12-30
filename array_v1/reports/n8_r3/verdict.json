@@ -1,0 +1,276 @@
+{
+ "report": "n8_r3",
+ "signoff_clean": true,
+ "fail_reasons": [],
+ "items": [
+  {
+   "class": "时序",
+   "item": "setup 最差",
+   "value": 1.7137829418446289,
+   "limit": "≥ 0 ns",
+   "pass": true,
+   "detail": "max_ss_1p08v_125c"
+  },
+  {
+   "class": "时序",
+   "item": "hold 最差",
+   "value": 0.11193274401953371,
+   "limit": "≥ 0 ns",
+   "pass": true,
+   "detail": "min_ff_1p32v_m40c"
+  },
+  {
+   "class": "时序",
+   "item": "setup 实际扣的不确定度",
+   "value": 0.25,
+   "limit": "= 0.25 ns",
+   "pass": true,
+   "detail": "min_ss_1p08v_125c"
+  },
+  {
+   "class": "时序",
+   "item": "hold 实际扣的不确定度",
+   "value": 0.1,
+   "limit": "= 0.10 ns",
+   "pass": true,
+   "detail": "min_ss_1p08v_125c"
+  },
+  {
+   "class": "时序",
+   "item": "没有约束的端点",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": "min_ss_1p08v_125c"
+  },
+  {
+   "class": "时序",
+   "item": "没有时钟的触发器",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": "min_ss_1p08v_125c"
+  },
+  {
+   "class": "时序",
+   "item": "没有输入延迟的输入口",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": "min_ss_1p08v_125c"
+  },
+  {
+   "class": "时序",
+   "item": "没有寄生参数的线",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": "LibreLane 过滤后 0，自己的 STA 0"
+  },
+  {
+   "class": "时钟",
+   "item": "skew 最差",
+   "value": 0.08229700000000006,
+   "limit": "≤ 0.5 ns",
+   "pass": true,
+   "detail": "max_ss_1p08v_125c"
+  },
+  {
+   "class": "时钟",
+   "item": "没有时钟到达时间的触发器",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": "min_ss_1p08v_125c"
+  },
+  {
+   "class": "电气",
+   "item": "max slew（数据 1.0 / 时钟 0.60 ns）",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": "min_ss_1p08v_125c"
+  },
+  {
+   "class": "电气",
+   "item": "max cap（单元库上限）",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": "min_ss_1p08v_125c"
+  },
+  {
+   "class": "版图",
+   "item": "布线 DRC",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "class": "版图",
+   "item": "Magic DRC",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "class": "版图",
+   "item": "非法重叠",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "class": "版图",
+   "item": "两份 GDS 的 XOR",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "class": "版图",
+   "item": "天线（布线工具）",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "class": "连接",
+   "item": "电源网断开（LibreLane）",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "class": "连接",
+   "item": "关键脚悬空",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "class": "综合",
+   "item": "没映射的单元",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "class": "综合",
+   "item": "综合检查错误",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "class": "综合",
+   "item": "lint 警告和错误（含没有驱动的线）",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "class": "综合",
+   "item": "latch",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": "lint 推断 0，网表里的 latch 和时钟门控单元 0"
+  },
+  {
+   "class": "连接",
+   "item": "电源网断开（最终版图）",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": "{'VPWR': 0, 'VGND': 0}"
+  },
+  {
+   "class": "版图",
+   "item": "填充前后除填充层外的差别",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "class": "版图",
+   "item": "KLayout DRC 主规则（含推荐规则）",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "class": "版图",
+   "item": "KLayout DRC maximal（含推荐规则）",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "class": "版图",
+   "item": "KLayout 宽线间距补查",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "class": "版图",
+   "item": "密度",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "class": "版图",
+   "item": "天线（KLayout）",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "class": "版图",
+   "item": "没跑到的 KLayout 规则",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "class": "连接",
+   "item": "LVS",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": "cells: 72 of 72 equivalent; top level: same circuit, unique match"
+  },
+  {
+   "class": "流程",
+   "item": "LibreLane 退出码",
+   "value": 0,
+   "limit": "0",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "records": {
+  "max fanout 违例（最多的 corner）": 5,
+  "IR drop 最差 (V)": 0.000853,
+  "功耗 (W)": 0.07693201303482056
+ }
+}

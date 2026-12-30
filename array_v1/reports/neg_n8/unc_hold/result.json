@@ -1,0 +1,21 @@
+{
+ "case": "unc_hold",
+ "changed": [
+  "SDC：hold 不确定度 0.10 → 0.25 ns（落回旧的约束）（1 处）"
+ ],
+ "expected": [
+  "hold 实际扣的不确定度"
+ ],
+ "caught": true,
+ "also_failed": [
+  "hold 最差"
+ ],
+ "values": {
+  "hold 实际扣的不确定度": {
+   "clean": 0.1,
+   "broken": 0.25,
+   "detail": "min_ss_1p08v_125c"
+  }
+ },
+ "seconds": 46
+}

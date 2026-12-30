@@ -1,0 +1,19 @@
+# from the PDK density deck on the filled layout (signoff/drc/density.log)
+Activ      Density % = 35.72%  [Min = 35.00%,  Max = 55.00%]
+GatPoly    Density % = 23.62%  [Min = 15.00%]
+Metal1     Density % = 37.63%  [Min = 35.00%,  Max = 60.00%]
+Metal2     Density % = 35.41%  [Min = 35.00%,  Max = 60.00%]
+Metal3     Density % = 37.34%  [Min = 35.00%,  Max = 60.00%]
+Metal4     Density % = 42.01%  [Min = 35.00%,  Max = 60.00%]
+Metal5     Density % = 42.01%  [Min = 35.00%,  Max = 60.00%]
+TopMetal1  Density % = 38.16%  [Min = 25.00%,  Max = 70.00%]
+TopMetal2  Density % = 35.05%  [Min = 25.00%,  Max = 70.00%]
+LBE        Density % =  0.00%  [Max = 20.00%]
+# fill.sh:
+Metal1 density 28.12 % -> 37.63 % (window target 0.50, spacing 0.60)
+Metal2 density 16.17 % -> 33.95 % (window target 0.58, spacing 0.60)
+Metal2 density 16.17 % -> 35.41 % (window target 0.70, spacing 0.42)
+Metal3 density 11.63 % -> 37.34 % (window target 0.42, spacing 0.60)
+Metal4 density 3.89 % -> 42.01 % (window target 0.42, spacing 0.60)
+Metal5 density 0.57 % -> 42.01 % (window target 0.42, spacing 0.60)
+5460 rectangles in 36 of 36 windows: active density 35.72 %
