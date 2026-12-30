@@ -1,0 +1,2358 @@
+[05:33:17] INFO     Starting a new run of the 'Classic'' flow with   flow.py:654
+                    the tag 'n8_d2'.                                            
+[05:33:17] INFO     Starting…                                  sequential.py:339
+[05:33:17] INFO     Skipping step 'Verilator Lint'…            sequential.py:370
+[05:33:17] INFO     Skipping step 'Lint Timing Error Checker'… sequential.py:370
+[05:33:17] INFO     Skipping step 'Lint Errors Checker'…       sequential.py:370
+[05:33:17] INFO     Skipping step 'Lint Warnings Checker'…     sequential.py:370
+[05:33:17] INFO     Skipping step 'Generate JSON Header'…      sequential.py:370
+[05:33:17] INFO     Skipping step 'Synthesis'…                 sequential.py:370
+[05:33:17] INFO     Skipping step 'Unmapped Cells Checker'…    sequential.py:370
+[05:33:17] INFO     Skipping step 'Yosys Synth Checks'…        sequential.py:370
+[05:33:17] INFO     Skipping step 'Netlist Assign Statement    sequential.py:370
+                    Checker'…                                                   
+[05:33:17] INFO     Skipping step 'Check SDC Files'…           sequential.py:370
+[05:33:17] INFO     Skipping step 'Check Macro Instances'…     sequential.py:370
+[05:33:17] INFO     Skipping step 'STA (Pre-PnR)'…             sequential.py:370
+[05:33:17] INFO     Skipping step 'Floorplan Init'…            sequential.py:370
+[05:33:17] INFO     Skipping step 'Dump RC Values'…            sequential.py:370
+[05:33:17] INFO     Skipping step 'Check Antenna Properties of sequential.py:370
+                    Macros Pins in Their LEF Views'…                            
+[05:33:17] INFO     Skipping step 'Set Power Connections'…     sequential.py:370
+[05:33:17] INFO     Skipping step 'Manual Macro Placement'…    sequential.py:370
+[05:33:17] INFO     Skipping step 'Cut Rows'…                  sequential.py:370
+[05:33:17] INFO     Skipping step 'Tap/Decap Insertion'…       sequential.py:370
+[05:33:17] INFO     Skipping step 'Add PDN obstructions'…      sequential.py:370
+[05:33:17] INFO     Skipping step 'Generate PDN'…              sequential.py:370
+[05:33:17] INFO     Skipping step 'Remove PDN obstructions'…   sequential.py:370
+[05:33:17] INFO     Skipping step 'Add Obstructions'…          sequential.py:370
+[05:33:17] INFO     Skipping step 'Global Placement Skip IO'…  sequential.py:370
+[05:33:17] INFO     Skipping step 'I/O Placement'…             sequential.py:370
+[05:33:17] INFO     Skipping step 'Custom I/O Placement'…      sequential.py:370
+[05:33:17] INFO     Skipping step 'Apply DEF Template'…        sequential.py:370
+[05:33:17] INFO     Skipping step 'Global Placement'…          sequential.py:370
+[05:33:17] INFO     Skipping step 'Write Verilog Header'…      sequential.py:370
+[05:33:17] INFO     Skipping step 'Power Grid Violation        sequential.py:370
+                    Checker'…                                                   
+[05:33:17] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[05:33:17] INFO     Skipping step 'Repair Design (Post-Global  sequential.py:370
+                    Placement)'…                                                
+[05:33:17] INFO     Skipping step 'Manual Global Placement'…   sequential.py:370
+[05:33:17] INFO     Skipping step 'Detailed Placement'…        sequential.py:370
+[05:33:17] INFO     Skipping step 'Clock Tree Synthesis'…      sequential.py:370
+[05:33:17] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+─────────── Resizer Timing Optimizations (Post-Clock Tree Synthesis) ───────────
+[05:33:17] VERBOSE  Running 'OpenROAD.ResizerTimingPostCTS' at      step.py:1140
+                    'runs/n8_d2/01-openroad-resizertimingpostcts'…              
+[05:33:17] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[05:33:17] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_d2/01-openroad-resizertimingpostcts/op             
+                    enroad-resizertimingpostcts.log'…                           
++ define_corners min_tt_1p20v_25c min_ff_1p32v_m40c min_ss_1p08v_125c           
+max_tt_1p20v_25c nom_tt_1p20v_25c max_ff_1p32v_m40c max_ss_1p08v_125c           
+nom_ff_1p32v_m40c nom_ss_1p08v_125c                                             
+Reading timing models for corner min_tt_1p20v_25c…                              
+Reading timing library for the 'min_tt_1p20v_25c' corner at                     
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz'…     
++ read_liberty -corner min_tt_1p20v_25c                                         
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz        
+Reading timing models for corner min_ff_1p32v_m40c…                             
+Reading timing library for the 'min_ff_1p32v_m40c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz'…    
++ read_liberty -corner min_ff_1p32v_m40c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz       
+Reading timing models for corner min_ss_1p08v_125c…                             
+Reading timing library for the 'min_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner min_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+Reading timing models for corner max_tt_1p20v_25c…                              
+Reading timing library for the 'max_tt_1p20v_25c' corner at                     
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz'…     
++ read_liberty -corner max_tt_1p20v_25c                                         
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz        
+[05:33:18] WARNING  [STA-1140]                                   openroad.py:323
+                    /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/                
+                    ez130_8t_tt_1p20v_25c.lib.gz line 46,                       
+                    library ez130_8t_tt_1p20v_25c already                       
+                    exists.                                                     
+Reading timing models for corner nom_tt_1p20v_25c…                              
+Reading timing library for the 'nom_tt_1p20v_25c' corner at                     
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz'…     
++ read_liberty -corner nom_tt_1p20v_25c                                         
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz        
+[05:33:18] WARNING  [STA-1140]                                   openroad.py:323
+                    /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/                
+                    ez130_8t_tt_1p20v_25c.lib.gz line 46,                       
+                    library ez130_8t_tt_1p20v_25c already                       
+                    exists.                                                     
+Reading timing models for corner max_ff_1p32v_m40c…                             
+Reading timing library for the 'max_ff_1p32v_m40c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz'…    
++ read_liberty -corner max_ff_1p32v_m40c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz       
+[05:33:19] WARNING  [STA-1140]                                   openroad.py:323
+                    /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/                
+                    ez130_8t_ff_1p32v_m40c.lib.gz line 46,                      
+                    library ez130_8t_ff_1p32v_m40c already                      
+                    exists.                                                     
+Reading timing models for corner max_ss_1p08v_125c…                             
+Reading timing library for the 'max_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner max_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+[05:33:19] WARNING  [STA-1140]                                   openroad.py:323
+                    /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/                
+                    ez130_8t_ss_1p08v_125c.lib.gz line 46,                      
+                    library ez130_8t_ss_1p08v_125c already                      
+                    exists.                                                     
+Reading timing models for corner nom_ff_1p32v_m40c…                             
+Reading timing library for the 'nom_ff_1p32v_m40c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz'…    
++ read_liberty -corner nom_ff_1p32v_m40c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz       
+[05:33:19] WARNING  [STA-1140]                                   openroad.py:323
+                    /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/                
+                    ez130_8t_ff_1p32v_m40c.lib.gz line 46,                      
+                    library ez130_8t_ff_1p32v_m40c already                      
+                    exists.                                                     
+Reading timing models for corner nom_ss_1p08v_125c…                             
+Reading timing library for the 'nom_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner nom_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+[05:33:19] WARNING  [STA-1140]                                   openroad.py:323
+                    /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/                
+                    ez130_8t_ss_1p08v_125c.lib.gz line 46,                      
+                    library ez130_8t_ss_1p08v_125c already                      
+                    exists.                                                     
+Reading OpenROAD database at                                                    
+'/work/array_v1/flow/runs/n8_r1/35-openroad-cts/pe_array.odb'…                  
++ read_db /work/array_v1/flow/runs/n8_r1/35-openroad-cts/pe_array.odb           
++ read_current_sdc                                                              
+Reading design constraints file at '/work/array_v1/flow/ez130_h10.sdc'…         
++ read_sdc /work/array_v1/flow/ez130_h10.sdc                                    
+[INFO] Using clock clk                                                          
+[INFO] Setting output delay to: 2.0                                             
+[INFO] Setting input delay to: 2.0                                              
+[INFO] Setting load to: 0.033442                                                
+[INFO] Setting clock uncertainty to: 0.25                                       
+[INFO] Setting clock transition to: 0.15                                        
+[INFO] Setting timing derate to: 5.0%                                           
+[05:33:20] WARNING  [STA-0122] cell 'FILL*' not found.           openroad.py:323
+[05:33:20] WARNING  [STA-0122] cell 'WELLTAP' not found.         openroad.py:323
++ repair_timing -verbose -setup -setup_margin 0.4 -max_buffer_percent 50.0      
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove      
+BufferMove CloneMove SplitLoadMove                                              
+[INFO RSZ-0098] No setup violations found                                       
+[INFO RSZ-0505] Runtime: 16.57s                                                 
++ repair_timing -verbose -hold -setup_margin 0.4 -hold_margin 0.12              
+-max_buffer_percent 50.0                                                        
+[INFO RSZ-0046] Found 3800 endpoints with hold violations.                      
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   |   
+Endpoint                                                                        
+--------------------------------------------------------------------------------
+------                                                                          
+        0 |       0 |       0 |            0 |    +0.0% |  -0.056 |  -1.190 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+       10 |       0 |       9 |            0 |    +0.0% |  -0.044 |  -0.779 |   
+g_skew[7].g_dly.u_a._50_/D                                                      
+       20 |       0 |      19 |            0 |    +0.0% |  -0.026 |  -0.412 |   
+g_skew[7].g_dly.u_a._23_/D                                                      
+       30 |       0 |      29 |            0 |    +0.0% |  -0.016 |  -0.183 |   
+g_skew[5].g_dly.u_a._25_/D                                                      
+       40 |       0 |      39 |            0 |    +0.0% |  -0.009 |  -0.080 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+       50 |       0 |      49 |            0 |    +0.0% |  -0.009 |  -0.040 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+       60 |       0 |      59 |            0 |    +0.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+       70 |       0 |      69 |            0 |    +0.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+       80 |       0 |      79 |            0 |    +0.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+       90 |       0 |      89 |            0 |    +0.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      100 |       0 |      99 |            0 |    +0.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      110 |       0 |     109 |            0 |    +0.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      120 |       0 |     119 |            0 |    +0.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      130 |       0 |     129 |            0 |    +0.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      140 |       0 |     139 |            0 |    +0.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      150 |       0 |     151 |            0 |    +0.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      160 |       0 |     161 |            0 |    +0.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      170 |       0 |     171 |            0 |    +0.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      180 |       0 |     181 |            0 |    +0.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      190 |       0 |     193 |            0 |    +0.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      200 |       0 |     203 |            0 |    +0.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      210 |       0 |     213 |            0 |    +0.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      220 |       0 |     225 |            0 |    +0.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      230 |       0 |     235 |            0 |    +0.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      240 |       0 |     245 |            0 |    +0.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      250 |       0 |     257 |            0 |    +0.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      260 |       0 |     267 |            0 |    +0.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      270 |       0 |     277 |            0 |    +0.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      280 |       0 |     287 |            0 |    +0.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      290 |       0 |     297 |            0 |    +0.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      300 |       0 |     307 |            0 |    +0.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      310 |       0 |     317 |            0 |    +0.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      320 |       0 |     327 |            0 |    +0.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      330 |       0 |     337 |            0 |    +0.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      340 |       0 |     347 |            0 |    +0.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      350 |       0 |     357 |            0 |    +0.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      360 |       0 |     369 |            0 |    +0.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      370 |       0 |     381 |            0 |    +0.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      380 |       0 |     391 |            0 |    +0.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      390 |       0 |     401 |            0 |    +0.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      400 |       0 |     411 |            0 |    +0.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      410 |       0 |     422 |            0 |    +0.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      420 |       0 |     433 |            0 |    +0.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      430 |       0 |     444 |            0 |    +0.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      440 |       0 |     457 |            0 |    +0.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      450 |       0 |     475 |            0 |    +0.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      460 |       0 |     492 |            0 |    +0.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      470 |       0 |     506 |            0 |    +0.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      480 |       0 |     523 |            0 |    +0.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      490 |       0 |     536 |            0 |    +0.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      500 |       0 |     553 |            0 |    +0.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      510 |       0 |     571 |            0 |    +0.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      520 |       0 |     590 |            0 |    +0.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      530 |       0 |     608 |            0 |    +0.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      540 |       0 |     626 |            0 |    +0.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      550 |       0 |     645 |            0 |    +0.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      560 |       0 |     663 |            0 |    +0.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      570 |       0 |     681 |            0 |    +0.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      580 |       0 |     702 |            0 |    +0.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      590 |       0 |     720 |            0 |    +0.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      600 |       0 |     739 |            0 |    +0.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      610 |       0 |     761 |            0 |    +0.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      620 |       0 |     780 |            0 |    +0.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      630 |       0 |     799 |            0 |    +0.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      640 |       0 |     818 |            0 |    +0.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      650 |       0 |     835 |            0 |    +0.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      660 |       0 |     853 |            0 |    +0.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      670 |       0 |     871 |            0 |    +0.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      680 |       0 |     891 |            0 |    +0.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      690 |       0 |     911 |            0 |    +0.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      700 |       0 |     930 |            0 |    +0.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      710 |       0 |     950 |            0 |    +0.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      720 |       0 |     968 |            0 |    +0.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      730 |       0 |     986 |            0 |    +0.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      740 |       0 |    1004 |            0 |    +0.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      750 |       0 |    1024 |            0 |    +0.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      760 |       0 |    1045 |            0 |    +0.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      770 |       0 |    1064 |            0 |    +0.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      780 |       0 |    1084 |            0 |    +0.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      790 |       0 |    1105 |            0 |    +0.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      800 |       0 |    1125 |            0 |    +1.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      810 |       0 |    1145 |            0 |    +1.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      820 |       0 |    1163 |            0 |    +1.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      830 |       0 |    1182 |            0 |    +1.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      840 |       0 |    1201 |            0 |    +1.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      850 |       0 |    1218 |            0 |    +1.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      860 |       0 |    1234 |            0 |    +1.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      870 |       0 |    1251 |            0 |    +1.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      880 |       0 |    1269 |            0 |    +1.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      890 |       0 |    1290 |            0 |    +1.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      900 |       0 |    1308 |            0 |    +1.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      910 |       0 |    1325 |            0 |    +1.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      920 |       0 |    1343 |            0 |    +1.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      930 |       0 |    1362 |            0 |    +1.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      940 |       0 |    1381 |            0 |    +1.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      950 |       0 |    1400 |            0 |    +1.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      960 |       0 |    1413 |            0 |    +1.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      970 |       0 |    1432 |            0 |    +1.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      980 |       0 |    1447 |            0 |    +1.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+      990 |       0 |    1462 |            0 |    +1.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1000 |       0 |    1475 |            0 |    +1.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1010 |       0 |    1485 |            0 |    +1.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1020 |       0 |    1499 |            0 |    +1.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1030 |       0 |    1512 |            0 |    +1.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1040 |       0 |    1522 |            0 |    +1.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1050 |       0 |    1534 |            0 |    +1.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1060 |       0 |    1545 |            0 |    +1.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1070 |       0 |    1557 |            0 |    +1.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1080 |       0 |    1568 |            0 |    +1.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1090 |       0 |    1579 |            0 |    +1.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1100 |       0 |    1590 |            0 |    +1.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1110 |       0 |    1601 |            0 |    +1.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1120 |       0 |    1611 |            0 |    +1.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1130 |       0 |    1622 |            0 |    +1.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1140 |       0 |    1633 |            0 |    +1.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1150 |       0 |    1644 |            0 |    +1.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1160 |       0 |    1655 |            0 |    +1.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1170 |       0 |    1667 |            0 |    +1.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1180 |       0 |    1677 |            0 |    +1.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1190 |       0 |    1688 |            0 |    +1.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1200 |       0 |    1699 |            0 |    +1.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1210 |       0 |    1710 |            0 |    +1.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1220 |       0 |    1721 |            0 |    +1.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1230 |       0 |    1731 |            0 |    +1.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1240 |       0 |    1743 |            0 |    +1.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1250 |       0 |    1753 |            0 |    +1.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1260 |       0 |    1765 |            0 |    +1.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1270 |       0 |    1776 |            0 |    +1.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1280 |       0 |    1786 |            0 |    +1.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1290 |       0 |    1796 |            0 |    +1.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1300 |       0 |    1806 |            0 |    +1.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1310 |       0 |    1819 |            0 |    +1.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1320 |       0 |    1831 |            0 |    +1.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1330 |       0 |    1842 |            0 |    +1.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1340 |       0 |    1853 |            0 |    +1.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1350 |       0 |    1864 |            0 |    +1.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1360 |       0 |    1875 |            0 |    +1.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1370 |       0 |    1887 |            0 |    +1.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1380 |       0 |    1898 |            0 |    +1.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1390 |       0 |    1908 |            0 |    +1.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1400 |       0 |    1920 |            0 |    +1.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1410 |       0 |    1932 |            0 |    +1.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1420 |       0 |    1943 |            0 |    +1.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1430 |       0 |    1954 |            0 |    +1.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1440 |       0 |    1965 |            0 |    +1.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1450 |       0 |    1979 |            0 |    +1.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1460 |       0 |    1991 |            0 |    +1.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1470 |       0 |    2003 |            0 |    +1.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1480 |       0 |    2016 |            0 |    +1.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1490 |       0 |    2026 |            0 |    +1.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1500 |       0 |    2036 |            0 |    +1.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1510 |       0 |    2047 |            0 |    +1.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1520 |       0 |    2057 |            0 |    +1.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1530 |       0 |    2070 |            0 |    +1.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1540 |       0 |    2083 |            0 |    +1.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1550 |       0 |    2092 |            0 |    +1.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1560 |       0 |    2102 |            0 |    +1.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1570 |       0 |    2112 |            0 |    +1.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1580 |       0 |    2123 |            0 |    +1.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1590 |       0 |    2135 |            0 |    +1.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1600 |       0 |    2146 |            0 |    +1.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1610 |       0 |    2156 |            0 |    +1.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1620 |       0 |    2167 |            0 |    +1.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1630 |       0 |    2177 |            0 |    +1.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1640 |       0 |    2189 |            0 |    +1.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1650 |       0 |    2200 |            0 |    +1.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1660 |       0 |    2210 |            0 |    +1.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1670 |       0 |    2221 |            0 |    +1.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1680 |       0 |    2233 |            0 |    +1.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1690 |       0 |    2246 |            0 |    +1.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1700 |       0 |    2256 |            0 |    +1.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1710 |       0 |    2267 |            0 |    +1.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1720 |       0 |    2278 |            0 |    +1.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1730 |       0 |    2289 |            0 |    +1.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1740 |       0 |    2299 |            0 |    +2.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1750 |       0 |    2309 |            0 |    +2.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1760 |       0 |    2322 |            0 |    +2.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1770 |       0 |    2332 |            0 |    +2.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1780 |       0 |    2346 |            0 |    +2.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1790 |       0 |    2356 |            0 |    +2.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1800 |       0 |    2367 |            0 |    +2.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1810 |       0 |    2377 |            0 |    +2.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1820 |       0 |    2389 |            0 |    +2.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1830 |       0 |    2400 |            0 |    +2.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1840 |       0 |    2410 |            0 |    +2.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1850 |       0 |    2421 |            0 |    +2.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1860 |       0 |    2430 |            0 |    +2.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1870 |       0 |    2440 |            0 |    +2.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1880 |       0 |    2450 |            0 |    +2.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1890 |       0 |    2461 |            0 |    +2.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1900 |       0 |    2472 |            0 |    +2.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1910 |       0 |    2484 |            0 |    +2.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1920 |       0 |    2495 |            0 |    +2.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1930 |       0 |    2506 |            0 |    +2.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1940 |       0 |    2517 |            0 |    +2.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1950 |       0 |    2527 |            0 |    +2.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1960 |       0 |    2537 |            0 |    +2.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1970 |       0 |    2548 |            0 |    +2.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1980 |       0 |    2558 |            0 |    +2.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     1990 |       0 |    2570 |            0 |    +2.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2000 |       0 |    2581 |            0 |    +2.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2010 |       0 |    2591 |            0 |    +2.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2020 |       0 |    2603 |            0 |    +2.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2030 |       0 |    2613 |            0 |    +2.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2040 |       0 |    2623 |            0 |    +2.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2050 |       0 |    2633 |            0 |    +2.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2060 |       0 |    2644 |            0 |    +2.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2070 |       0 |    2657 |            0 |    +2.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2080 |       0 |    2668 |            0 |    +2.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2090 |       0 |    2678 |            0 |    +2.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2100 |       0 |    2688 |            0 |    +2.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2110 |       0 |    2699 |            0 |    +2.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2120 |       0 |    2710 |            0 |    +2.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2130 |       0 |    2721 |            0 |    +2.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2140 |       0 |    2732 |            0 |    +2.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2150 |       0 |    2743 |            0 |    +2.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2160 |       0 |    2754 |            0 |    +2.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2170 |       0 |    2765 |            0 |    +2.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2180 |       0 |    2776 |            0 |    +2.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2190 |       0 |    2788 |            0 |    +2.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2200 |       0 |    2799 |            0 |    +2.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2210 |       0 |    2808 |            0 |    +2.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2220 |       0 |    2818 |            0 |    +2.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2230 |       0 |    2829 |            0 |    +2.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2240 |       0 |    2839 |            0 |    +2.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2250 |       0 |    2849 |            0 |    +2.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2260 |       0 |    2860 |            0 |    +2.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2270 |       0 |    2870 |            0 |    +2.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2280 |       0 |    2882 |            0 |    +2.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2290 |       0 |    2892 |            0 |    +2.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2300 |       0 |    2904 |            0 |    +2.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2310 |       0 |    2915 |            0 |    +2.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2320 |       0 |    2925 |            0 |    +2.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2330 |       0 |    2935 |            0 |    +2.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2340 |       0 |    2945 |            0 |    +2.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2350 |       0 |    2956 |            0 |    +2.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2360 |       0 |    2966 |            0 |    +2.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2370 |       0 |    2977 |            0 |    +2.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2380 |       0 |    2988 |            0 |    +2.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2390 |       0 |    2999 |            0 |    +2.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2400 |       0 |    3009 |            0 |    +2.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2410 |       0 |    3019 |            0 |    +2.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2420 |       0 |    3029 |            0 |    +2.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2430 |       0 |    3039 |            0 |    +2.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2440 |       0 |    3049 |            0 |    +2.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2450 |       0 |    3059 |            0 |    +2.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2460 |       0 |    3070 |            0 |    +2.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2470 |       0 |    3080 |            0 |    +2.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2480 |       0 |    3091 |            0 |    +2.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2490 |       0 |    3101 |            0 |    +2.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2500 |       0 |    3113 |            0 |    +2.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2510 |       0 |    3123 |            0 |    +2.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2520 |       0 |    3134 |            0 |    +2.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2530 |       0 |    3147 |            0 |    +2.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2540 |       0 |    3159 |            0 |    +2.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2550 |       0 |    3170 |            0 |    +2.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2560 |       0 |    3181 |            0 |    +2.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2570 |       0 |    3192 |            0 |    +2.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2580 |       0 |    3203 |            0 |    +2.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2590 |       0 |    3214 |            0 |    +2.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2600 |       0 |    3225 |            0 |    +2.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2610 |       0 |    3235 |            0 |    +2.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2620 |       0 |    3247 |            0 |    +2.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2630 |       0 |    3257 |            0 |    +2.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2640 |       0 |    3270 |            0 |    +2.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2650 |       0 |    3281 |            0 |    +2.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2660 |       0 |    3293 |            0 |    +2.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2670 |       0 |    3302 |            0 |    +2.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2680 |       0 |    3314 |            0 |    +2.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2690 |       0 |    3324 |            0 |    +2.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2700 |       0 |    3334 |            0 |    +2.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2710 |       0 |    3345 |            0 |    +2.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2720 |       0 |    3354 |            0 |    +2.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2730 |       0 |    3364 |            0 |    +2.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2740 |       0 |    3374 |            0 |    +2.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2750 |       0 |    3385 |            0 |    +2.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2760 |       0 |    3395 |            0 |    +2.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2770 |       0 |    3406 |            0 |    +2.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2780 |       0 |    3416 |            0 |    +2.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2790 |       0 |    3427 |            0 |    +2.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2800 |       0 |    3439 |            0 |    +2.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2810 |       0 |    3449 |            0 |    +2.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2820 |       0 |    3459 |            0 |    +2.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2830 |       0 |    3470 |            0 |    +2.9% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2840 |       0 |    3480 |            0 |    +3.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2850 |       0 |    3490 |            0 |    +3.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2860 |       0 |    3501 |            0 |    +3.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2870 |       0 |    3511 |            0 |    +3.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2880 |       0 |    3522 |            0 |    +3.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2890 |       0 |    3532 |            0 |    +3.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2900 |       0 |    3541 |            0 |    +3.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2910 |       0 |    3551 |            0 |    +3.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2920 |       0 |    3562 |            0 |    +3.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2930 |       0 |    3573 |            0 |    +3.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2940 |       0 |    3583 |            0 |    +3.0% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2950 |       0 |    3594 |            0 |    +3.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2960 |       0 |    3605 |            0 |    +3.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2970 |       0 |    3614 |            0 |    +3.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2980 |       0 |    3624 |            0 |    +3.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     2990 |       0 |    3636 |            0 |    +3.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3000 |       0 |    3647 |            0 |    +3.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3010 |       0 |    3655 |            0 |    +3.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3020 |       0 |    3664 |            0 |    +3.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3030 |       0 |    3674 |            0 |    +3.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3040 |       0 |    3685 |            0 |    +3.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3050 |       0 |    3695 |            0 |    +3.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3060 |       0 |    3705 |            0 |    +3.1% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3070 |       0 |    3715 |            0 |    +3.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3080 |       0 |    3725 |            0 |    +3.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3090 |       0 |    3736 |            0 |    +3.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3100 |       0 |    3747 |            0 |    +3.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3110 |       0 |    3755 |            0 |    +3.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3120 |       0 |    3766 |            0 |    +3.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3130 |       0 |    3777 |            0 |    +3.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3140 |       0 |    3789 |            0 |    +3.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3150 |       0 |    3798 |            0 |    +3.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3160 |       0 |    3809 |            0 |    +3.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3170 |       0 |    3819 |            0 |    +3.2% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3180 |       0 |    3830 |            0 |    +3.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3190 |       0 |    3840 |            0 |    +3.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3200 |       0 |    3849 |            0 |    +3.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3210 |       0 |    3859 |            0 |    +3.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3220 |       0 |    3870 |            0 |    +3.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3230 |       0 |    3881 |            0 |    +3.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3240 |       0 |    3892 |            0 |    +3.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3250 |       0 |    3900 |            0 |    +3.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3260 |       0 |    3909 |            0 |    +3.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3270 |       0 |    3922 |            0 |    +3.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3280 |       0 |    3933 |            0 |    +3.3% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3290 |       0 |    3943 |            0 |    +3.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3300 |       0 |    3953 |            0 |    +3.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3310 |       0 |    3964 |            0 |    +3.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3320 |       0 |    3974 |            0 |    +3.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3330 |       0 |    3984 |            0 |    +3.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3340 |       0 |    3994 |            0 |    +3.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3350 |       0 |    4003 |            0 |    +3.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3360 |       0 |    4013 |            0 |    +3.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3370 |       0 |    4024 |            0 |    +3.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3380 |       0 |    4035 |            0 |    +3.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3390 |       0 |    4044 |            0 |    +3.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3400 |       0 |    4054 |            0 |    +3.4% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3410 |       0 |    4064 |            0 |    +3.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3420 |       0 |    4074 |            0 |    +3.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3430 |       0 |    4085 |            0 |    +3.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3440 |       0 |    4096 |            0 |    +3.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3450 |       0 |    4105 |            0 |    +3.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3460 |       0 |    4115 |            0 |    +3.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3470 |       0 |    4124 |            0 |    +3.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3480 |       0 |    4134 |            0 |    +3.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3490 |       0 |    4144 |            0 |    +3.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3500 |       0 |    4154 |            0 |    +3.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3510 |       0 |    4164 |            0 |    +3.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3520 |       0 |    4174 |            0 |    +3.5% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3530 |       0 |    4184 |            0 |    +3.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3540 |       0 |    4195 |            0 |    +3.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3550 |       0 |    4205 |            0 |    +3.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3560 |       0 |    4215 |            0 |    +3.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3570 |       0 |    4225 |            0 |    +3.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3580 |       0 |    4234 |            0 |    +3.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3590 |       0 |    4244 |            0 |    +3.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3600 |       0 |    4253 |            0 |    +3.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3610 |       0 |    4263 |            0 |    +3.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3620 |       0 |    4273 |            0 |    +3.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3630 |       0 |    4284 |            0 |    +3.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3640 |       0 |    4293 |            0 |    +3.6% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3650 |       0 |    4302 |            0 |    +3.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3660 |       0 |    4312 |            0 |    +3.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3670 |       0 |    4321 |            0 |    +3.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3680 |       0 |    4332 |            0 |    +3.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3690 |       0 |    4341 |            0 |    +3.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3700 |       0 |    4351 |            0 |    +3.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3710 |       0 |    4361 |            0 |    +3.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3720 |       0 |    4370 |            0 |    +3.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3730 |       0 |    4379 |            0 |    +3.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3740 |       0 |    4389 |            0 |    +3.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3750 |       0 |    4397 |            0 |    +3.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3760 |       0 |    4408 |            0 |    +3.7% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3770 |       0 |    4418 |            0 |    +3.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3780 |       0 |    4427 |            0 |    +3.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3790 |       0 |    4437 |            0 |    +3.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3800 |       0 |    4447 |            0 |    +3.8% |  -0.009 |  -0.034 |   
+g_skew[4].g_dly.u_a._28_/D                                                      
+     3810 |       0 |    4466 |            0 |    +3.8% |   0.000 |   0.000 |   
+g_skew[4].g_dly.u_a._10_/D                                                      
+     3820 |       0 |    4486 |            0 |    +3.8% |   0.018 |   0.000 |   
+g_skew[7].g_dly.u_a._23_/D                                                      
+     3830 |       0 |    4506 |            0 |    +3.8% |   0.027 |   0.000 |   
+g_skew[6].g_dly.u_a._42_/D                                                      
+     3840 |       0 |    4526 |            0 |    +3.8% |   0.039 |   0.000 |   
+g_skew[3].g_dly.u_a._21_/D                                                      
+     3850 |       0 |    4546 |            0 |    +3.9% |   0.042 |   0.000 |   
+g_skew[4].g_dly.u_a._06_/D                                                      
+     3860 |       0 |    4566 |            0 |    +3.9% |   0.046 |   0.000 |   
+g_skew[5].g_dly.u_a._30_/D                                                      
+     3870 |       0 |    4586 |            0 |    +3.9% |   0.047 |   0.000 |   
+g_skew[3].g_dly.u_b._14_/D                                                      
+     3880 |       0 |    4606 |            0 |    +3.9% |   0.048 |   0.000 |   
+g_skew[4].g_dly.u_a._08_/D                                                      
+     3890 |       0 |    4626 |            0 |    +3.9% |   0.048 |   0.000 |   
+g_skew[6].g_dly.u_a._31_/D                                                      
+     3900 |       0 |    4646 |            0 |    +3.9% |   0.049 |   0.000 |   
+g_skew[6].g_dly.u_a._17_/D                                                      
+     3910 |       0 |    4666 |            0 |    +4.0% |   0.050 |   0.000 |   
+g_skew[7].g_dly.u_a._18_/D                                                      
+     3920 |       0 |    4686 |            0 |    +4.0% |   0.051 |   0.000 |   
+g_skew[5].g_dly.u_b._38_/D                                                      
+     3930 |       0 |    4706 |            0 |    +4.0% |   0.053 |   0.000 |   
+g_skew[5].g_dly.u_b._32_/D                                                      
+     3940 |       0 |    4726 |            0 |    +4.0% |   0.055 |   0.000 |   
+g_skew[3].g_dly.u_a._00_/D                                                      
+     3950 |       0 |    4746 |            0 |    +4.0% |   0.057 |   0.000 |   
+g_skew[6].g_dly.u_a._35_/D                                                      
+     3960 |       0 |    4766 |            0 |    +4.1% |   0.058 |   0.000 |   
+g_skew[6].g_dly.u_a._46_/D                                                      
+     3970 |       0 |    4786 |            0 |    +4.1% |   0.058 |   0.000 |   
+g_skew[3].g_dly.u_b._09_/D                                                      
+     3980 |       0 |    4806 |            0 |    +4.1% |   0.058 |   0.000 |   
+g_skew[2].g_dly.u_b._04_/D                                                      
+     3990 |       0 |    4826 |            0 |    +4.1% |   0.058 |   0.000 |   
+g_skew[7].g_dly.u_a._31_/D                                                      
+     4000 |       0 |    4846 |            0 |    +4.1% |   0.058 |   0.000 |   
+g_skew[3].g_dly.u_b._15_/D                                                      
+     4010 |       0 |    4866 |            0 |    +4.1% |   0.058 |   0.000 |   
+g_skew[6].g_dly.u_b._03_/D                                                      
+     4020 |       0 |    4886 |            0 |    +4.2% |   0.058 |   0.000 |   
+g_skew[4].g_dly.u_b._23_/D                                                      
+     4030 |       0 |    4906 |            0 |    +4.2% |   0.058 |   0.000 |   
+g_skew[5].g_dly.u_a._11_/D                                                      
+     4040 |       0 |    4926 |            0 |    +4.2% |   0.059 |   0.000 |   
+g_skew[3].g_dly.u_b._23_/D                                                      
+     4050 |       0 |    4946 |            0 |    +4.2% |   0.059 |   0.000 |   
+g_skew[7].g_dly.u_b._06_/D                                                      
+     4060 |       0 |    4966 |            0 |    +4.2% |   0.059 |   0.000 |   
+g_skew[2].g_dly.u_a._03_/D                                                      
+     4070 |       0 |    4986 |            0 |    +4.2% |   0.059 |   0.000 |   
+g_skew[7].g_dly.u_a._40_/D                                                      
+     4080 |       0 |    5006 |            0 |    +4.3% |   0.059 |   0.000 |   
+g_skew[5].g_dly.u_b._36_/D                                                      
+     4090 |       0 |    5026 |            0 |    +4.3% |   0.059 |   0.000 |   
+g_skew[4].g_dly.u_b._30_/D                                                      
+     4100 |       0 |    5046 |            0 |    +4.3% |   0.059 |   0.000 |   
+g_skew[5].g_dly.u_b._34_/D                                                      
+     4110 |       0 |    5066 |            0 |    +4.3% |   0.059 |   0.000 |   
+g_skew[2].g_dly.u_b._02_/D                                                      
+     4120 |       0 |    5086 |            0 |    +4.3% |   0.060 |   0.000 |   
+g_skew[5].g_dly.u_b._18_/D                                                      
+     4130 |       0 |    5106 |            0 |    +4.3% |   0.060 |   0.000 |   
+g_skew[1].g_dly.u_b._3_/D                                                       
+     4140 |       0 |    5126 |            0 |    +4.4% |   0.060 |   0.000 |   
+g_skew[7].g_dly.u_a._37_/D                                                      
+     4150 |       0 |    5146 |            0 |    +4.4% |   0.060 |   0.000 |   
+g_skew[7].g_dly.u_b._28_/D                                                      
+     4160 |       0 |    5166 |            0 |    +4.4% |   0.061 |   0.000 |   
+g_skew[4].g_dly.u_b._14_/D                                                      
+     4170 |       0 |    5186 |            0 |    +4.4% |   0.062 |   0.000 |   
+g_skew[6].g_dly.u_b._36_/D                                                      
+     4180 |       0 |    5206 |            0 |    +4.4% |   0.062 |   0.000 |   
+g_skew[3].g_dly.u_b._02_/D                                                      
+     4190 |       0 |    5226 |            0 |    +4.4% |   0.063 |   0.000 |   
+g_row[1].g_col[6].u_pe._1717_/D                                                 
+     4200 |       0 |    5246 |            0 |    +4.5% |   0.067 |   0.000 |   
+g_skew[6].g_dly.u_a._19_/D                                                      
+     4210 |       0 |    5265 |            0 |    +4.5% |   0.069 |   0.000 |   
+g_skew[4].g_dly.u_a._31_/D                                                      
+     4220 |       0 |    5285 |            0 |    +4.5% |   0.072 |   0.000 |   
+g_skew[7].g_dly.u_a._41_/D                                                      
+     4230 |       0 |    5302 |            0 |    +4.5% |   0.077 |   0.000 |   
+g_skew[3].g_dly.u_b._00_/D                                                      
+     4240 |       0 |    5319 |            0 |    +4.5% |   0.081 |   0.000 |   
+g_skew[5].g_dly.u_a._20_/D                                                      
+     4250 |       0 |    5332 |            0 |    +4.5% |   0.082 |   0.000 |   
+g_skew[3].g_dly.u_a._07_/D                                                      
+     4260 |       0 |    5342 |            0 |    +4.5% |   0.082 |   0.000 |   
+g_skew[3].g_dly.u_a._07_/D                                                      
+     4270 |       0 |    5352 |            0 |    +4.5% |   0.082 |   0.000 |   
+g_skew[3].g_dly.u_a._07_/D                                                      
+     4280 |       0 |    5362 |            0 |    +4.6% |   0.082 |   0.000 |   
+g_skew[3].g_dly.u_a._07_/D                                                      
+     4290 |       0 |    5372 |            0 |    +4.6% |   0.082 |   0.000 |   
+g_skew[3].g_dly.u_a._07_/D                                                      
+     4300 |       0 |    5382 |            0 |    +4.6% |   0.091 |   0.000 |   
+g_skew[4].g_dly.u_a._17_/D                                                      
+     4310 |       0 |    5392 |            0 |    +4.6% |   0.108 |   0.000 |   
+g_skew[4].g_dly.u_a._07_/D                                                      
+     4320 |       0 |    5402 |            0 |    +4.6% |   0.113 |   0.000 |   
+g_skew[2].g_dly.u_a._12_/D                                                      
+    final |       0 |    5404 |            0 |    +4.6% |   0.120 |   0.000 |   
+g_row[6].g_col[4].u_pe._1798_/D                                                 
+--------------------------------------------------------------------------------
+------                                                                          
+[INFO RSZ-0032] Inserted 5404 hold buffers.                                     
+[INFO RSZ-0506] Runtime: 204.20s                                                
++ detailed_placement -max_displacement  500 100                                 
+[INFO DPL-0006] Core area: 1130834.07 um^2                                      
+[INFO DPL-0007] Movable instances area: 670583.89 um^2                          
+[INFO DPL-0008] Fixed instances area within core: 24063.78 um^2                 
+[INFO DPL-0009] Utilization: 61.4%                                              
+[INFO DPL-0005] Diamond search max displacement: +/- 1190 sites horizontally,   
++/- 29 rows vertically.                                                         
+[INFO DPL-1102] Legalizing using negotiation legalizer.                         
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5  
+rows vertically                                                                 
+        Automatic search window extension enabled.                              
+        Search window extendable up to the max displacement cap of +/-1190      
+sites, +/-29 rows near walls.                                                   
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.                            
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):   
+[INFO DPL-0393]   height 1 row(s): 86208 cells                                  
+          |      Total |  Illegal |  Illegal                                    
+Iteration | Violations |    Cells |    Sites                                    
+---------------------------------------------                                   
+        0 |      18976 |      6256 |     12618                                  
+        1 |       6502 |      2252 |      4124                                  
+        2 |       4299 |      1193 |      2972                                  
+        3 |       3035 |       813 |      2165                                  
+        4 |       2518 |       628 |      1792                                  
+        5 |       1681 |       519 |      1147                                  
+        6 |       1326 |       446 |       847                                  
+        7 |       1186 |       368 |       806                                  
+        8 |        958 |       344 |       593                                  
+        9 |        760 |       306 |       454                                  
+       10 |        800 |       284 |       510                                  
+       20 |        250 |       110 |       140                                  
+       30 |         95 |        57 |        38                                  
+       40 |         80 |        32 |        48                                  
+       50 |          6 |         6 |         0                                  
+       60 |          1 |         1 |         0                                  
+       67 |          2 |         2 |         0                                  
+[05:37:31] WARNING  [DPL-0700] Negotiation phase 1: violations   openroad.py:323
+                    stuck at 2 for 3 consecutive iterations.                    
+Using old diamond search for 2 remaining illegal cells.                         
+diamond recovery: recovered 1/2 stuck cells.                                    
+Negotiation phase 2: isolation point active, 1000 iterations.                   
+      400 |          0 |         0 |         0                                  
+Negotiation phase 2 converged at iteration 0.                                   
+[INFO DPL-0500] Runtime: 16.07s                                                 
+Detailed Placement Analysis                                                     
+---------------------------------                                               
+legalizer            negotiation                                                
+total moves               83341                                                 
+total displacement      98243.1 u                                               
+average displacement        1.1 u                                               
+max displacement           69.2 u                                               
+original HPWL         1366736.5 u                                               
+legalized HPWL        1426470.9 u                                               
+delta HPWL                    4 %                                               
+                                                                                
+[INFO DPL-0020] Mirrored 29143 instances                                        
+[INFO DPL-0021] HPWL before          1426470.9 u                                
+[INFO DPL-0022] HPWL after           1394617.2 u                                
+[INFO DPL-0023] HPWL delta               -2.2 %                                 
+Setting global connections for newly added cells…                               
+[INFO] Setting global connections...                                            
+[INFO ODB-0403] 10808 connections made, 0 conflicts skipped.                    
+Updating metrics…                                                               
+Cell type report:                       Count        Area                       
+  Tap cell                               5684    24063.78                       
+  Tie cell                                256     1083.80                       
+  Buffer                                  267     1642.64                       
+  Clock buffer                            965    14979.89                       
+  Timing Repair Buffer                  22959   131856.88                       
+  Inverter                               8365    35518.49                       
+  Clock inverter                          123      539.08                       
+  Sequential cell                        6956   157060.92                       
+  Multi-Input combinational cell        40633   327902.20                       
+  Total                                 86208   694647.68                       
+Writing OpenROAD database to                                                    
+'/work/array_v1/flow/runs/n8_d2/01-openroad-resizertimingpostcts/pe_array.odb'… 
+Writing netlist to                                                              
+'/work/array_v1/flow/runs/n8_d2/01-openroad-resizertimingpostcts/pe_array.nl.v'…
+Writing powered netlist to                                                      
+'/work/array_v1/flow/runs/n8_d2/01-openroad-resizertimingpostcts/pe_array.pnl.v'
+…                                                                               
+Writing layout to                                                               
+'/work/array_v1/flow/runs/n8_d2/01-openroad-resizertimingpostcts/pe_array.def'… 
+Writing timing constraints to                                                   
+'/work/array_v1/flow/runs/n8_d2/01-openroad-resizertimingpostcts/pe_array.sdc'… 
+─────────────────────── Static Timing Analysis (Mid-PnR) ───────────────────────
+[05:37:48] VERBOSE  Running 'OpenROAD.STAMidPNR-2' at               step.py:1140
+                    'runs/n8_d2/02-openroad-stamidpnr-2'…                       
+[05:37:48] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[05:37:48] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_d2/02-openroad-stamidpnr-2/openroad-st             
+                    amidpnr-2.log'…                                             
++ set_cmd_units -time ns -capacitance pF -current mA -voltage V -resistance kOhm
+-distance um                                                                    
++ define_corners max_ss_1p08v_125c                                              
+Reading timing models for corner max_ss_1p08v_125c…                             
+Reading timing library for the 'max_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner max_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+Reading OpenROAD database at                                                    
+'/work/array_v1/flow/runs/n8_d2/01-openroad-resizertimingpostcts/pe_array.odb'… 
++ read_db                                                                       
+/work/array_v1/flow/runs/n8_d2/01-openroad-resizertimingpostcts/pe_array.odb    
++ read_current_sdc                                                              
+Reading design constraints file at '/work/array_v1/flow/ez130_h10.sdc'…         
++ read_sdc /work/array_v1/flow/ez130_h10.sdc                                    
+[INFO] Using clock clk                                                          
+[INFO] Setting output delay to: 2.0                                             
+[INFO] Setting input delay to: 2.0                                              
+[INFO] Setting load to: 0.033442                                                
+[INFO] Setting clock uncertainty to: 0.25                                       
+[INFO] Setting clock transition to: 0.15                                        
+[INFO] Setting timing derate to: 5.0%                                           
+[05:37:49] WARNING  [STA-0122] cell 'FILL*' not found.           openroad.py:323
+[05:37:49] WARNING  [STA-0122] cell 'WELLTAP' not found.         openroad.py:323
++ estimate_parasitics -placement                                                
+──────────────────────────────── Global Routing ────────────────────────────────
+[05:38:07] VERBOSE  Running 'OpenROAD.GlobalRouting' at             step.py:1140
+                    'runs/n8_d2/03-openroad-globalrouting'…                     
+[05:38:07] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[05:38:07] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_d2/03-openroad-globalrouting/openroad-             
+                    globalrouting.log'…                                         
++ define_corners max_ss_1p08v_125c                                              
+Reading timing models for corner max_ss_1p08v_125c…                             
+Reading timing library for the 'max_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner max_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+Reading OpenROAD database at                                                    
+'/work/array_v1/flow/runs/n8_d2/01-openroad-resizertimingpostcts/pe_array.odb'… 
++ read_db                                                                       
+/work/array_v1/flow/runs/n8_d2/01-openroad-resizertimingpostcts/pe_array.odb    
++ read_current_sdc                                                              
+Reading design constraints file at '/work/array_v1/flow/ez130_h10.sdc'…         
++ read_sdc /work/array_v1/flow/ez130_h10.sdc                                    
+[INFO] Using clock clk                                                          
+[INFO] Setting output delay to: 2.0                                             
+[INFO] Setting input delay to: 2.0                                              
+[INFO] Setting load to: 0.033442                                                
+[INFO] Setting clock uncertainty to: 0.25                                       
+[INFO] Setting clock transition to: 0.15                                        
+[INFO] Setting timing derate to: 5.0%                                           
+[05:38:07] WARNING  [STA-0122] cell 'FILL*' not found.           openroad.py:323
+[05:38:07] WARNING  [STA-0122] cell 'WELLTAP' not found.         openroad.py:323
++ set_routing_layers -signal Metal2-Metal5 -clock Metal2-Metal5                 
++ global_route -congestion_iterations 50 -verbose                               
+[INFO GRT-0020] Min routing layer: Metal2                                       
+[INFO GRT-0021] Max routing layer: Metal5                                       
+[INFO GRT-0022] Global adjustment: 30%                                          
+[INFO GRT-0023] Grid origin: (0, 0)                                             
+[INFO GRT-0088] Layer Metal1  Track-Pitch = 0.4200  line-2-Via Pitch: 0.3650    
+[INFO GRT-0088] Layer Metal2  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4100    
+[INFO GRT-0088] Layer Metal3  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4100    
+[INFO GRT-0088] Layer Metal4  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4100    
+[INFO GRT-0088] Layer Metal5  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4100    
+[INFO GRT-0003] Macros: 0                                                       
+[INFO GRT-0004] Blockages: 0                                                    
+[INFO GRT-0019] Found 918 clock nets.                                           
+[INFO GRT-0001] Minimum degree: 2                                               
+[INFO GRT-0002] Maximum degree: 17                                              
+                                                                                
+[INFO GRT-0053] Routing resources analysis:                                     
+          Routing      Original      Derated      Resource                      
+Layer     Direction    Resources     Resources    Reduction (%)                 
+---------------------------------------------------------------                 
+Metal1     Horizontal          0             0          0.00%                   
+Metal2     Vertical       415716        278676          32.96%                  
+Metal3     Horizontal     433046        287186          33.68%                  
+Metal4     Vertical       415716        278676          32.96%                  
+Metal5     Horizontal     428930        287186          33.05%                  
+---------------------------------------------------------------                 
+                                                                                
+[INFO GRT-0197] Via related to pin nodes: 360795                                
+[INFO GRT-0198] Via related Steiner nodes: 3830                                 
+[INFO GRT-0199] Via filling finished.                                           
+[INFO GRT-0111] Final number of vias: 429655                                    
+[INFO GRT-0112] Final usage 3D: 1527293                                         
+                                                                                
+[INFO GRT-0096] Final congestion report:                                        
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total  
+Congestion                                                                      
+--------------------------------------------------------------------------------
+-------                                                                         
+Metal1               0             0            0.00%             0 /  0 /  0   
+Metal2          278676        133879           48.04%             0 /  0 /  0   
+Metal3          287186         91634           31.91%             0 /  0 /  0   
+Metal4          278676         12036            4.32%             0 /  0 /  0   
+Metal5          287186           779            0.27%             0 /  0 /  0   
+--------------------------------------------------------------------------------
+-------                                                                         
+Total          1131724        238328           21.06%             0 /  0 /  0   
+                                                                                
+[INFO GRT-0018] Total wirelength: 2360389 um                                    
+[INFO GRT-0014] Routed nets: 80486                                              
+[INFO GRT-0303] Global routing runtime = 00:00:03                               
+Setting global connections for newly added cells…                               
+[INFO] Setting global connections...                                            
+[INFO ODB-0403] 0 connections made, 0 conflicts skipped.                        
+Updating metrics…                                                               
+Cell type report:                       Count        Area                       
+  Tap cell                               5684    24063.78                       
+  Tie cell                                256     1083.80                       
+  Buffer                                  267     1642.64                       
+  Clock buffer                            965    14979.89                       
+  Timing Repair Buffer                  22959   131856.88                       
+  Inverter                               8365    35518.49                       
+  Clock inverter                          123      539.08                       
+  Sequential cell                        6956   157060.92                       
+  Multi-Input combinational cell        40633   327902.20                       
+  Total                                 86208   694647.68                       
+Writing OpenROAD database to                                                    
+'/work/array_v1/flow/runs/n8_d2/03-openroad-globalrouting/pe_array.odb'…        
+Writing layout to                                                               
+'/work/array_v1/flow/runs/n8_d2/03-openroad-globalrouting/pe_array.def'…        
+──────────────────────────────── Check Antennas ────────────────────────────────
+[05:38:13] VERBOSE  Running 'OpenROAD.CheckAntennas' at             step.py:1140
+                    'runs/n8_d2/04-openroad-checkantennas'…                     
+[05:38:13] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[05:38:13] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_d2/04-openroad-checkantennas/openroad-             
+                    checkantennas.log'…                                         
++ define_corners max_ss_1p08v_125c                                              
+Reading timing models for corner max_ss_1p08v_125c…                             
+Reading timing library for the 'max_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner max_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+Reading OpenROAD database at                                                    
+'/work/array_v1/flow/runs/n8_d2/03-openroad-globalrouting/pe_array.odb'…        
++ read_db /work/array_v1/flow/runs/n8_d2/03-openroad-globalrouting/pe_array.odb 
++ read_current_sdc                                                              
+Reading design constraints file at '/work/array_v1/flow/ez130_h10.sdc'…         
++ read_sdc /work/array_v1/flow/ez130_h10.sdc                                    
+[INFO] Using clock clk                                                          
+[INFO] Setting output delay to: 2.0                                             
+[INFO] Setting input delay to: 2.0                                              
+[INFO] Setting load to: 0.033442                                                
+[INFO] Setting clock uncertainty to: 0.25                                       
+[INFO] Setting clock transition to: 0.15                                        
+[INFO] Setting timing derate to: 5.0%                                           
+[05:38:14] WARNING  [STA-0122] cell 'FILL*' not found.           openroad.py:323
+[05:38:14] WARNING  [STA-0122] cell 'WELLTAP' not found.         openroad.py:323
+┏━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┓
+┃ P / R ┃ Partial ┃ Required ┃ Net                ┃ Pin               ┃ Layer  ┃
+┡━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━┩
+│ 2.78  │ 556.91  │ 200.00   │ net31830           │ hold33795/A       │ Metal2 │
+│ 2.32  │ 464.19  │ 200.00   │ net31814           │ g_skew[5\].g_dly… │ Metal2 │
+│ 2.18  │ 435.77  │ 200.00   │ rst_n              │ fanout66/A        │ Metal3 │
+│ 2.18  │ 435.77  │ 200.00   │ rst_n              │ fanout99/A        │ Metal3 │
+│ 1.89  │ 377.05  │ 200.00   │ net29367           │ place29364/A      │ Metal2 │
+│ 1.48  │ 295.31  │ 200.00   │ net29370           │ place29369/A      │ Metal2 │
+│ 1.41  │ 282.23  │ 200.00   │ g_row[7\].g_col[5… │ g_row[7\].g_col[… │ Metal2 │
+│ 1.39  │ 277.80  │ 200.00   │ net26250           │ g_skew[6\].g_dly… │ Metal2 │
+│ 1.38  │ 276.66  │ 200.00   │ net21999           │ g_row[7\].g_col[… │ Metal2 │
+│ 1.35  │ 271.00  │ 200.00   │ g_row[4\].g_col[3… │ g_row[5\].g_col[… │ Metal2 │
+│ 1.34  │ 267.32  │ 200.00   │ g_row[7\].g_col[5… │ g_row[7\].g_col[… │ Metal2 │
+│ 1.33  │ 265.06  │ 200.00   │ net21998           │ g_row[7\].g_col[… │ Metal2 │
+│ 1.29  │ 257.42  │ 200.00   │ clk                │ clkbuf_0_clk/A    │ Metal3 │
+│ 1.28  │ 255.02  │ 200.00   │ rst_n              │ fanout66/A        │ Metal5 │
+│ 1.28  │ 255.02  │ 200.00   │ rst_n              │ fanout99/A        │ Metal5 │
+│ 1.27  │ 254.41  │ 200.00   │ net21925           │ g_row[7\].g_col[… │ Metal2 │
+│ 1.19  │ 238.87  │ 200.00   │ net26251           │ g_skew[5\].g_dly… │ Metal2 │
+│ 1.19  │ 237.24  │ 200.00   │ net29375           │ place29373/A      │ Metal3 │
+│ 1.15  │ 230.47  │ 200.00   │ g_row[3\].g_col[0… │ g_row[4\].g_col[… │ Metal2 │
+│ 1.15  │ 230.39  │ 200.00   │ g_row[7\].g_col[6… │ g_row[7\].g_col[… │ Metal2 │
+│ 1.15  │ 229.46  │ 200.00   │ net21888           │ g_row[7\].g_col[… │ Metal2 │
+│ 1.15  │ 229.18  │ 200.00   │ net31800           │ g_row[1\].g_col[… │ Metal2 │
+│ 1.14  │ 227.53  │ 200.00   │ net22581           │ g_row[4\].g_col[… │ Metal2 │
+│ 1.13  │ 226.27  │ 200.00   │ net33519           │ g_row[5\].g_col[… │ Metal2 │
+│ 1.13  │ 225.88  │ 200.00   │ net31532           │ g_row[1\].g_col[… │ Metal2 │
+│ 1.13  │ 225.82  │ 200.00   │ g_row[3\].g_col[1… │ g_row[4\].g_col[… │ Metal2 │
+│ 1.11  │ 222.56  │ 200.00   │ net22497           │ g_row[5\].g_col[… │ Metal2 │
+│ 1.11  │ 222.39  │ 200.00   │ g_row[3\].g_col[0… │ g_row[4\].g_col[… │ Metal2 │
+│ 1.11  │ 221.72  │ 200.00   │ net31746           │ g_row[1\].g_col[… │ Metal2 │
+│ 1.11  │ 221.30  │ 200.00   │ net22579           │ g_row[4\].g_col[… │ Metal2 │
+│ 1.10  │ 220.91  │ 200.00   │ net22356           │ g_row[5\].g_col[… │ Metal2 │
+│ 1.10  │ 220.74  │ 200.00   │ g_row[4\].g_col[1… │ g_row[5\].g_col[… │ Metal2 │
+│ 1.10  │ 220.65  │ 200.00   │ g_row[4\].g_col[4… │ g_row[5\].g_col[… │ Metal2 │
+│ 1.10  │ 220.20  │ 200.00   │ net21960           │ g_row[7\].g_col[… │ Metal2 │
+│ 1.09  │ 217.22  │ 200.00   │ g_row[5\].g_col[0… │ g_row[6\].g_col[… │ Metal2 │
+│ 1.08  │ 216.03  │ 200.00   │ net29381           │ g_row[6\].g_col[… │ Metal2 │
+│ 1.08  │ 215.43  │ 200.00   │ net22401           │ g_row[5\].g_col[… │ Metal2 │
+│ 1.08  │ 215.36  │ 200.00   │ net21957           │ g_row[7\].g_col[… │ Metal2 │
+│ 1.07  │ 214.42  │ 200.00   │ net22798           │ g_row[3\].g_col[… │ Metal2 │
+│ 1.07  │ 213.55  │ 200.00   │ net34              │ fanout32/A        │ Metal2 │
+│ 1.04  │ 207.78  │ 200.00   │ g_row[7\].g_col[5… │ g_row[7\].g_col[… │ Metal2 │
+│ 1.03  │ 206.02  │ 200.00   │ net21962           │ g_row[7\].g_col[… │ Metal2 │
+│ 1.03  │ 205.98  │ 200.00   │ net30394           │ g_row[5\].g_col[… │ Metal2 │
+│ 1.03  │ 205.41  │ 200.00   │ g_row[3\].g_col[3… │ g_row[3\].g_col[… │ Metal2 │
+│ 1.02  │ 204.91  │ 200.00   │ g_row[4\].g_col[6… │ g_row[5\].g_col[… │ Metal2 │
+│ 1.02  │ 204.41  │ 200.00   │ net22402           │ g_row[5\].g_col[… │ Metal2 │
+│ 1.02  │ 203.76  │ 200.00   │ g_row[7\].g_col[6… │ g_row[7\].g_col[… │ Metal2 │
+│ 1.01  │ 202.00  │ 200.00   │ net32362           │ g_row[4\].g_col[… │ Metal2 │
+│ 1.01  │ 201.70  │ 200.00   │ g_row[4\].g_col[6… │ g_row[5\].g_col[… │ Metal2 │
+│ 1.00  │ 200.02  │ 200.00   │ net92              │ fanout90/A        │ Metal2 │
+│ 1.00  │ 199.96  │ 200.00   │ net30111           │ g_row[5\].g_col[… │ Metal3 │
+│ 0.58  │ 116.42  │ 200.00   │ net32443           │ fanout31/A        │ Metal4 │
+│ 0.58  │ 116.42  │ 200.00   │ net32443           │ fanout45/A        │ Metal4 │
+│ 0.13  │ 26.93   │ 200.00   │ net29367           │ place29364/A      │ Metal3 │
+│ 0.07  │ 14.79   │ 200.00   │ net29381           │ g_row[6\].g_col[… │ Metal3 │
+│ 0.05  │ 9.90    │ 200.00   │ net29381           │ g_row[6\].g_col[… │ Metal4 │
+│ 0.05  │ 9.69    │ 200.00   │ g_skew[2\].g_dly.… │ g_row[2\].g_col[… │ Metal4 │
+│ 0.05  │ 9.24    │ 200.00   │ net34              │ fanout32/A        │ Metal3 │
+│ 0.04  │ 8.54    │ 200.00   │ net26251           │ g_skew[5\].g_dly… │ Metal3 │
+│ 0.04  │ 7.43    │ 200.00   │ net26250           │ g_skew[6\].g_dly… │ Metal3 │
+│ 0.01  │ 2.98    │ 200.00   │ net31532           │ g_row[1\].g_col[… │ Metal3 │
+│ 0.01  │ 2.13    │ 200.00   │ net29367           │ place29364/A      │ Metal4 │
+│ 0.00  │ 0.29    │ 200.00   │ rst_n              │ fanout66/A        │ Metal4 │
+│ 0.00  │ 0.29    │ 200.00   │ rst_n              │ fanout99/A        │ Metal4 │
+└───────┴─────────┴──────────┴────────────────────┴───────────────────┴────────┘
+───────────────────── Repair Design (Post-Global Routing) ──────────────────────
+[05:38:23] VERBOSE  Running 'OpenROAD.RepairDesignPostGRT' at       step.py:1140
+                    'runs/n8_d2/05-openroad-repairdesignpostgrt'…               
+[05:38:23] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[05:38:23] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_d2/05-openroad-repairdesignpostgrt/ope             
+                    nroad-repairdesignpostgrt.log'…                             
++ define_corners min_tt_1p20v_25c min_ff_1p32v_m40c min_ss_1p08v_125c           
+max_tt_1p20v_25c nom_tt_1p20v_25c max_ff_1p32v_m40c max_ss_1p08v_125c           
+nom_ff_1p32v_m40c nom_ss_1p08v_125c                                             
+Reading timing models for corner min_tt_1p20v_25c…                              
+Reading timing library for the 'min_tt_1p20v_25c' corner at                     
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz'…     
++ read_liberty -corner min_tt_1p20v_25c                                         
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz        
+Reading timing models for corner min_ff_1p32v_m40c…                             
+Reading timing library for the 'min_ff_1p32v_m40c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz'…    
++ read_liberty -corner min_ff_1p32v_m40c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz       
+Reading timing models for corner min_ss_1p08v_125c…                             
+Reading timing library for the 'min_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner min_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+Reading timing models for corner max_tt_1p20v_25c…                              
+Reading timing library for the 'max_tt_1p20v_25c' corner at                     
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz'…     
++ read_liberty -corner max_tt_1p20v_25c                                         
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz        
+[05:38:24] WARNING  [STA-1140]                                   openroad.py:323
+                    /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/                
+                    ez130_8t_tt_1p20v_25c.lib.gz line 46,                       
+                    library ez130_8t_tt_1p20v_25c already                       
+                    exists.                                                     
+Reading timing models for corner nom_tt_1p20v_25c…                              
+Reading timing library for the 'nom_tt_1p20v_25c' corner at                     
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz'…     
++ read_liberty -corner nom_tt_1p20v_25c                                         
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz        
+[05:38:24] WARNING  [STA-1140]                                   openroad.py:323
+                    /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/                
+                    ez130_8t_tt_1p20v_25c.lib.gz line 46,                       
+                    library ez130_8t_tt_1p20v_25c already                       
+                    exists.                                                     
+Reading timing models for corner max_ff_1p32v_m40c…                             
+Reading timing library for the 'max_ff_1p32v_m40c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz'…    
++ read_liberty -corner max_ff_1p32v_m40c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz       
+[05:38:25] WARNING  [STA-1140]                                   openroad.py:323
+                    /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/                
+                    ez130_8t_ff_1p32v_m40c.lib.gz line 46,                      
+                    library ez130_8t_ff_1p32v_m40c already                      
+                    exists.                                                     
+Reading timing models for corner max_ss_1p08v_125c…                             
+Reading timing library for the 'max_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner max_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+[05:38:25] WARNING  [STA-1140]                                   openroad.py:323
+                    /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/                
+                    ez130_8t_ss_1p08v_125c.lib.gz line 46,                      
+                    library ez130_8t_ss_1p08v_125c already                      
+                    exists.                                                     
+Reading timing models for corner nom_ff_1p32v_m40c…                             
+Reading timing library for the 'nom_ff_1p32v_m40c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz'…    
++ read_liberty -corner nom_ff_1p32v_m40c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz       
+[05:38:25] WARNING  [STA-1140]                                   openroad.py:323
+                    /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/                
+                    ez130_8t_ff_1p32v_m40c.lib.gz line 46,                      
+                    library ez130_8t_ff_1p32v_m40c already                      
+                    exists.                                                     
+Reading timing models for corner nom_ss_1p08v_125c…                             
+Reading timing library for the 'nom_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner nom_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+[05:38:25] WARNING  [STA-1140]                                   openroad.py:323
+                    /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/                
+                    ez130_8t_ss_1p08v_125c.lib.gz line 46,                      
+                    library ez130_8t_ss_1p08v_125c already                      
+                    exists.                                                     
+Reading OpenROAD database at                                                    
+'/work/array_v1/flow/runs/n8_d2/03-openroad-globalrouting/pe_array.odb'…        
++ read_db /work/array_v1/flow/runs/n8_d2/03-openroad-globalrouting/pe_array.odb 
++ read_current_sdc                                                              
+Reading design constraints file at '/work/array_v1/flow/ez130_h10.sdc'…         
++ read_sdc /work/array_v1/flow/ez130_h10.sdc                                    
+[INFO] Using clock clk                                                          
+[INFO] Setting output delay to: 2.0                                             
+[INFO] Setting input delay to: 2.0                                              
+[INFO] Setting load to: 0.033442                                                
+[INFO] Setting clock uncertainty to: 0.25                                       
+[INFO] Setting clock transition to: 0.15                                        
+[INFO] Setting timing derate to: 5.0%                                           
+[05:38:26] WARNING  [STA-0122] cell 'FILL*' not found.           openroad.py:323
+[05:38:26] WARNING  [STA-0122] cell 'WELLTAP' not found.         openroad.py:323
++ set_routing_layers -signal Metal2-Metal5 -clock Metal2-Metal5                 
++ global_route -congestion_iterations 50 -verbose                               
+[INFO GRT-0020] Min routing layer: Metal2                                       
+[INFO GRT-0021] Max routing layer: Metal5                                       
+[INFO GRT-0022] Global adjustment: 30%                                          
+[INFO GRT-0023] Grid origin: (0, 0)                                             
+[INFO GRT-0088] Layer Metal1  Track-Pitch = 0.4200  line-2-Via Pitch: 0.3650    
+[INFO GRT-0088] Layer Metal2  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4100    
+[INFO GRT-0088] Layer Metal3  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4100    
+[INFO GRT-0088] Layer Metal4  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4100    
+[INFO GRT-0088] Layer Metal5  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4100    
+[INFO GRT-0003] Macros: 0                                                       
+[INFO GRT-0004] Blockages: 0                                                    
+[INFO GRT-0019] Found 918 clock nets.                                           
+[INFO GRT-0001] Minimum degree: 2                                               
+[INFO GRT-0002] Maximum degree: 17                                              
+                                                                                
+[INFO GRT-0053] Routing resources analysis:                                     
+          Routing      Original      Derated      Resource                      
+Layer     Direction    Resources     Resources    Reduction (%)                 
+---------------------------------------------------------------                 
+Metal1     Horizontal          0             0          0.00%                   
+Metal2     Vertical       415716        278676          32.96%                  
+Metal3     Horizontal     433046        287186          33.68%                  
+Metal4     Vertical       415716        278676          32.96%                  
+Metal5     Horizontal     428930        287186          33.05%                  
+---------------------------------------------------------------                 
+                                                                                
+[INFO GRT-0197] Via related to pin nodes: 360795                                
+[INFO GRT-0198] Via related Steiner nodes: 3830                                 
+[INFO GRT-0199] Via filling finished.                                           
+[INFO GRT-0111] Final number of vias: 429655                                    
+[INFO GRT-0112] Final usage 3D: 1527293                                         
+                                                                                
+[INFO GRT-0096] Final congestion report:                                        
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total  
+Congestion                                                                      
+--------------------------------------------------------------------------------
+-------                                                                         
+Metal1               0             0            0.00%             0 /  0 /  0   
+Metal2          278676        133879           48.04%             0 /  0 /  0   
+Metal3          287186         91634           31.91%             0 /  0 /  0   
+Metal4          278676         12036            4.32%             0 /  0 /  0   
+Metal5          287186           779            0.27%             0 /  0 /  0   
+--------------------------------------------------------------------------------
+-------                                                                         
+Total          1131724        238328           21.06%             0 /  0 /  0   
+                                                                                
+[INFO GRT-0018] Total wirelength: 2360389 um                                    
+[INFO GRT-0014] Routed nets: 80486                                              
+[INFO GRT-0303] Global routing runtime = 00:00:03                               
++ repair_design -verbose -max_wire_length 0.0 -slew_margin 40.0 -cap_margin 40.0
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining           
+---------------------------------------------------------------------           
+        0 |     +0.0% |       0 |       0 |             0 |     80657           
+     1000 |     +0.0% |       0 |       0 |             0 |     79657           
+     2000 |     +0.0% |       0 |       0 |             0 |     78657           
+     3000 |     +0.0% |       0 |       0 |             0 |     77657           
+     4000 |     +0.0% |       0 |       0 |             0 |     76657           
+     5000 |     +0.0% |       0 |       0 |             0 |     75657           
+     6000 |     +0.0% |       0 |       0 |             0 |     74657           
+     7000 |     +0.0% |       0 |       0 |             0 |     73657           
+     8000 |     +0.0% |       0 |       0 |             0 |     72657           
+     9000 |     +0.0% |       0 |       0 |             0 |     71657           
+    10000 |     +0.0% |       0 |       0 |             0 |     70657           
+    11000 |     +0.0% |       0 |       0 |             0 |     69657           
+    12000 |     +0.0% |       0 |       0 |             0 |     68657           
+    13000 |     +0.0% |       0 |       0 |             0 |     67657           
+    14000 |     +0.0% |       0 |       0 |             0 |     66657           
+    15000 |     +0.0% |       0 |       0 |             0 |     65657           
+    16000 |     +0.0% |       0 |       0 |             1 |     64657           
+    17000 |     +0.0% |       0 |       0 |             1 |     63657           
+    18000 |     +0.0% |       0 |       0 |             1 |     62657           
+    19000 |     +0.0% |       0 |       0 |             1 |     61657           
+    20000 |     +0.0% |       0 |       4 |             6 |     60657           
+    21000 |     +0.0% |       0 |       4 |             6 |     59657           
+    22000 |     +0.0% |       0 |       4 |             6 |     58657           
+    23000 |     +0.0% |       0 |       4 |             6 |     57657           
+    24000 |     +0.0% |       0 |       4 |             8 |     56657           
+    25000 |     +0.0% |       9 |      21 |            28 |     55657           
+    26000 |     +0.0% |       9 |      21 |            28 |     54657           
+    27000 |     +0.0% |       9 |      21 |            28 |     53657           
+    28000 |     +0.0% |      20 |      37 |            47 |     52657           
+    29000 |     +0.0% |      20 |      59 |            75 |     51657           
+    30000 |     +0.1% |      20 |      72 |            89 |     50657           
+    31000 |     +0.1% |      35 |      90 |           113 |     49657           
+    32000 |     +0.1% |      58 |     134 |           169 |     48657           
+    33000 |     +0.1% |      58 |     138 |           175 |     47657           
+    34000 |     +0.1% |      68 |     152 |           196 |     46657           
+    35000 |     +0.2% |      80 |     206 |           256 |     45657           
+    36000 |     +0.2% |      96 |     267 |           325 |     44657           
+    37000 |     +0.2% |      96 |     275 |           335 |     43657           
+    38000 |     +0.2% |      96 |     275 |           335 |     42657           
+    39000 |     +0.2% |      96 |     278 |           339 |     41657           
+    40000 |     +0.2% |      96 |     290 |           352 |     40657           
+    41000 |     +0.3% |     103 |     329 |           398 |     39657           
+    42000 |     +0.3% |     103 |     329 |           398 |     38657           
+    43000 |     +0.3% |     103 |     329 |           398 |     37657           
+    44000 |     +0.3% |     104 |     339 |           410 |     36657           
+    45000 |     +0.3% |     112 |     373 |           455 |     35657           
+    46000 |     +0.3% |     112 |     374 |           460 |     34657           
+    47000 |     +0.3% |     112 |     377 |           468 |     33657           
+    48000 |     +0.3% |     112 |     377 |           469 |     32657           
+    49000 |     +0.3% |     112 |     377 |           469 |     31657           
+    50000 |     +0.3% |     112 |     377 |           469 |     30657           
+    51000 |     +0.3% |     112 |     386 |           478 |     29657           
+    52000 |     +0.3% |     112 |     388 |           481 |     28657           
+    53000 |     +0.3% |     112 |     389 |           483 |     27657           
+    54000 |     +0.3% |     112 |     390 |           484 |     26657           
+    55000 |     +0.3% |     112 |     390 |           484 |     25657           
+    56000 |     +0.3% |     112 |     390 |           484 |     24657           
+    57000 |     +0.3% |     112 |     390 |           484 |     23657           
+    58000 |     +0.3% |     112 |     390 |           484 |     22657           
+    59000 |     +0.3% |     112 |     390 |           485 |     21657           
+    60000 |     +0.3% |     112 |     394 |           489 |     20657           
+    61000 |     +0.3% |     112 |     401 |           499 |     19657           
+    62000 |     +0.3% |     112 |     407 |           510 |     18657           
+    63000 |     +0.3% |     113 |     408 |           512 |     17657           
+    64000 |     +0.3% |     113 |     408 |           512 |     16657           
+    65000 |     +0.3% |     113 |     408 |           512 |     15657           
+    66000 |     +0.3% |     113 |     408 |           512 |     14657           
+    67000 |     +0.3% |     113 |     408 |           512 |     13657           
+    68000 |     +0.3% |     113 |     408 |           513 |     12657           
+    69000 |     +0.3% |     113 |     410 |           515 |     11657           
+    70000 |     +0.3% |     113 |     410 |           515 |     10657           
+    71000 |     +0.3% |     113 |     410 |           515 |      9657           
+    72000 |     +0.3% |     113 |     411 |           517 |      8657           
+    73000 |     +0.3% |     113 |     413 |           520 |      7657           
+    74000 |     +0.3% |     113 |     413 |           522 |      6657           
+    75000 |     +0.3% |     113 |     414 |           525 |      5657           
+    76000 |     +0.3% |     113 |     415 |           527 |      4657           
+    77000 |     +0.3% |     113 |     416 |           530 |      3657           
+    78000 |     +0.3% |     113 |     416 |           532 |      2657           
+    79000 |     +0.4% |     113 |     420 |           540 |      1657           
+    80000 |     +0.4% |     119 |     434 |           563 |       657           
+    final |     +0.4% |     124 |     453 |           582 |         0           
+---------------------------------------------------------------------           
+[INFO RSZ-0034] Found 657 slew violations.                                      
+[INFO RSZ-0036] Found 19 capacitance violations.                                
+[INFO RSZ-0039] Resized 124 instances.                                          
+[INFO RSZ-0038] Inserted 453 buffers in 582 nets.                               
+[INFO RSZ-0504] Runtime: 39.36s                                                 
++ detailed_placement -max_displacement  500 100                                 
+[INFO DPL-0006] Core area: 1130834.07 um^2                                      
+[INFO DPL-0007] Movable instances area: 673424.64 um^2                          
+[INFO DPL-0008] Fixed instances area within core: 24063.78 um^2                 
+[INFO DPL-0009] Utilization: 61.7%                                              
+[INFO DPL-0005] Diamond search max displacement: +/- 1190 sites horizontally,   
++/- 29 rows vertically.                                                         
+[INFO DPL-1102] Legalizing using negotiation legalizer.                         
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5  
+rows vertically                                                                 
+        Automatic search window extension enabled.                              
+        Search window extendable up to the max displacement cap of +/-1190      
+sites, +/-29 rows near walls.                                                   
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.                            
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):   
+[INFO DPL-0393]   height 1 row(s): 86661 cells                                  
+          |      Total |  Illegal |  Illegal                                    
+Iteration | Violations |    Cells |    Sites                                    
+---------------------------------------------                                   
+        0 |       1986 |       690 |      1296                                  
+        1 |        606 |       266 |       340                                  
+        2 |        323 |       119 |       204                                  
+        3 |        197 |        59 |       138                                  
+        4 |        191 |        43 |       148                                  
+        5 |        100 |        26 |        74                                  
+        6 |         71 |        11 |        60                                  
+        7 |         57 |        11 |        46                                  
+        8 |         53 |         7 |        46                                  
+        9 |         29 |         5 |        24                                  
+       10 |         28 |         8 |        20                                  
+       20 |         31 |         9 |        22                                  
+       30 |         32 |         2 |        30                                  
+       40 |         32 |         3 |        29                                  
+       50 |         36 |        13 |        23                                  
+       60 |         15 |         3 |        12                                  
+       70 |         17 |         4 |        13                                  
+       80 |          9 |         2 |         7                                  
+       88 |          0 |         0 |         0                                  
+Negotiation phase 1 converged at iteration 88.                                  
+[INFO DPL-0500] Runtime: 10.21s                                                 
+Detailed Placement Analysis                                                     
+---------------------------------                                               
+legalizer            negotiation                                                
+total moves               17246                                                 
+total displacement      68652.4 u                                               
+average displacement        0.8 u                                               
+max displacement           26.9 u                                               
+original HPWL         1396912.4 u                                               
+legalized HPWL        1430516.0 u                                               
+delta HPWL                    2 %                                               
+                                                                                
+[INFO DPL-0020] Mirrored 29409 instances                                        
+[INFO DPL-0021] HPWL before          1430516.0 u                                
+[INFO DPL-0022] HPWL after           1398447.0 u                                
+[INFO DPL-0023] HPWL delta               -2.2 %                                 
++ global_route -congestion_iterations 50 -verbose                               
+[INFO GRT-0020] Min routing layer: Metal2                                       
+[INFO GRT-0021] Max routing layer: Metal5                                       
+[INFO GRT-0022] Global adjustment: 30%                                          
+[INFO GRT-0023] Grid origin: (0, 0)                                             
+[INFO GRT-0088] Layer Metal1  Track-Pitch = 0.4200  line-2-Via Pitch: 0.3650    
+[INFO GRT-0088] Layer Metal2  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4100    
+[INFO GRT-0088] Layer Metal3  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4100    
+[INFO GRT-0088] Layer Metal4  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4100    
+[INFO GRT-0088] Layer Metal5  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4100    
+[INFO GRT-0003] Macros: 0                                                       
+[INFO GRT-0004] Blockages: 0                                                    
+[INFO GRT-0019] Found 918 clock nets.                                           
+[INFO GRT-0001] Minimum degree: 2                                               
+[INFO GRT-0002] Maximum degree: 17                                              
+                                                                                
+[INFO GRT-0053] Routing resources analysis:                                     
+          Routing      Original      Derated      Resource                      
+Layer     Direction    Resources     Resources    Reduction (%)                 
+---------------------------------------------------------------                 
+Metal1     Horizontal          0             0          0.00%                   
+Metal2     Vertical       415716        278676          32.96%                  
+Metal3     Horizontal     433046        287186          33.68%                  
+Metal4     Vertical       415716        278676          32.96%                  
+Metal5     Horizontal     428930        287186          33.05%                  
+---------------------------------------------------------------                 
+                                                                                
+[INFO GRT-0197] Via related to pin nodes: 362405                                
+[INFO GRT-0198] Via related Steiner nodes: 3879                                 
+[INFO GRT-0199] Via filling finished.                                           
+[INFO GRT-0111] Final number of vias: 431567                                    
+[INFO GRT-0112] Final usage 3D: 1533301                                         
+                                                                                
+[INFO GRT-0096] Final congestion report:                                        
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total  
+Congestion                                                                      
+--------------------------------------------------------------------------------
+-------                                                                         
+Metal1               0             0            0.00%             0 /  0 /  0   
+Metal2          278676        133820           48.02%             0 /  0 /  0   
+Metal3          287186         91845           31.98%             0 /  0 /  0   
+Metal4          278676         12220            4.39%             0 /  0 /  0   
+Metal5          287186           715            0.25%             0 /  0 /  0   
+--------------------------------------------------------------------------------
+-------                                                                         
+Total          1131724        238600           21.08%             0 /  0 /  0   
+                                                                                
+[INFO GRT-0018] Total wirelength: 2365971 um                                    
+[INFO GRT-0014] Routed nets: 80939                                              
+[INFO GRT-0303] Global routing runtime = 00:00:02                               
+Setting global connections for newly added cells…                               
+[INFO] Setting global connections...                                            
+[INFO ODB-0403] 906 connections made, 0 conflicts skipped.                      
+Updating metrics…                                                               
+Cell type report:                       Count        Area                       
+  Tap cell                               5684    24063.78                       
+  Tie cell                                256     1083.80                       
+  Buffer                                  267     1642.64                       
+  Clock buffer                            965    14979.89                       
+  Timing Repair Buffer                  23412   134697.63                       
+  Inverter                               8365    35518.49                       
+  Clock inverter                          123      539.08                       
+  Sequential cell                        6956   157060.92                       
+  Multi-Input combinational cell        40633   327902.20                       
+  Total                                 86661   697488.42                       
+Writing OpenROAD database to                                                    
+'/work/array_v1/flow/runs/n8_d2/05-openroad-repairdesignpostgrt/pe_array.odb'…  
+Writing netlist to                                                              
+'/work/array_v1/flow/runs/n8_d2/05-openroad-repairdesignpostgrt/pe_array.nl.v'… 
+Writing powered netlist to                                                      
+'/work/array_v1/flow/runs/n8_d2/05-openroad-repairdesignpostgrt/pe_array.pnl.v'…
+Writing layout to                                                               
+'/work/array_v1/flow/runs/n8_d2/05-openroad-repairdesignpostgrt/pe_array.def'…  
+Writing timing constraints to                                                   
+'/work/array_v1/flow/runs/n8_d2/05-openroad-repairdesignpostgrt/pe_array.sdc'…  
+────────────────────── Diodes on Ports Protection Routine ──────────────────────
+[05:39:31] VERBOSE  Running 'Odb.DiodesOnPorts' at                  step.py:1140
+                    'runs/n8_d2/06-odb-diodesonports'…                          
+[05:39:31] INFO     'DIODE_ON_PORTS' is set to 'none': skipping       odb.py:820
+                    'Odb.DiodesOnPorts'…                                        
+[05:39:31] INFO     Gating variable for step                   sequential.py:362
+                    'Odb.HeuristicDiodeInsertion' set to                        
+                    'False'- the step will be skipped.                          
+[05:39:31] INFO     Skipping step 'Heuristic Diode Insertion'… sequential.py:370
+──────────────────────────────── Antenna Repair ────────────────────────────────
+[05:39:31] VERBOSE  Running 'OpenROAD.RepairAntennas' at            step.py:1140
+                    'runs/n8_d2/07-openroad-repairantennas'…                    
+─────────────────────────────── Diode Insertion ────────────────────────────────
+[05:39:31] VERBOSE  Running 'OpenROAD.DiodeInsertion' at            step.py:1140
+                    'runs/n8_d2/07-openroad-repairantennas/1-openro             
+                    ad-diodeinsertion'…                                         
+[05:39:31] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[05:39:31] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_d2/07-openroad-repairantennas/1-openro             
+                    ad-diodeinsertion/openroad-diodeinsertion.log'…             
++ define_corners max_ss_1p08v_125c                                              
+Reading timing models for corner max_ss_1p08v_125c…                             
+Reading timing library for the 'max_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner max_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+Reading OpenROAD database at                                                    
+'/work/array_v1/flow/runs/n8_d2/05-openroad-repairdesignpostgrt/pe_array.odb'…  
++ read_db                                                                       
+/work/array_v1/flow/runs/n8_d2/05-openroad-repairdesignpostgrt/pe_array.odb     
++ read_current_sdc                                                              
+Reading design constraints file at '/work/array_v1/flow/ez130_h10.sdc'…         
++ read_sdc /work/array_v1/flow/ez130_h10.sdc                                    
+[INFO] Using clock clk                                                          
+[INFO] Setting output delay to: 2.0                                             
+[INFO] Setting input delay to: 2.0                                              
+[INFO] Setting load to: 0.033442                                                
+[INFO] Setting clock uncertainty to: 0.25                                       
+[INFO] Setting clock transition to: 0.15                                        
+[INFO] Setting timing derate to: 5.0%                                           
+[05:39:32] WARNING  [STA-0122] cell 'FILL*' not found.           openroad.py:323
+[05:39:32] WARNING  [STA-0122] cell 'WELLTAP' not found.         openroad.py:323
++ repair_antennas ANTENNA2 -iterations 3 -ratio_margin 20                       
+[INFO GRT-0012] Found 46 antenna violations.                                    
+[INFO GRT-0302] Inserted 56 jumpers for 45 nets.                                
+[INFO GRT-0012] Found 1 antenna violations.                                     
+[INFO DPL-0501] Legalized with 231 moves: displacement total 65887.5 u, max 10.9
+u; HPWL 1398450.3 -> 1430522.5 u (+2.3 %).                                      
+[INFO DPL-0500] Runtime: 0.82s                                                  
+[INFO GRT-0015] Inserted 6 diodes.                                              
+[INFO GRT-0012] Found 21 antenna violations.                                    
+[INFO GRT-0302] Inserted 29 jumpers for 19 nets.                                
+[INFO GRT-0012] Found 2 antenna violations.                                     
+[INFO DPL-0501] Legalized with 189 moves: displacement total 15.1 u, max 6.7 u; 
+HPWL 1430523.8 -> 1430526.2 u (+0.0 %).                                         
+[INFO DPL-0500] Runtime: 0.73s                                                  
+[INFO GRT-0015] Inserted 6 diodes.                                              
+[INFO GRT-0012] Found 0 antenna violations.                                     
+Setting global connections for newly added cells…                               
+[INFO] Setting global connections...                                            
+[INFO ODB-0403] 24 connections made, 0 conflicts skipped.                       
+Updating metrics…                                                               
+Cell type report:                       Count        Area                       
+  Tap cell                               5684    24063.78                       
+  Antenna cell                             12       33.87                       
+  Tie cell                                256     1083.80                       
+  Buffer                                  267     1642.64                       
+  Clock buffer                            965    14979.89                       
+  Timing Repair Buffer                  23412   134697.63                       
+  Inverter                               8365    35518.49                       
+  Clock inverter                          123      539.08                       
+  Sequential cell                        6956   157060.92                       
+  Multi-Input combinational cell        40633   327902.20                       
+  Total                                 86673   697522.29                       
+Writing OpenROAD database to                                                    
+'/work/array_v1/flow/runs/n8_d2/07-openroad-repairantennas/1-openroad-diodeinser
+tion/pe_array.odb'…                                                             
+Writing layout to                                                               
+'/work/array_v1/flow/runs/n8_d2/07-openroad-repairantennas/1-openroad-diodeinser
+tion/pe_array.def'…                                                             
+──────────────────────────────── Check Antennas ────────────────────────────────
+[05:40:17] VERBOSE  Running 'OpenROAD.CheckAntennas' at             step.py:1140
+                    'runs/n8_d2/07-openroad-repairantennas/2-openro             
+                    ad-checkantennas'…                                          
+[05:40:17] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[05:40:17] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_d2/07-openroad-repairantennas/2-openro             
+                    ad-checkantennas/openroad-checkantennas.log'…               
++ define_corners max_ss_1p08v_125c                                              
+Reading timing models for corner max_ss_1p08v_125c…                             
+Reading timing library for the 'max_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner max_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+Reading OpenROAD database at                                                    
+'/work/array_v1/flow/runs/n8_d2/07-openroad-repairantennas/1-openroad-diodeinser
+tion/pe_array.odb'…                                                             
++ read_db                                                                       
+/work/array_v1/flow/runs/n8_d2/07-openroad-repairantennas/1-openroad-diodeinsert
+ion/pe_array.odb                                                                
++ read_current_sdc                                                              
+Reading design constraints file at '/work/array_v1/flow/ez130_h10.sdc'…         
++ read_sdc /work/array_v1/flow/ez130_h10.sdc                                    
+[INFO] Using clock clk                                                          
+[INFO] Setting output delay to: 2.0                                             
+[INFO] Setting input delay to: 2.0                                              
+[INFO] Setting load to: 0.033442                                                
+[INFO] Setting clock uncertainty to: 0.25                                       
+[INFO] Setting clock transition to: 0.15                                        
+[INFO] Setting timing derate to: 5.0%                                           
+[05:40:17] WARNING  [STA-0122] cell 'FILL*' not found.           openroad.py:323
+[05:40:17] WARNING  [STA-0122] cell 'WELLTAP' not found.         openroad.py:323
+────────────── Resizer Timing Optimizations (Post-Global Routing) ──────────────
+[05:40:28] VERBOSE  Running 'OpenROAD.ResizerTimingPostGRT' at      step.py:1140
+                    'runs/n8_d2/08-openroad-resizertimingpostgrt'…              
+[05:40:28] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[05:40:28] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_d2/08-openroad-resizertimingpostgrt/op             
+                    enroad-resizertimingpostgrt.log'…                           
++ define_corners min_tt_1p20v_25c min_ff_1p32v_m40c min_ss_1p08v_125c           
+max_tt_1p20v_25c nom_tt_1p20v_25c max_ff_1p32v_m40c max_ss_1p08v_125c           
+nom_ff_1p32v_m40c nom_ss_1p08v_125c                                             
+Reading timing models for corner min_tt_1p20v_25c…                              
+Reading timing library for the 'min_tt_1p20v_25c' corner at                     
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz'…     
++ read_liberty -corner min_tt_1p20v_25c                                         
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz        
+Reading timing models for corner min_ff_1p32v_m40c…                             
+Reading timing library for the 'min_ff_1p32v_m40c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz'…    
++ read_liberty -corner min_ff_1p32v_m40c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz       
+Reading timing models for corner min_ss_1p08v_125c…                             
+Reading timing library for the 'min_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner min_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+Reading timing models for corner max_tt_1p20v_25c…                              
+Reading timing library for the 'max_tt_1p20v_25c' corner at                     
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz'…     
++ read_liberty -corner max_tt_1p20v_25c                                         
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz        
+[05:40:28] WARNING  [STA-1140]                                   openroad.py:323
+                    /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/                
+                    ez130_8t_tt_1p20v_25c.lib.gz line 46,                       
+                    library ez130_8t_tt_1p20v_25c already                       
+                    exists.                                                     
+Reading timing models for corner nom_tt_1p20v_25c…                              
+Reading timing library for the 'nom_tt_1p20v_25c' corner at                     
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz'…     
++ read_liberty -corner nom_tt_1p20v_25c                                         
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz        
+[05:40:29] WARNING  [STA-1140]                                   openroad.py:323
+                    /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/                
+                    ez130_8t_tt_1p20v_25c.lib.gz line 46,                       
+                    library ez130_8t_tt_1p20v_25c already                       
+                    exists.                                                     
+Reading timing models for corner max_ff_1p32v_m40c…                             
+Reading timing library for the 'max_ff_1p32v_m40c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz'…    
++ read_liberty -corner max_ff_1p32v_m40c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz       
+[05:40:29] WARNING  [STA-1140]                                   openroad.py:323
+                    /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/                
+                    ez130_8t_ff_1p32v_m40c.lib.gz line 46,                      
+                    library ez130_8t_ff_1p32v_m40c already                      
+                    exists.                                                     
+Reading timing models for corner max_ss_1p08v_125c…                             
+Reading timing library for the 'max_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner max_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+[05:40:29] WARNING  [STA-1140]                                   openroad.py:323
+                    /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/                
+                    ez130_8t_ss_1p08v_125c.lib.gz line 46,                      
+                    library ez130_8t_ss_1p08v_125c already                      
+                    exists.                                                     
+Reading timing models for corner nom_ff_1p32v_m40c…                             
+Reading timing library for the 'nom_ff_1p32v_m40c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz'…    
++ read_liberty -corner nom_ff_1p32v_m40c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz       
+[05:40:29] WARNING  [STA-1140]                                   openroad.py:323
+                    /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/                
+                    ez130_8t_ff_1p32v_m40c.lib.gz line 46,                      
+                    library ez130_8t_ff_1p32v_m40c already                      
+                    exists.                                                     
+Reading timing models for corner nom_ss_1p08v_125c…                             
+Reading timing library for the 'nom_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner nom_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+[05:40:30] WARNING  [STA-1140]                                   openroad.py:323
+                    /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/                
+                    ez130_8t_ss_1p08v_125c.lib.gz line 46,                      
+                    library ez130_8t_ss_1p08v_125c already                      
+                    exists.                                                     
+Reading OpenROAD database at                                                    
+'/work/array_v1/flow/runs/n8_d2/07-openroad-repairantennas/1-openroad-diodeinser
+tion/pe_array.odb'…                                                             
++ read_db                                                                       
+/work/array_v1/flow/runs/n8_d2/07-openroad-repairantennas/1-openroad-diodeinsert
+ion/pe_array.odb                                                                
++ read_current_sdc                                                              
+Reading design constraints file at '/work/array_v1/flow/ez130_h10.sdc'…         
++ read_sdc /work/array_v1/flow/ez130_h10.sdc                                    
+[INFO] Using clock clk                                                          
+[INFO] Setting output delay to: 2.0                                             
+[INFO] Setting input delay to: 2.0                                              
+[INFO] Setting load to: 0.033442                                                
+[INFO] Setting clock uncertainty to: 0.25                                       
+[INFO] Setting clock transition to: 0.15                                        
+[INFO] Setting timing derate to: 5.0%                                           
+[05:40:30] WARNING  [STA-0122] cell 'FILL*' not found.           openroad.py:323
+[05:40:30] WARNING  [STA-0122] cell 'WELLTAP' not found.         openroad.py:323
++ set_routing_layers -signal Metal2-Metal5 -clock Metal2-Metal5                 
++ global_route -congestion_iterations 50 -verbose                               
+[INFO GRT-0020] Min routing layer: Metal2                                       
+[INFO GRT-0021] Max routing layer: Metal5                                       
+[INFO GRT-0022] Global adjustment: 30%                                          
+[INFO GRT-0023] Grid origin: (0, 0)                                             
+[INFO GRT-0088] Layer Metal1  Track-Pitch = 0.4200  line-2-Via Pitch: 0.3650    
+[INFO GRT-0088] Layer Metal2  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4100    
+[INFO GRT-0088] Layer Metal3  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4100    
+[INFO GRT-0088] Layer Metal4  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4100    
+[INFO GRT-0088] Layer Metal5  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4100    
+[INFO GRT-0003] Macros: 0                                                       
+[INFO GRT-0004] Blockages: 0                                                    
+[INFO GRT-0019] Found 918 clock nets.                                           
+[INFO GRT-0001] Minimum degree: 2                                               
+[INFO GRT-0002] Maximum degree: 17                                              
+                                                                                
+[INFO GRT-0053] Routing resources analysis:                                     
+          Routing      Original      Derated      Resource                      
+Layer     Direction    Resources     Resources    Reduction (%)                 
+---------------------------------------------------------------                 
+Metal1     Horizontal          0             0          0.00%                   
+Metal2     Vertical       415716        278676          32.96%                  
+Metal3     Horizontal     433046        287186          33.68%                  
+Metal4     Vertical       415716        278676          32.96%                  
+Metal5     Horizontal     428930        287186          33.05%                  
+---------------------------------------------------------------                 
+                                                                                
+[INFO GRT-0197] Via related to pin nodes: 375334                                
+[INFO GRT-0198] Via related Steiner nodes: 3924                                 
+[INFO GRT-0199] Via filling finished.                                           
+[INFO GRT-0111] Final number of vias: 450260                                    
+[INFO GRT-0112] Final usage 3D: 1595582                                         
+                                                                                
+[INFO GRT-0096] Final congestion report:                                        
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total  
+Congestion                                                                      
+--------------------------------------------------------------------------------
+-------                                                                         
+Metal1               0             0            0.00%             0 /  0 /  0   
+Metal2          278676        134373           48.22%             0 /  0 /  0   
+Metal3          287186         97772           34.04%             0 /  0 /  0   
+Metal4          278676         11800            4.23%             0 /  0 /  0   
+Metal5          287186           857            0.30%             0 /  0 /  0   
+--------------------------------------------------------------------------------
+-------                                                                         
+Total          1131724        244802           21.63%             0 /  0 /  0   
+                                                                                
+[INFO GRT-0018] Total wirelength: 2437961 um                                    
+[INFO GRT-0014] Routed nets: 80939                                              
+[INFO GRT-0303] Global routing runtime = 00:00:03                               
++ repair_timing -verbose -setup -setup_margin 0.3 -max_buffer_percent 50.0      
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove      
+BufferMove CloneMove SplitLoadMove                                              
+[INFO RSZ-0098] No setup violations found                                       
+[INFO RSZ-0505] Runtime: 19.85s                                                 
++ repair_timing -verbose -hold -setup_margin 0.3 -hold_margin 0.12              
+-max_buffer_percent 50.0                                                        
+[INFO RSZ-0046] Found 111 endpoints with hold violations.                       
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   |   
+Endpoint                                                                        
+--------------------------------------------------------------------------------
+------                                                                          
+        0 |       0 |       0 |            0 |    +0.0% |  -0.044 |  -0.579 |   
+_337_/D                                                                         
+       10 |       0 |      18 |            0 |    +0.0% |  -0.030 |  -0.245 |   
+_287_/D                                                                         
+       20 |       0 |      38 |            0 |    +0.0% |  -0.011 |  -0.049 |   
+_339_/D                                                                         
+       30 |       0 |      57 |            0 |    +0.0% |   0.001 |   0.000 |   
+_397_/D                                                                         
+       40 |       0 |      71 |            0 |    +0.1% |   0.009 |   0.000 |   
+_380_/D                                                                         
+       50 |       0 |      81 |            0 |    +0.1% |   0.014 |   0.000 |   
+_395_/D                                                                         
+       60 |       0 |      91 |            0 |    +0.1% |   0.020 |   0.000 |   
+_370_/D                                                                         
+       70 |       0 |     101 |            0 |    +0.1% |   0.036 |   0.000 |   
+_312_/D                                                                         
+       80 |       0 |     111 |            0 |    +0.1% |   0.057 |   0.000 |   
+_307_/D                                                                         
+       90 |       0 |     121 |            0 |    +0.1% |   0.078 |   0.000 |   
+_303_/D                                                                         
+      100 |       0 |     131 |            0 |    +0.1% |   0.107 |   0.000 |   
+g_row[0].g_col[1].u_pe._1780_/D                                                 
+      110 |       0 |     141 |            0 |    +0.1% |   0.117 |   0.000 |   
+g_row[5].g_col[7].u_pe._1770_/D                                                 
+    final |       0 |     143 |            0 |    +0.1% |   0.121 |   0.000 |   
+g_row[5].g_col[0].u_pe._1731_/D                                                 
+--------------------------------------------------------------------------------
+------                                                                          
+[INFO RSZ-0032] Inserted 143 hold buffers.                                      
+[INFO RSZ-0506] Runtime: 8.45s                                                  
++ detailed_placement -max_displacement  500 100                                 
+[INFO DPL-0006] Core area: 1130834.07 um^2                                      
+[INFO DPL-0007] Movable instances area: 674265.72 um^2                          
+[INFO DPL-0008] Fixed instances area within core: 24063.78 um^2                 
+[INFO DPL-0009] Utilization: 61.8%                                              
+[INFO DPL-0005] Diamond search max displacement: +/- 1190 sites horizontally,   
++/- 29 rows vertically.                                                         
+[INFO DPL-1102] Legalizing using negotiation legalizer.                         
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5  
+rows vertically                                                                 
+        Automatic search window extension enabled.                              
+        Search window extendable up to the max displacement cap of +/-1190      
+sites, +/-29 rows near walls.                                                   
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.                            
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):   
+[INFO DPL-0393]   height 1 row(s): 86816 cells                                  
+          |      Total |  Illegal |  Illegal                                    
+Iteration | Violations |    Cells |    Sites                                    
+---------------------------------------------                                   
+        0 |        293 |       101 |       192                                  
+        1 |         89 |        49 |        40                                  
+        2 |        117 |        45 |        72                                  
+        3 |        121 |        45 |        76                                  
+        4 |        137 |        33 |       104                                  
+        5 |        111 |        33 |        78                                  
+        6 |        184 |        38 |       146                                  
+        7 |        174 |        22 |       152                                  
+        8 |        170 |        22 |       148                                  
+        9 |        192 |        28 |       164                                  
+       10 |        144 |        25 |       119                                  
+       20 |         74 |        15 |        59                                  
+       30 |         95 |        12 |        83                                  
+       40 |         29 |         7 |        22                                  
+       50 |         19 |         8 |        11                                  
+       60 |         32 |        13 |        19                                  
+       70 |        114 |        21 |        93                                  
+       80 |        119 |        41 |        78                                  
+       90 |         75 |        30 |        45                                  
+      100 |         73 |        16 |        57                                  
+      110 |         29 |         9 |        20                                  
+      120 |         19 |         6 |        13                                  
+      130 |         18 |         6 |        12                                  
+      140 |         19 |         3 |        16                                  
+      150 |         15 |         3 |        12                                  
+      159 |          0 |         0 |         0                                  
+Negotiation phase 1 converged at iteration 159.                                 
+[INFO DPL-0500] Runtime: 18.87s                                                 
+Detailed Placement Analysis                                                     
+---------------------------------                                               
+legalizer            negotiation                                                
+total moves                4493                                                 
+total displacement       3208.8 u                                               
+average displacement        0.0 u                                               
+max displacement           36.1 u                                               
+original HPWL         1430713.4 u                                               
+legalized HPWL        1433106.1 u                                               
+delta HPWL                    0 %                                               
+                                                                                
+[INFO DPL-0020] Mirrored 29515 instances                                        
+[INFO DPL-0021] HPWL before          1433106.1 u                                
+[INFO DPL-0022] HPWL after           1400953.3 u                                
+[INFO DPL-0023] HPWL delta               -2.2 %                                 
++ global_route -congestion_iterations 50 -verbose                               
+[INFO GRT-0020] Min routing layer: Metal2                                       
+[INFO GRT-0021] Max routing layer: Metal5                                       
+[INFO GRT-0022] Global adjustment: 30%                                          
+[INFO GRT-0023] Grid origin: (0, 0)                                             
+[INFO GRT-0088] Layer Metal1  Track-Pitch = 0.4200  line-2-Via Pitch: 0.3650    
+[INFO GRT-0088] Layer Metal2  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4100    
+[INFO GRT-0088] Layer Metal3  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4100    
+[INFO GRT-0088] Layer Metal4  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4100    
+[INFO GRT-0088] Layer Metal5  Track-Pitch = 0.4200  line-2-Via Pitch: 0.4100    
+[INFO GRT-0003] Macros: 0                                                       
+[INFO GRT-0004] Blockages: 0                                                    
+[INFO GRT-0019] Found 918 clock nets.                                           
+[INFO GRT-0001] Minimum degree: 2                                               
+[INFO GRT-0002] Maximum degree: 17                                              
+                                                                                
+[INFO GRT-0053] Routing resources analysis:                                     
+          Routing      Original      Derated      Resource                      
+Layer     Direction    Resources     Resources    Reduction (%)                 
+---------------------------------------------------------------                 
+Metal1     Horizontal          0             0          0.00%                   
+Metal2     Vertical       415716        278676          32.96%                  
+Metal3     Horizontal     433046        287186          33.68%                  
+Metal4     Vertical       415716        278676          32.96%                  
+Metal5     Horizontal     428930        287186          33.05%                  
+---------------------------------------------------------------                 
+                                                                                
+[INFO GRT-0197] Via related to pin nodes: 362871                                
+[INFO GRT-0198] Via related Steiner nodes: 3879                                 
+[INFO GRT-0199] Via filling finished.                                           
+[INFO GRT-0111] Final number of vias: 432246                                    
+[INFO GRT-0112] Final usage 3D: 1535744                                         
+                                                                                
+[INFO GRT-0096] Final congestion report:                                        
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total  
+Congestion                                                                      
+--------------------------------------------------------------------------------
+-------                                                                         
+Metal1               0             0            0.00%             0 /  0 /  0   
+Metal2          278676        133940           48.06%             0 /  0 /  0   
+Metal3          287186         91950           32.02%             0 /  0 /  0   
+Metal4          278676         12333            4.43%             0 /  0 /  0   
+Metal5          287186           783            0.27%             0 /  0 /  0   
+--------------------------------------------------------------------------------
+-------                                                                         
+Total          1131724        239006           21.12%             0 /  0 /  0   
+                                                                                
+[INFO GRT-0018] Total wirelength: 2370097 um                                    
+[INFO GRT-0014] Routed nets: 81082                                              
+[INFO GRT-0303] Global routing runtime = 00:00:03                               
+Setting global connections for newly added cells…                               
+[INFO] Setting global connections...                                            
+[INFO ODB-0403] 286 connections made, 0 conflicts skipped.                      
+Updating metrics…                                                               
+Cell type report:                       Count        Area                       
+  Tap cell                               5684    24063.78                       
+  Antenna cell                             12       33.87                       
+  Tie cell                                256     1083.80                       
+  Buffer                                  267     1642.64                       
+  Clock buffer                            965    14979.89                       
+  Timing Repair Buffer                  23555   135504.84                       
+  Inverter                               8365    35518.49                       
+  Clock inverter                          123      539.08                       
+  Sequential cell                        6956   157060.92                       
+  Multi-Input combinational cell        40633   327902.20                       
+  Total                                 86816   698329.50                       
+Writing OpenROAD database to                                                    
+'/work/array_v1/flow/runs/n8_d2/08-openroad-resizertimingpostgrt/pe_array.odb'… 
+Writing netlist to                                                              
+'/work/array_v1/flow/runs/n8_d2/08-openroad-resizertimingpostgrt/pe_array.nl.v'…
+Writing powered netlist to                                                      
+'/work/array_v1/flow/runs/n8_d2/08-openroad-resizertimingpostgrt/pe_array.pnl.v'
+…                                                                               
+Writing layout to                                                               
+'/work/array_v1/flow/runs/n8_d2/08-openroad-resizertimingpostgrt/pe_array.def'… 
+Writing timing constraints to                                                   
+'/work/array_v1/flow/runs/n8_d2/08-openroad-resizertimingpostgrt/pe_array.sdc'… 
+──────────────────────────────── Antenna Repair ────────────────────────────────
+[05:41:34] VERBOSE  Running 'OpenROAD.RepairAntennas-1' at          step.py:1140
+                    'runs/n8_d2/09-openroad-repairantennas-1'…                  
+─────────────────────────────── Diode Insertion ────────────────────────────────
+[05:41:34] VERBOSE  Running 'OpenROAD.DiodeInsertion' at            step.py:1140
+                    'runs/n8_d2/09-openroad-repairantennas-1/1-open             
+                    road-diodeinsertion'…                                       
+[05:41:34] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[05:41:34] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_d2/09-openroad-repairantennas-1/1-open             
+                    road-diodeinsertion/openroad-diodeinsertion.log             
+                    '…                                                          
++ define_corners max_ss_1p08v_125c                                              
+Reading timing models for corner max_ss_1p08v_125c…                             
+Reading timing library for the 'max_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner max_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+Reading OpenROAD database at                                                    
+'/work/array_v1/flow/runs/n8_d2/08-openroad-resizertimingpostgrt/pe_array.odb'… 
++ read_db                                                                       
+/work/array_v1/flow/runs/n8_d2/08-openroad-resizertimingpostgrt/pe_array.odb    
++ read_current_sdc                                                              
+Reading design constraints file at '/work/array_v1/flow/ez130_h10.sdc'…         
++ read_sdc /work/array_v1/flow/ez130_h10.sdc                                    
+[INFO] Using clock clk                                                          
+[INFO] Setting output delay to: 2.0                                             
+[INFO] Setting input delay to: 2.0                                              
+[INFO] Setting load to: 0.033442                                                
+[INFO] Setting clock uncertainty to: 0.25                                       
+[INFO] Setting clock transition to: 0.15                                        
+[INFO] Setting timing derate to: 5.0%                                           
+[05:41:35] WARNING  [STA-0122] cell 'FILL*' not found.           openroad.py:323
+[05:41:35] WARNING  [STA-0122] cell 'WELLTAP' not found.         openroad.py:323
++ repair_antennas ANTENNA2 -iterations 3 -ratio_margin 20                       
+[INFO GRT-0012] Found 45 antenna violations.                                    
+[INFO GRT-0302] Inserted 54 jumpers for 44 nets.                                
+[INFO GRT-0012] Found 1 antenna violations.                                     
+[INFO DPL-0501] Legalized with 0 moves: displacement total 66088.7 u, max 10.9  
+u; HPWL 1400953.3 -> 1433107.4 u (+2.3 %).                                      
+[INFO DPL-0500] Runtime: 1.04s                                                  
+[INFO GRT-0015] Inserted 1 diodes.                                              
+[INFO GRT-0012] Found 16 antenna violations.                                    
+[INFO GRT-0302] Inserted 25 jumpers for 16 nets.                                
+[INFO GRT-0012] Found 0 antenna violations.                                     
+Setting global connections for newly added cells…                               
+[INFO] Setting global connections...                                            
+[INFO ODB-0403] 2 connections made, 0 conflicts skipped.                        
+Updating metrics…                                                               
+Cell type report:                       Count        Area                       
+  Tap cell                               5684    24063.78                       
+  Antenna cell                             13       36.69                       
+  Tie cell                                256     1083.80                       
+  Buffer                                  267     1642.64                       
+  Clock buffer                            965    14979.89                       
+  Timing Repair Buffer                  23555   135504.84                       
+  Inverter                               8365    35518.49                       
+  Clock inverter                          123      539.08                       
+  Sequential cell                        6956   157060.92                       
+  Multi-Input combinational cell        40633   327902.20                       
+  Total                                 86817   698332.32                       
+Writing OpenROAD database to                                                    
+'/work/array_v1/flow/runs/n8_d2/09-openroad-repairantennas-1/1-openroad-diodeins
+ertion/pe_array.odb'…                                                           
+Writing layout to                                                               
+'/work/array_v1/flow/runs/n8_d2/09-openroad-repairantennas-1/1-openroad-diodeins
+ertion/pe_array.def'…                                                           
+──────────────────────────────── Check Antennas ────────────────────────────────
+[05:42:16] VERBOSE  Running 'OpenROAD.CheckAntennas' at             step.py:1140
+                    'runs/n8_d2/09-openroad-repairantennas-1/2-open             
+                    road-checkantennas'…                                        
+[05:42:16] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[05:42:16] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_d2/09-openroad-repairantennas-1/2-open             
+                    road-checkantennas/openroad-checkantennas.log'…             
++ define_corners max_ss_1p08v_125c                                              
+Reading timing models for corner max_ss_1p08v_125c…                             
+Reading timing library for the 'max_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner max_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+Reading OpenROAD database at                                                    
+'/work/array_v1/flow/runs/n8_d2/09-openroad-repairantennas-1/1-openroad-diodeins
+ertion/pe_array.odb'…                                                           
++ read_db                                                                       
+/work/array_v1/flow/runs/n8_d2/09-openroad-repairantennas-1/1-openroad-diodeinse
+rtion/pe_array.odb                                                              
++ read_current_sdc                                                              
+Reading design constraints file at '/work/array_v1/flow/ez130_h10.sdc'…         
++ read_sdc /work/array_v1/flow/ez130_h10.sdc                                    
+[INFO] Using clock clk                                                          
+[INFO] Setting output delay to: 2.0                                             
+[INFO] Setting input delay to: 2.0                                              
+[INFO] Setting load to: 0.033442                                                
+[INFO] Setting clock uncertainty to: 0.25                                       
+[INFO] Setting clock transition to: 0.15                                        
+[INFO] Setting timing derate to: 5.0%                                           
+[05:42:16] WARNING  [STA-0122] cell 'FILL*' not found.           openroad.py:323
+[05:42:16] WARNING  [STA-0122] cell 'WELLTAP' not found.         openroad.py:323
+─────────────────────── Static Timing Analysis (Mid-PnR) ───────────────────────
+[05:42:27] VERBOSE  Running 'OpenROAD.STAMidPNR-3' at               step.py:1140
+                    'runs/n8_d2/10-openroad-stamidpnr-3'…                       
+[05:42:27] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[05:42:27] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/n8_d2/10-openroad-stamidpnr-3/openroad-st             
+                    amidpnr-3.log'…                                             
++ set_cmd_units -time ns -capacitance pF -current mA -voltage V -resistance kOhm
+-distance um                                                                    
++ define_corners max_ss_1p08v_125c                                              
+Reading timing models for corner max_ss_1p08v_125c…                             
+Reading timing library for the 'max_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner max_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+Reading OpenROAD database at                                                    
+'/work/array_v1/flow/runs/n8_d2/09-openroad-repairantennas-1/1-openroad-diodeins
+ertion/pe_array.odb'…                                                           
++ read_db                                                                       
+/work/array_v1/flow/runs/n8_d2/09-openroad-repairantennas-1/1-openroad-diodeinse
+rtion/pe_array.odb                                                              
++ read_current_sdc                                                              
+Reading design constraints file at '/work/array_v1/flow/ez130_h10.sdc'…         
++ read_sdc /work/array_v1/flow/ez130_h10.sdc                                    
+[INFO] Using clock clk                                                          
+[INFO] Setting output delay to: 2.0                                             
+[INFO] Setting input delay to: 2.0                                              
+[INFO] Setting load to: 0.033442                                                
+[INFO] Setting clock uncertainty to: 0.25                                       
+[INFO] Setting clock transition to: 0.15                                        
+[INFO] Setting timing derate to: 5.0%                                           
+[05:42:27] WARNING  [STA-0122] cell 'FILL*' not found.           openroad.py:323
+[05:42:27] WARNING  [STA-0122] cell 'WELLTAP' not found.         openroad.py:323
++ estimate_parasitics -global_routing                                           
+[05:42:46] INFO     Skipping step 'Detailed Routing'…          sequential.py:370
+[05:42:46] INFO     Skipping step 'Remove Obstructions'…       sequential.py:370
+[05:42:46] INFO     Skipping step 'Check Antennas'…            sequential.py:370
+[05:42:46] INFO     Skipping step 'Routing DRC Checker'…       sequential.py:370
+[05:42:46] INFO     Skipping step 'Report Disconnected Pins'…  sequential.py:370
+[05:42:46] INFO     Skipping step 'Disconnected Pins Checker'… sequential.py:370
+[05:42:46] INFO     Skipping step 'Report Wire Length'…        sequential.py:370
+[05:42:46] INFO     Skipping step 'Wire Length Threshold       sequential.py:370
+                    Checker'…                                                   
+[05:42:46] INFO     Skipping step 'Fill Insertion'…            sequential.py:370
+[05:42:46] INFO     Skipping step 'Generate Cell Frequency     sequential.py:370
+                    Tables'…                                                    
+[05:42:46] INFO     Skipping step 'Parasitics (RC)             sequential.py:370
+                    Extraction'…                                                
+[05:42:46] INFO     Skipping step 'STA (Post-PnR)'…            sequential.py:370
+[05:42:46] INFO     Skipping step 'IR Drop Report'…            sequential.py:370
+[05:42:46] INFO     Skipping step 'GDSII Stream Out (Magic)'…  sequential.py:370
+[05:42:46] INFO     Skipping step 'GDSII Stream Out            sequential.py:370
+                    (KLayout)'…                                                 
+[05:42:46] INFO     Skipping step 'Render Image (w/ KLayout)'… sequential.py:370
+[05:42:46] INFO     Skipping step 'Write LEF (Magic)'…         sequential.py:370
+[05:42:46] INFO     Skipping step 'Check Antenna Properties of sequential.py:370
+                    Pins in The Generated Design LEF view'…                     
+[05:42:46] INFO     Skipping step 'KLayout vs. Magic XOR'…     sequential.py:370
+[05:42:46] INFO     Skipping step 'XOR Difference Checker'…    sequential.py:370
+[05:42:46] INFO     Skipping step 'DRC'…                       sequential.py:370
+[05:42:46] INFO     Skipping step 'Design Rule Check           sequential.py:370
+                    (KLayout)'…                                                 
+[05:42:46] INFO     Skipping step 'Magic DRC Checker'…         sequential.py:370
+[05:42:46] INFO     Skipping step 'KLayout DRC Checker'…       sequential.py:370
+[05:42:46] INFO     Skipping step 'SPICE Extraction'…          sequential.py:370
+[05:42:46] INFO     Skipping step 'Illegal Overlap Checker'…   sequential.py:370
+[05:42:46] INFO     Gating variable for step 'Netgen.LVS' set  sequential.py:362
+                    to 'False'- the step will be skipped.                       
+[05:42:46] INFO     Skipping step 'Netgen LVS'…                sequential.py:370
+[05:42:46] INFO     Gating variable for step 'Checker.LVS' set sequential.py:362
+                    to 'False'- the step will be skipped.                       
+[05:42:46] INFO     Skipping step 'LVS Error Checker'…         sequential.py:370
+[05:42:46] INFO     Gating variable for step 'Yosys.EQY' set   sequential.py:362
+                    to 'False'- the step will be skipped.                       
+[05:42:46] INFO     Skipping step 'Equivalence Check'…         sequential.py:370
+[05:42:46] INFO     Skipping step 'Setup Timing Violations     sequential.py:370
+                    Checker'…                                                   
+[05:42:46] INFO     Skipping step 'Hold Timing Violations      sequential.py:370
+                    Checker'…                                                   
+[05:42:46] INFO     Skipping step 'Max Slew Violations         sequential.py:370
+                    Checker'…                                                   
+[05:42:46] INFO     Skipping step 'Max Cap Violations          sequential.py:370
+                    Checker'…                                                   
+[05:42:46] INFO     Skipping step 'Report Manufacturability'…  sequential.py:370
+[05:42:46] INFO     Saving views to                                 state.py:209
+                    '/work/array_v1/flow/runs/n8_d2/final'…                     
+[05:42:47] INFO     Flow complete.                             sequential.py:413
+Classic' - Stage 81 - Report Manufacturability ━━━━━━━━━━━━━━━━━━━ 81/81 0:09:29
+
+[05:42:47] WARNING  The following warnings were generated by the     flow.py:699
+                    flow:                                                       
+[05:42:47] WARNING  [OpenROAD.ResizerTimingPostCTS] [STA-1140]       flow.py:701
+                    /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez13            
+                    0_8t_tt_1p20v_25c.lib.gz line 46, library                   
+                    ez130_8t_tt_1p20v_25c already exists. (and 17               
+                    similar warnings)                                           
+[05:42:47] WARNING  [OpenROAD.ResizerTimingPostCTS] [STA-0122] cell  flow.py:701
+                    'FILL*' not found. (and 21 similar warnings)                
+[05:42:47] WARNING  [OpenROAD.ResizerTimingPostCTS] [DPL-0700]       flow.py:701
+                    Negotiation phase 1: violations stuck at 2 for 3            
+                    consecutive iterations.                                     

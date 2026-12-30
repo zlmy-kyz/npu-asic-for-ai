@@ -23,7 +23,7 @@ def corners(d="n2"):
     return o + [f"| {c} | {r['setup_ws']:+.3f} | {r['hold_ws']:+.3f} | {r['skew']:.3f} | {r['slew_vio']} | {r['cap_vio']} |" for c, r in J(A + f"/reports/{d}/sta_signoff.json")["corners"].items()]
 def neg():
     o = ["| 反例 | 弄坏了什么 | 判决里该报的项：正常 → 弄坏后 | 报没报 |", "| --- | --- | --- | --- |"]
-    for f in sorted(glob.glob(A + "/reports/neg/*/result.json")):
+    for f in sorted([f for f in glob.glob(A + "/reports/neg/*/result.json") if "/unc_" not in f]):
         r = J(f); ch = "；".join(x for x in r["changed"] if not x.startswith("指标：")).replace("|", "\\|")
         o.append(f"| [`{r['case']}`](neg/{r['case']}/) | {ch} | " + "；".join(f"{w}：{num(x['clean'])} → {num(x['broken'])}" for w, x in r["values"].items()) + f" | {'报了' if r['caught'] else '**没报**'} |")
     return o
@@ -59,5 +59,5 @@ def hold():
     return ["| 项 | hold 0.25 ns（现在的签核标准） | hold 0.10 ns（试跑） |", "| --- | --- | --- |"] + [f"| {k} | {a} | {b} |" for k, a, b in zip(n, *R)]
 t = open(sys.argv[1]).read()
 for k, f in (("VERDICT", verdict), ("CORNERS", corners), ("NEG", neg), ("RCX", rcx), ("FIT", fit), ("CORNERS_V12", lambda: corners("n2_v12")), ("VERDICT_V12", verdict_cmp), ("HOLD", hold)): t = t.replace("{{" + k + "}}", "\n".join(f()))
-n = [J(f)["caught"] for f in glob.glob(A + "/reports/neg/*/result.json")]; assert all(n); t = t.replace("{{NNEG}}", str(len(n)))
+n = [J(f)["caught"] for f in [f for f in glob.glob(A + "/reports/neg/*/result.json") if "/unc_" not in f]]; assert all(n); t = t.replace("{{NNEG}}", str(len(n)))
 assert "{{" not in t; open(sys.argv[2], "w").write(t)

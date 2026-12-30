@@ -1,0 +1,19 @@
+{
+ "case": "unc_missing",
+ "changed": [
+  "SDC：删掉 hold 不确定度，报告里没有这一行（1 处）"
+ ],
+ "expected": [
+  "hold 实际扣的不确定度"
+ ],
+ "caught": true,
+ "also_failed": [],
+ "values": {
+  "hold 实际扣的不确定度": {
+   "clean": 0.1,
+   "broken": null,
+   "detail": "min_ss_1p08v_125c 读到 0 个不确定度、1 个余量；min_tt_1p20v_25c 读到 0 个不确定度、1 个余量；min_ff_1p32v_m40c 读到 0 个不确定度、1 个余量"
+  }
+ },
+ "seconds": 2
+}

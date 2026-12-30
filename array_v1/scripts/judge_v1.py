@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sign-off verdict for one run, spec v1.1 "签核定义". Every item is read from the
+"""Sign-off verdict for one run, spec v1.3 "签核定义". Every item is read from the
 output of the tool that checked it; a missing file, a missing number or a check
 that did not reach its end mark is a FAIL, never a zero.
 
@@ -10,13 +10,15 @@ REPORT_DIR (reports/<run>/, made by flow/signoff.sh) holds
   sta_signoff.json      scripts/sta_signoff.py (9 corners)
   fill_diff.json        checks/fill_diff.py            drc_{main,maximal,wide,antenna,density}.json
   rules.json            checks/rule_coverage.py        lvs.json, power_grid.json
+  sta/<corner>/{setup,hold}_worst.rpt   the worst paths, for the uncertainty that was really applied
 Exit code 0 only if every item passes. max fanout, IR drop and power are printed
 as records and do not count.
 """
-import json, os, sys
+import json, os, re, sys
 
 C9 = [f"{p}_{c}" for p in ("min", "nom", "max") for c in ("ss_1p08v_125c", "tt_1p20v_25c", "ff_1p32v_m40c")]
 SKEW_LIMIT = 0.5   # ns, 5 % of the 10 ns period
+UNCERTAINTY = {"setup": 0.25, "hold": 0.10}   # ns, spec v1.3, the same in all 9 corners
 METRIC0 = [  # (class, item, LibreLane metric)
     ("版图", "布线 DRC", "route__drc_errors"),
     ("版图", "Magic DRC", "magic__drc_error__count"),
@@ -28,6 +30,24 @@ METRIC0 = [  # (class, item, LibreLane metric)
     ("综合", "没映射的单元", "design__instance_unmapped__count"),
     ("综合", "综合检查错误", "synthesis__check_error__count"),
 ]
+
+
+def applied_uncertainty(d, kind, sta):
+    """What the worst paths of the 9 corners really subtract. Returns (value, detail):
+    the value furthest from the spec, or None if one corner cannot be read. The
+    report has to be the one the verdict is about: same corner, same netlist name
+    line, same slack as sta_signoff.json."""
+    sign = -1 if kind == "setup" else 1; val = {}; err = []
+    for c in C9:
+        try: t = open(os.path.join(d, "sta", c, f"{kind}_worst.rpt")).read()
+        except OSError: err.append(f"{c} 没有报告"); continue
+        u = re.findall(r"^\s+(-?\d+\.\d+)\s+-?\d+\.\d+\s+clock uncertainty\s*$", t, re.M)
+        k = re.findall(r"^\s+(-?\d+\.\d+)\s+slack \((?:MET|VIOLATED)\)", t, re.M); ws = sta.get(c, {}).get(f"{kind}_ws")
+        if len(u) != 1 or len(k) != 1: err.append(f"{c} 读到 {len(u)} 个不确定度、{len(k)} 个余量"); continue
+        if f"# corner {c}\n" not in t or ws is None or abs(float(k[0]) - ws) > 6e-5: err.append(f"{c} 的报告和 STA 汇总对不上"); continue
+        val[c] = sign * float(u[0])
+    if err: return None, "；".join(err[:3])
+    w = max(C9, key=lambda c: abs(val[c] - UNCERTAINTY[kind])); return val[w], w
 
 
 def judge(d):
@@ -53,6 +73,9 @@ def judge(d):
         w = f(v, key=v.get); return v[w], w
     for n, k in (("setup 最差", "setup_ws"), ("hold 最差", "hold_ws")):
         v, w = corners(k, min); add("时序", n, v, v is not None and v >= 0, "≥ 0 ns", w)
+    for k in ("setup", "hold"):
+        v, w = applied_uncertainty(d, k, C)
+        add("时序", f"{k} 实际扣的不确定度", v, v is not None and abs(v - UNCERTAINTY[k]) < 5e-5, f"= {UNCERTAINTY[k]:.2f} ns", w)
     v, w = corners("unconstrained", max); zero("时序", "没有约束的端点", v, w)
     v, w = corners("no_clock", max); zero("时序", "没有时钟的触发器", v, w)
     v, w = corners("no_input_delay", max); zero("时序", "没有输入延迟的输入口", v, w)

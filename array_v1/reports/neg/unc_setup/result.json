@@ -1,0 +1,19 @@
+{
+ "case": "unc_setup",
+ "changed": [
+  "SDC：setup 不确定度 0.25 → 0.10 ns（1 处）"
+ ],
+ "expected": [
+  "setup 实际扣的不确定度"
+ ],
+ "caught": true,
+ "also_failed": [],
+ "values": {
+  "setup 实际扣的不确定度": {
+   "clean": 0.25,
+   "broken": 0.1,
+   "detail": "min_ss_1p08v_125c"
+  }
+ },
+ "seconds": 2
+}

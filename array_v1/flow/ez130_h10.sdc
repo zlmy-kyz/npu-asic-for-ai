@@ -71,7 +71,7 @@ set_load $cap_load [all_outputs]
 
 puts "\[INFO] Setting clock uncertainty to: $::env(CLOCK_UNCERTAINTY_CONSTRAINT)"
 set_clock_uncertainty -setup $::env(CLOCK_UNCERTAINTY_CONSTRAINT) $clocks
-# trial of spec v1.2 "第 0 步补做" no. 2, record only: hold uncertainty 0.10 ns
+# spec v1.3: hold uncertainty 0.10 ns, setup stays 0.25 ns (N = 8 P&R and sign-off)
 set_clock_uncertainty -hold 0.10 $clocks
 
 puts "\[INFO] Setting clock transition to: $::env(CLOCK_TRANSITION_CONSTRAINT)"

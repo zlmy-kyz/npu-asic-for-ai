@@ -1,0 +1,92 @@
+# worst setup path (sign-off SDC, derate and uncertainty included)
+# corner max_tt_1p20v_25c
+# netlist /work/array_v1/flow/runs/n8_r1/54-openroad-fillinsertion/pe_array.nl.v
+# spef runs/n8_r1/56-openroad-rcx/max/pe_array.max.spef
+# sdc /work/array_v1/flow/runs/n8_r1/57-openroad-stapostpnr/nom_tt_1p20v_25c/resolved.sdc
+# lib /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: g_row[7].g_col[3].u_pe._1802_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock clk (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              2.0000    2.0000 ^ input external delay
+     6    0.1208    0.2889    0.2164    2.2164 ^ rst_n (in)
+                                                 rst_n (net)
+                    0.2901    0.0000    2.2164 ^ fanout66/A (BUFX2)
+     3    0.0374    0.1806    0.2828    2.4992 ^ fanout66/Y (BUFX2)
+                                                 net66 (net)
+                    0.1807    0.0018    2.5010 ^ max_cap32443/A (BUFX12)
+     9    0.0929    0.0957    0.1907    2.6917 ^ max_cap32443/Y (BUFX12)
+                                                 net32443 (net)
+                    0.1137    0.0332    2.7249 ^ fanout45/A (BUFX2)
+     5    0.0559    0.2653    0.2807    3.0055 ^ fanout45/Y (BUFX2)
+                                                 net45 (net)
+                    0.2653    0.0024    3.0080 ^ fanout40/A (BUFX1)
+     3    0.0178    0.1726    0.2449    3.2529 ^ fanout40/Y (BUFX1)
+                                                 net40 (net)
+                    0.1726    0.0012    3.2540 ^ max_cap32439/A (BUFX6)
+     5    0.0471    0.0955    0.1970    3.4510 ^ max_cap32439/Y (BUFX6)
+                                                 net32439 (net)
+                    0.0968    0.0095    3.4605 ^ fanout39/A (BUFX1)
+     5    0.0427    0.4003    0.3640    3.8245 ^ fanout39/Y (BUFX1)
+                                                 net39 (net)
+                    0.4004    0.0042    3.8287 ^ fanout38/A (BUFX1)
+     7    0.0239    0.2291    0.3148    4.1435 ^ fanout38/Y (BUFX1)
+                                                 net38 (net)
+                    0.2291    0.0012    4.1447 ^ load_slew34794/A (BUFX6)
+     4    0.0341    0.0757    0.2042    4.3489 ^ load_slew34794/Y (BUFX6)
+                                                 net34793 (net)
+                    0.0759    0.0026    4.3514 ^ g_row[7].g_col[3].u_pe._1294_/A (INVX1)
+     6    0.0254    0.2015    0.1941    4.5456 v g_row[7].g_col[3].u_pe._1294_/Y (INVX1)
+                                                 g_row[7].g_col[3].u_pe._0603_ (net)
+                    0.2015    0.0006    4.5462 v place29622/A (BUFX3)
+     7    0.0274    0.0879    0.2058    4.7520 v place29622/Y (BUFX3)
+                                                 net29622 (net)
+                    0.0882    0.0042    4.7562 v place29621/A (BUFX3)
+    10    0.0412    0.1202    0.1887    4.9449 v place29621/Y (BUFX3)
+                                                 net29621 (net)
+                    0.1214    0.0102    4.9552 v place29620/A (BUFX3)
+     9    0.0377    0.1101    0.1987    5.1539 v place29620/Y (BUFX3)
+                                                 net29620 (net)
+                    0.1103    0.0028    5.1567 v g_row[7].g_col[3].u_pe._1400_/E (AOI221X1)
+     1    0.0039    0.1990    0.2452    5.4020 ^ g_row[7].g_col[3].u_pe._1400_/Y (AOI221X1)
+                                                 g_row[7].g_col[3].u_pe._0686_ (net)
+                    0.1990    0.0002    5.4022 ^ g_row[7].g_col[3].u_pe._1802_/D (DFFQX1)
+                                        5.4022   data arrival time
+
+                             10.0000   10.0000   clock clk (rise edge)
+                              0.0000   10.0000   clock source latency
+     2    0.0606    0.1511    0.1092   10.1092 ^ clk (in)
+                                                 clk (net)
+                    0.1527    0.0000   10.1092 ^ clkbuf_0_clk/A (BUFX16)
+     4    0.1662    0.1090    0.1800   10.2892 ^ clkbuf_0_clk/Y (BUFX16)
+                                                 clknet_0_clk (net)
+                    0.1131    0.0158   10.3050 ^ clkbuf_2_0_0_clk/A (BUFX16)
+    16    0.2612    0.1605    0.1852   10.4901 ^ clkbuf_2_0_0_clk/Y (BUFX16)
+                                                 clknet_2_0_0_clk (net)
+                    0.1725    0.0317   10.5218 ^ clkbuf_6_10_0_clk/A (BUFX16)
+     2    0.0282    0.0380    0.1377   10.6596 ^ clkbuf_6_10_0_clk/Y (BUFX16)
+                                                 clknet_6_10_0_clk (net)
+                    0.0383    0.0022   10.6617 ^ clkbuf_7_20__f_clk/A (BUFX16)
+     6    0.0538    0.0465    0.0988   10.7605 ^ clkbuf_7_20__f_clk/Y (BUFX16)
+                                                 clknet_7_20__leaf_clk (net)
+                    0.0470    0.0035   10.7639 ^ clkbuf_leaf_676_clk/A (BUFX16)
+    10    0.0307    0.0348    0.0939   10.8579 ^ clkbuf_leaf_676_clk/Y (BUFX16)
+                                                 clknet_leaf_676_clk (net)
+                    0.0348    0.0007   10.8586 ^ g_row[7].g_col[3].u_pe._1802_/CK (DFFQX1)
+                             -0.2500   10.6086   clock uncertainty
+                              0.0000   10.6086   clock reconvergence pessimism
+                             -0.0942   10.5144   library setup time
+                                       10.5144   data required time
+-------------------------------------------------------------------------------------
+                                       10.5144   data required time
+                                       -5.4022   data arrival time
+-------------------------------------------------------------------------------------
+                                        5.1122   slack (MET)
+
+

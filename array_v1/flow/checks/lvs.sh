@@ -1,11 +1,15 @@
 #!/bin/bash
 # usage: lvs.sh LAYOUT.gds NETLIST.pnl.v OUT_DIR
 # Magic extracts the real GDS down to transistors, netgen compares it with the
-# powered routed netlist (cells from the EZ130 CDL). Writes OUT/lvs.json
+# powered routed netlist (cells from the EZ130 CDL). At N = 8 netgen compares all
+# cells down to transistors within a minute but gives no answer on the top level,
+# so it gets a time limit (NGT seconds) and checks/lvs_top.py compares the top
+# level, every instance pin by pin name; lvs_judge.py combines the two.
+# Writes OUT/lvs_result.json
 # {"count": N or null, "complete": ...}; count = netgen's errors, null if any
 # step did not finish. Exit 0 clean, 1 mismatch, 2 not finished.
 P=/foss/pdks/ihp-sg13g2; G=$(realpath "$1"); V=$(realpath "$2"); mkdir -p "$3"; O=$(realpath "$3"); H=$(cd "$(dirname "$0")"; pwd); T=${TOP:-pe_array}
-rm -rf $O/*.ext $O/$T.spice $O/lvs.rpt $O/lvs.json $O/lvs_result.json; s=$SECONDS
+rm -rf $O/*.ext $O/$T.spice $O/lvs.rpt $O/lvs.json $O/lvs_result.json $O/top.txt; s=$SECONDS
 cat > $O/ext.tcl <<X
 crashbackups stop
 drc off
@@ -35,6 +39,7 @@ lvs "\$la $T" "\$ne $T" $P/libs.tech/netgen/ihp-sg13g2_setup.tcl $O/lvs.rpt -bla
 puts "NETGEN_DONE"
 quit
 X
-( cd $O; timeout ${NGT:-900} netgen -batch source $O/lvs.tcl < /dev/null > $O/netgen.log 2>&1 ); r3=$?
+python3 $H/lvs_top.py $O/$T.spice $O/sch.v $T > $O/top.txt 2>&1 &
+( cd $O; timeout ${NGT:-300} netgen -batch source $O/lvs.tcl < /dev/null > $O/netgen.log 2>&1 ); r3=$?; wait
 rm -f $O/*.ext
 python3 $H/lvs_judge.py $O $T $r1 $r2 $r3 $((SECONDS-s))

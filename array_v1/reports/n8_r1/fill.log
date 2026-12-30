@@ -1,0 +1,23 @@
+## klayout -b -r /work/array_v1/flow/checks/fill/ring.py -rd mode=add -rd i=/work/array_v1/flow/runs/n8_r1p/final/gds/pe_array.gds -rd o=/tmp/tmp.0uVk4RfzOt/a.gds -rd die=0.0,0.0,1082.0,1082.0
+## klayout -n sg13g2 -zz -r /foss/pdks/ihp-sg13g2/libs.tech/klayout/tech/scripts/filler.py -rd output_file=/tmp/tmp.0uVk4RfzOt/b.gds -rd no_activ=1 -rd no_metal=1 /tmp/tmp.0uVk4RfzOt/a.gds
+registered KLayout library 'ez130_8t' (220 cells) from /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/gds/ez130_8t.gds
+registered KLayout library 'sg13g2_io' (59 cells) from /foss/pdks/ihp-sg13g2/libs.ref/sg13g2_io/gds/sg13g2_io.gds
+registered KLayout library 'sg13g2_sram' (30 macros) from /foss/pdks/ihp-sg13g2/libs.ref/sg13g2_sram/gds
+registered KLayout library 'sg13g2_stdcell_hv' (84 cells) from /foss/pdks/ihp-sg13g2/libs.ref/sg13g2_stdcell_hv/gds/sg13g2_stdcell_hv.gds
+registered KLayout library 'sg13g2_stdcell' (84 cells) from /foss/pdks/ihp-sg13g2/libs.ref/sg13g2_stdcell/gds/sg13g2_stdcell.gds
+Skip ActGatP fill because disabled by argument
+Skip Metal fill because disabled by argument
+Start filling TopMetal
+## klayout -b -r /work/array_v1/flow/checks/fill/ring.py -rd mode=remove -rd i=/tmp/tmp.0uVk4RfzOt/b.gds -rd o=/tmp/tmp.0uVk4RfzOt/c.gds
+## klayout -b -r /work/array_v1/flow/checks/fill/fill2.py -rd i=/tmp/tmp.0uVk4RfzOt/c.gds -rd o=/tmp/tmp.0uVk4RfzOt/d.gds -rd top=pe_array
+Metal1 density 30.95 % -> 33.18 % (window target 0.58)
+Metal2 density 15.21 % -> 33.82 % (window target 0.58)
+Metal3 density 9.98 % -> 38.07 % (window target 0.42)
+Metal4 density 2.96 % -> 42.01 % (window target 0.42)
+Metal5 density 0.54 % -> 42.02 % (window target 0.42)
+## klayout -b -r /work/array_v1/flow/checks/fill/fill_act.py -rd mode=calc -rd i=/tmp/tmp.0uVk4RfzOt/d.gds -rd top=pe_array -rd dir=/tmp/tmp.0uVk4RfzOt -rd part=0 -rd parts=1
+part 0: 36 windows
+## klayout -b -r /work/array_v1/flow/checks/fill/fill_act.py -rd mode=join -rd i=/tmp/tmp.0uVk4RfzOt/d.gds -rd o=/work/array_v1/flow/runs/n8_r1p/signoff/pe_array.filled.gds -rd top=pe_array -rd dir=/tmp/tmp.0uVk4RfzOt -rd parts=1
+active 31.92 %, room for 1.97 % more, poly 32.33 %
+removed 0 cells of the macro's active and poly fill; left on 1/22 and 5/22: 0
+1200 rectangles in 36 of 36 windows: active density 33.89 %

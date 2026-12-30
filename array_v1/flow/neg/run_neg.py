@@ -46,7 +46,10 @@ class Case:
         p = o + "/state_out.json"; return rc, (json.load(open(p))["metrics"] if os.path.exists(p) else {})
     def sta(s, *args):
         rc = s.sh([sys.executable, A + "/scripts/sta_signoff.py", R, s.w + "/sta", *args], "sta.txt")
-        shutil.copy(s.w + "/sta/sta_signoff.json", s.rep + "/sta_signoff.json"); return rc
+        shutil.copy(s.w + "/sta/sta_signoff.json", s.rep + "/sta_signoff.json")
+        for d in glob.glob(s.w + "/sta/*_*/"):      # the judge also reads the worst-path reports
+            for k in ("setup", "hold"): shutil.copy(f"{d}/{k}_worst.rpt", f"{s.rep}/sta/{os.path.basename(d[:-1])}/")
+        return rc
 
 
 def drc(deck):
@@ -92,7 +95,11 @@ def data_net(t):
         if re.fullmatch(r"_\d+_", name) and dnet(t, nid): return nid, name
 
 def c_setup(c): sdc(c, r"(create_clock.*-period )10(?:\.0+)?", r"\g<1>3.0", "时钟周期 10 → 3 ns")
-def c_hold(c): sdc(c, r"set_clock_uncertainty 0?\.25(0*)", "set_clock_uncertainty 0.90", "时钟不确定度 0.25 → 0.90 ns", 0)
+def c_hold(c): sdc(c, r"set_clock_uncertainty (?:-hold )?0?\.(?:25|10)0*(?= )", "set_clock_uncertainty 0.90", "时钟不确定度（v1.3 起只改 hold）→ 0.90 ns", 0)
+def c_unc_hold(c): sdc(c, r"^set_clock_uncertainty -hold 0?\.10* clk", "set_clock_uncertainty -hold 0.2500 clk", "hold 不确定度 0.10 → 0.25 ns（落回旧的约束）")
+def c_unc_setup(c): sdc(c, r"^set_clock_uncertainty -setup 0?\.250* clk", "set_clock_uncertainty -setup 0.1000 clk", "setup 不确定度 0.25 → 0.10 ns")
+def c_unc_none(c): sdc(c, r"^set_clock_uncertainty -hold .*\n", "", "删掉 hold 不确定度，报告里没有这一行")
+def c_unc_file(c): os.remove(c.rep + "/sta/max_tt_1p20v_25c/hold_worst.rpt"); c.note.append("少一个 corner 的 hold 最差路径报告")
 def c_uncon(c): sdc(c, r"^set_output_delay .*\n", "", "删掉一个输出口的 set_output_delay")
 def c_noin(c): sdc(c, r"^set_input_delay .*\n", "", "删掉一个输入口的 set_input_delay")
 def c_skew(c):
@@ -201,7 +208,8 @@ CASES = {
     "density": (lambda c: drc("density")(c, "density"), ["密度"]), "antenna": (lambda c: drc("antenna")(c, "antenna"), ["天线（KLayout）"]),
     "antenna_router": (c_rant, ["天线（布线工具）"]), "xor": (c_xor, ["两份 GDS 的 XOR"]), "fill_changed": (c_fill, ["填充前后除填充层外的差别"]),
     "stale_gds": (c_stale, ["LVS", "密度", "天线（KLayout）"]), "rule_missing": (c_rules, ["没跑到的 KLayout 规则"]),
-    "setup": (c_setup, ["setup 最差"]), "hold": (c_hold, ["hold 最差"]), "unconstrained": (c_uncon, ["没有约束的端点"]), "no_input_delay": (c_noin, ["没有输入延迟的输入口"]),
+    "setup": (c_setup, ["setup 最差"]), "hold": (c_hold, ["hold 最差"]), "unc_hold": (c_unc_hold, ["hold 实际扣的不确定度"]), "unc_setup": (c_unc_setup, ["setup 实际扣的不确定度"]),
+    "unc_missing": (c_unc_none, ["hold 实际扣的不确定度"]), "unc_no_report": (c_unc_file, ["hold 实际扣的不确定度"]), "unconstrained": (c_uncon, ["没有约束的端点"]), "no_input_delay": (c_noin, ["没有输入延迟的输入口"]),
     "skew": (c_skew, ["skew 最差"]), "slew_cap": (c_slew, ["max slew（数据 1.0 / 时钟 0.60 ns）", "max cap（单元库上限）"]), "unannotated": (c_unann, ["没有寄生参数的线"]),
     "route_drc": (c_routedrc, ["布线 DRC"]), "pdn": (c_pdn, ["电源网断开（LibreLane）"]), "pdn_final": (c_pdnfinal, ["电源网断开（最终版图）"]),
     "pin": (c_pin, ["关键脚悬空"]), "overlap": (c_overlap, ["非法重叠"]),
