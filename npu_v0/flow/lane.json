@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "version": 2,
+    "flow": "Classic",
+    "substituting_steps": {
+      "Yosys.Synthesis": "EZ130.Synthesis"
+    }
+  },
+  "DESIGN_NAME": "pp_lane",
+  "VERILOG_FILES": [
+    "dir::../rtl/pp_lane.sv"
+  ],
+  "VERILOG_DEFINES": [
+    "SYNTHESIS"
+  ],
+  "USE_SLANG": true,
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 10,
+  "RUN_LINTER": true,
+  "SYNTH_HIERARCHY_MODE": "deferred_flatten",
+  "SLANG_ARGUMENTS": [
+    "--keep-hierarchy"
+  ],
+  "SYNTH_STRATEGY": "AREA 3",
+  "PNR_CORNERS": [
+    "max_ss_1p08v_125c"
+  ]
+}

@@ -1,0 +1,2435 @@
+[19:00:39] INFO     Starting a new run of the 'Classic'' flow with   flow.py:654
+                    the tag 'part_small_area2'.                                 
+[19:00:39] INFO     Starting…                                  sequential.py:339
+──────────────────────────────── Verilator Lint ────────────────────────────────
+[19:00:39] VERBOSE  Running 'Verilator.Lint' at                     step.py:1140
+                    'runs/part_small_area2/01-verilator-lint'…                  
+[19:00:39] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/part_small_area2/01-verilator-lint/verila             
+                    tor-lint.log'…                                              
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054      
+- Verilator: Built from 0.222 MB sources in 251 modules, into 0.018 MB in 3 C++ 
+files needing 0.000 MB                                                          
+- Verilator: Walltime 0.013 s (elab=0.002, cvt=0.002, bld=0.000); cpu 0.013 s on
+1 threads; allocated 24.961 MB                                                  
+────────────────────────── Lint Timing Errors Checker ──────────────────────────
+[19:00:39] VERBOSE  Running 'Checker.LintTimingConstructs' at       step.py:1140
+                    'runs/part_small_area2/02-checker-linttimingcon             
+                    structs'…                                                   
+[19:00:39] INFO     Check for Lint Timing Errors clear.           checker.py:412
+───────────────────────────── Lint Errors Checker ──────────────────────────────
+[19:00:39] VERBOSE  Running 'Checker.LintErrors' at                 step.py:1140
+                    'runs/part_small_area2/03-checker-linterrors'…              
+[19:00:39] INFO     Check for Lint errors clear.                  checker.py:131
+──────────────────────────── Lint Warnings Checker ─────────────────────────────
+[19:00:39] VERBOSE  Running 'Checker.LintWarnings' at               step.py:1140
+                    'runs/part_small_area2/04-checker-lintwarnings'             
+                    …                                                           
+[19:00:39] INFO     Check for Lint warnings clear.                checker.py:131
+───────────────────────────── Generate JSON Header ─────────────────────────────
+[19:00:39] VERBOSE  Running 'Yosys.JsonHeader' at                   step.py:1140
+                    'runs/part_small_area2/05-yosys-jsonheader'…                
+[19:00:40] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/part_small_area2/05-yosys-jsonheader/yosy             
+                    s-jsonheader.log'…                                          
+                                                                                
+ /----------------------------------------------------------------------------\ 
+ |  yosys -- Yosys Open SYnthesis Suite                                       | 
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         | 
+ |  Distributed under an ISC-like license, type "license" to see terms        | 
+ \----------------------------------------------------------------------------/ 
+ Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)              
+                                                                                
+1. Executing Verilog-2005 frontend:                                             
+/work/npu_v0/flow/runs/part_small_area2/tmp/b8e97220341d46f9b0cc3eec21e79d7b.bb.
+v                                                                               
+Parsing SystemVerilog input from                                                
+`/work/npu_v0/flow/runs/part_small_area2/tmp/b8e97220341d46f9b0cc3eec21e79d7b.bb
+.v' to AST representation.                                                      
+Generating RTLIL representation for module `\AND2X1'.                           
+Generating RTLIL representation for module `\AND2X1P5'.                         
+Generating RTLIL representation for module `\AND2X2'.                           
+Generating RTLIL representation for module `\AND2X3'.                           
+Generating RTLIL representation for module `\AND3BX1'.                          
+Generating RTLIL representation for module `\AND3BX2'.                          
+Generating RTLIL representation for module `\AND3X1'.                           
+Generating RTLIL representation for module `\AND3X2'.                           
+Generating RTLIL representation for module `\AND4X1'.                           
+Generating RTLIL representation for module `\AND4X2'.                           
+Generating RTLIL representation for module `\ANTENNA2'.                         
+Generating RTLIL representation for module `\ANTENNA4'.                         
+Generating RTLIL representation for module `\ANTENNA8'.                         
+Generating RTLIL representation for module `\AO211X1'.                          
+Generating RTLIL representation for module `\AO211X2'.                          
+Generating RTLIL representation for module `\AO21X2'.                           
+Generating RTLIL representation for module `\AO22X1'.                           
+Generating RTLIL representation for module `\AO22X2'.                           
+Generating RTLIL representation for module `\AO31X1'.                           
+Generating RTLIL representation for module `\AO31X2'.                           
+Generating RTLIL representation for module `\AOAI211X1'.                        
+Generating RTLIL representation for module `\AOAI211X2'.                        
+Generating RTLIL representation for module `\AOI211X1'.                         
+Generating RTLIL representation for module `\AOI211X2'.                         
+Generating RTLIL representation for module `\AOI21BX1'.                         
+Generating RTLIL representation for module `\AOI21BX2'.                         
+Generating RTLIL representation for module `\AOI21X1'.                          
+Generating RTLIL representation for module `\AOI21X2'.                          
+Generating RTLIL representation for module `\AOI221X1'.                         
+Generating RTLIL representation for module `\AOI221X2'.                         
+Generating RTLIL representation for module `\AOI221X3'.                         
+Generating RTLIL representation for module `\AOI22X1'.                          
+Generating RTLIL representation for module `\AOI22X1P5'.                        
+Generating RTLIL representation for module `\AOI22X2'.                          
+Generating RTLIL representation for module `\AOI2B1X1'.                         
+Generating RTLIL representation for module `\AOI2B1X2'.                         
+Generating RTLIL representation for module `\AOI2B2BX1'.                        
+Generating RTLIL representation for module `\AOI2B2BX2'.                        
+Generating RTLIL representation for module `\AOI2B2X1'.                         
+Generating RTLIL representation for module `\AOI2B2X2'.                         
+Generating RTLIL representation for module `\AOI2BB2X1'.                        
+Generating RTLIL representation for module `\AOI2BB2X2'.                        
+Generating RTLIL representation for module `\AOI31X1'.                          
+Generating RTLIL representation for module `\AOI31X2'.                          
+Generating RTLIL representation for module `\BUFX1'.                            
+Generating RTLIL representation for module `\BUFX12'.                           
+Generating RTLIL representation for module `\BUFX16'.                           
+Generating RTLIL representation for module `\BUFX2'.                            
+Generating RTLIL representation for module `\BUFX24'.                           
+Generating RTLIL representation for module `\BUFX3'.                            
+Generating RTLIL representation for module `\BUFX32'.                           
+Generating RTLIL representation for module `\BUFX4'.                            
+Generating RTLIL representation for module `\BUFX44'.                           
+Generating RTLIL representation for module `\BUFX48'.                           
+Generating RTLIL representation for module `\BUFX6'.                            
+Generating RTLIL representation for module `\BUFX64'.                           
+Generating RTLIL representation for module `\BUFX8'.                            
+Generating RTLIL representation for module `\CGTSX1'.                           
+Generating RTLIL representation for module `\CGTSX1P5'.                         
+Generating RTLIL representation for module `\CGTSX2'.                           
+Generating RTLIL representation for module `\CGTSX3'.                           
+Generating RTLIL representation for module `\CGX1'.                             
+Generating RTLIL representation for module `\CGX2'.                             
+Generating RTLIL representation for module `\CGX3'.                             
+Generating RTLIL representation for module `\DECAP16'.                          
+Generating RTLIL representation for module `\DECAP32'.                          
+Generating RTLIL representation for module `\DECAP4'.                           
+Generating RTLIL representation for module `\DECAP8'.                           
+Generating RTLIL representation for module `\DFFMRQX2'.                         
+Generating RTLIL representation for module `\DFFQX1'.                           
+Generating RTLIL representation for module `\DFFQX1P5'.                         
+Generating RTLIL representation for module `\DFFQX2'.                           
+Generating RTLIL representation for module `\DFFQX3'.                           
+Generating RTLIL representation for module `\DFFQX4'.                           
+Generating RTLIL representation for module `\DFFQX6'.                           
+Generating RTLIL representation for module `\DFFRQ2X1'.                         
+Generating RTLIL representation for module `\DFFRQ2X1P5'.                       
+Generating RTLIL representation for module `\DFFRQ2X2'.                         
+Generating RTLIL representation for module `\DFFRQ2X3'.                         
+Generating RTLIL representation for module `\DFFRQ4X1'.                         
+Generating RTLIL representation for module `\DFFRQ4X1P5'.                       
+Generating RTLIL representation for module `\DFFRQ4X2'.                         
+Generating RTLIL representation for module `\DFFRQ4X3'.                         
+Generating RTLIL representation for module `\DFFRQX1'.                          
+Generating RTLIL representation for module `\DFFRQX1P5'.                        
+Generating RTLIL representation for module `\DFFRQX2'.                          
+Generating RTLIL representation for module `\DFFRQX3'.                          
+Generating RTLIL representation for module `\DFFRQX4'.                          
+Generating RTLIL representation for module `\DFFRQX6'.                          
+Generating RTLIL representation for module `\DFFRX1'.                           
+Generating RTLIL representation for module `\DFFRX1P5'.                         
+Generating RTLIL representation for module `\DFFRX2'.                           
+Generating RTLIL representation for module `\DFFRX3'.                           
+Generating RTLIL representation for module `\DFFRX4'.                           
+Generating RTLIL representation for module `\DFFRX6'.                           
+Generating RTLIL representation for module `\DLY1X2'.                           
+Generating RTLIL representation for module `\FAX1'.                             
+Generating RTLIL representation for module `\HAX2'.                             
+Generating RTLIL representation for module `\INVX1'.                            
+Generating RTLIL representation for module `\INVX14'.                           
+Generating RTLIL representation for module `\INVX16'.                           
+Generating RTLIL representation for module `\INVX2'.                            
+Generating RTLIL representation for module `\INVX3'.                            
+Generating RTLIL representation for module `\INVX32'.                           
+Generating RTLIL representation for module `\INVX4'.                            
+Generating RTLIL representation for module `\INVX6'.                            
+Generating RTLIL representation for module `\INVX64'.                           
+Generating RTLIL representation for module `\INVX8'.                            
+Generating RTLIL representation for module `\LATNQX1'.                          
+Generating RTLIL representation for module `\LATNQX2'.                          
+Generating RTLIL representation for module `\LATNQX3'.                          
+Generating RTLIL representation for module `\LATNRX1'.                          
+Generating RTLIL representation for module `\LATNRX1P5'.                        
+Generating RTLIL representation for module `\LATNRX2'.                          
+Generating RTLIL representation for module `\LATNRX3'.                          
+Generating RTLIL representation for module `\LATQX1'.                           
+Generating RTLIL representation for module `\LATQX2'.                           
+Generating RTLIL representation for module `\LATQX3'.                           
+Generating RTLIL representation for module `\LATRX1'.                           
+Generating RTLIL representation for module `\LATRX1P5'.                         
+Generating RTLIL representation for module `\LATRX2'.                           
+Generating RTLIL representation for module `\LATRX3'.                           
+Generating RTLIL representation for module `\MIN3X1'.                           
+Generating RTLIL representation for module `\MIN3X1P5'.                         
+Generating RTLIL representation for module `\MIN3X2'.                           
+Generating RTLIL representation for module `\MUX2X1'.                           
+Generating RTLIL representation for module `\MUX2X2'.                           
+Generating RTLIL representation for module `\MUX4X1'.                           
+Generating RTLIL representation for module `\MUX4X1P5'.                         
+Generating RTLIL representation for module `\MUX4X2'.                           
+Generating RTLIL representation for module `\MUX4X3'.                           
+Generating RTLIL representation for module `\MUXI2X1'.                          
+Generating RTLIL representation for module `\MUXI2X2'.                          
+Generating RTLIL representation for module `\NAND2BX1'.                         
+Generating RTLIL representation for module `\NAND2BX1P5'.                       
+Generating RTLIL representation for module `\NAND2BX2'.                         
+Generating RTLIL representation for module `\NAND2BX3'.                         
+Generating RTLIL representation for module `\NAND2BX4'.                         
+Generating RTLIL representation for module `\NAND2X1'.                          
+Generating RTLIL representation for module `\NAND2X1P5'.                        
+Generating RTLIL representation for module `\NAND2X2'.                          
+Generating RTLIL representation for module `\NAND2X3'.                          
+Generating RTLIL representation for module `\NAND2X4'.                          
+Generating RTLIL representation for module `\NAND3BX1'.                         
+Generating RTLIL representation for module `\NAND3BX2'.                         
+Generating RTLIL representation for module `\NAND3BX3'.                         
+Generating RTLIL representation for module `\NAND3X1'.                          
+Generating RTLIL representation for module `\NAND3X2'.                          
+Generating RTLIL representation for module `\NAND4BBX1'.                        
+Generating RTLIL representation for module `\NAND4BBX2'.                        
+Generating RTLIL representation for module `\NAND4BX1'.                         
+Generating RTLIL representation for module `\NAND4BX2'.                         
+Generating RTLIL representation for module `\NAND4X2'.                          
+Generating RTLIL representation for module `\NOR2BX1'.                          
+Generating RTLIL representation for module `\NOR2BX2'.                          
+Generating RTLIL representation for module `\NOR2X1'.                           
+Generating RTLIL representation for module `\NOR2X2'.                           
+Generating RTLIL representation for module `\NOR2X3'.                           
+Generating RTLIL representation for module `\NOR2X4'.                           
+Generating RTLIL representation for module `\NOR3BX1'.                          
+Generating RTLIL representation for module `\NOR3BX1P5'.                        
+Generating RTLIL representation for module `\NOR3BX2'.                          
+Generating RTLIL representation for module `\NOR3BX3'.                          
+Generating RTLIL representation for module `\NOR3X1'.                           
+Generating RTLIL representation for module `\NOR3X2'.                           
+Generating RTLIL representation for module `\NOR4BBX1'.                         
+Generating RTLIL representation for module `\NOR4BBX2'.                         
+Generating RTLIL representation for module `\NOR4BX1'.                          
+Generating RTLIL representation for module `\NOR4BX2'.                          
+Generating RTLIL representation for module `\NOR4X1'.                           
+Generating RTLIL representation for module `\NOR4X2'.                           
+Generating RTLIL representation for module `\OA211X1'.                          
+Generating RTLIL representation for module `\OA211X2'.                          
+Generating RTLIL representation for module `\OA21X2'.                           
+Generating RTLIL representation for module `\OAI211X1'.                         
+Generating RTLIL representation for module `\OAI211X2'.                         
+Generating RTLIL representation for module `\OAI21X1'.                          
+Generating RTLIL representation for module `\OAI21X2'.                          
+Generating RTLIL representation for module `\OAI221X1'.                         
+Generating RTLIL representation for module `\OAI221X2'.                         
+Generating RTLIL representation for module `\OAI22X1'.                          
+Generating RTLIL representation for module `\OAI22X2'.                          
+Generating RTLIL representation for module `\OAI2B2BX1'.                        
+Generating RTLIL representation for module `\OAI2B2BX1P5'.                      
+Generating RTLIL representation for module `\OAI2B2BX2'.                        
+Generating RTLIL representation for module `\OAI2B2BX3'.                        
+Generating RTLIL representation for module `\OAI2BB2X2'.                        
+Generating RTLIL representation for module `\OAI31X1'.                          
+Generating RTLIL representation for module `\OAI31X2'.                          
+Generating RTLIL representation for module `\OAOI211X1'.                        
+Generating RTLIL representation for module `\OAOI211X2'.                        
+Generating RTLIL representation for module `\OR2X1'.                            
+Generating RTLIL representation for module `\OR2X2'.                            
+Generating RTLIL representation for module `\OR2X3'.                            
+Generating RTLIL representation for module `\OR3BX1'.                           
+Generating RTLIL representation for module `\OR3BX2'.                           
+Generating RTLIL representation for module `\OR3X1'.                            
+Generating RTLIL representation for module `\OR3X2'.                            
+Generating RTLIL representation for module `\OR4X1'.                            
+Generating RTLIL representation for module `\OR4X2'.                            
+Generating RTLIL representation for module `\TBUFX1'.                           
+Generating RTLIL representation for module `\TBUFX2'.                           
+Generating RTLIL representation for module `\TIEHI'.                            
+Generating RTLIL representation for module `\TIELO'.                            
+Generating RTLIL representation for module `\TINVX1'.                           
+Generating RTLIL representation for module `\TINVX2'.                           
+Generating RTLIL representation for module `\XNOR2X1'.                          
+Generating RTLIL representation for module `\XNOR2X2'.                          
+Generating RTLIL representation for module `\XNOR3X1'.                          
+Generating RTLIL representation for module `\XNOR3X2'.                          
+Generating RTLIL representation for module `\XOR2X1'.                           
+Generating RTLIL representation for module `\XOR2X2'.                           
+Generating RTLIL representation for module `\XOR3X1'.                           
+Generating RTLIL representation for module `\XOR3X2'.                           
+Successfully finished Verilog frontend.                                         
+                                                                                
+2. Executing Verilog-2005 frontend:                                             
+/work/npu_v0/flow/runs/part_small_area2/tmp/5a83d4e5227c4a49b71f244195207abc.bb.
+v                                                                               
+Parsing SystemVerilog input from                                                
+`/work/npu_v0/flow/runs/part_small_area2/tmp/5a83d4e5227c4a49b71f244195207abc.bb
+.v' to AST representation.                                                      
+Generating RTLIL representation for module `\sg13g2_Corner'.                    
+Generating RTLIL representation for module `\sg13g2_Filler1000'.                
+Generating RTLIL representation for module `\sg13g2_Filler10000'.               
+Generating RTLIL representation for module `\sg13g2_Filler200'.                 
+Generating RTLIL representation for module `\sg13g2_Filler2000'.                
+Generating RTLIL representation for module `\sg13g2_Filler400'.                 
+Generating RTLIL representation for module `\sg13g2_Filler4000'.                
+Generating RTLIL representation for module `\sg13g2_IOPadAnalog'.               
+Generating RTLIL representation for module `\sg13g2_IOPadIOVdd'.                
+Generating RTLIL representation for module `\sg13g2_IOPadIOVss'.                
+Generating RTLIL representation for module `\sg13g2_IOPadIn'.                   
+Generating RTLIL representation for module `\sg13g2_IOPadInOut16mA'.            
+Generating RTLIL representation for module `\sg13g2_IOPadInOut30mA'.            
+Generating RTLIL representation for module `\sg13g2_IOPadInOut4mA'.             
+Generating RTLIL representation for module `\sg13g2_IOPadOut16mA'.              
+Generating RTLIL representation for module `\sg13g2_IOPadOut30mA'.              
+Generating RTLIL representation for module `\sg13g2_IOPadOut4mA'.               
+Generating RTLIL representation for module `\sg13g2_IOPadTriOut16mA'.           
+Generating RTLIL representation for module `\sg13g2_IOPadTriOut30mA'.           
+Generating RTLIL representation for module `\sg13g2_IOPadTriOut4mA'.            
+Generating RTLIL representation for module `\sg13g2_IOPadVdd'.                  
+Generating RTLIL representation for module `\sg13g2_IOPadVss'.                  
+Generating RTLIL representation for module `\sg13g2_Powercut1000'.              
+Generating RTLIL representation for module `\sg13g2_Powercut10000'.             
+Generating RTLIL representation for module `\sg13g2_Powercut2000'.              
+Generating RTLIL representation for module `\sg13g2_Powercut4000'.              
+Generating RTLIL representation for module `\sg13g2_PowercutIOVdd1000'.         
+Generating RTLIL representation for module `\sg13g2_PowercutIOVdd10000'.        
+Generating RTLIL representation for module `\sg13g2_PowercutIOVdd2000'.         
+Generating RTLIL representation for module `\sg13g2_PowercutIOVdd4000'.         
+Generating RTLIL representation for module `\sg13g2_PowercutVdd1000'.           
+Generating RTLIL representation for module `\sg13g2_PowercutVdd10000'.          
+Generating RTLIL representation for module `\sg13g2_PowercutVdd2000'.           
+Generating RTLIL representation for module `\sg13g2_PowercutVdd4000'.           
+Successfully finished Verilog frontend.                                         
+                                                                                
+3. Executing SLANG frontend.                                                    
+Top level design units:                                                         
+    pp_mul_small                                                                
+                                                                                
+                                                                                
+Build succeeded: 0 errors, 0 warnings                                           
+                                                                                
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).     
+Removing empty process `pp_mul_small.$3'.                                       
+Cleaned up 0 empty switches.                                                    
+                                                                                
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).     
+Removed a total of 0 dead cases.                                                
+                                                                                
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).     
+Removed 0 redundant assignments.                                                
+Promoted 0 assignments to connections.                                          
+                                                                                
+3.4. Executing PROC_INIT pass (extract init attributes).                        
+                                                                                
+3.5. Executing PROC_ROM pass (convert switches to ROMs).                        
+Converted 0 switches.                                                           
+                                                                                
+3.6. Executing PROC_MUX pass (convert decision trees to multiplexers).          
+                                                                                
+3.7. Executing PROC_CLEAN pass (remove empty switches from decision trees).     
+Cleaned up 0 empty switches.                                                    
+                                                                                
+3.8. Executing OPT_EXPR pass (perform const folding).                           
+Optimizing module pp_mul_small.                                                 
+<suppressed ~1 debug messages>                                                  
+                                                                                
+4. Executing HIERARCHY pass (managing design hierarchy).                        
+                                                                                
+4.1. Analyzing design hierarchy..                                               
+Top module:  \pp_mul_small                                                      
+                                                                                
+4.2. Analyzing design hierarchy..                                               
+Top module:  \pp_mul_small                                                      
+Removed 0 unused modules.                                                       
+Renaming module pp_mul_small to pp_mul_small.                                   
+                                                                                
+5. Executing PROC pass (convert processes to netlists).                         
+                                                                                
+5.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).     
+Cleaned up 0 empty switches.                                                    
+                                                                                
+5.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).     
+Removed a total of 0 dead cases.                                                
+                                                                                
+5.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).     
+Removed 0 redundant assignments.                                                
+Promoted 0 assignments to connections.                                          
+                                                                                
+5.4. Executing PROC_INIT pass (extract init attributes).                        
+                                                                                
+5.5. Executing PROC_ARST pass (detect async resets in processes).               
+                                                                                
+5.6. Executing PROC_ROM pass (convert switches to ROMs).                        
+Converted 0 switches.                                                           
+                                                                                
+5.7. Executing PROC_MUX pass (convert decision trees to multiplexers).          
+                                                                                
+5.8. Executing PROC_DLATCH pass (convert process syncs to latches).             
+                                                                                
+5.9. Executing PROC_DFF pass (convert process syncs to FFs).                    
+                                                                                
+5.10. Executing PROC_MEMWR pass (convert process memory writes to cells).       
+                                                                                
+5.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).    
+Cleaned up 0 empty switches.                                                    
+                                                                                
+5.12. Executing OPT_EXPR pass (perform const folding).                          
+Optimizing module pp_mul_small.                                                 
+                                                                                
+6. Executing FLATTEN pass (flatten design).                                     
+                                                                                
+7. Executing OPT_CLEAN pass (remove unused cells and wires).                    
+Finding unused cells or wires in module \pp_mul_small..                         
+Removed 0 unused cells and 4 unused wires.                                      
+<suppressed ~6 debug messages>                                                  
+────────────────────────────────── Synthesis ───────────────────────────────────
+[19:00:40] VERBOSE  Running 'EZ130.Synthesis' at                    step.py:1140
+                    'runs/part_small_area2/06-ez130-synthesis'…                 
+[19:00:40] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/part_small_area2/06-ez130-synthesis/ez130             
+                    -synthesis.log'…                                            
+                                                                                
+ /----------------------------------------------------------------------------\ 
+ |  yosys -- Yosys Open SYnthesis Suite                                       | 
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         | 
+ |  Distributed under an ISC-like license, type "license" to see terms        | 
+ \----------------------------------------------------------------------------/ 
+ Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)              
+                                                                                
+1. Executing Liberty frontend:                                                  
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz        
+Imported 214 cell types from liberty file.                                      
+[INFO] Using SDC file                                                           
+'/work/npu_v0/flow/runs/part_small_area2/06-ez130-synthesis/synthesis.abc.sdc'  
+for ABC…                                                                        
+                                                                                
+2. Executing SLANG frontend.                                                    
+Top level design units:                                                         
+    pp_mul_small                                                                
+                                                                                
+                                                                                
+Build succeeded: 0 errors, 0 warnings                                           
+                                                                                
+2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).     
+Removing empty process `pp_mul_small.$3'.                                       
+Cleaned up 0 empty switches.                                                    
+                                                                                
+2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).     
+Removed a total of 0 dead cases.                                                
+                                                                                
+2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).     
+Removed 0 redundant assignments.                                                
+Promoted 0 assignments to connections.                                          
+                                                                                
+2.4. Executing PROC_INIT pass (extract init attributes).                        
+                                                                                
+2.5. Executing PROC_ROM pass (convert switches to ROMs).                        
+Converted 0 switches.                                                           
+                                                                                
+2.6. Executing PROC_MUX pass (convert decision trees to multiplexers).          
+                                                                                
+2.7. Executing PROC_CLEAN pass (remove empty switches from decision trees).     
+Cleaned up 0 empty switches.                                                    
+                                                                                
+2.8. Executing OPT_EXPR pass (perform const folding).                           
+Optimizing module pp_mul_small.                                                 
+<suppressed ~1 debug messages>                                                  
+                                                                                
+3. Executing HIERARCHY pass (managing design hierarchy).                        
+                                                                                
+3.1. Analyzing design hierarchy..                                               
+Top module:  \pp_mul_small                                                      
+                                                                                
+3.2. Analyzing design hierarchy..                                               
+Top module:  \pp_mul_small                                                      
+Removed 0 unused modules.                                                       
+Renaming module pp_mul_small to pp_mul_small.                                   
+                                                                                
+4. Executing ATTRMAP pass (move or copy attributes).                            
+                                                                                
+5. Executing HIERARCHY pass (managing design hierarchy).                        
+                                                                                
+5.1. Analyzing design hierarchy..                                               
+Top module:  \pp_mul_small                                                      
+                                                                                
+5.2. Analyzing design hierarchy..                                               
+Top module:  \pp_mul_small                                                      
+Removed 0 unused modules.                                                       
+                                                                                
+6. Executing PROC_CLEAN pass (remove empty switches from decision trees).       
+Cleaned up 0 empty switches.                                                    
+                                                                                
+7. Executing PROC_RMDEAD pass (remove dead branches from decision trees).       
+Removed a total of 0 dead cases.                                                
+                                                                                
+8. Executing PROC_PRUNE pass (remove redundant assignments in processes).       
+Removed 0 redundant assignments.                                                
+Promoted 0 assignments to connections.                                          
+                                                                                
+9. Executing PROC_INIT pass (extract init attributes).                          
+                                                                                
+10. Executing PROC_ARST pass (detect async resets in processes).                
+                                                                                
+11. Executing PROC_ROM pass (convert switches to ROMs).                         
+Converted 0 switches.                                                           
+                                                                                
+12. Executing PROC_MUX pass (convert decision trees to multiplexers).           
+                                                                                
+13. Executing PROC_DLATCH pass (convert process syncs to latches).              
+                                                                                
+14. Executing PROC_DFF pass (convert process syncs to FFs).                     
+                                                                                
+15. Executing PROC_MEMWR pass (convert process memory writes to cells).         
+                                                                                
+16. Executing PROC_CLEAN pass (remove empty switches from decision trees).      
+Cleaned up 0 empty switches.                                                    
+                                                                                
+17. Executing CHECK pass (checking for obvious problems).                       
+Checking module pp_mul_small...                                                 
+Found and reported 0 problems.                                                  
+                                                                                
+18. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module pp_mul_small.                                                 
+                                                                                
+19. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module pp_mul_small.                                                 
+                                                                                
+20. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \pp_mul_small..                         
+Removed 0 unused cells and 2 unused wires.                                      
+<suppressed ~4 debug messages>                                                  
+                                                                                
+21. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module pp_mul_small.                                                 
+                                                                                
+22. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 2 cells of `\pp_mul_small'.                                 
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+23. Executing OPT_MUXTREE pass (detect dead branches in mux trees).             
+Running muxtree optimizer on module \pp_mul_small..                             
+  Creating internal representation of mux trees.                                
+  No muxes found in this module.                                                
+Removed 0 multiplexer ports.                                                    
+                                                                                
+24. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).         
+  Optimizing cells in module \pp_mul_small.                                     
+Performed a total of 0 changes.                                                 
+                                                                                
+25. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 2 cells of `\pp_mul_small'.                                 
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+26. Executing OPT_DFF pass (perform DFF optimizations).                         
+                                                                                
+27. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+28. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module pp_mul_small.                                                 
+                                                                                
+29. Executing FSM pass (extract and optimize FSM).                              
+                                                                                
+29.1. Executing FSM_DETECT pass (finding FSMs in design).                       
+                                                                                
+29.2. Executing FSM_EXTRACT pass (extracting FSM from design).                  
+                                                                                
+29.3. Executing FSM_OPT pass (simple optimizations of FSMs).                    
+                                                                                
+29.4. Executing OPT_CLEAN pass (remove unused cells and wires).                 
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+29.5. Executing FSM_OPT pass (simple optimizations of FSMs).                    
+                                                                                
+29.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).              
+                                                                                
+29.7. Executing FSM_INFO pass (dumping all available information on FSM cells). 
+                                                                                
+29.8. Executing FSM_MAP pass (mapping FSMs to basic logic).                     
+                                                                                
+30. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module pp_mul_small.                                                 
+                                                                                
+31. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 2 cells of `\pp_mul_small'.                                 
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+32. Executing OPT_MUXTREE pass (detect dead branches in mux trees).             
+Running muxtree optimizer on module \pp_mul_small..                             
+  Creating internal representation of mux trees.                                
+  No muxes found in this module.                                                
+Removed 0 multiplexer ports.                                                    
+                                                                                
+33. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).         
+  Optimizing cells in module \pp_mul_small.                                     
+Performed a total of 0 changes.                                                 
+                                                                                
+34. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 2 cells of `\pp_mul_small'.                                 
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+35. Executing OPT_DFF pass (perform DFF optimizations).                         
+                                                                                
+36. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+37. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module pp_mul_small.                                                 
+                                                                                
+38. Executing WREDUCE pass (reducing word size of cells).                       
+Converting cell pp_mul_small.$1 ($mul) from unsigned to signed.                 
+Removed top 31 bits (of 40) from port A of cell pp_mul_small.$1 ($mul).         
+Removed top 8 bits (of 40) from port B of cell pp_mul_small.$1 ($mul).          
+                                                                                
+39. Executing PEEPOPT pass (run peephole optimizers).                           
+                                                                                
+40. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+41. Executing BOOTH pass (map to Booth multipliers).                            
+Mapping cell $1 to signed Booth multiplier                                      
+    CompressorTree::reduce_scheduled: 6 levels, 15 $fa (0 as 4:2), final depth 6
+Mapped 1 multipliers.                                                           
+                                                                                
+42. Executing ALUMACC pass (create $alu and $macc cells).                       
+Extracting $alu and $macc cells in module pp_mul_small:                         
+  creating $macc model for $auto$booth.cc:402:CreateBoothMult$4966 ($add).      
+  creating $alu model for $macc $auto$booth.cc:402:CreateBoothMult$4966.        
+  creating $alu cell for $auto$booth.cc:402:CreateBoothMult$4966:               
+$auto$alumacc.cc:578:replace_alu$4967                                           
+  created 1 $alu and 0 $macc cells.                                             
+                                                                                
+43. Executing ARITH_TREE pass.                                                  
+                                                                                
+44. Executing SHARE pass (SAT-based resource sharing).                          
+                                                                                
+45. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module pp_mul_small.                                                 
+<suppressed ~37 debug messages>                                                 
+                                                                                
+46. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 2175 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Computing hashes of 1423 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Computing hashes of 1055 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Computing hashes of 710 cells of `\pp_mul_small'.                               
+Finding duplicate cells in `\pp_mul_small'.                                     
+<suppressed ~4395 debug messages>                                               
+Removed a total of 1465 cells.                                                  
+                                                                                
+47. Executing OPT_MUXTREE pass (detect dead branches in mux trees).             
+Running muxtree optimizer on module \pp_mul_small..                             
+  Creating internal representation of mux trees.                                
+  No muxes found in this module.                                                
+Removed 0 multiplexer ports.                                                    
+                                                                                
+48. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).         
+  Optimizing cells in module \pp_mul_small.                                     
+Performed a total of 0 changes.                                                 
+                                                                                
+49. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 710 cells of `\pp_mul_small'.                               
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+50. Executing OPT_DFF pass (perform DFF optimizations).                         
+                                                                                
+51. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \pp_mul_small..                         
+Removed 1 unused cells and 1567 unused wires.                                   
+<suppressed ~2 debug messages>                                                  
+                                                                                
+52. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module pp_mul_small.                                                 
+                                                                                
+53. Rerunning OPT passes. (Maybe there is more to do…)                          
+                                                                                
+54. Executing OPT_MUXTREE pass (detect dead branches in mux trees).             
+Running muxtree optimizer on module \pp_mul_small..                             
+  Creating internal representation of mux trees.                                
+  No muxes found in this module.                                                
+Removed 0 multiplexer ports.                                                    
+                                                                                
+55. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).         
+  Optimizing cells in module \pp_mul_small.                                     
+Performed a total of 0 changes.                                                 
+                                                                                
+56. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 709 cells of `\pp_mul_small'.                               
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+57. Executing OPT_DFF pass (perform DFF optimizations).                         
+                                                                                
+58. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+59. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module pp_mul_small.                                                 
+                                                                                
+60. Executing MEMORY pass.                                                      
+                                                                                
+60.1. Executing OPT_MEM pass (optimize memories).                               
+Performed a total of 0 transformations.                                         
+                                                                                
+60.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write        
+priority relations).                                                            
+Performed a total of 0 transformations.                                         
+                                                                                
+60.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback    
+paths).                                                                         
+                                                                                
+60.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).                
+                                                                                
+60.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).                 
+                                                                                
+60.6. Executing OPT_CLEAN pass (remove unused cells and wires).                 
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+60.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).          
+                                                                                
+60.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.                                         
+                                                                                
+60.9. Executing OPT_CLEAN pass (remove unused cells and wires).                 
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+60.10. Executing MEMORY_COLLECT pass (generating $mem cells).                   
+                                                                                
+61. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+62. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module pp_mul_small.                                                 
+<suppressed ~1 debug messages>                                                  
+                                                                                
+63. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 709 cells of `\pp_mul_small'.                               
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+64. Executing OPT_DFF pass (perform DFF optimizations).                         
+                                                                                
+65. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+66. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).    
+                                                                                
+67. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module pp_mul_small.                                                 
+                                                                                
+68. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 709 cells of `\pp_mul_small'.                               
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+69. Executing OPT_MUXTREE pass (detect dead branches in mux trees).             
+Running muxtree optimizer on module \pp_mul_small..                             
+  Creating internal representation of mux trees.                                
+  No muxes found in this module.                                                
+Removed 0 multiplexer ports.                                                    
+                                                                                
+70. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).         
+  Optimizing cells in module \pp_mul_small.                                     
+Performed a total of 0 changes.                                                 
+                                                                                
+71. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 709 cells of `\pp_mul_small'.                               
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+72. Executing OPT_SHARE pass.                                                   
+                                                                                
+73. Executing OPT_DFF pass (perform DFF optimizations).                         
+                                                                                
+74. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+75. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module pp_mul_small.                                                 
+                                                                                
+76. Executing TECHMAP pass (map to technology primitives).                      
+                                                                                
+76.1. Executing Verilog-2005 frontend:                                          
+/foss/tools/yosys/bin/../share/yosys/techmap.v                                  
+Parsing Verilog input from `/foss/tools/yosys/bin/../share/yosys/techmap.v' to  
+AST representation.                                                             
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.           
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.         
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.          
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.        
+Generating RTLIL representation for module `\_90_simplemap_various'.            
+Generating RTLIL representation for module `\_90_simplemap_registers'.          
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.  
+Generating RTLIL representation for module `\_90_shift_shiftx'.                 
+Generating RTLIL representation for module `\_90_fa'.                           
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.               
+Generating RTLIL representation for module `\_90_alu'.                          
+Generating RTLIL representation for module `\_90_macc'.                         
+Generating RTLIL representation for module `\_90_alumacc'.                      
+Generating RTLIL representation for module `$__div_mod_u'.                      
+Generating RTLIL representation for module `$__div_mod_trunc'.                  
+Generating RTLIL representation for module `\_90_div'.                          
+Generating RTLIL representation for module `\_90_mod'.                          
+Generating RTLIL representation for module `$__div_mod_floor'.                  
+Generating RTLIL representation for module `\_90_divfloor'.                     
+Generating RTLIL representation for module `\_90_modfloor'.                     
+Generating RTLIL representation for module `\_90_pow'.                          
+Generating RTLIL representation for module `\_90_demux'.                        
+Generating RTLIL representation for module `\_90_lut'.                          
+Generating RTLIL representation for module `$connect'.                          
+Generating RTLIL representation for module `$input_port'.                       
+Successfully finished Verilog frontend.                                         
+                                                                                
+76.2. Continuing TECHMAP pass.                                                  
+Using extmapper simplemap for cells of type $dff.                               
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000001000000 for    
+cells of type $fa.                                                              
+Using template $paramod$d2455104d750d99d2c2ad573b55e75e857f021ee\_90_alu for    
+cells of type $alu.                                                             
+Using extmapper simplemap for cells of type $or.                                
+Using extmapper simplemap for cells of type $xor.                               
+Using extmapper simplemap for cells of type $and.                               
+Using extmapper simplemap for cells of type $not.                               
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000111111 for    
+cells of type $fa.                                                              
+Using template                                                                  
+$paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000111111 for cells 
+of type $lcu.                                                                   
+Using extmapper simplemap for cells of type $pos.                               
+Using extmapper simplemap for cells of type $mux.                               
+No more expansions possible.                                                    
+<suppressed ~647 debug messages>                                                
+                                                                                
+77. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module pp_mul_small.                                                 
+<suppressed ~2548 debug messages>                                               
+                                                                                
+78. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 3780 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Computing hashes of 3568 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Computing hashes of 3376 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Computing hashes of 3280 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Computing hashes of 3144 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Computing hashes of 3066 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Computing hashes of 3027 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Computing hashes of 2997 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Computing hashes of 2981 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Computing hashes of 2973 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Computing hashes of 2959 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Computing hashes of 2957 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Computing hashes of 2956 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+<suppressed ~2472 debug messages>                                               
+Removed a total of 824 cells.                                                   
+                                                                                
+79. Executing OPT_DFF pass (perform DFF optimizations).                         
+                                                                                
+80. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \pp_mul_small..                         
+Removed 850 unused cells and 516 unused wires.                                  
+<suppressed ~851 debug messages>                                                
+                                                                                
+81. Executing OPT_EXPR pass (perform const folding).                            
+Optimizing module pp_mul_small.                                                 
+                                                                                
+82. Executing OPT_MERGE pass (detect identical cells).                          
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 2106 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+83. Executing OPT_DFF pass (perform DFF optimizations).                         
+                                                                                
+84. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \pp_mul_small..                         
+[INFO] EZ130.Synthesis: generic abc pass skipped                                
+                                                                                
+85. Executing OPT pass (performing simple optimizations).                       
+                                                                                
+85.1. Executing OPT_EXPR pass (perform const folding).                          
+Optimizing module pp_mul_small.                                                 
+                                                                                
+85.2. Executing OPT_MERGE pass (detect identical cells).                        
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 2106 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+85.3. Executing OPT_DFF pass (perform DFF optimizations).                       
+                                                                                
+85.4. Executing OPT_CLEAN pass (remove unused cells and wires).                 
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+85.5. Finished fast OPT passes.                                                 
+                                                                                
+86. Executing HIERARCHY pass (managing design hierarchy).                       
+                                                                                
+86.1. Analyzing design hierarchy..                                              
+Top module:  \pp_mul_small                                                      
+                                                                                
+86.2. Analyzing design hierarchy..                                              
+Top module:  \pp_mul_small                                                      
+Removed 0 unused modules.                                                       
+                                                                                
+87. Executing CHECK pass (checking for obvious problems).                       
+Checking module pp_mul_small...                                                 
+Found and reported 0 problems.                                                  
+                                                                                
+88. Printing statistics.                                                        
+                                                                                
+=== pp_mul_small ===                                                            
+                                                                                
+        +----------Local Count, excluding submodules.                           
+        |                                                                       
+      688 wires                                                                 
+     6553 wire bits                                                             
+        7 public wires                                                          
+      144 public wire bits                                                      
+        4 ports                                                                 
+       71 port bits                                                             
+     2106 cells                                                                 
+      893   $_AND_                                                              
+       30   $_DFF_P_                                                            
+       16   $_NOR_                                                              
+        7   $_NOT_                                                              
+      422   $_OR_                                                               
+       15   $_XNOR_                                                             
+      723   $_XOR_                                                              
+                                                                                
+89. Executing OPT pass (performing simple optimizations).                       
+                                                                                
+89.1. Executing OPT_EXPR pass (perform const folding).                          
+Optimizing module pp_mul_small.                                                 
+                                                                                
+89.2. Executing OPT_MERGE pass (detect identical cells).                        
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 2106 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+89.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).           
+Running muxtree optimizer on module \pp_mul_small..                             
+  Creating internal representation of mux trees.                                
+  No muxes found in this module.                                                
+Removed 0 multiplexer ports.                                                    
+                                                                                
+89.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).       
+  Optimizing cells in module \pp_mul_small.                                     
+Performed a total of 0 changes.                                                 
+                                                                                
+89.5. Executing OPT_MERGE pass (detect identical cells).                        
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 2106 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+89.6. Executing OPT_DFF pass (perform DFF optimizations).                       
+                                                                                
+89.7. Executing OPT_CLEAN pass (remove unused cells and wires).                 
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+89.8. Executing OPT_EXPR pass (perform const folding).                          
+Optimizing module pp_mul_small.                                                 
+                                                                                
+89.9. Finished fast OPT passes. (There is nothing left to do.)                  
+                                                                                
+90. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \pp_mul_small..                         
+Removed 0 unused cells and 2 unused wires.                                      
+<suppressed ~2 debug messages>                                                  
+{                                                                               
+   "creator": "Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++        
+13.3.0)",                                                                       
+   "invocation": "stat -json -liberty                                           
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz ",     
+   "modules": {                                                                 
+      "\\pp_mul_small": {                                                       
+         "num_wires":         686,                                              
+         "num_wire_bits":     6520,                                             
+         "num_pub_wires":     5,                                                
+         "num_pub_wire_bits": 111,                                              
+         "num_ports":         4,                                                
+         "num_port_bits":     71,                                               
+         "num_memories":      0,                                                
+         "num_memory_bits":   0,                                                
+         "num_processes":     0,                                                
+         "num_cells":         2106,                                             
+         "num_submodules":       0,                                             
+         "num_cells_by_type": {                                                 
+            "$_AND_": 893,                                                      
+            "$_DFF_P_": 30,                                                     
+            "$_NOR_": 16,                                                       
+            "$_NOT_": 7,                                                        
+            "$_OR_": 422,                                                       
+            "$_XNOR_": 15,                                                      
+            "$_XOR_": 723                                                       
+         }                                                                      
+      }                                                                         
+   },                                                                           
+      "design": {                                                               
+         "num_wires":         686,                                              
+         "num_wire_bits":     6520,                                             
+         "num_pub_wires":     5,                                                
+         "num_pub_wire_bits": 111,                                              
+         "num_ports":         4,                                                
+         "num_port_bits":     71,                                               
+         "num_memories":      0,                                                
+         "num_memory_bits":   0,                                                
+         "num_processes":     0,                                                
+         "num_cells":         2106,                                             
+         "num_submodules":       0,                                             
+         "num_cells_by_type": {                                                 
+            "$_AND_": 893,                                                      
+            "$_DFF_P_": 30,                                                     
+            "$_NOR_": 16,                                                       
+            "$_NOT_": 7,                                                        
+            "$_OR_": 422,                                                       
+            "$_XNOR_": 15,                                                      
+            "$_XOR_": 723                                                       
+         }                                                                      
+      }                                                                         
+}                                                                               
+                                                                                
+91. Printing statistics.                                                        
+                                                                                
+=== pp_mul_small ===                                                            
+                                                                                
+        +----------Local Count, excluding submodules.                           
+        |                                                                       
+      686 wires                                                                 
+     6520 wire bits                                                             
+        5 public wires                                                          
+      111 public wire bits                                                      
+        4 ports                                                                 
+       71 port bits                                                             
+     2106 cells                                                                 
+      893   $_AND_                                                              
+       30   $_DFF_P_                                                            
+       16   $_NOR_                                                              
+        7   $_NOT_                                                              
+      422   $_OR_                                                               
+       15   $_XNOR_                                                             
+      723   $_XOR_                                                              
+                                                                                
+   Area for cell type $_AND_ is unknown!                                        
+   Area for cell type $_DFF_P_ is unknown!                                      
+   Area for cell type $_NOR_ is unknown!                                        
+   Area for cell type $_NOT_ is unknown!                                        
+   Area for cell type $_OR_ is unknown!                                         
+   Area for cell type $_XNOR_ is unknown!                                       
+   Area for cell type $_XOR_ is unknown!                                        
+                                                                                
+92. Executing DFFLIBMAP pass (mapping DFF/DLATCH cells to sequential cells from 
+liberty file).                                                                  
+  cell DFFQX1 (noninv, pins=3, area=22.58) is a direct match for cell type      
+$_DFF_P_.                                                                       
+  final dff/dlatch cell mappings:                                               
+    unmapped dff/dlatch cell: $_DFF_N_                                          
+    \DFFQX1 _DFF_P_ (.CK( C), .D( D), .Q( Q));                                  
+    unmapped dff/dlatch cell: $_DFF_NN0_                                        
+    unmapped dff/dlatch cell: $_DFF_NN1_                                        
+    unmapped dff/dlatch cell: $_DFF_NP0_                                        
+    unmapped dff/dlatch cell: $_DFF_NP1_                                        
+    unmapped dff/dlatch cell: $_DFF_PN0_                                        
+    unmapped dff/dlatch cell: $_DFF_PN1_                                        
+    unmapped dff/dlatch cell: $_DFF_PP0_                                        
+    unmapped dff/dlatch cell: $_DFF_PP1_                                        
+    unmapped dff/dlatch cell: $_DFFE_NN_                                        
+    unmapped dff/dlatch cell: $_DFFE_NP_                                        
+    unmapped dff/dlatch cell: $_DFFE_PN_                                        
+    unmapped dff/dlatch cell: $_DFFE_PP_                                        
+    unmapped dff/dlatch cell: $_DFFSR_NNN_                                      
+    unmapped dff/dlatch cell: $_DFFSR_NNP_                                      
+    unmapped dff/dlatch cell: $_DFFSR_NPN_                                      
+    unmapped dff/dlatch cell: $_DFFSR_NPP_                                      
+    unmapped dff/dlatch cell: $_DFFSR_PNN_                                      
+    unmapped dff/dlatch cell: $_DFFSR_PNP_                                      
+    unmapped dff/dlatch cell: $_DFFSR_PPN_                                      
+    unmapped dff/dlatch cell: $_DFFSR_PPP_                                      
+    unmapped dff/dlatch cell: $_DLATCH_N_                                       
+    unmapped dff/dlatch cell: $_DLATCH_P_                                       
+    unmapped dff/dlatch cell: $_DLATCH_NN0_                                     
+    unmapped dff/dlatch cell: $_DLATCH_NN1_                                     
+    unmapped dff/dlatch cell: $_DLATCH_NP0_                                     
+    unmapped dff/dlatch cell: $_DLATCH_NP1_                                     
+    unmapped dff/dlatch cell: $_DLATCH_PN0_                                     
+    unmapped dff/dlatch cell: $_DLATCH_PN1_                                     
+    unmapped dff/dlatch cell: $_DLATCH_PP0_                                     
+    unmapped dff/dlatch cell: $_DLATCH_PP1_                                     
+    unmapped dff/dlatch cell: $_DLATCHSR_NNN_                                   
+    unmapped dff/dlatch cell: $_DLATCHSR_NNP_                                   
+    unmapped dff/dlatch cell: $_DLATCHSR_NPN_                                   
+    unmapped dff/dlatch cell: $_DLATCHSR_NPP_                                   
+    unmapped dff/dlatch cell: $_DLATCHSR_PNN_                                   
+    unmapped dff/dlatch cell: $_DLATCHSR_PNP_                                   
+    unmapped dff/dlatch cell: $_DLATCHSR_PPN_                                   
+    unmapped dff/dlatch cell: $_DLATCHSR_PPP_                                   
+                                                                                
+92.1. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by 
+the target).                                                                    
+Mapping DFF/DLATCH cells in module `\pp_mul_small':                             
+  mapped 30 $_DFF_P_ cells to \DFFQX1 cells.                                    
+{                                                                               
+   "creator": "Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++        
+13.3.0)",                                                                       
+   "invocation": "stat -json -liberty                                           
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz ",     
+   "modules": {                                                                 
+      "\\pp_mul_small": {                                                       
+         "num_wires":         686,                                              
+         "num_wire_bits":     6520,                                             
+         "num_pub_wires":     5,                                                
+         "num_pub_wire_bits": 111,                                              
+         "num_ports":         4,                                                
+         "num_port_bits":     71,                                               
+         "num_memories":      0,                                                
+         "num_memory_bits":   0,                                                
+         "num_processes":     0,                                                
+         "num_cells":         2106,                                             
+         "num_submodules":       0,                                             
+         "area":              677.376000,                                       
+         "sequential_area":    677.376000,                                      
+         "num_cells_by_type": {                                                 
+            "$_AND_": 893,                                                      
+            "$_NOR_": 16,                                                       
+            "$_NOT_": 7,                                                        
+            "$_OR_": 422,                                                       
+            "$_XNOR_": 15,                                                      
+            "$_XOR_": 723,                                                      
+            "DFFQX1": 30                                                        
+         }                                                                      
+      }                                                                         
+   },                                                                           
+      "design": {                                                               
+         "num_wires":         686,                                              
+         "num_wire_bits":     6520,                                             
+         "num_pub_wires":     5,                                                
+         "num_pub_wire_bits": 111,                                              
+         "num_ports":         4,                                                
+         "num_port_bits":     71,                                               
+         "num_memories":      0,                                                
+         "num_memory_bits":   0,                                                
+         "num_processes":     0,                                                
+         "num_cells":         2106,                                             
+         "num_submodules":       0,                                             
+         "area":              677.376000,                                       
+         "sequential_area":    677.376000,                                      
+         "num_cells_by_type": {                                                 
+            "$_AND_": 893,                                                      
+            "$_NOR_": 16,                                                       
+            "$_NOT_": 7,                                                        
+            "$_OR_": 422,                                                       
+            "$_XNOR_": 15,                                                      
+            "$_XOR_": 723,                                                      
+            "DFFQX1": 30                                                        
+         }                                                                      
+      }                                                                         
+}                                                                               
+                                                                                
+93. Printing statistics.                                                        
+                                                                                
+=== pp_mul_small ===                                                            
+                                                                                
+        +----------Local Count, excluding submodules.                           
+        |        +-Local Area, excluding submodules.                            
+        |        |                                                              
+      686        - wires                                                        
+     6520        - wire bits                                                    
+        5        - public wires                                                 
+      111        - public wire bits                                             
+        4        - ports                                                        
+       71        - port bits                                                    
+     2106  677.376 cells                                                        
+      893        -   $_AND_                                                     
+       16        -   $_NOR_                                                     
+        7        -   $_NOT_                                                     
+      422        -   $_OR_                                                      
+       15        -   $_XNOR_                                                    
+      723        -   $_XOR_                                                     
+       30  677.376   DFFQX1                                                     
+                                                                                
+   Area for cell type $_AND_ is unknown!                                        
+   Area for cell type $_NOR_ is unknown!                                        
+   Area for cell type $_NOT_ is unknown!                                        
+   Area for cell type $_OR_ is unknown!                                         
+   Area for cell type $_XNOR_ is unknown!                                       
+   Area for cell type $_XOR_ is unknown!                                        
+                                                                                
+   Chip area for module '\pp_mul_small': 677.376000                             
+     of which used for sequential elements: 677.376000 (100.00%)                
+                                                                                
+[INFO] Using generated ABC strategy script                                      
+'/work/npu_v0/flow/runs/part_small_area2/06-ez130-synthesis/AREA_2.abc'…        
+                                                                                
+94. Executing ABC pass (technology mapping using ABC).                          
+                                                                                
+94.1. Summary of detected clock domains:                                        
+  2106 cells in clk={ }, en={ }, arst={ }, srst={ }                             
+                                                                                
+94.2. Extracting gate netlist of module `\pp_mul_small' to                      
+`/tmp/yosys-abc-7Wr317/input.blif'..                                            
+No matching clock domain found. Not extracting any FF cells.                    
+                                                                                
+94.2.1. Executed ABC.                                                           
+Extracted 2076 gates and 2116 wires to a netlist network with 40 inputs and 30  
+outputs.                                                                        
+Running ABC script: /tmp/yosys-abc-7Wr317/abc.script                            
+ABC: UC Berkeley, ABC 1.01 (compiled Dec 12 2026 17:16:32)                      
+ABC: abc 01> empty                                                              
+ABC: abc 01> source /tmp/yosys-abc-7Wr317/abc.script                            
+ABC: + read_blif /tmp/yosys-abc-7Wr317/input.blif                               
+ABC: + read_scl /tmp/yosys-liberty-scl-cache-0/yosys_merged_a1aeaa7e.scl        
+ABC: + read_constr -v                                                           
+/work/npu_v0/flow/runs/part_small_area2/06-ez130-synthesis/synthesis.abc.sdc    
+ABC: Setting driving cell to be "BUFX4".                                        
+ABC: Setting output load to be 33.442001.                                       
+ABC: + source                                                                   
+/work/npu_v0/flow/runs/part_small_area2/06-ez130-synthesis/AREA_2.abc           
+ABC: Error: The network is combinational.                                       
+ABC: Warning: The choice nodes in the original AIG are removed by strashing.    
+ABC: WireLoad = "none"  Gates =   1546 (  1.7 %)   Cap =  5.5 ff (  2.2 %)      
+Area =    13983.58 ( 95.1 %)   Delay =  5072.10 ps  (  8.9 %)                   
+ABC: Path  0 --      18 : 0   42 pi        A =   0.00  Df = 118.4  -13.0 ps  S =
+168.5 ps  Cin =  0.0 ff  Cout =  67.2 ff  Cmax =   0.0 ff  G =    0             
+ABC: Path  1 --      79 : 1    7 INVX1     A =   4.23  Df = 262.9  -17.5 ps  S =
+123.4 ps  Cin =  1.6 ff  Cout =  11.0 ff  Cmax = 100.0 ff  G =  682             
+ABC: Path  2 --     104 : 4    7 AOI2B2X1  A =  11.29  Df = 552.2  -34.2 ps  S =
+335.8 ps  Cin =  1.6 ff  Cout =  15.7 ff  Cmax = 100.0 ff  G =  987             
+ABC: Path  3 --     110 : 2    2 NOR2BX1   A =   7.06  Df = 736.0  -78.2 ps  S =
+94.4 ps  Cin =  1.6 ff  Cout =   3.1 ff  Cmax = 100.0 ff  G =  190              
+ABC: Path  4 --     122 : 3   17 OAI21X1   A =   7.06  Df =1127.5   -0.5 ps  S =
+585.8 ps  Cin =  1.6 ff  Cout =  29.8 ff  Cmax = 100.0 ff  G = 1894             
+ABC: Path  5 --     141 : 2    3 XOR2X1    A =   9.88  Df =1450.0  -63.7 ps  S =
+235.8 ps  Cin =  2.7 ff  Cout =   6.0 ff  Cmax = 100.0 ff  G =  220             
+ABC: Path  6 --     193 : 3   24 AOI2B1X1  A =   8.47  Df =2168.2  -55.2 ps  S =
+987.9 ps  Cin =  1.6 ff  Cout =  52.0 ff  Cmax = 100.0 ff  G = 3245             
+ABC: Path  7 --    1364 : 2    2 XOR2X1    A =   9.88  Df =2560.1 -129.2 ps  S =
+302.0 ps  Cin =  2.7 ff  Cout =   5.9 ff  Cmax = 100.0 ff  G =  216             
+ABC: Path  8 --    1365 : 2    3 XNOR2X1   A =   9.88  Df =2772.4 -161.7 ps  S =
+152.4 ps  Cin =  2.7 ff  Cout =   4.7 ff  Cmax = 100.0 ff  G =  170             
+ABC: Path  9 --    1380 : 3    1 AOI21X1   A =   7.06  Df =2894.6 -161.0 ps  S =
+115.3 ps  Cin =  1.6 ff  Cout =   3.2 ff  Cmax = 100.0 ff  G =  206             
+ABC: Path 10 --    1389 : 3    2 XOR3X1    A =  21.17  Df =3168.4 -161.0 ps  S =
+68.1 ps  Cin =  2.7 ff  Cout =   4.2 ff  Cmax = 100.0 ff  G =  155              
+ABC: Path 11 --    1391 : 2    2 XNOR2X1   A =   9.88  Df =3307.6 -152.2 ps  S =
+112.0 ps  Cin =  2.7 ff  Cout =   4.2 ff  Cmax = 100.0 ff  G =  152             
+ABC: Path 12 --    1392 : 3    2 OAI21X1   A =   7.06  Df =3441.8 -122.8 ps  S =
+126.3 ps  Cin =  1.6 ff  Cout =   4.5 ff  Cmax = 100.0 ff  G =  284             
+ABC: Path 13 --    1408 : 2    2 XOR2X1    A =   9.88  Df =3607.6   -2.8 ps  S =
+112.3 ps  Cin =  2.7 ff  Cout =   3.2 ff  Cmax = 100.0 ff  G =  119             
+ABC: Path 14 --    1409 : 1    2 INVX1     A =   4.23  Df =3684.8   -9.2 ps  S =
+56.7 ps  Cin =  1.6 ff  Cout =   4.4 ff  Cmax = 100.0 ff  G =  272              
+ABC: Path 15 --    1513 : 3    2 AO21X2    A =   9.88  Df =3836.9  -30.5 ps  S =
+41.2 ps  Cin =  1.6 ff  Cout =   3.2 ff  Cmax = 200.0 ff  G =  202              
+ABC: Path 16 --    1517 : 3    1 AOI21X1   A =   7.06  Df =3909.1  -64.5 ps  S =
+65.2 ps  Cin =  1.6 ff  Cout =   1.6 ff  Cmax = 100.0 ff  G =  100              
+ABC: Path 17 --    1519 : 4    2 OAI22X1   A =   9.88  Df =4017.6  -56.9 ps  S =
+126.4 ps  Cin =  1.6 ff  Cout =   3.2 ff  Cmax = 100.0 ff  G =  201             
+ABC: Path 18 --    1523 : 4    4 OAOI211X1 A =   9.88  Df =4247.3  -37.2 ps  S =
+264.6 ps  Cin =  1.6 ff  Cout =   7.4 ff  Cmax = 100.0 ff  G =  470             
+ABC: Path 19 --    1527 : 4    2 OAOI211X1 A =   9.88  Df =4396.8  -27.8 ps  S =
+157.5 ps  Cin =  1.6 ff  Cout =   3.2 ff  Cmax = 100.0 ff  G =  202             
+ABC: Path 20 --    1552 : 4    1 OAOI211X1 A =   9.88  Df =4539.4  -58.6 ps  S =
+144.0 ps  Cin =  1.6 ff  Cout =   2.8 ff  Cmax = 100.0 ff  G =  179             
+ABC: Path 21 --    1563 : 2    1 XNOR2X1   A =   9.88  Df =5072.1 -141.0 ps  S =
+640.6 ps  Cin =  2.7 ff  Cout =  33.4 ff  Cmax = 100.0 ff  G = 1231             
+ABC: Start-point = pi17 (\small7 [8]).  End-point = po0 (\sp [39]).             
+ABC: netlist                       : i/o =   40/   30  lat =    0  nd =  1546   
+edge =   4030  area =13985.52  delay =21.00  lev = 21                           
+ABC: + write_blif /tmp/yosys-abc-7Wr317/output.blif                             
+ABC:                                                                            
+ABC: YOSYS_ABC_DONE                                                             
+ABC: abc 103> echo YOSYS_ABC_END                                                
+                                                                                
+94.2.2. Re-integrating ABC results.                                             
+ABC RESULTS:            AND2X1 cells:       48                                  
+ABC RESULTS:           AND3BX1 cells:        7                                  
+ABC RESULTS:            AND3X1 cells:        8                                  
+ABC RESULTS:           AO211X1 cells:       24                                  
+ABC RESULTS:            AO21X2 cells:       22                                  
+ABC RESULTS:            AO22X1 cells:       10                                  
+ABC RESULTS:            AO31X1 cells:        3                                  
+ABC RESULTS:         AOAI211X1 cells:       37                                  
+ABC RESULTS:          AOI211X1 cells:       20                                  
+ABC RESULTS:          AOI21BX1 cells:       25                                  
+ABC RESULTS:           AOI21X1 cells:      100                                  
+ABC RESULTS:          AOI221X1 cells:       12                                  
+ABC RESULTS:           AOI22X1 cells:       79                                  
+ABC RESULTS:          AOI2B1X1 cells:       35                                  
+ABC RESULTS:          AOI2B2X1 cells:        2                                  
+ABC RESULTS:         AOI2BB2X1 cells:        1                                  
+ABC RESULTS:           AOI31X1 cells:        2                                  
+ABC RESULTS:             INVX1 cells:       26                                  
+ABC RESULTS:           MUXI2X1 cells:       10                                  
+ABC RESULTS:          NAND2BX1 cells:       43                                  
+ABC RESULTS:           NAND2X1 cells:      145                                  
+ABC RESULTS:          NAND3BX1 cells:        4                                  
+ABC RESULTS:           NAND3X1 cells:       18                                  
+ABC RESULTS:         NAND4BBX1 cells:        1                                  
+ABC RESULTS:          NAND4BX1 cells:        1                                  
+ABC RESULTS:           NAND4X2 cells:        4                                  
+ABC RESULTS:           NOR2BX1 cells:       56                                  
+ABC RESULTS:            NOR2X1 cells:       88                                  
+ABC RESULTS:           NOR3BX1 cells:        2                                  
+ABC RESULTS:            NOR3X1 cells:       10                                  
+ABC RESULTS:           OA211X1 cells:        4                                  
+ABC RESULTS:            OA21X2 cells:       11                                  
+ABC RESULTS:          OAI211X1 cells:       21                                  
+ABC RESULTS:           OAI21X1 cells:       92                                  
+ABC RESULTS:           OAI22X1 cells:        4                                  
+ABC RESULTS:           OAI31X1 cells:        2                                  
+ABC RESULTS:         OAOI211X1 cells:       29                                  
+ABC RESULTS:             OR2X1 cells:       27                                  
+ABC RESULTS:           XNOR2X1 cells:      263                                  
+ABC RESULTS:           XNOR3X1 cells:       58                                  
+ABC RESULTS:            XOR2X1 cells:      154                                  
+ABC RESULTS:            XOR3X1 cells:       38                                  
+ABC RESULTS:        internal signals:     2046                                  
+ABC RESULTS:           input signals:       40                                  
+ABC RESULTS:          output signals:       30                                  
+Removing temp directory.                                                        
+Removing global temp directory.                                                 
+                                                                                
+95. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \pp_mul_small..                         
+Removed 0 unused cells and 751 unused wires.                                    
+<suppressed ~1 debug messages>                                                  
+                                                                                
+96. Executing SETUNDEF pass (replace undef values with defined constants).      
+                                                                                
+97. Executing HILOMAP pass (mapping to constant drivers).                       
+                                                                                
+98. Executing SPLITNETS pass (splitting up multi-bit signals).                  
+                                                                                
+99. Executing OPT_CLEAN pass (remove unused cells and wires).                   
+Finding unused cells or wires in module \pp_mul_small..                         
+Removed 0 unused cells and 10 unused wires.                                     
+<suppressed ~10 debug messages>                                                 
+                                                                                
+100. Executing INSBUF pass (insert buffer cells for connected wires).           
+                                                                                
+101. Executing CHECK pass (checking for obvious problems).                      
+Checking module pp_mul_small...                                                 
+Found and reported 0 problems.                                                  
+{                                                                               
+   "creator": "Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++        
+13.3.0)",                                                                       
+   "invocation": "stat -json -liberty                                           
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz ",     
+   "modules": {                                                                 
+      "\\pp_mul_small": {                                                       
+         "num_wires":         1550,                                             
+         "num_wire_bits":     1617,                                             
+         "num_pub_wires":     34,                                               
+         "num_pub_wire_bits": 101,                                              
+         "num_ports":         4,                                                
+         "num_port_bits":     71,                                               
+         "num_memories":      0,                                                
+         "num_memory_bits":   0,                                                
+         "num_processes":     0,                                                
+         "num_cells":         1576,                                             
+         "num_submodules":       0,                                             
+         "area":              14660.956800,                                     
+         "sequential_area":    677.376000,                                      
+         "num_cells_by_type": {                                                 
+            "AND2X1": 48,                                                       
+            "AND3BX1": 7,                                                       
+            "AND3X1": 8,                                                        
+            "AO211X1": 24,                                                      
+            "AO21X2": 22,                                                       
+            "AO22X1": 10,                                                       
+            "AO31X1": 3,                                                        
+            "AOAI211X1": 37,                                                    
+            "AOI211X1": 20,                                                     
+            "AOI21BX1": 25,                                                     
+            "AOI21X1": 100,                                                     
+            "AOI221X1": 12,                                                     
+            "AOI22X1": 79,                                                      
+            "AOI2B1X1": 35,                                                     
+            "AOI2B2X1": 2,                                                      
+            "AOI2BB2X1": 1,                                                     
+            "AOI31X1": 2,                                                       
+            "DFFQX1": 30,                                                       
+            "INVX1": 26,                                                        
+            "MUXI2X1": 10,                                                      
+            "NAND2BX1": 43,                                                     
+            "NAND2X1": 145,                                                     
+            "NAND3BX1": 4,                                                      
+            "NAND3X1": 18,                                                      
+            "NAND4BBX1": 1,                                                     
+            "NAND4BX1": 1,                                                      
+            "NAND4X2": 4,                                                       
+            "NOR2BX1": 56,                                                      
+            "NOR2X1": 88,                                                       
+            "NOR3BX1": 2,                                                       
+            "NOR3X1": 10,                                                       
+            "OA211X1": 4,                                                       
+            "OA21X2": 11,                                                       
+            "OAI211X1": 21,                                                     
+            "OAI21X1": 92,                                                      
+            "OAI22X1": 4,                                                       
+            "OAI31X1": 2,                                                       
+            "OAOI211X1": 29,                                                    
+            "OR2X1": 27,                                                        
+            "XNOR2X1": 263,                                                     
+            "XNOR3X1": 58,                                                      
+            "XOR2X1": 154,                                                      
+            "XOR3X1": 38                                                        
+         }                                                                      
+      }                                                                         
+   },                                                                           
+      "design": {                                                               
+         "num_wires":         1550,                                             
+         "num_wire_bits":     1617,                                             
+         "num_pub_wires":     34,                                               
+         "num_pub_wire_bits": 101,                                              
+         "num_ports":         4,                                                
+         "num_port_bits":     71,                                               
+         "num_memories":      0,                                                
+         "num_memory_bits":   0,                                                
+         "num_processes":     0,                                                
+         "num_cells":         1576,                                             
+         "num_submodules":       0,                                             
+         "area":              14660.956800,                                     
+         "sequential_area":    677.376000,                                      
+         "num_cells_by_type": {                                                 
+            "AND2X1": 48,                                                       
+            "AND3BX1": 7,                                                       
+            "AND3X1": 8,                                                        
+            "AO211X1": 24,                                                      
+            "AO21X2": 22,                                                       
+            "AO22X1": 10,                                                       
+            "AO31X1": 3,                                                        
+            "AOAI211X1": 37,                                                    
+            "AOI211X1": 20,                                                     
+            "AOI21BX1": 25,                                                     
+            "AOI21X1": 100,                                                     
+            "AOI221X1": 12,                                                     
+            "AOI22X1": 79,                                                      
+            "AOI2B1X1": 35,                                                     
+            "AOI2B2X1": 2,                                                      
+            "AOI2BB2X1": 1,                                                     
+            "AOI31X1": 2,                                                       
+            "DFFQX1": 30,                                                       
+            "INVX1": 26,                                                        
+            "MUXI2X1": 10,                                                      
+            "NAND2BX1": 43,                                                     
+            "NAND2X1": 145,                                                     
+            "NAND3BX1": 4,                                                      
+            "NAND3X1": 18,                                                      
+            "NAND4BBX1": 1,                                                     
+            "NAND4BX1": 1,                                                      
+            "NAND4X2": 4,                                                       
+            "NOR2BX1": 56,                                                      
+            "NOR2X1": 88,                                                       
+            "NOR3BX1": 2,                                                       
+            "NOR3X1": 10,                                                       
+            "OA211X1": 4,                                                       
+            "OA21X2": 11,                                                       
+            "OAI211X1": 21,                                                     
+            "OAI21X1": 92,                                                      
+            "OAI22X1": 4,                                                       
+            "OAI31X1": 2,                                                       
+            "OAOI211X1": 29,                                                    
+            "OR2X1": 27,                                                        
+            "XNOR2X1": 263,                                                     
+            "XNOR3X1": 58,                                                      
+            "XOR2X1": 154,                                                      
+            "XOR3X1": 38                                                        
+         }                                                                      
+      }                                                                         
+}                                                                               
+                                                                                
+102. Printing statistics.                                                       
+                                                                                
+=== pp_mul_small ===                                                            
+                                                                                
+        +----------Local Count, excluding submodules.                           
+        |        +-Local Area, excluding submodules.                            
+        |        |                                                              
+     1550        - wires                                                        
+     1617        - wire bits                                                    
+       34        - public wires                                                 
+      101        - public wire bits                                             
+        4        - ports                                                        
+       71        - port bits                                                    
+     1576 1.47E+04 cells                                                        
+       48  338.688   AND2X1                                                     
+        7    59.27   AND3BX1                                                    
+        8   67.738   AND3X1                                                     
+       24  237.082   AO211X1                                                    
+       22  217.325   AO21X2                                                     
+       10  127.008   AO22X1                                                     
+        3   33.869   AO31X1                                                     
+       37  365.501   AOAI211X1                                                  
+       20  169.344   AOI211X1                                                   
+       25   211.68   AOI21BX1                                                   
+      100    705.6   AOI21X1                                                    
+       12  118.541   AOI221X1                                                   
+       79  780.394   AOI22X1                                                    
+       35  296.352   AOI2B1X1                                                   
+        2   22.579   AOI2B2X1                                                   
+        1   12.701   AOI2BB2X1                                                  
+        2   16.934   AOI31X1                                                    
+       30  677.376   DFFQX1                                                     
+       26  110.074   INVX1                                                      
+       10  112.896   MUXI2X1                                                    
+       43  303.408   NAND2BX1                                                   
+      145  818.496   NAND2X1                                                    
+        4   39.514   NAND3BX1                                                   
+       18  127.008   NAND3X1                                                    
+        1   14.112   NAND4BBX1                                                  
+        1    11.29   NAND4BX1                                                   
+        4   39.514   NAND4X2                                                    
+       56  395.136   NOR2BX1                                                    
+       88  496.742   NOR2X1                                                     
+        2   16.934   NOR3BX1                                                    
+       10    70.56   NOR3X1                                                     
+        4   39.514   OA211X1                                                    
+       11   93.139   OA21X2                                                     
+       21  177.811   OAI211X1                                                   
+       92  649.152   OAI21X1                                                    
+        4   39.514   OAI22X1                                                    
+        2   19.757   OAI31X1                                                    
+       29  286.474   OAOI211X1                                                  
+       27  190.512   OR2X1                                                      
+      263  2.6E+03   XNOR2X1                                                    
+       58 1.23E+03   XNOR3X1                                                    
+      154 1.52E+03   XOR2X1                                                     
+       38  804.384   XOR3X1                                                     
+                                                                                
+   Chip area for module '\pp_mul_small': 14660.956800                           
+     of which used for sequential elements: 677.376000 (4.62%)                  
+                                                                                
+103. Executing Verilog backend.                                                 
+Dumping module `\pp_mul_small'.                                                 
+                                                                                
+104. Executing JSON backend.                                                    
+                                                                                
+105. Executing Liberty frontend:                                                
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz        
+Imported 214 cell types from liberty file.                                      
+                                                                                
+106. Executing Verilog-2005 frontend:                                           
+/work/npu_v0/flow/runs/part_small_area2/06-ez130-synthesis/pp_mul_small.nl.v    
+Parsing SystemVerilog input from                                                
+`/work/npu_v0/flow/runs/part_small_area2/06-ez130-synthesis/pp_mul_small.nl.v'  
+to AST representation.                                                          
+Generating RTLIL representation for module `\pp_mul_small'.                     
+Successfully finished Verilog frontend.                                         
+                                                                                
+107. Executing SYNTH pass.                                                      
+                                                                                
+107.1. Executing HIERARCHY pass (managing design hierarchy).                    
+                                                                                
+107.1.1. Finding top of design hierarchy..                                      
+root of   1 design levels: pp_mul_small                                         
+Automatically selected pp_mul_small as design top module.                       
+                                                                                
+107.1.2. Analyzing design hierarchy..                                           
+Top module:  \pp_mul_small                                                      
+                                                                                
+107.1.3. Analyzing design hierarchy..                                           
+Top module:  \pp_mul_small                                                      
+Removed 0 unused modules.                                                       
+                                                                                
+107.2. Executing PROC pass (convert processes to netlists).                     
+                                                                                
+107.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees). 
+Cleaned up 0 empty switches.                                                    
+                                                                                
+107.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees). 
+Removed a total of 0 dead cases.                                                
+                                                                                
+107.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes). 
+Removed 0 redundant assignments.                                                
+Promoted 0 assignments to connections.                                          
+                                                                                
+107.2.4. Executing PROC_INIT pass (extract init attributes).                    
+                                                                                
+107.2.5. Executing PROC_ARST pass (detect async resets in processes).           
+                                                                                
+107.2.6. Executing PROC_ROM pass (convert switches to ROMs).                    
+Converted 0 switches.                                                           
+                                                                                
+107.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).      
+                                                                                
+107.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).         
+                                                                                
+107.2.9. Executing PROC_DFF pass (convert process syncs to FFs).                
+                                                                                
+107.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).   
+                                                                                
+107.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.                                                    
+                                                                                
+107.2.12. Executing OPT_EXPR pass (perform const folding).                      
+Optimizing module pp_mul_small.                                                 
+                                                                                
+107.3. Executing CHECK pass (checking for obvious problems).                    
+Checking module pp_mul_small...                                                 
+Found and reported 0 problems.                                                  
+                                                                                
+107.4. Executing FLATTEN pass (flatten design).                                 
+                                                                                
+107.5. Executing OPT_EXPR pass (perform const folding).                         
+Optimizing module pp_mul_small.                                                 
+                                                                                
+107.6. Executing CHECK pass (checking for obvious problems).                    
+Checking module pp_mul_small...                                                 
+Found and reported 0 problems.                                                  
+                                                                                
+107.7. Executing OPT_CLEAN pass (remove unused cells and wires).                
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+107.8. Executing OPT pass (performing simple optimizations).                    
+                                                                                
+107.8.1. Executing OPT_EXPR pass (perform const folding).                       
+Optimizing module pp_mul_small.                                                 
+                                                                                
+107.8.2. Executing OPT_MERGE pass (detect identical cells).                     
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 1576 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+107.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).        
+Running muxtree optimizer on module \pp_mul_small..                             
+  Creating internal representation of mux trees.                                
+  No muxes found in this module.                                                
+Removed 0 multiplexer ports.                                                    
+                                                                                
+107.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).    
+  Optimizing cells in module \pp_mul_small.                                     
+Performed a total of 0 changes.                                                 
+                                                                                
+107.8.5. Executing OPT_MERGE pass (detect identical cells).                     
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 1576 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+107.8.6. Executing OPT_DFF pass (perform DFF optimizations).                    
+                                                                                
+107.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).              
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+107.8.8. Executing OPT_EXPR pass (perform const folding).                       
+Optimizing module pp_mul_small.                                                 
+                                                                                
+107.8.9. Finished fast OPT passes. (There is nothing left to do.)               
+                                                                                
+107.9. Executing FSM pass (extract and optimize FSM).                           
+                                                                                
+107.9.1. Executing FSM_DETECT pass (finding FSMs in design).                    
+                                                                                
+107.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).               
+                                                                                
+107.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).                 
+                                                                                
+107.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).              
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+107.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).                 
+                                                                                
+107.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).           
+                                                                                
+107.9.7. Executing FSM_INFO pass (dumping all available information on FSM      
+cells).                                                                         
+                                                                                
+107.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).                  
+                                                                                
+107.10. Executing OPT pass (performing simple optimizations).                   
+                                                                                
+107.10.1. Executing OPT_EXPR pass (perform const folding).                      
+Optimizing module pp_mul_small.                                                 
+                                                                                
+107.10.2. Executing OPT_MERGE pass (detect identical cells).                    
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 1576 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+107.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).       
+Running muxtree optimizer on module \pp_mul_small..                             
+  Creating internal representation of mux trees.                                
+  No muxes found in this module.                                                
+Removed 0 multiplexer ports.                                                    
+                                                                                
+107.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).   
+  Optimizing cells in module \pp_mul_small.                                     
+Performed a total of 0 changes.                                                 
+                                                                                
+107.10.5. Executing OPT_MERGE pass (detect identical cells).                    
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 1576 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+107.10.6. Executing OPT_DFF pass (perform DFF optimizations).                   
+                                                                                
+107.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).             
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+107.10.8. Executing OPT_EXPR pass (perform const folding).                      
+Optimizing module pp_mul_small.                                                 
+                                                                                
+107.10.9. Finished fast OPT passes. (There is nothing left to do.)              
+                                                                                
+107.11. Executing WREDUCE pass (reducing word size of cells).                   
+                                                                                
+107.12. Executing PEEPOPT pass (run peephole optimizers).                       
+                                                                                
+107.13. Executing OPT_CLEAN pass (remove unused cells and wires).               
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+107.14. Executing BOOTH pass (map to Booth multipliers).                        
+Mapped 0 multipliers.                                                           
+                                                                                
+107.15. Executing ALUMACC pass (create $alu and $macc cells).                   
+Extracting $alu and $macc cells in module pp_mul_small:                         
+  created 0 $alu and 0 $macc cells.                                             
+                                                                                
+107.16. Executing SHARE pass (SAT-based resource sharing).                      
+                                                                                
+107.17. Executing OPT pass (performing simple optimizations).                   
+                                                                                
+107.17.1. Executing OPT_EXPR pass (perform const folding).                      
+Optimizing module pp_mul_small.                                                 
+                                                                                
+107.17.2. Executing OPT_MERGE pass (detect identical cells).                    
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 1576 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+107.17.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).       
+Running muxtree optimizer on module \pp_mul_small..                             
+  Creating internal representation of mux trees.                                
+  No muxes found in this module.                                                
+Removed 0 multiplexer ports.                                                    
+                                                                                
+107.17.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).   
+  Optimizing cells in module \pp_mul_small.                                     
+Performed a total of 0 changes.                                                 
+                                                                                
+107.17.5. Executing OPT_MERGE pass (detect identical cells).                    
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 1576 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+107.17.6. Executing OPT_DFF pass (perform DFF optimizations).                   
+                                                                                
+107.17.7. Executing OPT_CLEAN pass (remove unused cells and wires).             
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+107.17.8. Executing OPT_EXPR pass (perform const folding).                      
+Optimizing module pp_mul_small.                                                 
+                                                                                
+107.17.9. Finished fast OPT passes. (There is nothing left to do.)              
+                                                                                
+107.18. Executing MEMORY pass.                                                  
+                                                                                
+107.18.1. Executing OPT_MEM pass (optimize memories).                           
+Performed a total of 0 transformations.                                         
+                                                                                
+107.18.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write    
+priority relations).                                                            
+Performed a total of 0 transformations.                                         
+                                                                                
+107.18.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback
+paths).                                                                         
+                                                                                
+107.18.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).            
+                                                                                
+107.18.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).             
+                                                                                
+107.18.6. Executing OPT_CLEAN pass (remove unused cells and wires).             
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+107.18.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).      
+                                                                                
+107.18.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are   
+wide).                                                                          
+Performed a total of 0 transformations.                                         
+                                                                                
+107.18.9. Executing OPT_CLEAN pass (remove unused cells and wires).             
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+107.18.10. Executing MEMORY_COLLECT pass (generating $mem cells).               
+                                                                                
+107.19. Executing OPT_CLEAN pass (remove unused cells and wires).               
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+107.20. Executing OPT pass (performing simple optimizations).                   
+                                                                                
+107.20.1. Executing OPT_EXPR pass (perform const folding).                      
+Optimizing module pp_mul_small.                                                 
+                                                                                
+107.20.2. Executing OPT_MERGE pass (detect identical cells).                    
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 1576 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+107.20.3. Executing OPT_DFF pass (perform DFF optimizations).                   
+                                                                                
+107.20.4. Executing OPT_CLEAN pass (remove unused cells and wires).             
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+107.20.5. Finished fast OPT passes.                                             
+                                                                                
+107.21. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+                                                                                
+107.22. Executing OPT pass (performing simple optimizations).                   
+                                                                                
+107.22.1. Executing OPT_EXPR pass (perform const folding).                      
+Optimizing module pp_mul_small.                                                 
+                                                                                
+107.22.2. Executing OPT_MERGE pass (detect identical cells).                    
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 1576 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+107.22.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).       
+Running muxtree optimizer on module \pp_mul_small..                             
+  Creating internal representation of mux trees.                                
+  No muxes found in this module.                                                
+Removed 0 multiplexer ports.                                                    
+                                                                                
+107.22.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).   
+  Optimizing cells in module \pp_mul_small.                                     
+Performed a total of 0 changes.                                                 
+                                                                                
+107.22.5. Executing OPT_MERGE pass (detect identical cells).                    
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 1576 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+107.22.6. Executing OPT_SHARE pass.                                             
+                                                                                
+107.22.7. Executing OPT_DFF pass (perform DFF optimizations).                   
+                                                                                
+107.22.8. Executing OPT_CLEAN pass (remove unused cells and wires).             
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+107.22.9. Executing OPT_EXPR pass (perform const folding).                      
+Optimizing module pp_mul_small.                                                 
+                                                                                
+107.22.10. Finished fast OPT passes. (There is nothing left to do.)             
+                                                                                
+107.23. Executing TECHMAP pass (map to technology primitives).                  
+                                                                                
+107.23.1. Executing Verilog-2005 frontend:                                      
+/foss/tools/yosys/bin/../share/yosys/techmap.v                                  
+Parsing Verilog input from `/foss/tools/yosys/bin/../share/yosys/techmap.v' to  
+AST representation.                                                             
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.           
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.         
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.          
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.        
+Generating RTLIL representation for module `\_90_simplemap_various'.            
+Generating RTLIL representation for module `\_90_simplemap_registers'.          
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.  
+Generating RTLIL representation for module `\_90_shift_shiftx'.                 
+Generating RTLIL representation for module `\_90_fa'.                           
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.               
+Generating RTLIL representation for module `\_90_alu'.                          
+Generating RTLIL representation for module `\_90_macc'.                         
+Generating RTLIL representation for module `\_90_alumacc'.                      
+Generating RTLIL representation for module `$__div_mod_u'.                      
+Generating RTLIL representation for module `$__div_mod_trunc'.                  
+Generating RTLIL representation for module `\_90_div'.                          
+Generating RTLIL representation for module `\_90_mod'.                          
+Generating RTLIL representation for module `$__div_mod_floor'.                  
+Generating RTLIL representation for module `\_90_divfloor'.                     
+Generating RTLIL representation for module `\_90_modfloor'.                     
+Generating RTLIL representation for module `\_90_pow'.                          
+Generating RTLIL representation for module `\_90_demux'.                        
+Generating RTLIL representation for module `\_90_lut'.                          
+Generating RTLIL representation for module `$connect'.                          
+Generating RTLIL representation for module `$input_port'.                       
+Successfully finished Verilog frontend.                                         
+                                                                                
+107.23.2. Continuing TECHMAP pass.                                              
+No more expansions possible.                                                    
+<suppressed ~77 debug messages>                                                 
+                                                                                
+107.24. Executing OPT pass (performing simple optimizations).                   
+                                                                                
+107.24.1. Executing OPT_EXPR pass (perform const folding).                      
+Optimizing module pp_mul_small.                                                 
+                                                                                
+107.24.2. Executing OPT_MERGE pass (detect identical cells).                    
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 1576 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+107.24.3. Executing OPT_DFF pass (perform DFF optimizations).                   
+                                                                                
+107.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).             
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+107.24.5. Finished fast OPT passes.                                             
+                                                                                
+107.25. Executing ABC pass (technology mapping using ABC).                      
+                                                                                
+107.25.1. Summary of detected clock domains:                                    
+  1576 cells in clk={ }, en={ }, arst={ }, srst={ }                             
+                                                                                
+107.25.2. Extracting gate netlist of module `\pp_mul_small' to                  
+`<abc-temp-dir>/input.blif'..                                                   
+No matching clock domain found. Not extracting any FF cells.                    
+                                                                                
+107.25.2.1. Executed ABC.                                                       
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs. 
+Don't call ABC as there is nothing to map.                                      
+Removing temp directory.                                                        
+Removing global temp directory.                                                 
+                                                                                
+107.26. Executing OPT pass (performing simple optimizations).                   
+                                                                                
+107.26.1. Executing OPT_EXPR pass (perform const folding).                      
+Optimizing module pp_mul_small.                                                 
+                                                                                
+107.26.2. Executing OPT_MERGE pass (detect identical cells).                    
+Finding identical cells in module `\pp_mul_small'.                              
+Computing hashes of 1576 cells of `\pp_mul_small'.                              
+Finding duplicate cells in `\pp_mul_small'.                                     
+Removed a total of 0 cells.                                                     
+                                                                                
+107.26.3. Executing OPT_DFF pass (perform DFF optimizations).                   
+                                                                                
+107.26.4. Executing OPT_CLEAN pass (remove unused cells and wires).             
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+107.26.5. Finished fast OPT passes.                                             
+                                                                                
+107.27. Executing HIERARCHY pass (managing design hierarchy).                   
+Attribute `top' found on module `pp_mul_small'. Setting top module to           
+pp_mul_small.                                                                   
+                                                                                
+107.27.1. Analyzing design hierarchy..                                          
+Top module:  \pp_mul_small                                                      
+                                                                                
+107.27.2. Analyzing design hierarchy..                                          
+Top module:  \pp_mul_small                                                      
+Removed 0 unused modules.                                                       
+                                                                                
+107.28. Printing statistics.                                                    
+                                                                                
+=== pp_mul_small ===                                                            
+                                                                                
+        +----------Local Count, excluding submodules.                           
+        |                                                                       
+     1550 wires                                                                 
+     1617 wire bits                                                             
+     1550 public wires                                                          
+     1617 public wire bits                                                      
+        4 ports                                                                 
+       71 port bits                                                             
+     1576 cells                                                                 
+       48   AND2X1                                                              
+        7   AND3BX1                                                             
+        8   AND3X1                                                              
+       24   AO211X1                                                             
+       22   AO21X2                                                              
+       10   AO22X1                                                              
+        3   AO31X1                                                              
+       37   AOAI211X1                                                           
+       20   AOI211X1                                                            
+       25   AOI21BX1                                                            
+      100   AOI21X1                                                             
+       12   AOI221X1                                                            
+       79   AOI22X1                                                             
+       35   AOI2B1X1                                                            
+        2   AOI2B2X1                                                            
+        1   AOI2BB2X1                                                           
+        2   AOI31X1                                                             
+       30   DFFQX1                                                              
+       26   INVX1                                                               
+       10   MUXI2X1                                                             
+       43   NAND2BX1                                                            
+      145   NAND2X1                                                             
+        4   NAND3BX1                                                            
+       18   NAND3X1                                                             
+        1   NAND4BBX1                                                           
+        1   NAND4BX1                                                            
+        4   NAND4X2                                                             
+       56   NOR2BX1                                                             
+       88   NOR2X1                                                              
+        2   NOR3BX1                                                             
+       10   NOR3X1                                                              
+        4   OA211X1                                                             
+       11   OA21X2                                                              
+       21   OAI211X1                                                            
+       92   OAI21X1                                                             
+        4   OAI22X1                                                             
+        2   OAI31X1                                                             
+       29   OAOI211X1                                                           
+       27   OR2X1                                                               
+      263   XNOR2X1                                                             
+       58   XNOR3X1                                                             
+      154   XOR2X1                                                              
+       38   XOR3X1                                                              
+                                                                                
+107.29. Executing CHECK pass (checking for obvious problems).                   
+Checking module pp_mul_small...                                                 
+Found and reported 0 problems.                                                  
+[INFO] Using generated ABC strategy script                                      
+'/work/npu_v0/flow/runs/part_small_area2/06-ez130-synthesis/AREA_2.abc'…        
+                                                                                
+108. Executing ABC pass (technology mapping using ABC).                         
+                                                                                
+108.1. Summary of detected clock domains:                                       
+  1576 cells in clk={ }, en={ }, arst={ }, srst={ }                             
+                                                                                
+108.2. Extracting gate netlist of module `\pp_mul_small' to                     
+`/tmp/yosys-abc-1prmNt/input.blif'..                                            
+ABC: using cached merged SCL:                                                   
+/tmp/yosys-liberty-scl-cache-0/yosys_merged_a1aeaa7e.scl (1 files)              
+No matching clock domain found. Not extracting any FF cells.                    
+                                                                                
+108.2.1. Executed ABC.                                                          
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs. 
+Don't call ABC as there is nothing to map.                                      
+Removing temp directory.                                                        
+Removing global temp directory.                                                 
+                                                                                
+109. Executing OPT_CLEAN pass (remove unused cells and wires).                  
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+110. Executing SETUNDEF pass (replace undef values with defined constants).     
+                                                                                
+111. Executing HILOMAP pass (mapping to constant drivers).                      
+                                                                                
+112. Executing SPLITNETS pass (splitting up multi-bit signals).                 
+                                                                                
+113. Executing OPT_CLEAN pass (remove unused cells and wires).                  
+Finding unused cells or wires in module \pp_mul_small..                         
+                                                                                
+114. Executing INSBUF pass (insert buffer cells for connected wires).           
+                                                                                
+115. Executing CHECK pass (checking for obvious problems).                      
+Checking module pp_mul_small...                                                 
+Found and reported 0 problems.                                                  
+{                                                                               
+   "creator": "Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++        
+13.3.0)",                                                                       
+   "invocation": "stat -json -liberty                                           
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz ",     
+   "modules": {                                                                 
+      "\\pp_mul_small": {                                                       
+         "num_wires":         1550,                                             
+         "num_wire_bits":     1617,                                             
+         "num_pub_wires":     1550,                                             
+         "num_pub_wire_bits": 1617,                                             
+         "num_ports":         4,                                                
+         "num_port_bits":     71,                                               
+         "num_memories":      0,                                                
+         "num_memory_bits":   0,                                                
+         "num_processes":     0,                                                
+         "num_cells":         1576,                                             
+         "num_submodules":       0,                                             
+         "area":              14660.956800,                                     
+         "sequential_area":    677.376000,                                      
+         "num_cells_by_type": {                                                 
+            "AND2X1": 48,                                                       
+            "AND3BX1": 7,                                                       
+            "AND3X1": 8,                                                        
+            "AO211X1": 24,                                                      
+            "AO21X2": 22,                                                       
+            "AO22X1": 10,                                                       
+            "AO31X1": 3,                                                        
+            "AOAI211X1": 37,                                                    
+            "AOI211X1": 20,                                                     
+            "AOI21BX1": 25,                                                     
+            "AOI21X1": 100,                                                     
+            "AOI221X1": 12,                                                     
+            "AOI22X1": 79,                                                      
+            "AOI2B1X1": 35,                                                     
+            "AOI2B2X1": 2,                                                      
+            "AOI2BB2X1": 1,                                                     
+            "AOI31X1": 2,                                                       
+            "DFFQX1": 30,                                                       
+            "INVX1": 26,                                                        
+            "MUXI2X1": 10,                                                      
+            "NAND2BX1": 43,                                                     
+            "NAND2X1": 145,                                                     
+            "NAND3BX1": 4,                                                      
+            "NAND3X1": 18,                                                      
+            "NAND4BBX1": 1,                                                     
+            "NAND4BX1": 1,                                                      
+            "NAND4X2": 4,                                                       
+            "NOR2BX1": 56,                                                      
+            "NOR2X1": 88,                                                       
+            "NOR3BX1": 2,                                                       
+            "NOR3X1": 10,                                                       
+            "OA211X1": 4,                                                       
+            "OA21X2": 11,                                                       
+            "OAI211X1": 21,                                                     
+            "OAI21X1": 92,                                                      
+            "OAI22X1": 4,                                                       
+            "OAI31X1": 2,                                                       
+            "OAOI211X1": 29,                                                    
+            "OR2X1": 27,                                                        
+            "XNOR2X1": 263,                                                     
+            "XNOR3X1": 58,                                                      
+            "XOR2X1": 154,                                                      
+            "XOR3X1": 38                                                        
+         }                                                                      
+      }                                                                         
+   },                                                                           
+      "design": {                                                               
+         "num_wires":         1550,                                             
+         "num_wire_bits":     1617,                                             
+         "num_pub_wires":     1550,                                             
+         "num_pub_wire_bits": 1617,                                             
+         "num_ports":         4,                                                
+         "num_port_bits":     71,                                               
+         "num_memories":      0,                                                
+         "num_memory_bits":   0,                                                
+         "num_processes":     0,                                                
+         "num_cells":         1576,                                             
+         "num_submodules":       0,                                             
+         "area":              14660.956800,                                     
+         "sequential_area":    677.376000,                                      
+         "num_cells_by_type": {                                                 
+            "AND2X1": 48,                                                       
+            "AND3BX1": 7,                                                       
+            "AND3X1": 8,                                                        
+            "AO211X1": 24,                                                      
+            "AO21X2": 22,                                                       
+            "AO22X1": 10,                                                       
+            "AO31X1": 3,                                                        
+            "AOAI211X1": 37,                                                    
+            "AOI211X1": 20,                                                     
+            "AOI21BX1": 25,                                                     
+            "AOI21X1": 100,                                                     
+            "AOI221X1": 12,                                                     
+            "AOI22X1": 79,                                                      
+            "AOI2B1X1": 35,                                                     
+            "AOI2B2X1": 2,                                                      
+            "AOI2BB2X1": 1,                                                     
+            "AOI31X1": 2,                                                       
+            "DFFQX1": 30,                                                       
+            "INVX1": 26,                                                        
+            "MUXI2X1": 10,                                                      
+            "NAND2BX1": 43,                                                     
+            "NAND2X1": 145,                                                     
+            "NAND3BX1": 4,                                                      
+            "NAND3X1": 18,                                                      
+            "NAND4BBX1": 1,                                                     
+            "NAND4BX1": 1,                                                      
+            "NAND4X2": 4,                                                       
+            "NOR2BX1": 56,                                                      
+            "NOR2X1": 88,                                                       
+            "NOR3BX1": 2,                                                       
+            "NOR3X1": 10,                                                       
+            "OA211X1": 4,                                                       
+            "OA21X2": 11,                                                       
+            "OAI211X1": 21,                                                     
+            "OAI21X1": 92,                                                      
+            "OAI22X1": 4,                                                       
+            "OAI31X1": 2,                                                       
+            "OAOI211X1": 29,                                                    
+            "OR2X1": 27,                                                        
+            "XNOR2X1": 263,                                                     
+            "XNOR3X1": 58,                                                      
+            "XOR2X1": 154,                                                      
+            "XOR3X1": 38                                                        
+         }                                                                      
+      }                                                                         
+}                                                                               
+                                                                                
+116. Printing statistics.                                                       
+                                                                                
+=== pp_mul_small ===                                                            
+                                                                                
+        +----------Local Count, excluding submodules.                           
+        |        +-Local Area, excluding submodules.                            
+        |        |                                                              
+     1550        - wires                                                        
+     1617        - wire bits                                                    
+     1550        - public wires                                                 
+     1617        - public wire bits                                             
+        4        - ports                                                        
+       71        - port bits                                                    
+     1576 1.47E+04 cells                                                        
+       48  338.688   AND2X1                                                     
+        7    59.27   AND3BX1                                                    
+        8   67.738   AND3X1                                                     
+       24  237.082   AO211X1                                                    
+       22  217.325   AO21X2                                                     
+       10  127.008   AO22X1                                                     
+        3   33.869   AO31X1                                                     
+       37  365.501   AOAI211X1                                                  
+       20  169.344   AOI211X1                                                   
+       25   211.68   AOI21BX1                                                   
+      100    705.6   AOI21X1                                                    
+       12  118.541   AOI221X1                                                   
+       79  780.394   AOI22X1                                                    
+       35  296.352   AOI2B1X1                                                   
+        2   22.579   AOI2B2X1                                                   
+        1   12.701   AOI2BB2X1                                                  
+        2   16.934   AOI31X1                                                    
+       30  677.376   DFFQX1                                                     
+       26  110.074   INVX1                                                      
+       10  112.896   MUXI2X1                                                    
+       43  303.408   NAND2BX1                                                   
+      145  818.496   NAND2X1                                                    
+        4   39.514   NAND3BX1                                                   
+       18  127.008   NAND3X1                                                    
+        1   14.112   NAND4BBX1                                                  
+        1    11.29   NAND4BX1                                                   
+        4   39.514   NAND4X2                                                    
+       56  395.136   NOR2BX1                                                    
+       88  496.742   NOR2X1                                                     
+        2   16.934   NOR3BX1                                                    
+       10    70.56   NOR3X1                                                     
+        4   39.514   OA211X1                                                    
+       11   93.139   OA21X2                                                     
+       21  177.811   OAI211X1                                                   
+       92  649.152   OAI21X1                                                    
+        4   39.514   OAI22X1                                                    
+        2   19.757   OAI31X1                                                    
+       29  286.474   OAOI211X1                                                  
+       27  190.512   OR2X1                                                      
+      263  2.6E+03   XNOR2X1                                                    
+       58 1.23E+03   XNOR3X1                                                    
+      154 1.52E+03   XOR2X1                                                     
+       38  804.384   XOR3X1                                                     
+                                                                                
+   Chip area for module '\pp_mul_small': 14660.956800                           
+     of which used for sequential elements: 677.376000 (4.62%)                  
+                                                                                
+117. Executing Verilog backend.                                                 
+Dumping module `\pp_mul_small'.                                                 
+                                                                                
+118. Executing JSON backend.                                                    
+[INFO] EZ130.Synthesis:                                                         
+/usr/local/lib/python3.12/dist-packages/librelane/scripts/pyosys/synthesize.py  
+sha256 d4b5a6b87acc1a03d5b330d46e885c76c86a3aee23a3035a501cb8465241416d, generic
+abc False                                                                       
+[19:00:46] VERBOSE  Parsing synthesis checks…                       pyosys.py:63
+[19:00:46] VERBOSE  Parsing synthesis checks…                       pyosys.py:63
+──────────────────────────── Unmapped Cells Checker ────────────────────────────
+[19:00:46] VERBOSE  Running 'Checker.YosysUnmappedCells' at         step.py:1140
+                    'runs/part_small_area2/07-checker-yosysunmapped             
+                    cells'…                                                     
+[19:00:46] INFO     Check for Unmapped Yosys instances clear.     checker.py:131
+────────────────────────────── Yosys Synth Checks ──────────────────────────────
+[19:00:46] VERBOSE  Running 'Checker.YosysSynthChecks' at           step.py:1140
+                    'runs/part_small_area2/08-checker-yosyssynthche             
+                    cks'…                                                       
+[19:00:46] INFO     Check for Yosys check errors clear.           checker.py:131
+─────────────────────── Netlist Assign Statement Checker ───────────────────────
+[19:00:46] VERBOSE  Running 'Checker.NetlistAssignStatements' at    step.py:1140
+                    'runs/part_small_area2/09-checker-netlistassign             
+                    statements'…                                                
+─────────────────────────────── Check SDC Files ────────────────────────────────
+[19:00:46] VERBOSE  Running 'OpenROAD.CheckSDCFiles' at             step.py:1140
+                    'runs/part_small_area2/10-openroad-checksdcfile             
+                    s'…                                                         
+──────────────────────────── Check Macro Instances ─────────────────────────────
+[19:00:46] VERBOSE  Running 'OpenROAD.CheckMacroInstances' at       step.py:1140
+                    'runs/part_small_area2/11-openroad-checkmacroin             
+                    stances'…                                                   
+[19:00:46] INFO     No macros found, skipping instance check…    openroad.py:755
+─────────────────────── Static Timing Analysis (Pre-PnR) ───────────────────────
+[19:00:46] VERBOSE  Running 'OpenROAD.STAPrePNR' at                 step.py:1140
+                    'runs/part_small_area2/12-openroad-staprepnr'…              
+[19:00:46] INFO     Starting STA for the min_ss_1p08v_125c       openroad.py:810
+                    timing corner…                                              
+[19:00:46] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/part_small_area2/12-openroad-staprepnr/mi             
+                    n_ss_1p08v_125c/sta.log'…                                   
+[19:00:46] INFO     Starting STA for the min_tt_1p20v_25c timing openroad.py:810
+                    corner…                                                     
+[19:00:46] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/part_small_area2/12-openroad-staprepnr/mi             
+                    n_tt_1p20v_25c/sta.log'…                                    
+[19:00:46] INFO     Starting STA for the min_ff_1p32v_m40c       openroad.py:810
+                    timing corner…                                              
+[19:00:46] INFO     Skipping corner nom_ss_1p08v_125c for STA    openroad.py:848
+                    (identical to min_ss_1p08v_125c at this                     
+                    stage)…                                                     
+[19:00:46] INFO     Skipping corner nom_tt_1p20v_25c for STA     openroad.py:848
+                    (identical to min_tt_1p20v_25c at this                      
+                    stage)…                                                     
+[19:00:46] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/part_small_area2/12-openroad-staprepnr/mi             
+                    n_ff_1p32v_m40c/sta.log'…                                   
+[19:00:46] INFO     Skipping corner nom_ff_1p32v_m40c for STA    openroad.py:848
+                    (identical to min_ff_1p32v_m40c at this                     
+                    stage)…                                                     
+[19:00:46] INFO     Skipping corner max_ss_1p08v_125c for STA    openroad.py:848
+                    (identical to min_ss_1p08v_125c at this                     
+                    stage)…                                                     
+[19:00:46] INFO     Skipping corner max_tt_1p20v_25c for STA     openroad.py:848
+                    (identical to min_tt_1p20v_25c at this                      
+                    stage)…                                                     
+[19:00:46] INFO     Skipping corner max_ff_1p32v_m40c for STA    openroad.py:848
+                    (identical to min_ff_1p32v_m40c at this                     
+                    stage)…                                                     
+[19:00:47] INFO     Finished STA for the min_ff_1p32v_m40c       openroad.py:825
+                    timing corner.                                              
+[19:00:48] INFO     Finished STA for the min_ss_1p08v_125c       openroad.py:825
+                    timing corner.                                              
+[19:00:48] INFO     Finished STA for the min_tt_1p20v_25c timing openroad.py:825
+                    corner.                                                     
+┏━━━━━━━━━━━━━━━━━━━━━━┳━━━━┳━━━━┳━━━━┳━━━━┳━━━━┳━━━┳━━━━┳━━━┳━━━━┳━━━┳━━━━┳━━━┓
+┃                      ┃    ┃    ┃    ┃    ┃ of ┃   ┃    ┃   ┃    ┃ … ┃    ┃   ┃
+┃                      ┃    ┃ R… ┃    ┃    ┃ w… ┃   ┃ R… ┃   ┃    ┃ … ┃    ┃   ┃
+┃                      ┃ H… ┃ to ┃    ┃ H… ┃ r… ┃ … ┃ to ┃   ┃ S… ┃ … ┃ M… ┃ … ┃
+┃                      ┃ W… ┃ R… ┃ H… ┃ V… ┃ to ┃ … ┃ R… ┃ … ┃ V… ┃ … ┃ C… ┃ … ┃
+┃ Corner/Group         ┃ S… ┃ P… ┃ T… ┃ C… ┃ r… ┃ … ┃ P… ┃ … ┃ C… ┃ … ┃ V… ┃ … ┃
+┡━━━━━━━━━━━━━━━━━━━━━━╇━━━━╇━━━━╇━━━━╇━━━━╇━━━━╇━━━╇━━━━╇━━━╇━━━━╇━━━╇━━━━╇━━━┩
+│ Overall              │ 1… │ N… │ 0… │ 0  │ 0  │ … │ N… │ … │ 4  │ 0 │ 0  │ … │
+│ min_ss_1p08v_125c    │ 2… │ N… │ 0… │ 0  │ 0  │ … │ N… │ … │ 4  │ 0 │ 0  │ … │
+│ min_tt_1p20v_25c     │ 2… │ N… │ 0… │ 0  │ 0  │ … │ N… │ … │ 0  │ 0 │ 0  │ 0 │
+│ min_ff_1p32v_m40c    │ 1… │ N… │ 0… │ 0  │ 0  │ … │ N… │ … │ 0  │ 0 │ 0  │ 0 │
+└──────────────────────┴────┴────┴────┴────┴────┴───┴────┴───┴────┴───┴────┴───┘
+[19:00:48] INFO     Skipping step 'Floorplan Init'…            sequential.py:370
+[19:00:48] INFO     Skipping step 'Dump RC Values'…            sequential.py:370
+[19:00:48] INFO     Skipping step 'Check Antenna Properties of sequential.py:370
+                    Macros Pins in Their LEF Views'…                            
+[19:00:48] INFO     Skipping step 'Set Power Connections'…     sequential.py:370
+[19:00:48] INFO     Skipping step 'Manual Macro Placement'…    sequential.py:370
+[19:00:48] INFO     Skipping step 'Cut Rows'…                  sequential.py:370
+[19:00:48] INFO     Skipping step 'Tap/Decap Insertion'…       sequential.py:370
+[19:00:48] INFO     Skipping step 'Add PDN obstructions'…      sequential.py:370
+[19:00:48] INFO     Skipping step 'Generate PDN'…              sequential.py:370
+[19:00:48] INFO     Skipping step 'Remove PDN obstructions'…   sequential.py:370
+[19:00:48] INFO     Skipping step 'Add Obstructions'…          sequential.py:370
+[19:00:48] INFO     Skipping step 'Global Placement Skip IO'…  sequential.py:370
+[19:00:48] INFO     Skipping step 'I/O Placement'…             sequential.py:370
+[19:00:48] INFO     Skipping step 'Custom I/O Placement'…      sequential.py:370
+[19:00:48] INFO     Skipping step 'Apply DEF Template'…        sequential.py:370
+[19:00:48] INFO     Skipping step 'Global Placement'…          sequential.py:370
+[19:00:48] INFO     Skipping step 'Write Verilog Header'…      sequential.py:370
+[19:00:48] INFO     Skipping step 'Power Grid Violation        sequential.py:370
+                    Checker'…                                                   
+[19:00:48] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[19:00:48] INFO     Skipping step 'Repair Design (Post-Global  sequential.py:370
+                    Placement)'…                                                
+[19:00:48] INFO     Skipping step 'Manual Global Placement'…   sequential.py:370
+[19:00:48] INFO     Skipping step 'Detailed Placement'…        sequential.py:370
+[19:00:48] INFO     Skipping step 'Clock Tree Synthesis'…      sequential.py:370
+[19:00:48] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[19:00:48] INFO     Skipping step 'Resizer Timing              sequential.py:370
+                    Optimizations (Post-Clock Tree                              
+                    Synthesis)'…                                                
+[19:00:48] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[19:00:48] INFO     Skipping step 'Global Routing'…            sequential.py:370
+[19:00:48] INFO     Skipping step 'Check Antennas'…            sequential.py:370
+[19:00:48] INFO     Gating variable for step                   sequential.py:362
+                    'OpenROAD.RepairDesignPostGRT' set to                       
+                    'False'- the step will be skipped.                          
+[19:00:48] INFO     Skipping step 'Repair Design (Post-Global  sequential.py:370
+                    Routing)'…                                                  
+[19:00:48] INFO     Skipping step 'Diodes on Ports'…           sequential.py:370
+[19:00:49] INFO     Gating variable for step                   sequential.py:362
+                    'Odb.HeuristicDiodeInsertion' set to                        
+                    'False'- the step will be skipped.                          
+[19:00:49] INFO     Skipping step 'Heuristic Diode Insertion'… sequential.py:370
+[19:00:49] INFO     Skipping step 'Antenna Repair'…            sequential.py:370
+[19:00:49] INFO     Gating variable for step                   sequential.py:362
+                    'OpenROAD.ResizerTimingPostGRT' set to                      
+                    'False'- the step will be skipped.                          
+[19:00:49] INFO     Skipping step 'Resizer Timing              sequential.py:370
+                    Optimizations (Post-Global Routing)'…                       
+[19:00:49] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[19:00:49] INFO     Skipping step 'Detailed Routing'…          sequential.py:370
+[19:00:49] INFO     Skipping step 'Remove Obstructions'…       sequential.py:370
+[19:00:49] INFO     Skipping step 'Check Antennas'…            sequential.py:370
+[19:00:49] INFO     Skipping step 'Routing DRC Checker'…       sequential.py:370
+[19:00:49] INFO     Skipping step 'Report Disconnected Pins'…  sequential.py:370
+[19:00:49] INFO     Skipping step 'Disconnected Pins Checker'… sequential.py:370
+[19:00:49] INFO     Skipping step 'Report Wire Length'…        sequential.py:370
+[19:00:49] INFO     Skipping step 'Wire Length Threshold       sequential.py:370
+                    Checker'…                                                   
+[19:00:49] INFO     Skipping step 'Fill Insertion'…            sequential.py:370
+[19:00:49] INFO     Skipping step 'Generate Cell Frequency     sequential.py:370
+                    Tables'…                                                    
+[19:00:49] INFO     Skipping step 'Parasitics (RC)             sequential.py:370
+                    Extraction'…                                                
+[19:00:49] INFO     Skipping step 'STA (Post-PnR)'…            sequential.py:370
+[19:00:49] INFO     Skipping step 'IR Drop Report'…            sequential.py:370
+[19:00:49] INFO     Skipping step 'GDSII Stream Out (Magic)'…  sequential.py:370
+[19:00:49] INFO     Skipping step 'GDSII Stream Out            sequential.py:370
+                    (KLayout)'…                                                 
+[19:00:49] INFO     Skipping step 'Render Image (w/ KLayout)'… sequential.py:370
+[19:00:49] INFO     Skipping step 'Write LEF (Magic)'…         sequential.py:370
+[19:00:49] INFO     Skipping step 'Check Antenna Properties of sequential.py:370
+                    Pins in The Generated Design LEF view'…                     
+[19:00:49] INFO     Skipping step 'KLayout vs. Magic XOR'…     sequential.py:370
+[19:00:49] INFO     Skipping step 'XOR Difference Checker'…    sequential.py:370
+[19:00:49] INFO     Skipping step 'DRC'…                       sequential.py:370
+[19:00:49] INFO     Skipping step 'Design Rule Check           sequential.py:370
+                    (KLayout)'…                                                 
+[19:00:49] INFO     Skipping step 'Magic DRC Checker'…         sequential.py:370
+[19:00:49] INFO     Skipping step 'KLayout DRC Checker'…       sequential.py:370
+[19:00:49] INFO     Skipping step 'SPICE Extraction'…          sequential.py:370
+[19:00:49] INFO     Skipping step 'Illegal Overlap Checker'…   sequential.py:370
+[19:00:49] INFO     Gating variable for step 'Netgen.LVS' set  sequential.py:362
+                    to 'False'- the step will be skipped.                       
+[19:00:49] INFO     Skipping step 'Netgen LVS'…                sequential.py:370
+[19:00:49] INFO     Gating variable for step 'Checker.LVS' set sequential.py:362
+                    to 'False'- the step will be skipped.                       
+[19:00:49] INFO     Skipping step 'LVS Error Checker'…         sequential.py:370
+[19:00:49] INFO     Gating variable for step 'Yosys.EQY' set   sequential.py:362
+                    to 'False'- the step will be skipped.                       
+[19:00:49] INFO     Skipping step 'Equivalence Check'…         sequential.py:370
+[19:00:49] INFO     Skipping step 'Setup Timing Violations     sequential.py:370
+                    Checker'…                                                   
+[19:00:49] INFO     Skipping step 'Hold Timing Violations      sequential.py:370
+                    Checker'…                                                   
+[19:00:49] INFO     Skipping step 'Max Slew Violations         sequential.py:370
+                    Checker'…                                                   
+[19:00:49] INFO     Skipping step 'Max Cap Violations          sequential.py:370
+                    Checker'…                                                   
+[19:00:49] INFO     Skipping step 'Report Manufacturability'…  sequential.py:370
+[19:00:49] INFO     Saving views to                                 state.py:209
+                    '/work/npu_v0/flow/runs/part_small_area2/final'             
+                    …                                                           
+[19:00:49] INFO     Flow complete.                             sequential.py:413
+Classic' - Stage 80 - Report Manufacturability ━━━━━━━━━━━━━━━━━━━ 80/80 0:00:10
+

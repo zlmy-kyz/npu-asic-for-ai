@@ -1,0 +1,59 @@
+Startpoint: _6646_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: g_lane[7].u_lane._21426_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.150    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.150    0.000    0.000 ^ _6646_/CK (DFFQX1)
+    22    0.084    1.224    1.269    1.269 ^ _6646_/Q (DFFQX1)
+     6    0.020    0.125    0.552    1.821 ^ g_lane[7].u_lane._12320_/Y (BUFX6)
+     7    0.013    0.356    0.315    2.136 ^ g_lane[7].u_lane._12411_/Y (XNOR2X2)
+     8    0.013    0.176    0.248    2.384 v g_lane[7].u_lane._14794_/Y (NAND2X3)
+    10    0.016    0.068    0.232    2.616 v g_lane[7].u_lane._14796_/Y (BUFX6)
+    10    0.017    0.067    0.187    2.803 v g_lane[7].u_lane._14797_/Y (BUFX6)
+     1    0.002    0.084    0.105    2.908 ^ g_lane[7].u_lane._15578_/Y (NOR2X1)
+     1    0.003    0.069    0.093    3.002 v g_lane[7].u_lane._15579_/Y (AND3BX1)
+     3    0.006    0.123    0.143    3.145 ^ g_lane[7].u_lane._15580_/Y (NOR2X2)
+     1    0.002    0.126    0.206    3.351 ^ g_lane[7].u_lane._15603_/Y (XNOR2X1)
+     3    0.006    0.243    0.317    3.668 ^ g_lane[7].u_lane._15604_/Y (XOR2X1)
+     3    0.004    0.227    0.317    3.986 v g_lane[7].u_lane._15692_/Y (NAND3X1)
+     1    0.003    0.098    0.153    4.139 ^ g_lane[7].u_lane._15771_/Y (NAND2X1)
+     4    0.009    0.126    0.345    4.483 v g_lane[7].u_lane._15772_/Y (XOR3X2)
+     1    0.002    0.089    0.124    4.608 ^ g_lane[7].u_lane._15809_/Y (NOR2X1)
+     2    0.003    0.120    0.155    4.763 v g_lane[7].u_lane._15811_/Y (OAI21X1)
+     2    0.003    0.068    0.106    4.869 ^ g_lane[7].u_lane._15812_/Y (INVX1)
+     3    0.008    0.232    0.240    5.109 v g_lane[7].u_lane._15918_/Y (NAND2X1)
+     2    0.005    0.104    0.152    5.261 ^ g_lane[7].u_lane._16016_/Y (NAND2X1P5)
+     3    0.004    0.143    0.166    5.427 v g_lane[7].u_lane._16018_/Y (NAND2X1)
+     1    0.002    0.091    0.116    5.543 ^ g_lane[7].u_lane._16019_/Y (NAND3X1)
+     3    0.007    0.134    0.157    5.700 v g_lane[7].u_lane._16021_/Y (NAND2X1P5)
+     2    0.003    0.082    0.122    5.822 ^ g_lane[7].u_lane._16022_/Y (NAND2X1)
+     3    0.006    0.195    0.210    6.032 v g_lane[7].u_lane._17422_/Y (OAI21X1)
+     1    0.003    0.142    0.212    6.244 ^ g_lane[7].u_lane._17437_/Y (AOI21X1)
+     5    0.015    0.286    0.327    6.571 v g_lane[7].u_lane._17463_/Y (NAND3X2)
+     6    0.016    0.301    0.339    6.910 ^ g_lane[7].u_lane._17771_/Y (AOI21BX2)
+     2    0.007    0.160    0.226    7.136 v g_lane[7].u_lane._17780_/Y (OAI21X2)
+     1    0.003    0.061    0.098    7.234 ^ g_lane[7].u_lane._17797_/Y (NAND2X2)
+     1    0.006    0.101    0.120    7.354 v g_lane[7].u_lane._17808_/Y (AOI21BX2)
+     1    0.001    0.054    0.085    7.440 ^ g_lane[7].u_lane._17812_/Y (NOR2X4)
+                   0.054    0.000    7.440 ^ g_lane[7].u_lane._21426_/D (DFFQX1)
+                                     7.440   data arrival time
+
+                   0.150   10.000   10.000   clock clk (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.250    9.750   clock uncertainty
+                            0.000    9.750   clock reconvergence pessimism
+                                     9.750 ^ g_lane[7].u_lane._21426_/CK (DFFQX1)
+                           -0.085    9.665   library setup time
+                                     9.665   data required time
+---------------------------------------------------------------------------------
+                                     9.665   data required time
+                                    -7.440   data arrival time
+---------------------------------------------------------------------------------
+                                     2.225   slack (MET)
+
+

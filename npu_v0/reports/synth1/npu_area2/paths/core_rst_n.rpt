@@ -1,0 +1,35 @@
+Startpoint: u_regs._1698_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_buf._4610_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.150    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.150    0.000    0.000 ^ u_regs._1698_/CK (DFFQX1)
+    17    0.026    0.393    0.655    0.655 ^ u_regs._1698_/Q (DFFQX1)
+    10    0.015    0.240    0.374    1.029 ^ fanout569/Y (BUFX1)
+    10    0.017    0.259    0.340    1.369 ^ fanout424/Y (BUFX1)
+    75    0.207    4.257    3.576    4.945 v u_buf._3016_/Y (NAND4X2)
+     2    0.003    0.742    0.648    5.592 ^ u_buf._3103_/Y (OAI211X1)
+     1    0.003    0.189    0.350    5.942 v u_buf._3479_/Y (NAND2X1)
+     2    0.003    0.086    0.138    6.080 ^ u_buf._3485_/Y (NAND4X2)
+     1    0.001    0.167    0.199    6.279 v u_buf._3486_/Y (OAI211X1)
+                   0.167    0.000    6.279 v u_buf._4610_/D (DFFQX1)
+                                     6.279   data arrival time
+
+                   0.150   10.000   10.000   clock clk (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.250    9.750   clock uncertainty
+                            0.000    9.750   clock reconvergence pessimism
+                                     9.750 ^ u_buf._4610_/CK (DFFQX1)
+                           -0.073    9.677   library setup time
+                                     9.677   data required time
+---------------------------------------------------------------------------------
+                                     9.677   data required time
+                                    -6.279   data arrival time
+---------------------------------------------------------------------------------
+                                     3.398   slack (MET)
+
+

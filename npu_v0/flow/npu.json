@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "version": 2,
+    "flow": "Classic",
+    "substituting_steps": {
+      "Yosys.Synthesis": "EZ130.Synthesis"
+    }
+  },
+  "DESIGN_NAME": "npu_top",
+  "VERILOG_FILES": [
+    "dir::../../array_v0/rtl/pe_os.sv",
+    "dir::../../array_v0/rtl/skew_dly.sv",
+    "dir::../../array_v0/rtl/skew_dly_rst.sv",
+    "dir::../../array_v0/rtl/drain_ctrl.sv",
+    "dir::../../array_v0/rtl/pe_array.sv",
+    "dir::../../buffer_v0/rtl/sram_1024x64.sv",
+    "dir::../../buffer_v0/rtl/npu_buf.sv",
+    "dir::../rtl/pp_lane.sv",
+    "dir::../rtl/npu_pp.sv",
+    "dir::../rtl/out_walk.sv",
+    "dir::../rtl/ar_gen.sv",
+    "dir::../rtl/layer_cfg.sv",
+    "dir::../rtl/npu_ctrl.sv",
+    "dir::../rtl/npu_dma.sv",
+    "dir::../rtl/npu_regs.sv",
+    "dir::../rtl/npu_top.sv"
+  ],
+  "VERILOG_DEFINES": [
+    "SYNTHESIS"
+  ],
+  "USE_SLANG": true,
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 10,
+  "RUN_LINTER": true,
+  "SYNTH_HIERARCHY_MODE": "deferred_flatten",
+  "SLANG_ARGUMENTS": [
+    "--keep-hierarchy",
+    "-Wno-error=implicit-port-type-mismatch"
+  ],
+  "SYNTH_STRATEGY": "AREA 3",
+  "PNR_CORNERS": [
+    "max_ss_1p08v_125c"
+  ],
+  "MACROS": {
+    "RM_IHPSG13_1P_1024x64_c2_bm_bist": {
+      "gds": [
+        "pdk_dir::libs.ref/sg13g2_sram/gds/RM_IHPSG13_1P_1024x64_c2_bm_bist.gds"
+      ],
+      "lef": [
+        "pdk_dir::libs.ref/sg13g2_sram/lef/RM_IHPSG13_1P_1024x64_c2_bm_bist.lef"
+      ],
+      "lib": {
+        "*_ss_1p08v_125c": [
+          "pdk_dir::libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_1024x64_c2_bm_bist_slow_1p08V_125C.lib.gz"
+        ],
+        "*_tt_1p20v_25c": [
+          "pdk_dir::libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_1024x64_c2_bm_bist_typ_1p20V_25C.lib.gz"
+        ],
+        "*_ff_1p32v_m40c": [
+          "pdk_dir::libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_1024x64_c2_bm_bist_fast_1p32V_m55C.lib.gz"
+        ]
+      },
+      "vh": [
+        "dir::sram_stub.v"
+      ]
+    }
+  }
+}

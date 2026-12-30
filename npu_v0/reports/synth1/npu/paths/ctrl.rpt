@@ -1,0 +1,57 @@
+Startpoint: u_ctrl.u_cfg._2155_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_ctrl._1815_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.150    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.150    0.000    0.000 ^ u_ctrl.u_cfg._2155_/CK (DFFQX1)
+    20    0.053    0.699    0.923    0.923 v u_ctrl.u_cfg._2155_/Q (DFFQX1)
+     2    0.004    0.262    0.351    1.274 ^ u_ctrl._1596_/Y (NOR2X1)
+     2    0.006    0.191    0.249    1.523 v u_ctrl._1066_/Y (NAND2X1)
+     3    0.007    0.257    0.276    1.798 ^ u_ctrl._1067_/Y (NOR2X1)
+     4    0.009    0.374    0.407    2.205 v u_ctrl._1068_/Y (NAND3X1)
+     3    0.007    0.411    0.451    2.656 ^ u_ctrl._1069_/Y (NOR3X1)
+     2    0.006    0.213    0.304    2.960 v u_ctrl._1071_/Y (NAND2X1)
+     2    0.006    0.218    0.249    3.210 ^ u_ctrl._1072_/Y (NOR2X1)
+     1    0.004    0.151    0.201    3.410 v u_ctrl._1074_/Y (NAND2X1)
+     1    0.003    0.093    0.224    3.634 v u_ctrl._1076_/Y (XNOR2X2)
+     1    0.002    0.113    0.139    3.773 ^ u_ctrl.u_pw._625_/Y (XNOR2X1)
+     1    0.004    0.093    0.131    3.904 v u_ctrl.u_pw._647_/Y (NAND2X1P5)
+     3    0.006    0.103    0.128    4.033 ^ u_ctrl.u_pw._691_/Y (NOR2X3)
+     6    0.012    0.234    0.242    4.275 v u_ctrl.u_pw._702_/Y (NAND3X2)
+     4    0.009    0.192    0.227    4.502 ^ u_ctrl.u_pw._743_/Y (NOR2X2)
+     1    0.004    0.190    0.223    4.724 v u_ctrl.u_pw._744_/Y (NAND4X2)
+     1    0.002    0.052    0.078    4.803 ^ u_ctrl.u_pw._745_/Y (INVX3)
+     2    0.005    0.156    0.148    4.950 v u_ctrl._1171_/Y (NAND2X1)
+     8    0.016    0.274    0.289    5.240 ^ u_ctrl._1172_/Y (NOR2X2)
+     4    0.006    0.128    0.195    5.435 v u_ctrl._1227_/Y (INVX1)
+     3    0.005    0.174    0.194    5.629 ^ u_ctrl._1248_/Y (AND3BX1)
+     1    0.002    0.085    0.132    5.761 v u_ctrl._1249_/Y (NAND2X1)
+     3    0.005    0.086    0.109    5.871 ^ u_ctrl._1250_/Y (INVX1)
+     1    0.002    0.071    0.104    5.974 v u_ctrl._1251_/Y (NAND2X1)
+     3    0.007    0.119    0.129    6.103 ^ u_ctrl._1253_/Y (INVX1)
+     2    0.003    0.109    0.146    6.249 v u_ctrl._1254_/Y (NAND2X1)
+     3    0.004    0.168    0.186    6.435 ^ u_ctrl._1256_/Y (NOR2X1)
+     1    0.001    0.099    0.155    6.590 v u_ctrl._1258_/Y (AOI21X1)
+     1    0.002    0.053    0.174    6.764 v u_ctrl._1259_/Y (OA21X2)
+     1    0.001    0.035    0.131    6.896 v u_ctrl._1260_/Y (BUFX3)
+                   0.035    0.000    6.896 v u_ctrl._1815_/D (DFFQX1)
+                                     6.896   data arrival time
+
+                   0.150   10.000   10.000   clock clk (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.250    9.750   clock uncertainty
+                            0.000    9.750   clock reconvergence pessimism
+                                     9.750 ^ u_ctrl._1815_/CK (DFFQX1)
+                           -0.042    9.708   library setup time
+                                     9.708   data required time
+---------------------------------------------------------------------------------
+                                     9.708   data required time
+                                    -6.896   data arrival time
+---------------------------------------------------------------------------------
+                                     2.812   slack (MET)
+
+

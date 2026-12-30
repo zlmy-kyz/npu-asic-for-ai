@@ -1,0 +1,32 @@
+Startpoint: u_pp._3503_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_buf.g_act[3].u_ram.u_macro
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.150    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.150    0.000    0.000 ^ u_pp._3503_/CK (DFFQX1)
+    16    0.025    0.381    0.646    0.646 ^ u_pp._3503_/Q (DFFQX1)
+    75    0.207    4.257    3.610    4.256 v u_buf._3016_/Y (NAND4X2)
+     2    0.003    0.742    0.648    4.903 ^ u_buf._3103_/Y (OAI211X1)
+     1    0.003    0.076    0.366    5.270 ^ u_buf._3104_/Y (OR2X1)
+                   0.102    0.000    5.270 ^ u_buf.g_act[3].u_ram.u_macro/A_MEN (RM_IHPSG13_1P_1024x64_c2_bm_bist)
+                                     5.270   data arrival time
+
+                   0.150   10.000   10.000   clock clk (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.250    9.750   clock uncertainty
+                            0.000    9.750   clock reconvergence pessimism
+                                     9.750 ^ u_buf.g_act[3].u_ram.u_macro/A_CLK (RM_IHPSG13_1P_1024x64_c2_bm_bist)
+                           -0.275    9.475   library setup time
+                                     9.475   data required time
+---------------------------------------------------------------------------------
+                                     9.475   data required time
+                                    -5.270   data arrival time
+---------------------------------------------------------------------------------
+                                     4.205   slack (MET)
+
+

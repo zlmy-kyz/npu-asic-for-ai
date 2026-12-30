@@ -1,0 +1,4653 @@
+{
+ "run": "/work/npu_v0/flow/runs/npu_area2",
+ "netlist": "/work/npu_v0/flow/runs/npu_area2/06-ez130-synthesis/npu_top.nl.v",
+ "area_total": 2803940.0736,
+ "blocks": {
+  "top": {
+   "cells": 134,
+   "area": 773.3376000000004,
+   "ff": 1,
+   "ff_area": 22.5792,
+   "sram": 0,
+   "sram_area": 0.0
+  },
+  "u_array": {
+   "cells": 43034,
+   "area": 469804.00319982646,
+   "ff": 6956,
+   "ff_area": 157060.91519998814,
+   "sram": 0,
+   "sram_area": 0.0
+  },
+  "u_buf": {
+   "cells": 4254,
+   "area": 50710.060799999344,
+   "ff": 995,
+   "ff_area": 22466.30400000011,
+   "sram": 6,
+   "sram_area": 1583676.8447999998
+  },
+  "u_ctrl": {
+   "cells": 2820,
+   "area": 31735.0656000003,
+   "ff": 534,
+   "ff_area": 12057.292800000052,
+   "sram": 0,
+   "sram_area": 0.0
+  },
+  "u_dma": {
+   "cells": 1942,
+   "area": 22995.503999999903,
+   "ff": 434,
+   "ff_area": 9799.37280000004,
+   "sram": 0,
+   "sram_area": 0.0
+  },
+  "u_pp": {
+   "cells": 65118,
+   "area": 630096.5663999029,
+   "ff": 3461,
+   "ff_area": 78146.61119999636,
+   "sram": 0,
+   "sram_area": 0.0
+  },
+  "u_regs": {
+   "cells": 1093,
+   "area": 14148.691200000001,
+   "ff": 328,
+   "ff_area": 7405.9776000000265,
+   "sram": 0,
+   "sram_area": 0.0
+  }
+ },
+ "lane_parts": {
+  "outside_lanes": {
+   "cells": 2490,
+   "area": 32824.51199999975,
+   "ff": 661,
+   "ff_area": 14924.851200000068
+  },
+  "rest": {
+   "cells": 15163,
+   "area": 148842.08639999223,
+   "ff": 1656,
+   "ff_area": 37391.15520000019
+  },
+  "lane0": {
+   "cells": 7837,
+   "area": 74714.5727999969,
+   "ff": 350,
+   "ff_area": 7902.720000000029
+  },
+  "lane0.rest": {
+   "cells": 1894,
+   "area": 18598.2047999999,
+   "ff": 207,
+   "ff_area": 4673.894400000011
+  },
+  "mul_small": {
+   "cells": 12574,
+   "area": 116805.02399999551,
+   "ff": 240,
+   "ff_area": 5419.008000000015
+  },
+  "lane0.mul_small": {
+   "cells": 1570,
+   "area": 14590.396799999788,
+   "ff": 30,
+   "ff_area": 677.3760000000003
+  },
+  "mul_big": {
+   "cells": 34891,
+   "area": 331624.9439999536,
+   "ff": 904,
+   "ff_area": 20411.596800000098
+  },
+  "lane0.mul_big": {
+   "cells": 4373,
+   "area": 41525.971200000364,
+   "ff": 113,
+   "ff_area": 2551.449599999999
+  },
+  "lane1": {
+   "cells": 7837,
+   "area": 74714.5727999969,
+   "ff": 350,
+   "ff_area": 7902.720000000029
+  },
+  "lane1.rest": {
+   "cells": 1894,
+   "area": 18598.2047999999,
+   "ff": 207,
+   "ff_area": 4673.894400000011
+  },
+  "lane1.mul_small": {
+   "cells": 1570,
+   "area": 14590.396799999788,
+   "ff": 30,
+   "ff_area": 677.3760000000003
+  },
+  "lane1.mul_big": {
+   "cells": 4373,
+   "area": 41525.971200000364,
+   "ff": 113,
+   "ff_area": 2551.449599999999
+  },
+  "lane2": {
+   "cells": 7837,
+   "area": 74714.5727999969,
+   "ff": 350,
+   "ff_area": 7902.720000000029
+  },
+  "lane2.rest": {
+   "cells": 1894,
+   "area": 18598.2047999999,
+   "ff": 207,
+   "ff_area": 4673.894400000011
+  },
+  "lane2.mul_small": {
+   "cells": 1570,
+   "area": 14590.396799999788,
+   "ff": 30,
+   "ff_area": 677.3760000000003
+  },
+  "lane2.mul_big": {
+   "cells": 4373,
+   "area": 41525.971200000364,
+   "ff": 113,
+   "ff_area": 2551.449599999999
+  },
+  "lane3": {
+   "cells": 7837,
+   "area": 74714.5727999969,
+   "ff": 350,
+   "ff_area": 7902.720000000029
+  },
+  "lane3.rest": {
+   "cells": 1894,
+   "area": 18598.2047999999,
+   "ff": 207,
+   "ff_area": 4673.894400000011
+  },
+  "lane3.mul_small": {
+   "cells": 1570,
+   "area": 14590.396799999788,
+   "ff": 30,
+   "ff_area": 677.3760000000003
+  },
+  "lane3.mul_big": {
+   "cells": 4373,
+   "area": 41525.971200000364,
+   "ff": 113,
+   "ff_area": 2551.449599999999
+  },
+  "lane4": {
+   "cells": 7837,
+   "area": 74714.5727999969,
+   "ff": 350,
+   "ff_area": 7902.720000000029
+  },
+  "lane4.rest": {
+   "cells": 1894,
+   "area": 18598.2047999999,
+   "ff": 207,
+   "ff_area": 4673.894400000011
+  },
+  "lane4.mul_small": {
+   "cells": 1570,
+   "area": 14590.396799999788,
+   "ff": 30,
+   "ff_area": 677.3760000000003
+  },
+  "lane4.mul_big": {
+   "cells": 4373,
+   "area": 41525.971200000364,
+   "ff": 113,
+   "ff_area": 2551.449599999999
+  },
+  "lane5": {
+   "cells": 7769,
+   "area": 74270.04479999722,
+   "ff": 350,
+   "ff_area": 7902.720000000029
+  },
+  "lane5.rest": {
+   "cells": 1905,
+   "area": 18654.652799999883,
+   "ff": 207,
+   "ff_area": 4673.894400000011
+  },
+  "lane5.mul_small": {
+   "cells": 1584,
+   "area": 14672.24639999982,
+   "ff": 30,
+   "ff_area": 677.3760000000003
+  },
+  "lane5.mul_big": {
+   "cells": 4280,
+   "area": 40943.14560000072,
+   "ff": 113,
+   "ff_area": 2551.449599999999
+  },
+  "lane6": {
+   "cells": 7837,
+   "area": 74714.5727999969,
+   "ff": 350,
+   "ff_area": 7902.720000000029
+  },
+  "lane6.rest": {
+   "cells": 1894,
+   "area": 18598.2047999999,
+   "ff": 207,
+   "ff_area": 4673.894400000011
+  },
+  "lane6.mul_small": {
+   "cells": 1570,
+   "area": 14590.396799999788,
+   "ff": 30,
+   "ff_area": 677.3760000000003
+  },
+  "lane6.mul_big": {
+   "cells": 4373,
+   "area": 41525.971200000364,
+   "ff": 113,
+   "ff_area": 2551.449599999999
+  },
+  "lane7": {
+   "cells": 7837,
+   "area": 74714.5727999969,
+   "ff": 350,
+   "ff_area": 7902.720000000029
+  },
+  "lane7.rest": {
+   "cells": 1894,
+   "area": 18598.2047999999,
+   "ff": 207,
+   "ff_area": 4673.894400000011
+  },
+  "lane7.mul_small": {
+   "cells": 1570,
+   "area": 14590.396799999788,
+   "ff": 30,
+   "ff_area": 677.3760000000003
+  },
+  "lane7.mul_big": {
+   "cells": 4373,
+   "area": 41525.971200000364,
+   "ff": 113,
+   "ff_area": 2551.449599999999
+  }
+ },
+ "ff_registers": {
+  "rst_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.a_l": [
+   8,
+   568,
+   575
+  ],
+  "u_array.a_q": [
+   56,
+   8,
+   63
+  ],
+  "u_array.b_l": [
+   8,
+   568,
+   575
+  ],
+  "u_array.b_q": [
+   56,
+   8,
+   63
+  ],
+  "u_array.ctl": [
+   1,
+   0,
+   0
+  ],
+  "u_array.first_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[0].g_col[0].u_pe.a_l": [
+   8,
+   560,
+   567
+  ],
+  "u_array.g_row[0].g_col[0].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[0].g_col[0].u_pe.b_l": [
+   8,
+   504,
+   511
+  ],
+  "u_array.g_row[0].g_col[0].u_pe.ctl_l": [
+   3,
+   210,
+   212
+  ],
+  "u_array.g_row[0].g_col[0].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[0].g_col[0].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[0].g_col[0].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[0].g_col[1].u_pe.a_l": [
+   8,
+   552,
+   559
+  ],
+  "u_array.g_row[0].g_col[1].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[0].g_col[1].u_pe.b_l": [
+   8,
+   496,
+   503
+  ],
+  "u_array.g_row[0].g_col[1].u_pe.ctl_l": [
+   3,
+   207,
+   209
+  ],
+  "u_array.g_row[0].g_col[1].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[0].g_col[1].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[0].g_col[1].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[0].g_col[2].u_pe.a_l": [
+   8,
+   544,
+   551
+  ],
+  "u_array.g_row[0].g_col[2].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[0].g_col[2].u_pe.b_l": [
+   8,
+   488,
+   495
+  ],
+  "u_array.g_row[0].g_col[2].u_pe.ctl_l": [
+   3,
+   204,
+   206
+  ],
+  "u_array.g_row[0].g_col[2].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[0].g_col[2].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[0].g_col[2].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[0].g_col[3].u_pe.a_l": [
+   8,
+   536,
+   543
+  ],
+  "u_array.g_row[0].g_col[3].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[0].g_col[3].u_pe.b_l": [
+   8,
+   480,
+   487
+  ],
+  "u_array.g_row[0].g_col[3].u_pe.ctl_l": [
+   3,
+   201,
+   203
+  ],
+  "u_array.g_row[0].g_col[3].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[0].g_col[3].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[0].g_col[3].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[0].g_col[4].u_pe.a_l": [
+   8,
+   528,
+   535
+  ],
+  "u_array.g_row[0].g_col[4].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[0].g_col[4].u_pe.b_l": [
+   8,
+   472,
+   479
+  ],
+  "u_array.g_row[0].g_col[4].u_pe.ctl_l": [
+   3,
+   198,
+   200
+  ],
+  "u_array.g_row[0].g_col[4].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[0].g_col[4].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[0].g_col[4].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[0].g_col[5].u_pe.a_l": [
+   8,
+   520,
+   527
+  ],
+  "u_array.g_row[0].g_col[5].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[0].g_col[5].u_pe.b_l": [
+   8,
+   464,
+   471
+  ],
+  "u_array.g_row[0].g_col[5].u_pe.ctl_l": [
+   3,
+   195,
+   197
+  ],
+  "u_array.g_row[0].g_col[5].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[0].g_col[5].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[0].g_col[5].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[0].g_col[6].u_pe.a_l": [
+   8,
+   512,
+   519
+  ],
+  "u_array.g_row[0].g_col[6].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[0].g_col[6].u_pe.b_l": [
+   8,
+   456,
+   463
+  ],
+  "u_array.g_row[0].g_col[6].u_pe.ctl_l": [
+   3,
+   192,
+   194
+  ],
+  "u_array.g_row[0].g_col[6].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[0].g_col[6].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[0].g_col[6].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[0].g_col[7].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[0].g_col[7].u_pe.b_l": [
+   8,
+   448,
+   455
+  ],
+  "u_array.g_row[0].g_col[7].u_pe.ctl_l": [
+   3,
+   189,
+   191
+  ],
+  "u_array.g_row[0].g_col[7].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[0].g_col[7].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[0].g_col[7].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[1].g_col[0].u_pe.a_l": [
+   8,
+   488,
+   495
+  ],
+  "u_array.g_row[1].g_col[0].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[1].g_col[0].u_pe.b_l": [
+   8,
+   440,
+   447
+  ],
+  "u_array.g_row[1].g_col[0].u_pe.ctl_l": [
+   3,
+   183,
+   185
+  ],
+  "u_array.g_row[1].g_col[0].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[1].g_col[0].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[1].g_col[0].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[1].g_col[1].u_pe.a_l": [
+   8,
+   480,
+   487
+  ],
+  "u_array.g_row[1].g_col[1].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[1].g_col[1].u_pe.b_l": [
+   8,
+   432,
+   439
+  ],
+  "u_array.g_row[1].g_col[1].u_pe.ctl_l": [
+   3,
+   180,
+   182
+  ],
+  "u_array.g_row[1].g_col[1].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[1].g_col[1].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[1].g_col[1].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[1].g_col[2].u_pe.a_l": [
+   8,
+   472,
+   479
+  ],
+  "u_array.g_row[1].g_col[2].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[1].g_col[2].u_pe.b_l": [
+   8,
+   424,
+   431
+  ],
+  "u_array.g_row[1].g_col[2].u_pe.ctl_l": [
+   3,
+   177,
+   179
+  ],
+  "u_array.g_row[1].g_col[2].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[1].g_col[2].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[1].g_col[2].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[1].g_col[3].u_pe.a_l": [
+   8,
+   464,
+   471
+  ],
+  "u_array.g_row[1].g_col[3].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[1].g_col[3].u_pe.b_l": [
+   8,
+   416,
+   423
+  ],
+  "u_array.g_row[1].g_col[3].u_pe.ctl_l": [
+   3,
+   174,
+   176
+  ],
+  "u_array.g_row[1].g_col[3].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[1].g_col[3].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[1].g_col[3].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[1].g_col[4].u_pe.a_l": [
+   8,
+   456,
+   463
+  ],
+  "u_array.g_row[1].g_col[4].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[1].g_col[4].u_pe.b_l": [
+   8,
+   408,
+   415
+  ],
+  "u_array.g_row[1].g_col[4].u_pe.ctl_l": [
+   3,
+   171,
+   173
+  ],
+  "u_array.g_row[1].g_col[4].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[1].g_col[4].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[1].g_col[4].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[1].g_col[5].u_pe.a_l": [
+   8,
+   448,
+   455
+  ],
+  "u_array.g_row[1].g_col[5].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[1].g_col[5].u_pe.b_l": [
+   8,
+   400,
+   407
+  ],
+  "u_array.g_row[1].g_col[5].u_pe.ctl_l": [
+   3,
+   168,
+   170
+  ],
+  "u_array.g_row[1].g_col[5].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[1].g_col[5].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[1].g_col[5].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[1].g_col[6].u_pe.a_l": [
+   8,
+   440,
+   447
+  ],
+  "u_array.g_row[1].g_col[6].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[1].g_col[6].u_pe.b_l": [
+   8,
+   392,
+   399
+  ],
+  "u_array.g_row[1].g_col[6].u_pe.ctl_l": [
+   3,
+   165,
+   167
+  ],
+  "u_array.g_row[1].g_col[6].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[1].g_col[6].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[1].g_col[6].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[1].g_col[7].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[1].g_col[7].u_pe.b_l": [
+   8,
+   384,
+   391
+  ],
+  "u_array.g_row[1].g_col[7].u_pe.ctl_l": [
+   3,
+   162,
+   164
+  ],
+  "u_array.g_row[1].g_col[7].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[1].g_col[7].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[1].g_col[7].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[2].g_col[0].u_pe.a_l": [
+   8,
+   416,
+   423
+  ],
+  "u_array.g_row[2].g_col[0].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[2].g_col[0].u_pe.b_l": [
+   8,
+   376,
+   383
+  ],
+  "u_array.g_row[2].g_col[0].u_pe.ctl_l": [
+   3,
+   156,
+   158
+  ],
+  "u_array.g_row[2].g_col[0].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[2].g_col[0].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[2].g_col[0].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[2].g_col[1].u_pe.a_l": [
+   8,
+   408,
+   415
+  ],
+  "u_array.g_row[2].g_col[1].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[2].g_col[1].u_pe.b_l": [
+   8,
+   368,
+   375
+  ],
+  "u_array.g_row[2].g_col[1].u_pe.ctl_l": [
+   3,
+   153,
+   155
+  ],
+  "u_array.g_row[2].g_col[1].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[2].g_col[1].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[2].g_col[1].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[2].g_col[2].u_pe.a_l": [
+   8,
+   400,
+   407
+  ],
+  "u_array.g_row[2].g_col[2].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[2].g_col[2].u_pe.b_l": [
+   8,
+   360,
+   367
+  ],
+  "u_array.g_row[2].g_col[2].u_pe.ctl_l": [
+   3,
+   150,
+   152
+  ],
+  "u_array.g_row[2].g_col[2].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[2].g_col[2].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[2].g_col[2].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[2].g_col[3].u_pe.a_l": [
+   8,
+   392,
+   399
+  ],
+  "u_array.g_row[2].g_col[3].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[2].g_col[3].u_pe.b_l": [
+   8,
+   352,
+   359
+  ],
+  "u_array.g_row[2].g_col[3].u_pe.ctl_l": [
+   3,
+   147,
+   149
+  ],
+  "u_array.g_row[2].g_col[3].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[2].g_col[3].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[2].g_col[3].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[2].g_col[4].u_pe.a_l": [
+   8,
+   384,
+   391
+  ],
+  "u_array.g_row[2].g_col[4].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[2].g_col[4].u_pe.b_l": [
+   8,
+   344,
+   351
+  ],
+  "u_array.g_row[2].g_col[4].u_pe.ctl_l": [
+   3,
+   144,
+   146
+  ],
+  "u_array.g_row[2].g_col[4].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[2].g_col[4].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[2].g_col[4].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[2].g_col[5].u_pe.a_l": [
+   8,
+   376,
+   383
+  ],
+  "u_array.g_row[2].g_col[5].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[2].g_col[5].u_pe.b_l": [
+   8,
+   336,
+   343
+  ],
+  "u_array.g_row[2].g_col[5].u_pe.ctl_l": [
+   3,
+   141,
+   143
+  ],
+  "u_array.g_row[2].g_col[5].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[2].g_col[5].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[2].g_col[5].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[2].g_col[6].u_pe.a_l": [
+   8,
+   368,
+   375
+  ],
+  "u_array.g_row[2].g_col[6].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[2].g_col[6].u_pe.b_l": [
+   8,
+   328,
+   335
+  ],
+  "u_array.g_row[2].g_col[6].u_pe.ctl_l": [
+   3,
+   138,
+   140
+  ],
+  "u_array.g_row[2].g_col[6].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[2].g_col[6].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[2].g_col[6].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[2].g_col[7].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[2].g_col[7].u_pe.b_l": [
+   8,
+   320,
+   327
+  ],
+  "u_array.g_row[2].g_col[7].u_pe.ctl_l": [
+   3,
+   135,
+   137
+  ],
+  "u_array.g_row[2].g_col[7].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[2].g_col[7].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[2].g_col[7].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[3].g_col[0].u_pe.a_l": [
+   8,
+   344,
+   351
+  ],
+  "u_array.g_row[3].g_col[0].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[3].g_col[0].u_pe.b_l": [
+   8,
+   312,
+   319
+  ],
+  "u_array.g_row[3].g_col[0].u_pe.ctl_l": [
+   3,
+   129,
+   131
+  ],
+  "u_array.g_row[3].g_col[0].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[3].g_col[0].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[3].g_col[0].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[3].g_col[1].u_pe.a_l": [
+   8,
+   336,
+   343
+  ],
+  "u_array.g_row[3].g_col[1].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[3].g_col[1].u_pe.b_l": [
+   8,
+   304,
+   311
+  ],
+  "u_array.g_row[3].g_col[1].u_pe.ctl_l": [
+   3,
+   126,
+   128
+  ],
+  "u_array.g_row[3].g_col[1].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[3].g_col[1].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[3].g_col[1].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[3].g_col[2].u_pe.a_l": [
+   8,
+   328,
+   335
+  ],
+  "u_array.g_row[3].g_col[2].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[3].g_col[2].u_pe.b_l": [
+   8,
+   296,
+   303
+  ],
+  "u_array.g_row[3].g_col[2].u_pe.ctl_l": [
+   3,
+   123,
+   125
+  ],
+  "u_array.g_row[3].g_col[2].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[3].g_col[2].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[3].g_col[2].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[3].g_col[3].u_pe.a_l": [
+   8,
+   320,
+   327
+  ],
+  "u_array.g_row[3].g_col[3].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[3].g_col[3].u_pe.b_l": [
+   8,
+   288,
+   295
+  ],
+  "u_array.g_row[3].g_col[3].u_pe.ctl_l": [
+   3,
+   120,
+   122
+  ],
+  "u_array.g_row[3].g_col[3].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[3].g_col[3].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[3].g_col[3].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[3].g_col[4].u_pe.a_l": [
+   8,
+   312,
+   319
+  ],
+  "u_array.g_row[3].g_col[4].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[3].g_col[4].u_pe.b_l": [
+   8,
+   280,
+   287
+  ],
+  "u_array.g_row[3].g_col[4].u_pe.ctl_l": [
+   3,
+   117,
+   119
+  ],
+  "u_array.g_row[3].g_col[4].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[3].g_col[4].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[3].g_col[4].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[3].g_col[5].u_pe.a_l": [
+   8,
+   304,
+   311
+  ],
+  "u_array.g_row[3].g_col[5].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[3].g_col[5].u_pe.b_l": [
+   8,
+   272,
+   279
+  ],
+  "u_array.g_row[3].g_col[5].u_pe.ctl_l": [
+   3,
+   114,
+   116
+  ],
+  "u_array.g_row[3].g_col[5].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[3].g_col[5].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[3].g_col[5].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[3].g_col[6].u_pe.a_l": [
+   8,
+   296,
+   303
+  ],
+  "u_array.g_row[3].g_col[6].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[3].g_col[6].u_pe.b_l": [
+   8,
+   264,
+   271
+  ],
+  "u_array.g_row[3].g_col[6].u_pe.ctl_l": [
+   3,
+   111,
+   113
+  ],
+  "u_array.g_row[3].g_col[6].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[3].g_col[6].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[3].g_col[6].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[3].g_col[7].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[3].g_col[7].u_pe.b_l": [
+   8,
+   256,
+   263
+  ],
+  "u_array.g_row[3].g_col[7].u_pe.ctl_l": [
+   3,
+   108,
+   110
+  ],
+  "u_array.g_row[3].g_col[7].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[3].g_col[7].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[3].g_col[7].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[4].g_col[0].u_pe.a_l": [
+   8,
+   272,
+   279
+  ],
+  "u_array.g_row[4].g_col[0].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[4].g_col[0].u_pe.b_l": [
+   8,
+   248,
+   255
+  ],
+  "u_array.g_row[4].g_col[0].u_pe.ctl_l": [
+   3,
+   102,
+   104
+  ],
+  "u_array.g_row[4].g_col[0].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[4].g_col[0].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[4].g_col[0].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[4].g_col[1].u_pe.a_l": [
+   8,
+   264,
+   271
+  ],
+  "u_array.g_row[4].g_col[1].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[4].g_col[1].u_pe.b_l": [
+   8,
+   240,
+   247
+  ],
+  "u_array.g_row[4].g_col[1].u_pe.ctl_l": [
+   3,
+   99,
+   101
+  ],
+  "u_array.g_row[4].g_col[1].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[4].g_col[1].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[4].g_col[1].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[4].g_col[2].u_pe.a_l": [
+   8,
+   256,
+   263
+  ],
+  "u_array.g_row[4].g_col[2].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[4].g_col[2].u_pe.b_l": [
+   8,
+   232,
+   239
+  ],
+  "u_array.g_row[4].g_col[2].u_pe.ctl_l": [
+   3,
+   96,
+   98
+  ],
+  "u_array.g_row[4].g_col[2].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[4].g_col[2].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[4].g_col[2].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[4].g_col[3].u_pe.a_l": [
+   8,
+   248,
+   255
+  ],
+  "u_array.g_row[4].g_col[3].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[4].g_col[3].u_pe.b_l": [
+   8,
+   224,
+   231
+  ],
+  "u_array.g_row[4].g_col[3].u_pe.ctl_l": [
+   3,
+   93,
+   95
+  ],
+  "u_array.g_row[4].g_col[3].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[4].g_col[3].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[4].g_col[3].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[4].g_col[4].u_pe.a_l": [
+   8,
+   240,
+   247
+  ],
+  "u_array.g_row[4].g_col[4].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[4].g_col[4].u_pe.b_l": [
+   8,
+   216,
+   223
+  ],
+  "u_array.g_row[4].g_col[4].u_pe.ctl_l": [
+   3,
+   90,
+   92
+  ],
+  "u_array.g_row[4].g_col[4].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[4].g_col[4].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[4].g_col[4].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[4].g_col[5].u_pe.a_l": [
+   8,
+   232,
+   239
+  ],
+  "u_array.g_row[4].g_col[5].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[4].g_col[5].u_pe.b_l": [
+   8,
+   208,
+   215
+  ],
+  "u_array.g_row[4].g_col[5].u_pe.ctl_l": [
+   3,
+   87,
+   89
+  ],
+  "u_array.g_row[4].g_col[5].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[4].g_col[5].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[4].g_col[5].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[4].g_col[6].u_pe.a_l": [
+   8,
+   224,
+   231
+  ],
+  "u_array.g_row[4].g_col[6].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[4].g_col[6].u_pe.b_l": [
+   8,
+   200,
+   207
+  ],
+  "u_array.g_row[4].g_col[6].u_pe.ctl_l": [
+   3,
+   84,
+   86
+  ],
+  "u_array.g_row[4].g_col[6].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[4].g_col[6].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[4].g_col[6].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[4].g_col[7].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[4].g_col[7].u_pe.b_l": [
+   8,
+   192,
+   199
+  ],
+  "u_array.g_row[4].g_col[7].u_pe.ctl_l": [
+   3,
+   81,
+   83
+  ],
+  "u_array.g_row[4].g_col[7].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[4].g_col[7].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[4].g_col[7].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[5].g_col[0].u_pe.a_l": [
+   8,
+   200,
+   207
+  ],
+  "u_array.g_row[5].g_col[0].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[5].g_col[0].u_pe.b_l": [
+   8,
+   184,
+   191
+  ],
+  "u_array.g_row[5].g_col[0].u_pe.ctl_l": [
+   3,
+   75,
+   77
+  ],
+  "u_array.g_row[5].g_col[0].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[5].g_col[0].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[5].g_col[0].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[5].g_col[1].u_pe.a_l": [
+   8,
+   192,
+   199
+  ],
+  "u_array.g_row[5].g_col[1].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[5].g_col[1].u_pe.b_l": [
+   8,
+   176,
+   183
+  ],
+  "u_array.g_row[5].g_col[1].u_pe.ctl_l": [
+   3,
+   72,
+   74
+  ],
+  "u_array.g_row[5].g_col[1].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[5].g_col[1].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[5].g_col[1].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[5].g_col[2].u_pe.a_l": [
+   8,
+   184,
+   191
+  ],
+  "u_array.g_row[5].g_col[2].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[5].g_col[2].u_pe.b_l": [
+   8,
+   168,
+   175
+  ],
+  "u_array.g_row[5].g_col[2].u_pe.ctl_l": [
+   3,
+   69,
+   71
+  ],
+  "u_array.g_row[5].g_col[2].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[5].g_col[2].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[5].g_col[2].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[5].g_col[3].u_pe.a_l": [
+   8,
+   176,
+   183
+  ],
+  "u_array.g_row[5].g_col[3].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[5].g_col[3].u_pe.b_l": [
+   8,
+   160,
+   167
+  ],
+  "u_array.g_row[5].g_col[3].u_pe.ctl_l": [
+   3,
+   66,
+   68
+  ],
+  "u_array.g_row[5].g_col[3].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[5].g_col[3].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[5].g_col[3].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[5].g_col[4].u_pe.a_l": [
+   8,
+   168,
+   175
+  ],
+  "u_array.g_row[5].g_col[4].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[5].g_col[4].u_pe.b_l": [
+   8,
+   152,
+   159
+  ],
+  "u_array.g_row[5].g_col[4].u_pe.ctl_l": [
+   3,
+   63,
+   65
+  ],
+  "u_array.g_row[5].g_col[4].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[5].g_col[4].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[5].g_col[4].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[5].g_col[5].u_pe.a_l": [
+   8,
+   160,
+   167
+  ],
+  "u_array.g_row[5].g_col[5].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[5].g_col[5].u_pe.b_l": [
+   8,
+   144,
+   151
+  ],
+  "u_array.g_row[5].g_col[5].u_pe.ctl_l": [
+   3,
+   60,
+   62
+  ],
+  "u_array.g_row[5].g_col[5].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[5].g_col[5].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[5].g_col[5].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[5].g_col[6].u_pe.a_l": [
+   8,
+   152,
+   159
+  ],
+  "u_array.g_row[5].g_col[6].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[5].g_col[6].u_pe.b_l": [
+   8,
+   136,
+   143
+  ],
+  "u_array.g_row[5].g_col[6].u_pe.ctl_l": [
+   3,
+   57,
+   59
+  ],
+  "u_array.g_row[5].g_col[6].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[5].g_col[6].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[5].g_col[6].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[5].g_col[7].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[5].g_col[7].u_pe.b_l": [
+   8,
+   128,
+   135
+  ],
+  "u_array.g_row[5].g_col[7].u_pe.ctl_l": [
+   3,
+   54,
+   56
+  ],
+  "u_array.g_row[5].g_col[7].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[5].g_col[7].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[5].g_col[7].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[6].g_col[0].u_pe.a_l": [
+   8,
+   128,
+   135
+  ],
+  "u_array.g_row[6].g_col[0].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[6].g_col[0].u_pe.b_l": [
+   8,
+   120,
+   127
+  ],
+  "u_array.g_row[6].g_col[0].u_pe.ctl_l": [
+   3,
+   48,
+   50
+  ],
+  "u_array.g_row[6].g_col[0].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[6].g_col[0].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[6].g_col[0].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[6].g_col[1].u_pe.a_l": [
+   8,
+   120,
+   127
+  ],
+  "u_array.g_row[6].g_col[1].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[6].g_col[1].u_pe.b_l": [
+   8,
+   112,
+   119
+  ],
+  "u_array.g_row[6].g_col[1].u_pe.ctl_l": [
+   3,
+   45,
+   47
+  ],
+  "u_array.g_row[6].g_col[1].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[6].g_col[1].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[6].g_col[1].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[6].g_col[2].u_pe.a_l": [
+   8,
+   112,
+   119
+  ],
+  "u_array.g_row[6].g_col[2].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[6].g_col[2].u_pe.b_l": [
+   8,
+   104,
+   111
+  ],
+  "u_array.g_row[6].g_col[2].u_pe.ctl_l": [
+   3,
+   42,
+   44
+  ],
+  "u_array.g_row[6].g_col[2].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[6].g_col[2].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[6].g_col[2].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[6].g_col[3].u_pe.a_l": [
+   8,
+   104,
+   111
+  ],
+  "u_array.g_row[6].g_col[3].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[6].g_col[3].u_pe.b_l": [
+   8,
+   96,
+   103
+  ],
+  "u_array.g_row[6].g_col[3].u_pe.ctl_l": [
+   3,
+   39,
+   41
+  ],
+  "u_array.g_row[6].g_col[3].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[6].g_col[3].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[6].g_col[3].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[6].g_col[4].u_pe.a_l": [
+   8,
+   96,
+   103
+  ],
+  "u_array.g_row[6].g_col[4].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[6].g_col[4].u_pe.b_l": [
+   8,
+   88,
+   95
+  ],
+  "u_array.g_row[6].g_col[4].u_pe.ctl_l": [
+   3,
+   36,
+   38
+  ],
+  "u_array.g_row[6].g_col[4].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[6].g_col[4].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[6].g_col[4].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[6].g_col[5].u_pe.a_l": [
+   8,
+   88,
+   95
+  ],
+  "u_array.g_row[6].g_col[5].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[6].g_col[5].u_pe.b_l": [
+   8,
+   80,
+   87
+  ],
+  "u_array.g_row[6].g_col[5].u_pe.ctl_l": [
+   3,
+   33,
+   35
+  ],
+  "u_array.g_row[6].g_col[5].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[6].g_col[5].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[6].g_col[5].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[6].g_col[6].u_pe.a_l": [
+   8,
+   80,
+   87
+  ],
+  "u_array.g_row[6].g_col[6].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[6].g_col[6].u_pe.b_l": [
+   8,
+   72,
+   79
+  ],
+  "u_array.g_row[6].g_col[6].u_pe.ctl_l": [
+   3,
+   30,
+   32
+  ],
+  "u_array.g_row[6].g_col[6].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[6].g_col[6].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[6].g_col[6].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[6].g_col[7].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[6].g_col[7].u_pe.b_l": [
+   8,
+   64,
+   71
+  ],
+  "u_array.g_row[6].g_col[7].u_pe.ctl_l": [
+   3,
+   27,
+   29
+  ],
+  "u_array.g_row[6].g_col[7].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[6].g_col[7].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[6].g_col[7].u_pe.sh_out": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[7].g_col[0].u_pe.a_l": [
+   8,
+   56,
+   63
+  ],
+  "u_array.g_row[7].g_col[0].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[7].g_col[0].u_pe.ctl_l": [
+   3,
+   21,
+   23
+  ],
+  "u_array.g_row[7].g_col[0].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[7].g_col[0].u_pe.out_c": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[7].g_col[0].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[7].g_col[1].u_pe.a_l": [
+   8,
+   48,
+   55
+  ],
+  "u_array.g_row[7].g_col[1].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[7].g_col[1].u_pe.ctl_l": [
+   3,
+   18,
+   20
+  ],
+  "u_array.g_row[7].g_col[1].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[7].g_col[1].u_pe.out_c": [
+   32,
+   32,
+   63
+  ],
+  "u_array.g_row[7].g_col[1].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[7].g_col[2].u_pe.a_l": [
+   8,
+   40,
+   47
+  ],
+  "u_array.g_row[7].g_col[2].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[7].g_col[2].u_pe.ctl_l": [
+   3,
+   15,
+   17
+  ],
+  "u_array.g_row[7].g_col[2].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[7].g_col[2].u_pe.out_c": [
+   32,
+   64,
+   95
+  ],
+  "u_array.g_row[7].g_col[2].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[7].g_col[3].u_pe.a_l": [
+   8,
+   32,
+   39
+  ],
+  "u_array.g_row[7].g_col[3].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[7].g_col[3].u_pe.ctl_l": [
+   3,
+   12,
+   14
+  ],
+  "u_array.g_row[7].g_col[3].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[7].g_col[3].u_pe.out_c": [
+   32,
+   96,
+   127
+  ],
+  "u_array.g_row[7].g_col[3].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[7].g_col[4].u_pe.a_l": [
+   8,
+   24,
+   31
+  ],
+  "u_array.g_row[7].g_col[4].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[7].g_col[4].u_pe.ctl_l": [
+   3,
+   9,
+   11
+  ],
+  "u_array.g_row[7].g_col[4].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[7].g_col[4].u_pe.out_c": [
+   32,
+   128,
+   159
+  ],
+  "u_array.g_row[7].g_col[4].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[7].g_col[5].u_pe.a_l": [
+   8,
+   16,
+   23
+  ],
+  "u_array.g_row[7].g_col[5].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[7].g_col[5].u_pe.ctl_l": [
+   3,
+   6,
+   8
+  ],
+  "u_array.g_row[7].g_col[5].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[7].g_col[5].u_pe.out_c": [
+   32,
+   160,
+   191
+  ],
+  "u_array.g_row[7].g_col[5].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[7].g_col[6].u_pe.a_l": [
+   8,
+   8,
+   15
+  ],
+  "u_array.g_row[7].g_col[6].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[7].g_col[6].u_pe.ctl_l": [
+   3,
+   3,
+   5
+  ],
+  "u_array.g_row[7].g_col[6].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[7].g_col[6].u_pe.out_c": [
+   32,
+   192,
+   223
+  ],
+  "u_array.g_row[7].g_col[6].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_row[7].g_col[7].u_pe.acc": [
+   32,
+   0,
+   31
+  ],
+  "u_array.g_row[7].g_col[7].u_pe.ctl_l": [
+   3,
+   0,
+   2
+  ],
+  "u_array.g_row[7].g_col[7].u_pe.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.g_row[7].g_col[7].u_pe.out_c": [
+   32,
+   224,
+   255
+  ],
+  "u_array.g_row[7].g_col[7].u_pe.prod_ext": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_skew[1].g_dly.u_a.a_l": [
+   8,
+   496,
+   503
+  ],
+  "u_array.g_skew[1].g_dly.u_b.b_l": [
+   8,
+   560,
+   567
+  ],
+  "u_array.g_skew[1].g_dly.u_ctl.ctl_l": [
+   3,
+   186,
+   188
+  ],
+  "u_array.g_skew[2].g_dly.u_a.r[0]": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_skew[2].g_dly.u_b.r[0]": [
+   16,
+   0,
+   15
+  ],
+  "u_array.g_skew[2].g_dly.u_ctl.r[0]": [
+   6,
+   0,
+   5
+  ],
+  "u_array.g_skew[3].g_dly.u_a.r[0]": [
+   24,
+   0,
+   23
+  ],
+  "u_array.g_skew[3].g_dly.u_b.r[0]": [
+   24,
+   0,
+   23
+  ],
+  "u_array.g_skew[3].g_dly.u_ctl.r[0]": [
+   9,
+   0,
+   8
+  ],
+  "u_array.g_skew[4].g_dly.u_a.a_l": [
+   8,
+   280,
+   287
+  ],
+  "u_array.g_skew[4].g_dly.u_a.r[0]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[4].g_dly.u_a.r[1]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[4].g_dly.u_a.r[2]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[4].g_dly.u_b.b_l": [
+   8,
+   536,
+   543
+  ],
+  "u_array.g_skew[4].g_dly.u_b.r[0]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[4].g_dly.u_b.r[1]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[4].g_dly.u_b.r[2]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[4].g_dly.u_ctl.ctl_l": [
+   3,
+   105,
+   107
+  ],
+  "u_array.g_skew[4].g_dly.u_ctl.r[0]": [
+   3,
+   0,
+   2
+  ],
+  "u_array.g_skew[4].g_dly.u_ctl.r[1]": [
+   3,
+   0,
+   2
+  ],
+  "u_array.g_skew[4].g_dly.u_ctl.r[2]": [
+   3,
+   0,
+   2
+  ],
+  "u_array.g_skew[5].g_dly.u_a.r[0]": [
+   40,
+   0,
+   39
+  ],
+  "u_array.g_skew[5].g_dly.u_b.r[0]": [
+   40,
+   0,
+   39
+  ],
+  "u_array.g_skew[5].g_dly.u_ctl.r[0]": [
+   15,
+   0,
+   14
+  ],
+  "u_array.g_skew[6].g_dly.u_a.a_l": [
+   8,
+   136,
+   143
+  ],
+  "u_array.g_skew[6].g_dly.u_a.r[0]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[6].g_dly.u_a.r[1]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[6].g_dly.u_a.r[2]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[6].g_dly.u_a.r[3]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[6].g_dly.u_a.r[4]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[6].g_dly.u_b.b_l": [
+   8,
+   520,
+   527
+  ],
+  "u_array.g_skew[6].g_dly.u_b.r[0]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[6].g_dly.u_b.r[1]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[6].g_dly.u_b.r[2]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[6].g_dly.u_b.r[3]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[6].g_dly.u_b.r[4]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[6].g_dly.u_ctl.ctl_l": [
+   3,
+   51,
+   53
+  ],
+  "u_array.g_skew[6].g_dly.u_ctl.r[0]": [
+   3,
+   0,
+   2
+  ],
+  "u_array.g_skew[6].g_dly.u_ctl.r[1]": [
+   3,
+   0,
+   2
+  ],
+  "u_array.g_skew[6].g_dly.u_ctl.r[2]": [
+   3,
+   0,
+   2
+  ],
+  "u_array.g_skew[6].g_dly.u_ctl.r[3]": [
+   3,
+   0,
+   2
+  ],
+  "u_array.g_skew[6].g_dly.u_ctl.r[4]": [
+   3,
+   0,
+   2
+  ],
+  "u_array.g_skew[7].g_dly.u_a.a_l": [
+   8,
+   64,
+   71
+  ],
+  "u_array.g_skew[7].g_dly.u_a.r[0]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[7].g_dly.u_a.r[1]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[7].g_dly.u_a.r[2]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[7].g_dly.u_a.r[3]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[7].g_dly.u_a.r[4]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[7].g_dly.u_a.r[5]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[7].g_dly.u_b.b_l": [
+   8,
+   512,
+   519
+  ],
+  "u_array.g_skew[7].g_dly.u_b.r[0]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[7].g_dly.u_b.r[1]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[7].g_dly.u_b.r[2]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[7].g_dly.u_b.r[3]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[7].g_dly.u_b.r[4]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[7].g_dly.u_b.r[5]": [
+   8,
+   0,
+   7
+  ],
+  "u_array.g_skew[7].g_dly.u_ctl.ctl_l": [
+   3,
+   24,
+   26
+  ],
+  "u_array.g_skew[7].g_dly.u_ctl.r[0]": [
+   3,
+   0,
+   2
+  ],
+  "u_array.g_skew[7].g_dly.u_ctl.r[1]": [
+   3,
+   0,
+   2
+  ],
+  "u_array.g_skew[7].g_dly.u_ctl.r[2]": [
+   3,
+   0,
+   2
+  ],
+  "u_array.g_skew[7].g_dly.u_ctl.r[3]": [
+   3,
+   0,
+   2
+  ],
+  "u_array.g_skew[7].g_dly.u_ctl.r[4]": [
+   3,
+   0,
+   2
+  ],
+  "u_array.g_skew[7].g_dly.u_ctl.r[5]": [
+   3,
+   0,
+   2
+  ],
+  "u_array.last_q": [
+   1,
+   0,
+   0
+  ],
+  "u_array.u_drain.dly": [
+   16,
+   0,
+   15
+  ],
+  "u_array.u_drain.drain": [
+   1,
+   0,
+   0
+  ],
+  "u_array.u_drain.out_row": [
+   3,
+   0,
+   2
+  ],
+  "u_array.u_drain.out_valid": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.a_q": [
+   256,
+   0,
+   255
+  ],
+  "u_buf.ar_b1": [
+   2,
+   0,
+   1
+  ],
+  "u_buf.ar_b2": [
+   2,
+   0,
+   1
+  ],
+  "u_buf.ar_pad1": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.ar_pad2": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.ar_pv1": [
+   8,
+   0,
+   7
+  ],
+  "u_buf.ar_pv2": [
+   8,
+   0,
+   7
+  ],
+  "u_buf.ar_v1": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.ar_v2": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.g_wgt[0].u_ram.wdata": [
+   64,
+   0,
+   63
+  ],
+  "u_buf.h_rdata": [
+   64,
+   0,
+   63
+  ],
+  "u_buf.h_ready": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.h_rvalid": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.hold_addr": [
+   12,
+   0,
+   11
+  ],
+  "u_buf.hold_sel": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.hold_we": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.hr_b1": [
+   2,
+   0,
+   1
+  ],
+  "u_buf.hr_b2": [
+   2,
+   0,
+   1
+  ],
+  "u_buf.hr_sel1": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.hr_sel2": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.hr_v1": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.hr_v2": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.in_a": [
+   64,
+   0,
+   63
+  ],
+  "u_buf.in_b": [
+   64,
+   0,
+   63
+  ],
+  "u_buf.in_first": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.in_last": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.in_valid": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.it_al1": [
+   3,
+   0,
+   2
+  ],
+  "u_buf.it_al2": [
+   3,
+   0,
+   2
+  ],
+  "u_buf.it_b1": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.it_b2": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.it_f1": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.it_f2": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.it_l1": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.it_l2": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.it_par1": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.it_par2": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.it_v1": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.it_v2": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.par_valid": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.pr_b1": [
+   2,
+   0,
+   1
+  ],
+  "u_buf.pr_b2": [
+   2,
+   0,
+   1
+  ],
+  "u_buf.pr_rdata": [
+   64,
+   0,
+   63
+  ],
+  "u_buf.pr_rvalid": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.pr_v1": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.pr_v2": [
+   1,
+   0,
+   0
+  ],
+  "u_buf.w_q": [
+   128,
+   0,
+   127
+  ],
+  "u_buf.win": [
+   216,
+   16,
+   255
+  ],
+  "u_ctrl.ar_addr": [
+   12,
+   0,
+   11
+  ],
+  "u_ctrl.ar_pad": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.ar_valid": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.first_layer": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.fresh": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.have": [
+   4,
+   0,
+   3
+  ],
+  "u_ctrl.img_free": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.img_here": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.it_addr": [
+   11,
+   0,
+   10
+  ],
+  "u_ctrl.it_al": [
+   3,
+   0,
+   2
+  ],
+  "u_ctrl.it_end": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.it_first": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.it_last": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.it_par": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.it_valid": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.layer": [
+   7,
+   0,
+   6
+  ],
+  "u_ctrl.net_done": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.p_al": [
+   3,
+   0,
+   2
+  ],
+  "u_ctrl.p_end": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.p_fin": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.p_last": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.p_valid": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.pa": [
+   11,
+   0,
+   10
+  ],
+  "u_ctrl.par_d": [
+   3,
+   1,
+   3
+  ],
+  "u_ctrl.par_i": [
+   4,
+   0,
+   3
+  ],
+  "u_ctrl.par_load": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.par_need": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.par_we": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.pool_rd": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.pr_valid": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.since": [
+   5,
+   0,
+   4
+  ],
+  "u_ctrl.step": [
+   4,
+   0,
+   3
+  ],
+  "u_ctrl.stopped": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.u_cfg.c_img_free": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.u_cfg.c_net_last": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.u_cfg.cfg_add": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.u_cfg.cfg_ch_step": [
+   12,
+   0,
+   11
+  ],
+  "u_ctrl.u_cfg.cfg_hi": [
+   8,
+   0,
+   7
+  ],
+  "u_ctrl.u_cfg.cfg_lo": [
+   8,
+   0,
+   7
+  ],
+  "u_ctrl.u_cfg.cfg_m_in": [
+   31,
+   0,
+   30
+  ],
+  "u_ctrl.u_cfg.cfg_m_sum": [
+   31,
+   0,
+   30
+  ],
+  "u_ctrl.u_cfg.cfg_old_big": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.u_cfg.cfg_pool": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.u_cfg.cfg_s_in": [
+   5,
+   0,
+   4
+  ],
+  "u_ctrl.u_cfg.cfg_s_sum": [
+   5,
+   0,
+   4
+  ],
+  "u_ctrl.u_cfg.cfg_sum_hi": [
+   8,
+   0,
+   7
+  ],
+  "u_ctrl.u_cfg.cfg_sum_lo": [
+   8,
+   0,
+   7
+  ],
+  "u_ctrl.u_cfg.cfg_zp_old": [
+   8,
+   0,
+   7
+  ],
+  "u_ctrl.u_cfg.cfg_zp_out": [
+   8,
+   0,
+   7
+  ],
+  "u_ctrl.u_cfg.cfg_zp_sum": [
+   8,
+   0,
+   7
+  ],
+  "u_ctrl.u_cfg.cin": [
+   10,
+   0,
+   9
+  ],
+  "u_ctrl.u_cfg.h": [
+   8,
+   0,
+   7
+  ],
+  "u_ctrl.u_cfg.k": [
+   10,
+   0,
+   9
+  ],
+  "u_ctrl.u_cfg.kind": [
+   2,
+   0,
+   1
+  ],
+  "u_ctrl.u_cfg.n": [
+   2,
+   0,
+   1
+  ],
+  "u_ctrl.u_cfg.os7": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.u_cfg.out_step": [
+   11,
+   1,
+   11
+  ],
+  "u_ctrl.u_cfg.pad_val": [
+   8,
+   0,
+   7
+  ],
+  "u_ctrl.u_cfg.rbase": [
+   12,
+   0,
+   11
+  ],
+  "u_ctrl.u_cfg.slices": [
+   7,
+   0,
+   6
+  ],
+  "u_ctrl.u_cfg.wbase": [
+   12,
+   0,
+   11
+  ],
+  "u_ctrl.u_cfg.wd": [
+   6,
+   0,
+   5
+  ],
+  "u_ctrl.u_gen.a_blk": [
+   12,
+   0,
+   11
+  ],
+  "u_ctrl.u_gen.a_ch": [
+   12,
+   0,
+   11
+  ],
+  "u_ctrl.u_gen.a_line": [
+   12,
+   0,
+   11
+  ],
+  "u_ctrl.u_gen.a_row": [
+   12,
+   0,
+   11
+  ],
+  "u_ctrl.u_gen.ci": [
+   10,
+   0,
+   9
+  ],
+  "u_ctrl.u_gen.g": [
+   7,
+   0,
+   6
+  ],
+  "u_ctrl.u_gen.i": [
+   2,
+   0,
+   1
+  ],
+  "u_ctrl.u_gen.q_al": [
+   3,
+   0,
+   2
+  ],
+  "u_ctrl.u_gen.q_end": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.u_gen.q_fin": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.u_gen.q_last": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.u_gen.q_valid": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.u_gen.r": [
+   2,
+   0,
+   1
+  ],
+  "u_ctrl.u_gen.run": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.u_gen.tail": [
+   1,
+   0,
+   0
+  ],
+  "u_ctrl.u_gen.x": [
+   8,
+   0,
+   7
+  ],
+  "u_ctrl.u_gen.x0": [
+   8,
+   0,
+   7
+  ],
+  "u_ctrl.u_gen.y": [
+   10,
+   0,
+   9
+  ],
+  "u_ctrl.u_gen.y0": [
+   10,
+   0,
+   9
+  ],
+  "u_ctrl.u_pr.g": [
+   10,
+   0,
+   9
+  ],
+  "u_ctrl.u_pr.i": [
+   3,
+   0,
+   2
+  ],
+  "u_ctrl.u_pr.n": [
+   12,
+   0,
+   11
+  ],
+  "u_ctrl.u_pr.pr_addr": [
+   12,
+   0,
+   11
+  ],
+  "u_ctrl.u_pw.g": [
+   10,
+   0,
+   9
+  ],
+  "u_ctrl.u_pw.i": [
+   3,
+   0,
+   2
+  ],
+  "u_ctrl.u_pw.n": [
+   12,
+   0,
+   11
+  ],
+  "u_ctrl.u_pw.pw_addr": [
+   12,
+   0,
+   11
+  ],
+  "u_ctrl.w0": [
+   11,
+   0,
+   10
+  ],
+  "u_ctrl.wa": [
+   11,
+   0,
+   10
+  ],
+  "u_ctrl.wt_free": [
+   1,
+   0,
+   0
+  ],
+  "u_dma._0000_": [
+   1,
+   0,
+   0
+  ],
+  "u_dma._0001_": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.bad": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.beats": [
+   5,
+   0,
+   4
+  ],
+  "u_dma.busy": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.cnt": [
+   2,
+   0,
+   1
+  ],
+  "u_dma.d1": [
+   64,
+   0,
+   63
+  ],
+  "u_dma.done_i": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.dump_done": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.dump_wait": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.empty": [
+   4,
+   0,
+   3
+  ],
+  "u_dma.err_head": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.err_mem": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.ext": [
+   29,
+   0,
+   28
+  ],
+  "u_dma.final_slice": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.flying": [
+   2,
+   0,
+   1
+  ],
+  "u_dma.h_addr": [
+   14,
+   0,
+   13
+  ],
+  "u_dma.h_sel": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.h_valid": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.h_wdata": [
+   64,
+   0,
+   63
+  ],
+  "u_dma.h_we": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.head": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.img_a[0]": [
+   29,
+   0,
+   28
+  ],
+  "u_dma.img_a[1]": [
+   29,
+   0,
+   28
+  ],
+  "u_dma.img_done": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.img_loaded": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.img_room": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.job": [
+   4,
+   0,
+   3
+  ],
+  "u_dma.job_room": [
+   2,
+   0,
+   1
+  ],
+  "u_dma.load_i": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.m_req_addr": [
+   29,
+   3,
+   31
+  ],
+  "u_dma.m_req_len": [
+   5,
+   0,
+   4
+  ],
+  "u_dma.m_req_valid": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.m_req_we": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.m_rready": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.m_wvalid": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.on": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.push_i": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.quiet": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.rem": [
+   13,
+   0,
+   12
+  ],
+  "u_dma.res_a[0]": [
+   29,
+   0,
+   28
+  ],
+  "u_dma.res_a[1]": [
+   29,
+   0,
+   28
+  ],
+  "u_dma.res_wait": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.state": [
+   3,
+   0,
+   2
+  ],
+  "u_dma.to_load": [
+   2,
+   0,
+   1
+  ],
+  "u_dma.to_read": [
+   5,
+   0,
+   4
+  ],
+  "u_dma.w_buf": [
+   14,
+   0,
+   13
+  ],
+  "u_dma.w_ext": [
+   29,
+   0,
+   28
+  ],
+  "u_dma.wt_all": [
+   1,
+   0,
+   0
+  ],
+  "u_dma.wt_loaded": [
+   1,
+   0,
+   0
+  ],
+  "u_pp.add6": [
+   1,
+   0,
+   0
+  ],
+  "u_pp.add7": [
+   1,
+   0,
+   0
+  ],
+  "u_pp.add8": [
+   1,
+   0,
+   0
+  ],
+  "u_pp.add9": [
+   1,
+   0,
+   0
+  ],
+  "u_pp.bias": [
+   256,
+   0,
+   255
+  ],
+  "u_pp.e4": [
+   5,
+   0,
+   4
+  ],
+  "u_pp.g_lane[0].u_lane.b10": [
+   29,
+   0,
+   28
+  ],
+  "u_pp.g_lane[0].u_lane.big10": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[0].u_lane.big7": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[0].u_lane.big8": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[0].u_lane.big9": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[0].u_lane.go_pool": [
+   1,
+   0,
+   0
+  ],
+  "u_pp.g_lane[0].u_lane.go_sum": [
+   1,
+   0,
+   0
+  ],
+  "u_pp.g_lane[0].u_lane.hi4": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[0].u_lane.m1": [
+   31,
+   0,
+   30
+  ],
+  "u_pp.g_lane[0].u_lane.p3": [
+   33,
+   0,
+   32
+  ],
+  "u_pp.g_lane[0].u_lane.p_hi2": [
+   47,
+   0,
+   46
+  ],
+  "u_pp.g_lane[0].u_lane.p_lo2": [
+   33,
+   16,
+   48
+  ],
+  "u_pp.g_lane[0].u_lane.pool_x": [
+   24,
+   1,
+   24
+  ],
+  "u_pp.g_lane[0].u_lane.pw_data": [
+   8,
+   0,
+   7
+  ],
+  "u_pp.g_lane[0].u_lane.r9": [
+   29,
+   0,
+   28
+  ],
+  "u_pp.g_lane[0].u_lane.small7": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[0].u_lane.sp8": [
+   30,
+   0,
+   29
+  ],
+  "u_pp.g_lane[0].u_lane.x1": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[0].u_lane.y5": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[1].u_lane.b10": [
+   29,
+   0,
+   28
+  ],
+  "u_pp.g_lane[1].u_lane.big10": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[1].u_lane.big7": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[1].u_lane.big8": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[1].u_lane.big9": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[1].u_lane.hi4": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[1].u_lane.p3": [
+   33,
+   0,
+   32
+  ],
+  "u_pp.g_lane[1].u_lane.p_hi2": [
+   47,
+   0,
+   46
+  ],
+  "u_pp.g_lane[1].u_lane.p_lo2": [
+   33,
+   16,
+   48
+  ],
+  "u_pp.g_lane[1].u_lane.pw_data": [
+   8,
+   8,
+   15
+  ],
+  "u_pp.g_lane[1].u_lane.r9": [
+   29,
+   0,
+   28
+  ],
+  "u_pp.g_lane[1].u_lane.small7": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[1].u_lane.sp8": [
+   30,
+   0,
+   29
+  ],
+  "u_pp.g_lane[1].u_lane.x1": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[1].u_lane.y5": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[2].u_lane.b10": [
+   29,
+   0,
+   28
+  ],
+  "u_pp.g_lane[2].u_lane.big10": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[2].u_lane.big7": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[2].u_lane.big8": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[2].u_lane.big9": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[2].u_lane.hi4": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[2].u_lane.p3": [
+   33,
+   0,
+   32
+  ],
+  "u_pp.g_lane[2].u_lane.p_hi2": [
+   47,
+   0,
+   46
+  ],
+  "u_pp.g_lane[2].u_lane.p_lo2": [
+   33,
+   16,
+   48
+  ],
+  "u_pp.g_lane[2].u_lane.pw_data": [
+   8,
+   16,
+   23
+  ],
+  "u_pp.g_lane[2].u_lane.r9": [
+   29,
+   0,
+   28
+  ],
+  "u_pp.g_lane[2].u_lane.small7": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[2].u_lane.sp8": [
+   30,
+   0,
+   29
+  ],
+  "u_pp.g_lane[2].u_lane.x1": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[2].u_lane.y5": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[3].u_lane.b10": [
+   29,
+   0,
+   28
+  ],
+  "u_pp.g_lane[3].u_lane.big10": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[3].u_lane.big7": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[3].u_lane.big8": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[3].u_lane.big9": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[3].u_lane.hi4": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[3].u_lane.p3": [
+   33,
+   0,
+   32
+  ],
+  "u_pp.g_lane[3].u_lane.p_hi2": [
+   47,
+   0,
+   46
+  ],
+  "u_pp.g_lane[3].u_lane.p_lo2": [
+   33,
+   16,
+   48
+  ],
+  "u_pp.g_lane[3].u_lane.pw_data": [
+   8,
+   24,
+   31
+  ],
+  "u_pp.g_lane[3].u_lane.r9": [
+   29,
+   0,
+   28
+  ],
+  "u_pp.g_lane[3].u_lane.small7": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[3].u_lane.sp8": [
+   30,
+   0,
+   29
+  ],
+  "u_pp.g_lane[3].u_lane.x1": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[3].u_lane.y5": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[4].u_lane.b10": [
+   29,
+   0,
+   28
+  ],
+  "u_pp.g_lane[4].u_lane.big10": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[4].u_lane.big7": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[4].u_lane.big8": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[4].u_lane.big9": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[4].u_lane.hi4": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[4].u_lane.p3": [
+   33,
+   0,
+   32
+  ],
+  "u_pp.g_lane[4].u_lane.p_hi2": [
+   47,
+   0,
+   46
+  ],
+  "u_pp.g_lane[4].u_lane.p_lo2": [
+   33,
+   16,
+   48
+  ],
+  "u_pp.g_lane[4].u_lane.pw_data": [
+   8,
+   32,
+   39
+  ],
+  "u_pp.g_lane[4].u_lane.r9": [
+   29,
+   0,
+   28
+  ],
+  "u_pp.g_lane[4].u_lane.small7": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[4].u_lane.sp8": [
+   30,
+   0,
+   29
+  ],
+  "u_pp.g_lane[4].u_lane.x1": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[4].u_lane.y5": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[5].u_lane.b10": [
+   29,
+   0,
+   28
+  ],
+  "u_pp.g_lane[5].u_lane.big10": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[5].u_lane.big7": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[5].u_lane.big8": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[5].u_lane.big9": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[5].u_lane.hi4": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[5].u_lane.p3": [
+   33,
+   0,
+   32
+  ],
+  "u_pp.g_lane[5].u_lane.p_hi2": [
+   47,
+   0,
+   46
+  ],
+  "u_pp.g_lane[5].u_lane.p_lo2": [
+   33,
+   16,
+   48
+  ],
+  "u_pp.g_lane[5].u_lane.pw_data": [
+   8,
+   40,
+   47
+  ],
+  "u_pp.g_lane[5].u_lane.r9": [
+   29,
+   0,
+   28
+  ],
+  "u_pp.g_lane[5].u_lane.small7": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[5].u_lane.sp8": [
+   30,
+   0,
+   29
+  ],
+  "u_pp.g_lane[5].u_lane.x1": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[5].u_lane.y5": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[6].u_lane.b10": [
+   29,
+   0,
+   28
+  ],
+  "u_pp.g_lane[6].u_lane.big10": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[6].u_lane.big7": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[6].u_lane.big8": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[6].u_lane.big9": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[6].u_lane.hi4": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[6].u_lane.p3": [
+   33,
+   0,
+   32
+  ],
+  "u_pp.g_lane[6].u_lane.p_hi2": [
+   47,
+   0,
+   46
+  ],
+  "u_pp.g_lane[6].u_lane.p_lo2": [
+   33,
+   16,
+   48
+  ],
+  "u_pp.g_lane[6].u_lane.pw_data": [
+   8,
+   48,
+   55
+  ],
+  "u_pp.g_lane[6].u_lane.r9": [
+   29,
+   0,
+   28
+  ],
+  "u_pp.g_lane[6].u_lane.small7": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[6].u_lane.sp8": [
+   30,
+   0,
+   29
+  ],
+  "u_pp.g_lane[6].u_lane.x1": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[6].u_lane.y5": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[7].u_lane.b10": [
+   29,
+   0,
+   28
+  ],
+  "u_pp.g_lane[7].u_lane.big10": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[7].u_lane.big7": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[7].u_lane.big8": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[7].u_lane.big9": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[7].u_lane.hi4": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[7].u_lane.p3": [
+   33,
+   0,
+   32
+  ],
+  "u_pp.g_lane[7].u_lane.p_hi2": [
+   47,
+   0,
+   46
+  ],
+  "u_pp.g_lane[7].u_lane.p_lo2": [
+   33,
+   16,
+   48
+  ],
+  "u_pp.g_lane[7].u_lane.pw_data": [
+   8,
+   56,
+   63
+  ],
+  "u_pp.g_lane[7].u_lane.r9": [
+   29,
+   0,
+   28
+  ],
+  "u_pp.g_lane[7].u_lane.small7": [
+   9,
+   0,
+   8
+  ],
+  "u_pp.g_lane[7].u_lane.sp8": [
+   30,
+   0,
+   29
+  ],
+  "u_pp.g_lane[7].u_lane.x1": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.g_lane[7].u_lane.y5": [
+   32,
+   0,
+   31
+  ],
+  "u_pp.mult": [
+   248,
+   0,
+   247
+  ],
+  "u_pp.par_n": [
+   4,
+   0,
+   3
+  ],
+  "u_pp.pool_81": [
+   11,
+   0,
+   10
+  ],
+  "u_pp.pool_end1": [
+   1,
+   0,
+   0
+  ],
+  "u_pp.pool_first1": [
+   1,
+   0,
+   0
+  ],
+  "u_pp.pool_n": [
+   12,
+   0,
+   11
+  ],
+  "u_pp.pool_v1": [
+   1,
+   0,
+   0
+  ],
+  "u_pp.pw_valid": [
+   1,
+   0,
+   0
+  ],
+  "u_pp.row1": [
+   3,
+   0,
+   2
+  ],
+  "u_pp.row2": [
+   3,
+   0,
+   2
+  ],
+  "u_pp.row3": [
+   3,
+   0,
+   2
+  ],
+  "u_pp.shift": [
+   40,
+   0,
+   39
+  ],
+  "u_pp.sr_req": [
+   1,
+   0,
+   0
+  ],
+  "u_pp.two": [
+   5,
+   1,
+   5
+  ],
+  "u_pp.v": [
+   5,
+   1,
+   5
+  ],
+  "u_regs.cause": [
+   4,
+   0,
+   3
+  ],
+  "u_regs.core_rst_n": [
+   1,
+   0,
+   0
+  ],
+  "u_regs.count": [
+   32,
+   0,
+   31
+  ],
+  "u_regs.cycles": [
+   32,
+   0,
+   31
+  ],
+  "u_regs.done": [
+   16,
+   0,
+   15
+  ],
+  "u_regs.dump_addr": [
+   14,
+   0,
+   13
+  ],
+  "u_regs.dump_dst": [
+   29,
+   3,
+   31
+  ],
+  "u_regs.dump_sel": [
+   1,
+   0,
+   0
+  ],
+  "u_regs.dump_start": [
+   1,
+   0,
+   0
+  ],
+  "u_regs.dump_words": [
+   13,
+   0,
+   12
+  ],
+  "u_regs.dumping": [
+   1,
+   0,
+   0
+  ],
+  "u_regs.halt": [
+   1,
+   0,
+   0
+  ],
+  "u_regs.img_buf_addr": [
+   12,
+   0,
+   11
+  ],
+  "u_regs.img_buf_words": [
+   13,
+   0,
+   12
+  ],
+  "u_regs.irq": [
+   1,
+   0,
+   0
+  ],
+  "u_regs.irq_on": [
+   1,
+   0,
+   0
+  ],
+  "u_regs.job_img": [
+   29,
+   3,
+   31
+  ],
+  "u_regs.job_push": [
+   1,
+   0,
+   0
+  ],
+  "u_regs.job_res": [
+   29,
+   3,
+   31
+  ],
+  "u_regs.prdata": [
+   32,
+   0,
+   31
+  ],
+  "u_regs.res_buf_addr": [
+   12,
+   0,
+   11
+  ],
+  "u_regs.res_buf_words": [
+   13,
+   0,
+   12
+  ],
+  "u_regs.resident": [
+   1,
+   0,
+   0
+  ],
+  "u_regs.resume": [
+   1,
+   0,
+   0
+  ],
+  "u_regs.rst_cnt": [
+   2,
+   0,
+   1
+  ],
+  "u_regs.run": [
+   1,
+   0,
+   0
+  ],
+  "u_regs.stop_en": [
+   1,
+   0,
+   0
+  ],
+  "u_regs.stop_layer": [
+   7,
+   0,
+   6
+  ],
+  "u_regs.was_err": [
+   1,
+   0,
+   0
+  ],
+  "u_regs.was_stopped": [
+   1,
+   0,
+   0
+  ],
+  "u_regs.wgt_addr": [
+   25,
+   7,
+   31
+  ]
+ },
+ "ff_total": 12709,
+ "ff_types": [
+  "DFFQX1"
+ ],
+ "sram_total": 6
+}
