@@ -276,6 +276,7 @@ class Sim:
         self.sl_n = 0                           # next slice to load (counts over all images)
         self.words, self.pos, self.job, self.h_t = None, 0, None, 0
         self.ext_n = 0
+        self.h_first = None                     # cycle in which the waiting word could be done for the first time
         self.loaded = {}                        # slice -> first cycle the controller may use it
         self.freed = {}                         # slice -> first cycle of a DMA write in its bank
         self.images, self.img_free_at, self.img_full_at = deque(), 0, None
@@ -287,6 +288,12 @@ class Sim:
         self.stat = dict(wait_slice=0, wait_param=0, wait_gap=0, wait_img=0)
 
     # ---- helpers
+    trace = None            # a list: every request is noted as (cycle on the port, port, details)
+
+    def note(self, t, port, *what):
+        if self.trace is not None:
+            self.trace.append((t, port, *what))
+
     def claim(self, bank, who):
         u = self.used.setdefault(self.t, {})
         if bank in u:
@@ -341,6 +348,7 @@ class Sim:
                     self.at(t - 4 + self.T["l1"], "pw", y)
             elif op == "pr":
                 self.claim(e[1] // BANK, "shortcut read")
+                self.note(t, "pr", e[1], True)
                 self.old.append((t + RD, self.act[e[1]].copy()))
             elif op == "sum":                   # y and the old word are both in registers now
                 due, old = self.old.popleft() if self.old else (None, None)
@@ -354,6 +362,7 @@ class Sim:
                 self.at(t - 6 + self.T["l2"], "pw", v)
             elif op == "pool":
                 self.claim(e[1] // BANK, "pool read")
+                self.note(t, "pr", e[1], False)
                 self.pool_sum += int(self.act[e[1]].sum())
                 if e[2]:
                     self.at(t + 5, "row", 0, e[3], np.array([2 * self.pool_sum] + [0] * 7))
@@ -361,6 +370,7 @@ class Sim:
             elif op == "pw":
                 a = next(self.pw_addr)
                 self.claim(a // BANK, "result write")
+                self.note(t, "pw", a, e[1])
                 self.act[a] = e[1]
                 self.to_write -= 1
                 self.last_pw = t
@@ -386,19 +396,25 @@ class Sim:
         if self.job is None or t < self.h_t:
             return
         # the request was taken in an earlier cycle, this is the cycle in which it is done
+        if self.h_first is None:
+            self.h_first = t
         if self.job == "w":
             a = self.sl_n % self.wb * BANK + self.pos
             if a // BANK == self.it_bank:
                 raise Err(f"cycle {t}: DMA and array on weight bank {a // BANK}")
             self.wmem[a] = self.words[self.pos]
+            self.note(self.h_first - 1, "h", 1, 1, a, self.words[self.pos], t)
         else:
             a = self.maps["img"] + self.pos if self.job == "img" else self.words[0] + self.pos
             if a // BANK in self.used.get(t, {}):
                 return                                  # bank busy, wait
             if self.job == "img":
                 self.act[a] = self.words[self.pos]
+                self.note(self.h_first - 1, "h", 1, 0, a, self.act[a].copy(), t)
             else:
+                self.note(self.h_first - 1, "h", 0, 0, a, self.act[a].copy(), t)
                 self.results[-1][1].append(int(self.act[a][0]))
+        self.h_first = None
         self.pos += 1
         self.ext_n += 1
         if self.bug == "use_early" and self.job == "w" and self.pos == 1:
@@ -409,9 +425,11 @@ class Sim:
             if self.job == "w":
                 if self.bug != "use_early":
                     self.loaded[self.sl_n] = t + self.T["load2use"]
+                    self.note(t + self.T["load2use"] - 2, "wt_loaded")
                 self.sl_n += 1
             elif self.job == "img":
                 self.img_full_at = t + self.T["load2use"]
+                self.note(t + self.T["load2use"] - 2, "img_loaded")
             else:
                 self.results[-1][0] = t + RD + 2
             self.job = None
@@ -425,8 +443,12 @@ class Sim:
         t0, a0 = self.t, self.slice_addr(s0)
         self.c = c = unpack(self.wmem[a0:a0 + CFGW])
         self.cfg_reads = {t0 + i for i in range(CFGW)}
+        for i in range(CFGW):
+            self.note(t0 + i, "it", 2, a0 + i, self.wmem[a0 + i].copy())
+        self.note(t0 + CFGW + RD, "cfg", c)     # the registers hold all 4 words
         if c["img_free"]:
             self.img_free_at = t0 + T["cfg"]
+            self.note(t0 + T["cfg"] - 3, "img_free")
         self.pr_addr, self.pw_addr = out_addr_gen(c), out_addr_gen(c)
         self.old, self.pool_sum = deque(), 0
         run = t0 + T["cfg"]
@@ -448,6 +470,7 @@ class Sim:
                 g, k, mode, first, last, end = item
                 a = self.slice_addr(s0 + g) + (CFGW if g == 0 else 0) + k
                 self.it_bank = a // wbank
+                self.note(t, "it", 0, a, mode, first, last)
                 if first:
                     A, B = [], []
                 A.append(self.wmem[a].view(np.int8).astype(np.int64))
@@ -467,16 +490,19 @@ class Sim:
                         if par_g != g or par_i < PARW:
                             raise Err(f"cycle {t}: slice {g} ends before its parameters are read")
                         self.freed[s0 + g] = t + T["free2load"]
+                        self.note(t + 1, "wt_free")
                         if g + 1 < c["slices"]:
                             par_g, par_i, par_from = g + 1, 0, t + RD + 3 * N + 2
                 item = None
             elif par_i < PARW and t >= par_from and self.ready(s0 + par_g):
                 a = self.slice_addr(s0 + par_g) + (CFGW if par_g == 0 else 0) + c["k"] + par_i
                 self.it_bank = a // wbank
+                self.note(t, "it", 1, a)
                 self.par_ev.setdefault(t + RD + 1, []).append((par_i, self.wmem[a].copy(), s0 + par_g))
                 par_i += 1
                 if pool and par_i == PARW:
                     self.freed[s0] = t + T["free2load"]
+                    self.note(t + 1, "wt_free")
             # --- activation port
             if nxt and t >= run:
                 addr, it = nxt
@@ -490,6 +516,7 @@ class Sim:
                 elif it and it[4] and self.bug != "no_param_wait" and (par_g != it[0] or par_i < PARW):
                     go, why = False, "wait_param"
                 if go:
+                    self.note(t, "ar", addr, c["pad"])
                     if addr is None:
                         w = np.full(N, c["pad"])
                     else:
@@ -509,6 +536,9 @@ class Sim:
         if wait_img:
             self.img_full_at = None
         end = self.last_pw
+        self.note(end, "layer_end")
+        if c["last"]:
+            self.note(end + 1, "net_done")
         while self.t < end + T["next"]:
             self.tick()
         return end + T["next"] - t0

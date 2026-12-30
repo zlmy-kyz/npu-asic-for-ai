@@ -72,7 +72,8 @@ def split(stream):
     d, pos, out = np.frombuffer(stream, np.uint8).reshape(-1, 8), 0, []
     while pos < len(d):
         n = int(d[pos, 0]) | int(d[pos, 1]) << 8
-        if n > 1024 or d[pos, 2:7].any() or d[pos, 7] != 0xA5 or pos + 1 + n > len(d):
+        final, n = n >> 11, n & 0x7FF
+        if n > 1024 or d[pos, 2:7].any() or d[pos, 7] != 0xA5 or final != (pos + 1 + n == len(d)) or pos + 1 + n > len(d):
             return None
         out.append(d[pos + 1:pos + 1 + n])
         pos += 1 + n
@@ -212,7 +213,8 @@ BROKEN = {                  # text in convert.py -> other text
     "zero point not in the bias": (" - zp_in * flat.sum(1)", ""),
     "window rows and columns swapped": ("flat = weight.reshape(", "flat = weight.transpose(0, 1, 3, 2).reshape("),
     "output channels in reverse order": ("full[:cout] = flat", "full[:cout] = flat[::-1]"),
-    "header counts itself": ("len(p) | MAGIC", "len(p) + 1 | MAGIC"),
+    "header counts itself": ("[len(p) | final", "[len(p) + 1 | final"),
+    "last slice not marked": ("| final << 11 ", ""),
     "shift one too small": ("    return -shift ", "    return max(-shift - 1, 0) "),
     "padding value 0": ("pad=zp_in", "pad=0"),
     "multipliers in front of the biases": ('np.array(l["bias"][ch], "<i4").view("<u8"), np.array(l["mult"][ch], "<i4").view("<u8")',
@@ -329,6 +331,20 @@ def job(a):
         convert.ADDR.update(keep)
 
 
+def small_pool():
+    """average of 8, 32 and 64 pixels; only the pooling layer is read"""
+    out = []
+    for h in (1, 4, 8):
+        tensors, ops = copy.deepcopy(variant(0))
+        tensors[33]["shape"], ops[12]["kh"] = [1, h, 8, 64], h
+        try:
+            convert.read_layer(tensors, ops, convert.PLAN[9], {"x3": 33})
+            out.append("")
+        except convert.Unsupported as e:
+            out.append(str(e))
+    assert "average of 8 pixels" in out[0] and "average of 32 pixels" in out[1] and not out[2], out
+
+
 def command_line():
     """the program itself: files, both image formats, nothing written when it refuses"""
     raw = (np.stack(images()[4:7]) + 128).astype(np.uint8).reshape(3, -1)
@@ -386,6 +402,8 @@ def main():
             print(f"refused ({arg}): {r or 'NOT REFUSED'}")
     ok &= missed == 0 and seen == {0, 1}
     print(f"one wrong bit in the file, 960 random places: {missed} not found; old_big seen: {sorted(seen)}")
+    small_pool()
+    print("average of 8 and 32 pixels refused, of 64 accepted")
     command_line()
     print("command line: files, image formats and refusals right")
     print(("PASS" if ok else "FAIL") + f"  {time.time() - t0:.0f} s")

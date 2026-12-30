@@ -100,6 +100,7 @@ def read_layer(tensors, ops, step, maps):
         need((op["kh"], op["kw"]) == (h, w), name, "only the average of the whole map")
         need(ref.one(tin) == ref.one(tout) and op["act"] == ref.NONE, name, "scale and zero point must stay the same")
         need(h * w & h * w - 1 == 0, name, "the number of pixels must be a power of two")
+        need(h * wd >= 8, name, f"average of {h * w} pixels, at least 64: the parameters would come too late")
         c.update(kind=POOL, k=0, slices=1, out_step=1, lo=-128, hi=127)
         out.update(w=np.zeros((0, N), np.int8), bias=[0] * N, mult=[1 << 30] + [0] * 7,
                    shift=[(h * w).bit_length() - 1] + [0] * 7, shape=(cin, 1, 1))
@@ -237,8 +238,9 @@ def convert(tensors, ops, inputs=(0,)):
     stream, desc, offset, first = [], [], 0, 0
     for n, l in enumerate(layers):
         s = slices_of(l)
-        for p in s:
-            stream += [np.array([len(p) | MAGIC << 56], "<u8"), p]
+        for i, p in enumerate(s):
+            final = n == len(layers) - 1 and i == len(s) - 1
+            stream += [np.array([len(p) | final << 11 | MAGIC << 56], "<u8"), p]
         size = words(l["shape"]) if l["c"]["kind"] != POOL else l["shape"][0]
         cout, ho, wo = l["shape"]
         desc.append(dict(n=n + 1, name=l["name"], tensor=l["tensor"], first_slice=first, slices=len(s),

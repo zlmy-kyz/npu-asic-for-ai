@@ -1,0 +1,211 @@
+Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261220
+OK   axi_dma_seed1: PASS: 600 normal, 212 clear, 188 error runs, 7770976 cycles, 1490474 words written into the buffer, 129608 bursts, 0 errors
+OK   axi_dma_seed2: PASS: 610 normal, 210 clear, 180 error runs, 7244028 cycles, 1453443 words written into the buffer, 126562 bursts, 0 errors
+OK   board_clear1: PASS: 1 results, 26 layers, 38474 words compared, 622175 cycles, 0 errors, 0 of them assertions
+OK   board_clear2: PASS: 1 results, 24 layers, 35402 words compared, 574587 cycles, 0 errors, 0 of them assertions
+OK   board_cpu: PASS: 2 results, 22 layers, 21652 words compared, 410426 cycles, 0 errors, 0 of them assertions
+OK   board_error: PASS: 1 results, 28 layers, 30868 words compared, 574154 cycles, 0 errors, 0 of them assertions
+OK   board_images: PASS: 3 results, 33 layers, 32478 words compared, 605624 cycles, 0 errors, 0 of them assertions
+OK   board_images_lat30: PASS: 3 results, 33 layers, 32478 words compared, 614481 cycles, 0 errors, 0 of them assertions
+OK   board_images_resident: PASS: 3 results, 33 layers, 32478 words compared, 632001 cycles, 0 errors, 0 of them assertions
+OK   board_stop: PASS: 2 results, 22 layers, 32478 words compared, 454984 cycles, 0 errors, 0 of them assertions
+OK   ctrl_nets10: PASS: 74578 cycles, 79131 requests compared, 0 errors
+OK   ctrl_nets11: PASS: 80380 cycles, 69177 requests compared, 0 errors
+OK   ctrl_nets12: PASS: 65173 cycles, 55536 requests compared, 0 errors
+OK   ctrl_nets3: PASS: 69569 cycles, 71376 requests compared, 0 errors
+OK   ctrl_nets4: PASS: 77310 cycles, 53637 requests compared, 0 errors
+OK   ctrl_nets5: PASS: 77470 cycles, 81954 requests compared, 0 errors
+OK   ctrl_nets6: PASS: 98215 cycles, 108825 requests compared, 0 errors
+OK   ctrl_nets7: PASS: 121662 cycles, 94341 requests compared, 0 errors
+OK   ctrl_nets8: PASS: 75670 cycles, 64830 requests compared, 0 errors
+OK   ctrl_nets9: PASS: 93944 cycles, 52431 requests compared, 0 errors
+OK   ctrl_reset: PASS: 55205 cycles, 9651 requests compared, 0 errors
+OK   dma_wb10_seed1: PASS: 721 normal, 235 clear, 244 error runs, 10142063 cycles, 2102502 words written into the buffer, 180174 bursts, 0 errors
+OK   dma_wb10_seed2: PASS: 709 normal, 234 clear, 257 error runs, 9650068 cycles, 1907336 words written into the buffer, 166408 bursts, 0 errors
+OK   dma_wb2_seed1: PASS: 728 normal, 225 clear, 247 error runs, 8532709 cycles, 1673106 words written into the buffer, 147326 bursts, 0 errors
+OK   dma_wb2_seed2: PASS: 719 normal, 232 clear, 249 error runs, 9216625 cycles, 1881896 words written into the buffer, 161326 bursts, 0 errors
+OK   dma_wb3_seed1: PASS: 723 normal, 220 clear, 257 error runs, 9254359 cycles, 1903916 words written into the buffer, 164207 bursts, 0 errors
+OK   dma_wb3_seed2: PASS: 723 normal, 234 clear, 243 error runs, 9345689 cycles, 1821347 words written into the buffer, 158000 bursts, 0 errors
+OK   lint_npu_axi: 0 warnings
+OK   lint_npu_ctrl_wb10: 0 warnings
+OK   lint_npu_ctrl_wb2: 0 warnings
+OK   lint_npu_ctrl_wb3: 0 warnings
+OK   lint_npu_dma_wb10: 0 warnings
+OK   lint_npu_dma_wb2: 0 warnings
+OK   lint_npu_dma_wb3: 0 warnings
+OK   lint_npu_pp: 0 warnings
+OK   lint_npu_pynq: 0 warnings
+OK   lint_npu_regs: 0 warnings
+OK   lint_npu_top_wb10: 0 warnings
+OK   lint_npu_top_wb2: 0 warnings
+OK   lint_npu_top_wb3: 0 warnings
+OK   mut_a10_wrong_bit_of_rresp: caught by +iter=250: run 40, cycle 1386734: error was not reported
+OK   mut_a11_4_bytes_a_word: caught by +iter=250: AXI: size or burst type, time 195
+OK   mut_a12_response_before_the_address: caught by +iter=250: AXI: AW changed before it was taken, time 405765
+OK   mut_a13_error_ends_the_read: caught by +iter=250: run 40, cycle 389419: the burst with the error was not received to its end
+OK   mut_a1_data_waits_for_the_address: caught by +iter=250: run 3, cycle 59392: halted, but never quiet
+OK   mut_a2_awlen_not_minus_1: caught by +iter=250: AXI: 3 words with WLAST, but AWLEN says 4, time 43995
+OK   mut_a3_wlast_too_early: caught by +iter=250: AXI: 2 words with WLAST, but AWLEN says 3, time 43985
+OK   mut_a4_done_without_response: caught by +iter=250: run 1, cycle 1000030: does not come to an end
+OK   mut_a5_read_error_ignored: caught by +iter=250: run 16, cycle 1120131: error was not reported
+OK   mut_a6_write_error_ignored: caught by +iter=250: run 39, cycle 271722: wrong result in the memory
+OK   mut_a7_always_ready_for_data: caught by +iter=250: run 1, cycle 40: wrong image word
+OK   mut_a8_last_word_not_taken: caught by +iter=250: run 1, cycle 1000030: does not come to an end
+OK   mut_a9_address_not_held: caught by +iter=250: AXI: AR changed before it was taken, time 525
+OK   mut_c10_pooling_keeps_the_bank: caught by small_resnet8: cycle 202161: it_addr is 4, expected 400
+OK   mut_c11_layer_starts_too_early: caught by small_resnet8: cycle 7830: it_valid is 1, expected 0
+OK   mut_c12_pad_of_the_layer_before: caught by small_nets0: cycle 854: pad_val is aa, expected 37
+OK   mut_c13_parameters_8_early: caught by small_nets0: cycle 1269: it_valid is 1, expected 0
+OK   mut_c1_gap_21: caught by small_nets0: cycle 972: ar_valid is 1, expected 0
+OK   mut_c2_last_item_before_parameters: caught by small_nets0: cycle 943: ar_valid is 1, expected 0
+OK   mut_c3_items_from_settings: caught by small_nets0: cycle 854: it_addr is 16, expected 1a
+OK   mut_c4_right_edge_not_padded: caught by small_resnet8: cycle 957: ar_pad is 0, expected 1
+OK   mut_c5_stride_2_from_row_minus_1: caught by small_resnet8: cycle 81699: ar_pad is 1, expected 0
+OK   mut_c6_last_word_of_3x3_missing: caught by small_resnet8: cycle 7794: ar_valid is 0, expected 1
+OK   mut_c7_rows_from_0_up: caught by small_resnet8: cycle 927: pw_addr is 400, expected 300
+OK   mut_c8_next_slice_too_near: caught by small_resnet8: cycle 4393: pw_addr is 400, expected 780
+OK   mut_c9_free_after_first_block: caught by small_nets0: cycle 953: wt_free is 1, expected 0
+OK   mut_d10_done_before_it_landed: caught by +iter=250: run 3, cycle 69155: wrong result in the memory
+OK   mut_d1_one_bank_too_many: caught by +iter=250: SVA dma: more empty banks than there are, time 45
+OK   mut_d2_image_place_not_free: caught by +iter=250: run 1, cycle 612: write over an image that is in use
+OK   mut_d3_header_into_the_buffer: caught by +iter=250: run 1, cycle 27: wrong weight word
+OK   mut_d4_one_word_less: caught by +iter=250: run 1, cycle 190: wt_loaded, but the slice is not complete
+OK   mut_d5_not_back_to_the_start: caught by +iter=250: run 1, cycle 1000011: does not come to an end
+OK   mut_d6_takes_without_ready: caught by +iter=250: SVA dma: a word is lost, time 305
+OK   mut_d7_loaded_with_first_word: caught by +iter=250: run 1, cycle 26: wt_loaded, but the slice is not complete
+OK   mut_d8_magic_not_checked: caught by +iter=250: run 128, cycle 2119245: error was not reported
+OK   mut_d9_same_image_twice: caught by +iter=250: run 1, cycle 1015: wrong image word
+OK   mut_m10_old_word_one_late: caught by small_random: cycle 959: sr_req is 0
+OK   mut_m11_second_pass_3_early: caught by small_random: SVA pp: two users of the multipliers, time 9655
+OK   mut_m12_multiplier_bit_0: caught by small_random: cycle 945: pw_data is bb99d7ae8282820f, expected bc99d7ae8282820f
+OK   mut_m1_no_minus_1_for_negative: caught by small_random: cycle 973: pw_data is 076fd36f6ffc52d3, expected 076fd36f3afc51d3
+OK   mut_m2_rounds_once: caught by small_random: cycle 26: pw_data is c90ff5f4820f8282, expected c90ff6f4820f8282
+OK   mut_m3_range_before_zero_point: caught by small_random: cycle 19: pw_data is 8f448f8f8d8f358f, expected ee820fe08de5820f
+OK   mut_m4_lo_ignored: caught by small_random: cycle 19: pw_data is ee800fe08de5800f, expected ee820fe08de5820f
+OK   mut_m5_old_big_reversed: caught by small_random: cycle 973: pw_data is 676fd36f346f1dd3, expected 076fd36f3afc51d3
+OK   mut_m6_first_pass_full_range: caught by small_random: cycle 7440: pw_data is 933d9393cf939393, expected 93da9393cf939393
+OK   mut_m7_shift_20: caught by small_random: cycle 973: pw_data is d3d3d3d36fd36fd3, expected 076fd36f3afc51d3
+OK   mut_m8_sum_not_cleared: caught by small_pool: cycle 28: pw_data is 0000000000000080, expected 00000000000000c5
+OK   mut_m9_parameter_row_reversed: caught by small_random: cycle 19: pw_data is 0f0f820f0f0f0f0f, expected ee820fe08de5820f
+OK   mut_r10_cycles_one_less: caught by +n=60000: cycle 76: read 1b gives 0000001b, expected 0000001c
+OK   mut_r11_cycles_with_idle_time: caught by +n=60000: cycle 76: read 1b gives 00000040, expected 0000001c
+OK   mut_r12_image_place_after_reset: caught by +n=60000: cycle 6: IMG_BUF
+OK   mut_r13_every_stop_write_goes_on: caught by +n=60000: cycle 79: resume
+OK   mut_r14_stopped_again_and_again: caught by +n=60000: cycle 928: irq
+OK   mut_r15_read_data_late: caught by +n=60000: cycle 17: read 00 gives 75de3ae7, expected 00000000
+OK   mut_r16_core_reset_too_short: caught by +n=60000: cycle 660: core reset is 2 cycles long
+OK   mut_r17_dump_not_busy: caught by +n=60000: cycle 154: read 05 gives 00030022, expected 00030023
+OK   mut_r18_memory_error_silent: caught by +n=60000: cycle 752: irq
+OK   mut_r19_registers_repeated: caught by +n=60000: cycle 107: read 4d gives 4f7b3eb8, expected 00000000
+OK   mut_r1_all_causes_cleared: caught by +n=60000: cycle 204: irq
+OK   mut_r2_event_lost_while_clearing: caught by +n=60000: cycle 10440: read 1d gives 00000000, expected 00000001
+OK   mut_r3_write_in_the_first_cycle_too: caught by +n=60000: cycle 29: dump_start
+OK   mut_r4_clear_does_not_wait: caught by +n=60000: cycle 656: the core is reset although the DMA is not quiet
+OK   mut_r5_run_kept_by_clear: caught by +n=60000: cycle 1125: run, resident or stop_en
+OK   mut_r6_interrupt_always_on: caught by +n=60000: cycle 42: irq
+OK   mut_r7_takes_writes_for_others: caught by +n=60000: cycle 196: address of the image or of the result
+OK   mut_r8_queued_during_clear: caught by +n=60000: cycle 5333: job_push
+OK   mut_r9_room_one_too_many: caught by +n=60000: cycle 12297: read 06 gives 00030022, expected 00030013
+OK   mut_t1_controller_not_cleared: caught by files: cycle 978406: no interrupt after 400000 cycles, waiting for 0001
+OK   mut_t2_clear_during_a_burst: caught by files: cycle 84998: reset of the core during a burst
+OK   mut_x10_average_uses_out_row: caught by small_pool: cycle 28: pw_data is 0000000000000000, expected 00000000000000c5
+OK   mut_x11_sum_21_bits: caught by small_pool: cycle 12742: pw_data is 0000000000000000, expected 0000000000000080
+OK   mut_x12_par_n_not_reset: caught by small_reset: SVA pp: registers are 0101000000000000000000000000000 after a reset, time 25
+OK   mut_x13_pool_n_not_reset: caught by small_reset: SVA pp: registers are 0000001100001000000000000000000 after a reset, time 25
+OK   mut_x14_pipeline_not_reset: caught by small_reset: SVA pp: registers are 0000000000000000000101000000000 after a reset, time 25
+OK   mut_x15_shortcut_not_reset: caught by small_reset: SVA pp: registers are 0000000000000000000000001001000 after a reset, time 25
+OK   mut_x16_mult_word_order: caught by small_random: cycle 19: pw_data is ec820fdf8de3820f, expected ee820fe08de5820f
+OK   mut_x1_m_in_bit_0: caught by small_random: cycle 1390: pw_data is fcd36f6f6ff7d36f, expected fcd36f6f6ff8d36f
+OK   mut_x2_partial_product_unsigned: caught by small_random: cycle 19: pw_data is ee0f0fe08de50f0f, expected ee820fe08de5820f
+OK   mut_x3_shift_of_other_pass: caught by small_random: cycle 980: pw_data is 37376f36d33737d3, expected 482e6fe7d30d5ad3
+OK   mut_x4_zero_point_of_other_pass: caught by small_random: cycle 980: pw_data is 11f77fb080d62380, expected 482e6fe7d30d5ad3
+OK   mut_x5_shift_4_bits: caught by small_random: cycle 21: pw_data is 0f820f820f820f0f, expected 0f82e682bd82aff3
+OK   mut_x6_first_rounding_of_shortcut: caught by small_random: cycle 980: pw_data is 472e6fe7d30d5ad3, expected 482e6fe7d30d5ad3
+OK   mut_x7_second_rounding_of_shortcut: caught by small_random: cycle 974: pw_data is 37fc57d36334f46f, expected 37fc57d36335f46f
+OK   mut_x8_old_word_asked_twice: caught by small_random: cycle 969: sr_req is 1
+OK   mut_x9_first_pass_written: caught by small_random: cycle 963: pw_valid is 1
+OK   mut_y10_settings_as_parameters: caught by small_resnet8: cycle 859: par_we is 1, expected 0
+OK   mut_y11_image_place_free_late: caught by small_nets0: cycle 3619: img_free is 0, expected 1
+OK   mut_y12_stride_2_window_step: caught by small_resnet8: cycle 100242: ar_addr is 1, expected 2
+OK   mut_y13_have_not_reset: caught by small_ctrl_reset: cycle 1604: it_valid is 1, expected 0
+OK   mut_y14_wa_not_reset: caught by small_ctrl_reset: cycle 8: it_addr is 903, expected 0
+OK   mut_y15_since_not_reset: caught by small_ctrl_reset: cycle 13414: it_valid is 0, expected 1
+OK   mut_y16_fresh_not_reset: caught by small_ctrl_reset: cycle 1161: {it_first, it_last, it_al} is 0, expected 10
+OK   mut_y1_slice_not_loaded: caught by small_nets0: cycle 15962: ar_valid is 1, expected 0
+OK   mut_y2_image_not_awaited: caught by small_nets1: cycle 25551: ar_valid is 1, expected 0
+OK   mut_y3_image_flag_kept: caught by small_nets1: cycle 25551: ar_valid is 1, expected 0
+OK   mut_y4_run_ignored: caught by small_nets0: cycle 48488: it_valid is 1, expected 0
+OK   mut_y5_stop_counts_from_0: caught by small_nets0: cycle 1163: stopped is 0, expected 1
+OK   mut_y6_layer_number_not_reset: caught by small_nets0: cycle 11070: stopped is 0, expected 1
+OK   mut_y7_resident_weights_not_from_start: caught by small_nets2: cycle 4507: it_addr is 23b, expected 0
+OK   mut_y8_bank_11: caught by small_nets2: cycle 22779: it_addr is 2800, expected 0
+OK   mut_y9_wt_all_ignored: caught by small_nets2: cycle 35816: it_valid is 1, expected 0
+OK   mut_z10_last_write_not_awaited: caught by +iter=250: run 1, cycle 195: wt_loaded 1 cycles after the last write
+OK   mut_z11_all_after_one: caught by +iter=250: run 10, cycle 174408: wt_all, but not all is there
+OK   mut_z12_pushed_without_room: caught by +iter=250: run 1, cycle 70: job_room too large
+OK   mut_z13_three_reads_flying: caught by +iter=250: SVA dma: too many words on their way, time 61265
+OK   mut_z14_resident_slices_overlap: caught by +iter=250: run 10, cycle 174577: weight word at a wrong address
+OK   mut_z15_weights_before_run: caught by +iter=250: run 1, cycle 8: weights before run
+OK   mut_z16_empty_not_reset: caught by +iter=250: SVA dma: more empty banks than there are, time 45
+OK   mut_z17_w_buf_not_reset: caught by +iter=250: run 1, cycle 27: weight word at a wrong address
+OK   mut_z18_goes_on_after_error: caught by +iter=250: run 12, cycle 185893: weight word at a wrong address
+OK   mut_z19_bank_number_wraps_late: caught by +iter=250: run 1, cycle 921: weight word at a wrong address
+OK   mut_z1_first_burst_16: caught by +iter=250: run 3, cycle 44298: weight word at a wrong address
+OK   mut_z20_dump_from_wrong_memory: caught by +iter=250: run 1, cycle 42051: wrong dump
+OK   mut_z21_result_address_of_next: caught by +iter=250: run 1, cycle 12129: wrong result in the memory
+OK   mut_z2_free_and_start_together: caught by +iter=250: SVA dma: more empty banks than there are, time 439425
+OK   mut_z3_a_word_too_many: caught by +iter=250: SVA dma: a word is lost, time 305
+OK   mut_z4_crosses_128_bytes: caught by +iter=250: memory port: burst crosses 128 bytes, time 645
+OK   mut_z5_halt_ignored: caught by +iter=250: run 9, cycle 174208: burst although halted
+OK   mut_z6_quiet_too_early: caught by +iter=250: run 9, cycle 174154: quiet, but a burst is under way
+OK   mut_z7_read_error_ignored: caught by +iter=250: run 12, cycle 185893: weight word at a wrong address
+OK   mut_z8_write_error_ignored: caught by +iter=250: run 21, cycle 259336: wrong result in the memory
+OK   mut_z9_burst_cut_by_error: caught by +iter=250: run 12, cycle 187882: the burst with the error was not received to its end
+OK   npu_clear1: PASS: 1 results, 17 layers, 23114 words compared, 363224 cycles, 0 errors, 0 of them assertions
+OK   npu_clear2: PASS: 1 results, 18 layers, 25162 words compared, 420313 cycles, 0 errors, 0 of them assertions
+OK   npu_clear3: PASS: 1 results, 17 layers, 21066 words compared, 335336 cycles, 0 errors, 0 of them assertions
+OK   npu_cpu: PASS: 2 results, 22 layers, 21652 words compared, 410622 cycles, 0 errors, 0 of them assertions
+OK   npu_error: PASS: 1 results, 28 layers, 30868 words compared, 573743 cycles, 0 errors, 0 of them assertions
+OK   npu_error_resident: PASS: 1 results, 22 layers, 21652 words compared, 469881 cycles, 0 errors, 0 of them assertions
+OK   npu_images: PASS: 3 results, 33 layers, 32478 words compared, 605472 cycles, 0 errors, 0 of them assertions
+OK   npu_images_lat30: PASS: 3 results, 33 layers, 32478 words compared, 610166 cycles, 0 errors, 0 of them assertions
+OK   npu_images_resident: PASS: 3 results, 33 layers, 32478 words compared, 624029 cycles, 0 errors, 0 of them assertions
+OK   npu_images_slow: PASS: 3 results, 33 layers, 32478 words compared, 609603 cycles, 0 errors, 0 of them assertions
+OK   npu_stop: PASS: 2 results, 22 layers, 32478 words compared, 447647 cycles, 0 errors, 0 of them assertions
+OK   npu_stop_resident: PASS: 2 results, 22 layers, 32478 words compared, 460196 cycles, 0 errors, 0 of them assertions
+OK   p1_weights_stay_in_the_cache: caught by selftest_passes: STOPPED: wrong header: is WGT_ADDR right?
+OK   p2_image_stays_in_the_cache: caught by selftest_passes:   expected [-76, -45, 7, 16, -128, -85, 39, -105, -14, -113]
+OK   p3_old_result_from_the_cache: caught by selftest_passes:   expected [-76, -45, 7, 16, -128, -85, 39, -105, -14, -113]
+OK   p4_pixels_not_shifted: caught by selftest_passes:   expected [-76, -45, 7, 16, -128, -85, 39, -105, -14, -113]
+OK   p5_three_images_in_two_buffers: caught by selftest_passes: STOPPED: no progress while waiting for image 2, STATUS is 0x00020020
+OK   p6_result_of_the_other_buffer: caught by selftest_passes:   expected [-76, -45, 7, 16, -128, -85, 39, -105, -14, -113]
+OK   p7_wrong_byte_of_the_result: caught by selftest_passes:   expected [-76, -45, 7, 16, -128, -85, 39, -105, -14, -113]
+OK   p8_layers_counted_from_0: caught by every_layer:                                                             self._wait(lambda s: s & STOPPED, "layer %d" % d["n"])
+OK   p9_errors_not_looked_at: caught by errors_are_reported:                                                         AssertionError: ('no progress while waiting for image 0, STATUS 
+OK   pp_pool: PASS: 157800 cycles, 16623 result words compared, 0 errors, 0 of them assertions
+OK   pp_random1: PASS: 117526 cycles, 37872 result words compared, 0 errors, 0 of them assertions
+OK   pp_random2: PASS: 116235 cycles, 37424 result words compared, 0 errors, 0 of them assertions
+OK   pp_random3: PASS: 117129 cycles, 37728 result words compared, 0 errors, 0 of them assertions
+OK   pp_random4: PASS: 117357 cycles, 37808 result words compared, 0 errors, 0 of them assertions
+OK   pp_reset: PASS: 60974 cycles, 13330 result words compared, 0 errors, 0 of them assertions
+OK   program: TESTS=3 PASS=3 FAIL=0 SKIP=0
+OK   regs_seed1: PASS: 149754 reads, 150246 writes, 600 clears, interrupt on in 503739 cycles, 0 errors
+OK   regs_seed2: PASS: 149698 reads, 150302 writes, 566 clears, interrupt on in 501685 cycles, 0 errors
+OK   regs_seed3: PASS: 150096 reads, 149904 writes, 615 clears, interrupt on in 487706 cycles, 0 errors
+OK   sys_ctrl_layers3: PASS: 76416 cycles, 5936 result words compared, 0 errors, 0 assertions failed
+OK   sys_ctrl_layers4: PASS: 71579 cycles, 6296 result words compared, 0 errors, 0 assertions failed
+OK   sys_ctrl_layers5: PASS: 79983 cycles, 6456 result words compared, 0 errors, 0 assertions failed
+OK   sys_ctrl_layers6: PASS: 95498 cycles, 7048 result words compared, 0 errors, 0 assertions failed
+OK   sys_ctrl_resnet8_0: PASS: 202421 cycles, 10832 result words compared, 0 errors, 0 assertions failed
+OK   sys_ctrl_resnet8_1: PASS: 202421 cycles, 10832 result words compared, 0 errors, 0 assertions failed
+OK   sys_ctrl_resnet8_2: PASS: 202421 cycles, 10832 result words compared, 0 errors, 0 assertions failed
+OK   sys_ctrl_resnet8_3: PASS: 202421 cycles, 10832 result words compared, 0 errors, 0 assertions failed
+OK   sys_ctrl_resnet8_4: PASS: 202421 cycles, 10832 result words compared, 0 errors, 0 assertions failed
+OK   sys_ctrl_resnet8_5: PASS: 202421 cycles, 10832 result words compared, 0 errors, 0 assertions failed
+OK   sys_layers1: PASS: 74090 cycles, 7024 result words compared, 0 errors, 0 assertions failed
+OK   sys_layers2: PASS: 78954 cycles, 6992 result words compared, 0 errors, 0 assertions failed
+OK   sys_resnet8_0: PASS: 202421 cycles, 10832 result words compared, 0 errors, 0 assertions failed
+OK   sys_resnet8_1: PASS: 202421 cycles, 10832 result words compared, 0 errors, 0 assertions failed
+OK   tb_late_parameters: caught by tb_late_parameters: cycle 869: no parameter word on in_a
+OK   tb_lost_pixels: caught by tb_lost_pixels: cycle 2762: pw_data is af80efbb8080ba80, expected 80bfd98a8080809c
+OK   tb_steady: caught by files: image 1: 201497 cycles
