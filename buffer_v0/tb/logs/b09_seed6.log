@@ -1,0 +1,80 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_buf COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb_buf TOPLEVEL_LANG=verilog       \
+         sim_build/Vtop +verilator+rand+reset+2 +verilator+seed+20261220    
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/opt/npu-venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /opt/npu-venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798629518
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /opt/npu-venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.054 2026-11-01
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  skipping test_buf.b01_dma_fill_and_read_back (1/11)
+     0.00ns INFO     cocotb.regression                  skipping test_buf.b02_latency (2/11)
+                                                            Looks at the pins only, the model is not used for what is expected here.
+     0.00ns INFO     cocotb.regression                  skipping test_buf.b03_alignment (3/11)
+                                                            in_b of every term against the padded image itself (no window, no words).
+     0.00ns INFO     cocotb.regression                  skipping test_buf.b04_single_layers (4/11)
+     0.00ns INFO     cocotb.regression                  skipping test_buf.b05_whole_network (5/11)
+                                                            Two images in a row, plus the first layer of a third one. The next image
+     0.00ns INFO     cocotb.regression                  skipping test_buf.b06_dma_during_work (6/11)
+     0.00ns INFO     cocotb.regression                  skipping test_buf.b07_reset_while_running (7/11)
+     0.00ns INFO     cocotb.regression                  skipping test_buf.b08_broken_rule_is_reported (8/11)
+     0.00ns INFO     cocotb.regression                  running test_buf.b09_random_layers (9/11)
+                                                            random layers, padding, DMA rate, pauses, places in the SRAM
+ 17625.00ns INFO     cocotb.tb_buf                      0: 3x3 s2 11x2x32 -> 19, shortcut False, pad -9, DMA every 2-2, pauses 0.5: 1497 cycles
+ 25055.00ns INFO     cocotb.tb_buf                      1: 3x3 s1 5x3x24 -> 5, shortcut False, pad 107, DMA every 2-2, pauses 0.0: 553 cycles
+ 49075.00ns INFO     cocotb.tb_buf                      2: 3x3 s2 11x6x16 -> 9, shortcut False, pad -96, DMA every 8-8, pauses 0.05: 2074 cycles
+ 67345.00ns INFO     cocotb.tb_buf                      3: 3x3 s2 12x4x32 -> 13, shortcut False, pad -8, DMA every 2-5, pauses 0.0: 1329 cycles
+ 94025.00ns INFO     cocotb.tb_buf                      4: 3x3 s1 4x7x16 -> 12, shortcut False, pad 107, DMA every 2-2, pauses 0.5: 2210 cycles
+103405.00ns INFO     cocotb.tb_buf                      5: 3x3 s1 5x6x8 -> 11, shortcut False, pad 35, DMA every 2-2, pauses 0.05: 736 cycles
+163925.00ns INFO     cocotb.tb_buf                      6: 3x3 s1 4x8x32 -> 17, shortcut True, pad -87, DMA every 2-2, pauses 0.0: 3605 cycles
+168465.00ns INFO     cocotb.tb_buf                      7: 1x1 s2 4x6x32 -> 3, shortcut False, pad 32, DMA every 2-5, pauses 0.5: 216 cycles
+176735.00ns INFO     cocotb.tb_buf                      8: fc 64x1x1 -> 3, shortcut False, pad 40, DMA every 8-8, pauses 0.05: 683 cycles
+188085.00ns INFO     cocotb.tb_buf                      9: 3x3 s1 2x6x8 -> 14, shortcut True, pad 57, DMA every 1-20, pauses 0.0: 760 cycles
+211905.00ns INFO     cocotb.tb_buf                      10: 3x3 s2 11x6x32 -> 7, shortcut False, pad 66, DMA every 1-20, pauses 0.0: 1760 cycles
+217055.00ns INFO     cocotb.tb_buf                      11: 3x3 s1 3x2x32 -> 4, shortcut False, pad -32, DMA every 2-5, pauses 0.05: 393 cycles
+218095.00ns INFO     cocotb.tb_buf                      12: fc 2x1x1 -> 3, shortcut False, pad -1, DMA every 2-5, pauses 0.05: 84 cycles
+268825.00ns INFO     cocotb.tb_buf                      13: fc 1000x1x1 -> 1, shortcut False, pad 88, DMA every 2-2, pauses 0.0: 3061 cycles
+274335.00ns INFO     cocotb.tb_buf                      14: 1x1 s2 2x8x16 -> 19, shortcut False, pad -67, DMA every 2-5, pauses 0.05: 325 cycles
+295845.00ns INFO     cocotb.tb_buf                      15: 3x3 s1 6x6x8 -> 13, shortcut True, pad -118, DMA every 1-20, pauses 0.0: 1752 cycles
+338495.00ns INFO     cocotb.tb_buf                      16: 3x3 s1 12x1x32 -> 17, shortcut False, pad 105, DMA every 1-20, pauses 0.05: 4023 cycles
+341155.00ns INFO     cocotb.tb_buf                      17: 1x1 s2 3x2x32 -> 6, shortcut True, pad -81, DMA every 8-8, pauses 0.0: 155 cycles
+380455.00ns INFO     cocotb.tb_buf                      18: 3x3 s1 11x3x24 -> 16, shortcut True, pad -20, DMA every 1-20, pauses 0.0: 3141 cycles
+386815.00ns INFO     cocotb.tb_buf                      19: 3x3 s2 4x2x16 -> 20, shortcut False, pad 91, DMA every 2-5, pauses 0.0: 554 cycles
+394205.00ns INFO     cocotb.tb_buf                      20: 3x3 s1 2x5x24 -> 3, shortcut False, pad 13, DMA every 1-20, pauses 0.0: 579 cycles
+398265.00ns INFO     cocotb.tb_buf                      21: 1x1 s2 4x4x32 -> 6, shortcut True, pad 20, DMA every 2-5, pauses 0.0: 167 cycles
+401545.00ns INFO     cocotb.tb_buf                      22: 3x3 s1 4x2x8 -> 8, shortcut False, pad -5, DMA every 2-5, pauses 0.0: 270 cycles
+409225.00ns INFO     cocotb.tb_buf                      23: fc 64x1x1 -> 16, shortcut False, pad -79, DMA every 2-5, pauses 0.0: 598 cycles
+419925.00ns INFO     cocotb.tb_buf                      24: 3x3 s1 7x3x8 -> 4, shortcut True, pad 69, DMA every 8-8, pauses 0.5: 965 cycles
+425355.00ns INFO     cocotb.tb_buf                      25: 3x3 s1 2x1x24 -> 13, shortcut True, pad 127, DMA every 2-5, pauses 0.5: 360 cycles
+432635.00ns INFO     cocotb.tb_buf                      26: 3x3 s1 3x3x24 -> 7, shortcut True, pad 121, DMA every 2-5, pauses 0.0: 407 cycles
+441695.00ns INFO     cocotb.tb_buf                      27: 3x3 s2 3x4x32 -> 10, shortcut False, pad 21, DMA every 8-8, pauses 0.05: 720 cycles
+453365.00ns INFO     cocotb.tb_buf                      28: 3x3 s2 10x6x16 -> 10, shortcut True, pad -110, DMA every 2-2, pauses 0.0: 792 cycles
+480585.00ns INFO     cocotb.tb_buf                      29: 3x3 s2 11x4x32 -> 12, shortcut True, pad -118, DMA every 8-8, pauses 0.0: 2163 cycles
+480665.00ns INFO     cocotb.tb_buf                      WB=2: 48067 cycles, 35430 data words compared, 0 not defined
+480665.00ns INFO     cocotb.regression                  test_buf.b09_random_layers passed
+480665.00ns INFO     cocotb.regression                  running test_buf.b09_random_ports (10/11)
+                                                            all ports at random, only rule 1 is kept, now and then a reset
+600780.00ns INFO     cocotb.tb_buf                      WB=2: 12012 cycles, 12573 data words compared, 6372 not defined
+600780.00ns INFO     cocotb.regression                  test_buf.b09_random_ports passed
+600780.00ns INFO     cocotb.regression                  skipping test_buf.b10_all_weights_on_chip (11/11)
+600780.00ns INFO     cocotb.regression                  **********************************************************************************************
+                                                        ** TEST                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **********************************************************************************************
+                                                        ** test_buf.b01_dma_fill_and_read_back    SKIP           0.00           0.00          -.--  **
+                                                        ** test_buf.b02_latency                   SKIP           0.00           0.00          -.--  **
+                                                        ** test_buf.b03_alignment                 SKIP           0.00           0.00          -.--  **
+                                                        ** test_buf.b04_single_layers             SKIP           0.00           0.00          -.--  **
+                                                        ** test_buf.b05_whole_network             SKIP           0.00           0.00          -.--  **
+                                                        ** test_buf.b06_dma_during_work           SKIP           0.00           0.00          -.--  **
+                                                        ** test_buf.b07_reset_while_running       SKIP           0.00           0.00          -.--  **
+                                                        ** test_buf.b08_broken_rule_is_reported   SKIP           0.00           0.00          -.--  **
+                                                        ** test_buf.b09_random_layers             PASS      480665.00           1.87     256647.71  **
+                                                        ** test_buf.b09_random_ports              PASS      120115.00           0.67     178709.94  **
+                                                        ** test_buf.b10_all_weights_on_chip       SKIP           0.00           0.00          -.--  **
+                                                        **********************************************************************************************
+                                                        ** TESTS=11 PASS=2 FAIL=0 SKIP=9                    600780.00           2.56     234486.18  **
+                                                        **********************************************************************************************
+- (null):0: Verilog $finish

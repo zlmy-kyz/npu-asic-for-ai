@@ -1,0 +1,50 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_buf COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb_buf TOPLEVEL_LANG=verilog       \
+         sim_build/Vtop +verilator+rand+reset+2 +verilator+seed+20261220    
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/opt/npu-venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /opt/npu-venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798629446
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /opt/npu-venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.054 2026-11-01
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  skipping test_buf.b01_dma_fill_and_read_back (1/11)
+     0.00ns INFO     cocotb.regression                  skipping test_buf.b02_latency (2/11)
+                                                            Looks at the pins only, the model is not used for what is expected here.
+     0.00ns INFO     cocotb.regression                  skipping test_buf.b03_alignment (3/11)
+                                                            in_b of every term against the padded image itself (no window, no words).
+     0.00ns INFO     cocotb.regression                  skipping test_buf.b04_single_layers (4/11)
+     0.00ns INFO     cocotb.regression                  skipping test_buf.b05_whole_network (5/11)
+                                                            Two images in a row, plus the first layer of a third one. The next image
+     0.00ns INFO     cocotb.regression                  skipping test_buf.b06_dma_during_work (6/11)
+     0.00ns INFO     cocotb.regression                  skipping test_buf.b07_reset_while_running (7/11)
+     0.00ns INFO     cocotb.regression                  skipping test_buf.b08_broken_rule_is_reported (8/11)
+     0.00ns INFO     cocotb.regression                  skipping test_buf.b09_random_layers (9/11)
+                                                            random layers, padding, DMA rate, pauses, places in the SRAM
+     0.00ns INFO     cocotb.regression                  skipping test_buf.b09_random_ports (10/11)
+                                                            all ports at random, only rule 1 is kept, now and then a reset
+     0.00ns INFO     cocotb.regression                  running test_buf.b10_all_weights_on_chip (11/11)
+204515.00ns INFO     cocotb.tb_buf                      all weights and parameters: 10114 words
+635435.00ns INFO     cocotb.tb_buf                      s2_b: 36933 cycles, all 8192 results right
+635515.00ns INFO     cocotb.tb_buf                      WB=10: 63552 cycles, 75812 data words compared, 0 not defined
+635515.00ns INFO     cocotb.regression                  test_buf.b10_all_weights_on_chip passed
+635515.00ns INFO     cocotb.regression                  **********************************************************************************************
+                                                        ** TEST                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **********************************************************************************************
+                                                        ** test_buf.b01_dma_fill_and_read_back    SKIP           0.00           0.00          -.--  **
+                                                        ** test_buf.b02_latency                   SKIP           0.00           0.00          -.--  **
+                                                        ** test_buf.b03_alignment                 SKIP           0.00           0.00          -.--  **
+                                                        ** test_buf.b04_single_layers             SKIP           0.00           0.00          -.--  **
+                                                        ** test_buf.b05_whole_network             SKIP           0.00           0.00          -.--  **
+                                                        ** test_buf.b06_dma_during_work           SKIP           0.00           0.00          -.--  **
+                                                        ** test_buf.b07_reset_while_running       SKIP           0.00           0.00          -.--  **
+                                                        ** test_buf.b08_broken_rule_is_reported   SKIP           0.00           0.00          -.--  **
+                                                        ** test_buf.b09_random_layers             SKIP           0.00           0.00          -.--  **
+                                                        ** test_buf.b09_random_ports              SKIP           0.00           0.00          -.--  **
+                                                        ** test_buf.b10_all_weights_on_chip       PASS      635515.00           4.73     134372.43  **
+                                                        **********************************************************************************************
+                                                        ** TESTS=11 PASS=1 FAIL=0 SKIP=10                   635515.00           4.75     133841.92  **
+                                                        **********************************************************************************************
+- (null):0: Verilog $finish

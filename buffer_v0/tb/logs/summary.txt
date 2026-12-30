@@ -1,0 +1,69 @@
+Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261220
+cocotb 2.1.0
+OK   b01: TESTS=11 PASS=1 FAIL=0 SKIP=10
+OK   b02: TESTS=11 PASS=1 FAIL=0 SKIP=10
+OK   b03: TESTS=11 PASS=1 FAIL=0 SKIP=10
+OK   b04_conv1_s2_1x1_s3_1x1_fc: TESTS=11 PASS=1 FAIL=0 SKIP=10
+OK   b04_s1_a: TESTS=11 PASS=1 FAIL=0 SKIP=10
+OK   b04_s1_b: TESTS=11 PASS=1 FAIL=0 SKIP=10
+OK   b04_s2_a_s3_a: TESTS=11 PASS=1 FAIL=0 SKIP=10
+OK   b04_s2_b: TESTS=11 PASS=1 FAIL=0 SKIP=10
+OK   b04_s3_b: TESTS=11 PASS=1 FAIL=0 SKIP=10
+OK   b05: TESTS=11 PASS=1 FAIL=0 SKIP=10
+OK   b06: TESTS=11 PASS=1 FAIL=0 SKIP=10
+OK   b07: TESTS=11 PASS=1 FAIL=0 SKIP=10
+OK   b08: TESTS=11 PASS=1 FAIL=0 SKIP=10
+OK   b09_seed1: TESTS=11 PASS=2 FAIL=0 SKIP=9
+OK   b09_seed2: TESTS=11 PASS=2 FAIL=0 SKIP=9
+OK   b09_seed3: TESTS=11 PASS=2 FAIL=0 SKIP=9
+OK   b09_seed4: TESTS=11 PASS=2 FAIL=0 SKIP=9
+OK   b09_seed5: TESTS=11 PASS=2 FAIL=0 SKIP=9
+OK   b09_seed6: TESTS=11 PASS=2 FAIL=0 SKIP=9
+OK   b10_conv1_s2_1x1_s3_1x1_fc: TESTS=11 PASS=1 FAIL=0 SKIP=10
+OK   b10_s1_a: TESTS=11 PASS=1 FAIL=0 SKIP=10
+OK   b10_s1_b: TESTS=11 PASS=1 FAIL=0 SKIP=10
+OK   b10_s2_a_s3_a: TESTS=11 PASS=1 FAIL=0 SKIP=10
+OK   b10_s2_b: TESTS=11 PASS=1 FAIL=0 SKIP=10
+OK   b10_s3_b: TESTS=11 PASS=1 FAIL=0 SKIP=10
+OK   lint_wb10: 0 warnings
+OK   lint_wb10_macro: 0 warnings
+OK   lint_wb2: 0 warnings
+OK   lint_wb2_macro: 0 warnings
+OK   macro: TESTS=11 PASS=4 FAIL=0 SKIP=7
+OK   mut_m1_window_3_words: caught by B03
+OK   mut_m2_pad_always_0: caught by B03
+OK   mut_m3a_stride2_col1_off_by_1: caught by B03
+OK   mut_m3b_stride2_col2_off_by_1: caught by B03
+OK   mut_m3c_stride2_col3_off_by_1: caught by B03
+OK   mut_m4_weight_banks_swapped: caught by B04
+OK   mut_m5_last_one_late: caught by B02
+OK   mut_m6a_dma_takes_act_bank: caught by B06
+OK   mut_m6b_dma_takes_weight_bank: caught by B06
+OK   mut_m7a_dma_done_twice: caught by B06
+OK   mut_m7b_dma_write_repeated: caught by B06
+OK   mut_m8a_pr_one_early: caught by B02
+OK   mut_m8b_items_one_early: caught by B02
+OK   mut_x10_pr_not_reset: caught by B07
+OK   mut_x11_dma_read_not_reset: caught by B07
+OK   mut_x12_dma_request_not_reset: caught by B07
+OK   mut_x13_write_in_reset_cycle: caught by B09
+OK   mut_x14_bank_rule_pr_pw_unchecked: caught by B08
+OK   mut_x15_bank_rule_counts_pad: caught by B08
+OK   mut_x16_wb10_bank_number_cut: caught by B10
+OK   mut_x17_macro_read_during_write: caught by B01
+OK   mut_x18_macro_bit_mask: caught by B01
+OK   mut_x1_dma_unused_address_bits: caught by B01
+OK   mut_x2_pr_address_line: caught by B01
+OK   mut_x3_pad_val_late: caught by B09
+OK   mut_x4_window_moves_with_items: caught by B03
+OK   mut_x5_parameters_reach_array: caught by B02
+OK   mut_x6_column3_from_newest_word: caught by B03
+OK   mut_x7_dma_loses_waiting_write: caught by B06
+OK   mut_x8_ar_not_reset: caught by B07
+OK   mut_x9_it_not_reset: caught by B07
+OK   tb_item_late: caught by B04
+OK   tb_output_in_input_bank: caught by B04
+OK   tb_pool_on_next_image: caught by B05
+OK   tb_shortcut_late: caught by B04
+OK   wb10_ports: TESTS=11 PASS=3 FAIL=0 SKIP=8
+OK   wb10_work: TESTS=11 PASS=5 FAIL=0 SKIP=6
