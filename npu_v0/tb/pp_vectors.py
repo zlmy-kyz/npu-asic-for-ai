@@ -68,7 +68,7 @@ class Vectors:
     def layer(self, c, slices):
         """slices: list of (parameter words, out_c [block, 8 rows, 8], old or None, expected bytes)"""
         t0, rng = self.t, self.rng
-        lat = 23 if c["add"] else 7                             # n = 0 .. 7: row in t+n, result in t+2n+lat
+        lat = 24 if c["add"] else 8                             # n = 0 .. 7: row in t+n, result in t+2n+lat
         t_par, t_row, end = t0, t0, t0
         for words, acc, old, want in slices:
             t_row = max(t_row, self.params(t_par, words, rng.integers(2)))
@@ -107,11 +107,11 @@ class Vectors:
                 self.put(t, PR, x[c, w].astype(np.int8).view(np.uint8))
                 self.flag(t, F_PR)
                 t += 1
-            self.flag(t - 1 + 9, F_PW)
-            self.put(t - 1 + 9, PW, np.r_[want[c], np.zeros(7, np.int64)].astype(np.int8).view(np.uint8))
+            self.flag(t - 1 + 10, F_PW)
+            self.put(t - 1 + 10, PW, np.r_[want[c], np.zeros(7, np.int64)].astype(np.int8).view(np.uint8))
             self.numbers += 1
-        self.r[t0:t + 9, CFG:CFG + CFG_LEN] = cfg_bytes(dict(pool=1, ch_step=step, lo=-128, hi=127))
-        self.t = t + 9
+        self.r[t0:t + 10, CFG:CFG + CFG_LEN] = cfg_bytes(dict(pool=1, ch_step=step, lo=-128, hi=127))
+        self.t = t + 10
 
     def write(self, path):
         n = self.t + 20

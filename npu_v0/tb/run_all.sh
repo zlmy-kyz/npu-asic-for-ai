@@ -158,10 +158,10 @@ CTRL="$RTL/layer_cfg.sv $RTL/out_walk.sv $RTL/ar_gen.sv $RTL/npu_ctrl.sv"
   for s in 1 2 3; do echo "play regs_seed$s pass regs +n=300000 +verilator+seed+$s"; done
   # the whole chip through its ports
   N="+dir=$W/files"
-  echo "play npu_images           pass npu2 $N +test=images +steady=201598"
+  echo "play npu_images           pass npu2 $N +test=images +steady=201608"
   echo "play npu_images_lat30     pass npu2 $N +test=images +lat=30"
   echo "play npu_images_slow      pass npu2 $N +test=images +lat=10 +slow=40"
-  echo "play npu_images_resident  pass npu10 $N +test=images +resident +steady=200969"
+  echo "play npu_images_resident  pass npu10 $N +test=images +resident +steady=200980"
   echo "play npu_stop             pass npu2 $N +test=stop +lat=5"
   echo "play npu_stop_resident    pass npu10 $N +test=stop +resident"
   echo "play npu_cpu              pass npu2 $N +test=cpu +lat=5"
@@ -185,7 +185,7 @@ CTRL="$RTL/layer_cfg.sv $RTL/out_walk.sv $RTL/ar_gen.sv $RTL/npu_ctrl.sv"
   for s in 1 2; do echo "one sys_layers$s sys sys_trace layers $s"; done
   for i in 0 1 2 3 4 5; do echo "one sys_ctrl_resnet8_$i sys_ctrl sys_trace resnet8 $i"; done
   for s in 3 4 5 6; do echo "one sys_ctrl_layers$s sys_ctrl sys_trace layers $s"; done
-  echo "play tb_steady caught npu2 $N +test=images +steady=201584"
+  echo "play tb_steady caught npu2 $N +test=images +steady=201594"
   for b in lost_pixels late_parameters; do echo "bad tb_$b sys sys_trace resnet8 0 $b"; done
   python3 "$TB/mutants.py" --list | sed 's/^/mut /'
 } | xargs -P "$JOBS" -I{} bash -c '{}'

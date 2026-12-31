@@ -6,11 +6,11 @@ module npu_pp_sva (
   input logic        out_valid, go_row, pool_go, pool_go1, go_sum, half, pr_rvalid, cfg_pool, cfg_add,
   input logic [2:0]  out_row, row,
   input logic [3:0]  qv, keep,
-  input logic [44:0] resets                 // registers that must be 0 after a reset
+  input logic [53:0] resets                 // registers that must be 0 after a reset
 );
   int err = 0;
   bit armed = 1'b0, after_rst = 1'b0;
-  logic [11:1] first = '0;                  // shortcut: cycles since the first half of a row was in stage 1
+  logic [11:1] first = '0;                  // shortcut: cycles since the first half of a row was in stage 0
   task automatic bad(string what);
     err++;
     if (err == 1) $display("SVA pp: %s, time %0t", what, $time);
@@ -33,4 +33,6 @@ endmodule
 bind npu_pp npu_pp_sva u_sva (
   .clk, .rst_n, .out_valid, .go_row, .pool_go, .pool_go1, .go_sum, .half, .pr_rvalid, .cfg_pool, .cfg_add,
   .out_row, .row, .qv, .keep,
-  .resets({par_n, pool_n, pool_v1, pool_go, pool_go1, qv, half, ~row, v, add, go_sum, sr_req, pw_valid}));
+  .resets({par_n, pool_n, pool_v1, pool_go, pool_go1, qv, half, ~row, v, add, go_sum, sr_req, pw_valid,
+           g_lane[0].half_l, g_lane[0].wait_l, g_lane[1].half_l, g_lane[1].wait_l,
+           g_lane[2].half_l, g_lane[2].wait_l, g_lane[3].half_l, g_lane[3].wait_l}));

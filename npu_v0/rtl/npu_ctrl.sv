@@ -1,4 +1,4 @@
-// npu_ctrl.sv (npu_v0 spec v0.8) : controller. Runs the layers of a network one after
+// npu_ctrl.sv (npu_v0 spec v0.11) : controller. Runs the layers of a network one after
 // the other: reads the 4 setting words in front of the first weight slice of a layer,
 // then requests activation words, items and parameter words from the buffer and
 // addresses the results of the post-processing.
@@ -229,19 +229,24 @@ module npu_ctrl #(
 
   // ---- post-processing: old words or the map to average, and the results ----
   logic        pool_rd, pr_last, pw_last;
-  logic [11:0] os7, w_start;
+  // from the settings only; out_step is there one cycle before load, os7 just in time
+  logic [11:0] os7, n_pr, n_pw, w_start;    // 7 * out_step; blocks of a slice - 1, to read and to write
   logic [9:0]  g_last;
-  assign os7       = {out_step[8:0], 3'd0} - out_step;
+  always_ff @(posedge clk) begin
+    os7    <= {out_step[8:0], 3'd0} - out_step;
+    n_pr   <= (cfg_pool ? cfg_ch_step : out_step) - 12'd1;
+    n_pw   <= out_step - 12'd1;
+    g_last <= (cfg_pool ? cin : {3'd0, slices}) - 10'd1;
+  end
   assign w_start   = cfg_pool ? wbase : wbase + os7;
-  assign g_last    = (cfg_pool ? cin : {3'd0, slices}) - 10'd1;
   assign layer_end = working && pw_valid && pw_last;
   out_walk u_pr (
     .clk, .load, .start(cfg_pool ? rbase : w_start), .step(pr_valid), .plus1(cfg_pool), .os(out_step), .os7,
-    .n_last((cfg_pool ? cfg_ch_step : out_step) - 12'd1), .g_last, .addr(pr_addr), .last(pr_last)
+    .n_last(n_pr), .g_last, .addr(pr_addr), .last(pr_last)
   );
   out_walk u_pw (
     .clk, .load, .start(w_start), .step(pw_valid), .plus1(cfg_pool), .os(out_step), .os7,
-    .n_last(out_step - 12'd1), .g_last, .addr(pw_addr), .last(pw_last)
+    .n_last(n_pw), .g_last, .addr(pw_addr), .last(pw_last)
   );
   always_ff @(posedge clk)
     if (!rst_n) begin
