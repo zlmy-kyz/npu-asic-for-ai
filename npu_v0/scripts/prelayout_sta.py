@@ -65,6 +65,9 @@ TOP = [
     ("pp_to_ctrl", r"u_pp\..*", r"u_ctrl\..*", "more"),
     ("ctrl_to_pp", r"u_ctrl\..*", r"u_pp\..*", "fanout"),
     ("core_rst_n", r"u_regs\.core_rst_n", r".*", "fanout"),
+    # asked for in the step 2 trial
+    ("core_rst_to_sram", r"u_regs\.core_rst_n", "SRAM", "fanout"),
+    ("array_drain", r"u_array\.u_drain\.drain", r".*", "fanout"),
 ]
 
 # repair_design works by the position of the loads and nothing is placed, so now and then it leaves

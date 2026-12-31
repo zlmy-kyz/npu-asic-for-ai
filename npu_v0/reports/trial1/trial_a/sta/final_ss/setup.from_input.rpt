@@ -1,0 +1,63 @@
+Startpoint: m_wready (input port clocked by clk)
+Endpoint: u_dma._5317_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (propagated)
+                            2.000    2.000 ^ input external delay
+     1    0.013    0.073    0.047    2.047 ^ m_wready (in)
+     1    0.004    0.045    0.146    2.193 ^ hold96727/Y (BUFX3)
+     1    0.004    0.046    0.134    2.327 ^ hold78501/Y (BUFX3)
+     1    0.003    0.041    0.129    2.457 ^ hold96728/Y (BUFX3)
+     1    0.004    0.049    0.127    2.583 ^ input76082/Y (BUFX2)
+     1    0.004    0.044    0.135    2.718 ^ hold96729/Y (BUFX3)
+     1    0.004    0.047    0.136    2.854 ^ hold78502/Y (BUFX3)
+     1    0.005    0.049    0.140    2.994 ^ hold96730/Y (BUFX3)
+     1    0.044    0.362    0.330    3.324 v u_dma._4684_/Y (NAND2X3)
+     2    0.073    0.090    0.330    3.654 v place66711/Y (BUFX16)
+     2    0.012    0.185    0.202    3.856 ^ u_dma._4736_/Y (INVX1)
+     1    0.002    0.097    0.149    4.005 v u_dma._4738_/Y (NAND2X1)
+     1    0.006    0.119    0.136    4.141 ^ u_dma._4739_/Y (NAND2X1)
+     3    0.072    0.117    0.236    4.377 ^ place56333/Y (BUFX12)
+     2    0.008    0.119    0.167    4.544 v u_dma._4742_/Y (INVX1)
+     1    0.053    0.139    0.275    4.820 v place54498/Y (BUFX6)
+     2    0.008    0.144    0.174    4.994 ^ u_dma._4743_/Y (NAND2X1)
+     2    0.010    0.259    0.279    5.273 v u_dma._4754_/Y (NAND2X1)
+     2    0.010    0.071    0.252    5.525 v place51173/Y (BUFX3)
+     1    0.006    0.223    0.213    5.737 ^ u_dma._4759_/Y (NOR2X1)
+     1    0.014    0.189    0.240    5.977 v u_dma._4760_/Y (NAND2X2)
+     9    0.219    0.105    0.251    6.229 v place48894/Y (BUFX32)
+     9    0.036    0.072    0.276    6.505 v place48862/Y (BUFX12)
+     1    0.009    0.104    0.117    6.622 ^ u_dma._4761_/Y (NAND2X1P5)
+     9    0.152    0.158    0.243    6.866 ^ place47717/Y (BUFX16)
+    10    0.043    0.244    0.390    7.255 ^ place47711/Y (BUFX3)
+     1    0.012    0.543    0.629    7.885 v u_dma._4901_/Y (OAI221X1)
+     1    0.006    0.069    0.348    8.232 v place44446/Y (BUFX3)
+                   0.069    0.000    8.233 v u_dma._5317_/D (DFFQX1)
+                                     8.233   data arrival time
+
+                           10.000   10.000   clock clk (rise edge)
+                            0.000   10.000   clock source latency
+     2    0.331    1.202    0.879   10.879 ^ clk (in)
+     1    0.009    0.095    0.452   11.331 ^ clkbuf_regs_0_clk/Y (BUFX16)
+     2    0.174    0.174    0.243   11.574 ^ clkbuf_0_clk_regs/Y (BUFX16)
+     2    0.184    0.183    0.293   11.867 ^ clkbuf_1_1_0_clk_regs/Y (BUFX16)
+     4    0.215    0.210    0.323   12.190 ^ clkbuf_2_3_0_clk_regs/Y (BUFX16)
+    16    0.320    0.305    0.383   12.573 ^ clkbuf_4_15_0_clk_regs/Y (BUFX16)
+     6    0.063    0.086    0.312   12.885 ^ clkbuf_8_255_0_clk_regs/Y (BUFX16)
+    10    0.040    0.061    0.166   13.052 ^ clkbuf_leaf_659_clk_regs/Y (BUFX16)
+                   0.061    0.002   13.054 ^ u_dma._5317_/CK (DFFQX1)
+                           -0.250   12.804   clock uncertainty
+                            0.000   12.804   clock reconvergence pessimism
+                           -0.077   12.727   library setup time
+                                    12.727   data required time
+---------------------------------------------------------------------------------
+                                    12.727   data required time
+                                    -8.233   data arrival time
+---------------------------------------------------------------------------------
+                                     4.494   slack (MET)
+
+

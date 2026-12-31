@@ -1,0 +1,31 @@
+== max_transition (ns), input pins: pin | slow | typ | fast
+| A_ADDR | 0.5952 | 0.476 | 0.38 |
+| A_BIST_ADDR | 0.5952 | 0.476 | 0.38 |
+| A_BIST_BM | 0.5952 | 0.476 | 0.38 |
+| A_BIST_CLK | 0.5952 | 0.476 | 0.38 |
+| A_BIST_DIN | 0.5952 | 0.476 | 0.38 |
+| A_BIST_EN | 1 | 1 | 1 |
+| A_BIST_MEN | 0.5952 | 0.476 | 0.38 |
+| A_BIST_REN | 0.5952 | 0.476 | 0.38 |
+| A_BIST_WEN | 0.5952 | 0.476 | 0.38 |
+| A_BM | 0.5952 | 0.476 | 0.38 |
+| A_CLK | 0.5952 | 0.476 | 0.38 |
+| A_DIN | 0.5952 | 0.476 | 0.38 |
+| A_DLY | 1 | 1 | 1 |
+| A_MEN | 0.5952 | 0.476 | 0.38 |
+| A_REN | 0.5952 | 0.476 | 0.38 |
+| A_WEN | 0.5952 | 0.476 | 0.38 |
+{'slow': {'time_unit': '1ns', 'slew_derate_from_library': '0.5', 'slew_lower_threshold_pct_rise': '30', 'slew_upper_threshold_pct_rise': '70', 'default_max_transition': '1.0'}, 'typ': {'time_unit': '1ns', 'slew_derate_from_library': '0.5', 'slew_lower_threshold_pct_rise': '30', 'slew_upper_threshold_pct_rise': '70', 'default_max_transition': '1.0'}, 'fast': {'time_unit': '1ns', 'slew_derate_from_library': '0.5', 'slew_lower_threshold_pct_rise': '30', 'slew_upper_threshold_pct_rise': '70', 'default_max_transition': '1.0'}}
+== hold: pin | edge | largest 15/80 x (typ - fast), ns | clock slew, data slew order as in the library | typ | fast
+| A_ADDR | fall | A_CLK | 0.0325 | 0.3800, 0.0232 | 0.741 | 0.568 | tables 1
+| A_ADDR | rise | A_CLK | 0.0400 | 0.3800, 0.0232 | 0.836 | 0.622 | tables 1
+| A_BM | fall | A_CLK | 0.0425 | 0.3800, 0.0056 | 0.657 | 0.430 | tables 1
+| A_BM | rise | A_CLK | 0.0473 | 0.3800, 0.0056 | 0.730 | 0.478 | tables 1
+| A_DIN | fall | A_CLK | 0.0425 | 0.3800, 0.0056 | 0.657 | 0.430 | tables 1
+| A_DIN | rise | A_CLK | 0.0473 | 0.3800, 0.0056 | 0.730 | 0.478 | tables 1
+| A_MEN | fall | A_CLK | 0.0193 | 0.3800, 0.0656 | 0.514 | 0.411 | tables 1
+| A_MEN | rise | A_CLK | 0.0181 | 0.3800, 0.0056 | 0.577 | 0.480 | tables 1
+| A_REN | fall | A_CLK | 0.0203 | 0.3800, 0.0056 | 0.584 | 0.476 | tables 1
+| A_REN | rise | A_CLK | 0.0195 | 0.3800, 0.0056 | 0.596 | 0.492 | tables 1
+| A_WEN | fall | A_CLK | 0.0188 | 0.3800, 0.0056 | 0.565 | 0.465 | tables 1
+| A_WEN | rise | A_CLK | 0.0178 | 0.3800, 0.1120 | 0.475 | 0.380 | tables 1

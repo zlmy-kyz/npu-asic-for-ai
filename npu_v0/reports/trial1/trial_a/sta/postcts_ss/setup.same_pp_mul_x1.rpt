@@ -1,0 +1,81 @@
+Startpoint: u_pp.g_lane[0].u_lane._20433_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_pp.g_lane[0].u_lane._20530_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock source latency
+     2    0.321    1.157    0.936    0.936 ^ clk (in)
+     1    0.010    0.093    0.488    1.424 ^ clkbuf_regs_0_clk/Y (BUFX16)
+     2    0.174    0.173    0.270    1.694 ^ clkbuf_0_clk_regs/Y (BUFX16)
+     2    0.176    0.177    0.316    2.010 ^ clkbuf_1_1_0_clk_regs/Y (BUFX16)
+     4    0.220    0.213    0.355    2.365 ^ clkbuf_2_3_0_clk_regs/Y (BUFX16)
+    16    0.315    0.299    0.420    2.785 ^ clkbuf_4_12_0_clk_regs/Y (BUFX16)
+     6    0.074    0.095    0.313    3.098 ^ clkbuf_8_193_0_clk_regs/Y (BUFX16)
+    10    0.024    0.049    0.173    3.271 ^ clkbuf_leaf_866_clk_regs/Y (BUFX16)
+                   0.049    0.001    3.272 ^ u_pp.g_lane[0].u_lane._20433_/CK (DFFQX1)
+     1    0.009    0.128    0.434    3.706 v u_pp.g_lane[0].u_lane._20433_/Q (DFFQX1)
+     7    0.066    0.126    0.275    3.981 v wire76426/Y (BUFX8)
+     4    0.025    0.376    0.354    4.335 ^ u_pp.g_lane[0].u_lane._14136_/Y (INVX1)
+     6    0.074    0.407    0.551    4.886 ^ place65908/Y (BUFX3)
+     6    0.030    0.181    0.399    5.285 ^ place65907/Y (BUFX3)
+     2    0.006    0.190    0.266    5.551 v u_pp.g_lane[0].u_lane._14698_/Y (OAI21X1)
+     1    0.002    0.114    0.239    5.789 v u_pp.g_lane[0].u_lane._14707_/Y (XNOR2X1)
+     3    0.008    0.143    0.164    5.953 ^ u_pp.g_lane[0].u_lane._14709_/Y (NAND2X1)
+     1    0.003    0.105    0.167    6.121 v u_pp.g_lane[0].u_lane._14740_/Y (NAND2X1)
+     1    0.003    0.088    0.100    6.221 ^ u_pp.g_lane[0].u_lane._14741_/Y (NAND2X1)
+     3    0.009    0.232    0.238    6.458 v u_pp.g_lane[0].u_lane._14743_/Y (NAND2X1)
+     3    0.011    0.370    0.413    6.871 ^ u_pp.g_lane[0].u_lane._14746_/Y (AOI21X1)
+     2    0.004    0.121    0.202    7.073 v u_pp.g_lane[0].u_lane._14747_/Y (INVX1)
+     3    0.008    0.142    0.168    7.241 ^ u_pp.g_lane[0].u_lane._14749_/Y (NAND2X1)
+     1    0.004    0.120    0.179    7.420 v u_pp.g_lane[0].u_lane._14809_/Y (NAND2X1)
+     2    0.005    0.165    0.268    7.687 v u_pp.g_lane[0].u_lane._14810_/Y (XNOR2X1)
+     2    0.005    0.204    0.229    7.916 ^ u_pp.g_lane[0].u_lane._14856_/Y (NOR2X1)
+     1    0.003    0.079    0.134    8.050 v u_pp.g_lane[0].u_lane._14969_/Y (INVX1)
+     1    0.004    0.168    0.104    8.154 ^ u_pp.g_lane[0].u_lane._14970_/Y (OAI21X1)
+     3    0.009    0.257    0.285    8.439 v u_pp.g_lane[0].u_lane._14972_/Y (NAND2X1)
+     4    0.009    0.179    0.242    8.681 ^ u_pp.g_lane[0].u_lane._14973_/Y (NAND3X1)
+     2    0.006    0.286    0.342    9.023 v u_pp.g_lane[0].u_lane._15076_/Y (NAND3X1)
+     2    0.006    0.101    0.151    9.174 ^ u_pp.g_lane[0].u_lane._15079_/Y (NAND2X2)
+     2    0.005    0.158    0.195    9.369 v u_pp.g_lane[0].u_lane._15080_/Y (NAND2X1)
+     2    0.006    0.201    0.228    9.597 ^ u_pp.g_lane[0].u_lane._15292_/Y (NOR2X1)
+     2    0.013    0.353    0.378    9.975 v u_pp.g_lane[0].u_lane._15628_/Y (NAND2X1)
+     1    0.005    0.191    0.286   10.261 ^ u_pp.g_lane[0].u_lane._15629_/Y (NOR2X1)
+     1    0.005    0.107    0.151   10.411 v u_pp.g_lane[0].u_lane._16054_/Y (NAND2X2)
+     1    0.004    0.081    0.107   10.518 ^ u_pp.g_lane[0].u_lane._16107_/Y (NAND3X2)
+     4    0.026    0.091    0.201   10.719 ^ place37945/Y (BUFX6)
+     1    0.005    0.052    0.165   10.883 ^ place37944/Y (BUFX3)
+     6    0.028    0.332    0.303   11.187 v u_pp.g_lane[0].u_lane._16415_/Y (AOI21BX2)
+     2    0.006    0.180    0.252   11.439 ^ u_pp.g_lane[0].u_lane._16458_/Y (OAI21X2)
+     1    0.003    0.078    0.125   11.564 v u_pp.g_lane[0].u_lane._16459_/Y (NAND2X2)
+     1    0.006    0.213    0.206   11.770 ^ u_pp.g_lane[0].u_lane._16461_/Y (AOI21BX1)
+     1    0.003    0.056    0.094   11.864 v u_pp.g_lane[0].u_lane._16464_/Y (NOR2X3)
+                   0.056    0.000   11.864 v u_pp.g_lane[0].u_lane._20530_/D (DFFQX1)
+                                    11.864   data arrival time
+
+                           10.000   10.000   clock clk (rise edge)
+                            0.000   10.000   clock source latency
+     2    0.318    1.147    0.840   10.840 ^ clk (in)
+     1    0.008    0.091    0.437   11.277 ^ clkbuf_regs_0_clk/Y (BUFX16)
+     2    0.170    0.170    0.241   11.518 ^ clkbuf_0_clk_regs/Y (BUFX16)
+     2    0.136    0.143    0.265   11.783 ^ clkbuf_1_0_0_clk_regs/Y (BUFX16)
+     4    0.189    0.186    0.281   12.064 ^ clkbuf_2_1_0_clk_regs/Y (BUFX16)
+    16    0.330    0.311    0.371   12.436 ^ clkbuf_4_4_0_clk_regs/Y (BUFX16)
+     6    0.073    0.094    0.281   12.717 ^ clkbuf_8_78_0_clk_regs/Y (BUFX16)
+    10    0.036    0.059    0.166   12.883 ^ clkbuf_leaf_949_clk_regs/Y (BUFX16)
+                   0.059    0.001   12.884 ^ u_pp.g_lane[0].u_lane._20530_/CK (DFFQX1)
+                           -0.250   12.634   clock uncertainty
+                            0.176   12.809   clock reconvergence pessimism
+                           -0.074   12.735   library setup time
+                                    12.735   data required time
+---------------------------------------------------------------------------------
+                                    12.735   data required time
+                                   -11.864   data arrival time
+---------------------------------------------------------------------------------
+                                     0.871   slack (MET)
+
+

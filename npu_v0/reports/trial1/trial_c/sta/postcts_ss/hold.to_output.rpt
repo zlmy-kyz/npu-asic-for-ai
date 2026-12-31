@@ -1,0 +1,40 @@
+Startpoint: u_dma._5143_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: m_req_len[1] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock source latency
+     1    0.028    0.122    0.081    0.081 ^ clk (in)
+     2    0.094    0.075    0.168    0.249 ^ wire91670/Y (BUFX24)
+     1    0.070    0.061    0.157    0.406 ^ wire91669/Y (BUFX24)
+     1    0.087    0.071    0.150    0.556 ^ wire91668/Y (BUFX24)
+     1    0.005    0.036    0.140    0.697 ^ clkbuf_regs_0_clk/Y (BUFX16)
+     2    0.163    0.165    0.213    0.910 ^ clkbuf_0_clk_regs/Y (BUFX16)
+     2    0.079    0.095    0.228    1.137 ^ clkbuf_1_1_0_clk_regs/Y (BUFX16)
+     4    0.210    0.206    0.273    1.410 ^ clkbuf_2_3_0_clk_regs/Y (BUFX16)
+     8    0.123    0.132    0.276    1.686 ^ clkbuf_4_15_0_clk_regs/Y (BUFX16)
+     6    0.082    0.097    0.209    1.895 ^ clkbuf_8_249_0_clk_regs/Y (BUFX16)
+    10    0.023    0.048    0.162    2.057 ^ clkbuf_leaf_631_clk_regs/Y (BUFX16)
+                   0.048    0.001    2.057 ^ u_dma._5143_/CK (DFFQX1)
+     2    0.007    0.115    0.361    2.419 ^ u_dma._5143_/Q (DFFQX1)
+     1    0.003    0.035    0.144    2.563 ^ place40594/Y (BUFX16)
+     1    0.040    0.301    0.285    2.848 ^ output91120/Y (BUFX2)
+                   0.301    0.002    2.850 ^ m_req_len[1] (out)
+                                     2.850   data arrival time
+
+                            0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (propagated)
+                            0.100    0.100   clock uncertainty
+                            0.000    0.100   clock reconvergence pessimism
+                           -2.000   -1.900   output external delay
+                                    -1.900   data required time
+---------------------------------------------------------------------------------
+                                    -1.900   data required time
+                                    -2.850   data arrival time
+---------------------------------------------------------------------------------
+                                     4.750   slack (MET)
+
+

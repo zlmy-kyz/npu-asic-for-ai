@@ -1,0 +1,54 @@
+VAL wires placement
+VAL setup_ws -0.1456310668832786
+VAL hold_ws 0.16313773016450508
+VAL slew_vio 4
+VAL cap_vio 0
+CAT setup sram_out 1.742643 u_buf.g_act[1].u_ram.u_macro/A_DOUT[2] u_buf._8690_/D
+CAT setup sram_out_any 1.742643 u_buf.g_act[1].u_ram.u_macro/A_DOUT[2] u_buf._8690_/D
+CAT setup sram_in 4.958433 u_pp._17036_/Q u_buf.g_act[2].u_ram.u_macro/A_DIN[61]
+CAT setup pp_mul_x1 0.474970 u_pp.g_lane[1].u_lane._20436_/Q u_pp.g_lane[1].u_lane._20530_/D
+CAT setup pp_mul_m1 0.296233 u_pp._15840_/Q u_pp.g_lane[2].u_lane._20293_/D
+CAT setup pp_round2_hi4 2.289049 u_pp.g_lane[3].u_lane._20597_/Q u_pp.g_lane[3].u_lane._20603_/D
+CAT setup pp_round2_e4 0.697375 u_pp._15858_/Q u_pp.g_lane[3].u_lane._20603_/D
+CAT setup pp_short_small7 1.205298 u_pp.g_lane[2].u_lane._20560_/Q u_pp.g_lane[2].u_lane._20593_/D
+CAT setup pp_short_r9 1.607448 u_pp.g_lane[0].u_lane._20798_/Q u_pp.g_lane[0].u_lane._20652_/D
+CAT setup pp_mul_add 3.175365 u_pp.g_lane[1].u_lane._20456_/Q u_pp.g_lane[1].u_lane._20564_/D
+CAT setup pp_round1 4.449783 u_pp.g_lane[2].u_lane._20341_/Q u_pp.g_lane[2].u_lane._20397_/D
+CAT setup pp_clamp 1.259150 u_pp.g_lane[3].u_lane._20599_/Q u_pp.g_lane[3].u_lane._20635_/D
+CAT setup pp_bias_to_x1 2.191530 u_pp._15795_/Q u_pp.g_lane[3].u_lane._20452_/D
+CAT setup pp_queue_to_x1 1.419726 u_pp._16782_/Q u_pp.g_lane[3].u_lane._20452_/D
+CAT setup pp_half_qv_to_x1 0.631228 u_pp._16008_/Q u_pp.g_lane[0].u_lane._20451_/D
+CAT setup pp_row_to_bias1 4.339146 u_pp._17328_/Q u_pp._15809_/D
+CAT setup pp_pop_to_queue 3.290803 u_pp._17328_/Q u_pp._16764_/D
+CAT setup pp_wait_to_7 5.437305 u_pp._15871_/Q u_pp.g_lane[1].u_lane._20757_/D
+CAT setup pp_row_to_x1 1.479781 u_pp._17329_/Q u_pp.g_lane[0].u_lane._20451_/D
+CAT setup pp_sum_to_x1 2.579183 u_pp.g_lane[3].u_lane._20648_/Q u_pp.g_lane[3].u_lane._20452_/D
+CAT setup ctrl 1.068727 u_ctrl.u_cfg._2243_/Q u_ctrl.u_pr._835_/D
+CAT setup array 3.646337 u_array.g_row[5].g_col[2].u_pe._1725_/Q u_array.g_row[6].g_col[2].u_pe._1747_/D
+CAT setup array_mult 3.646337 u_array.g_row[5].g_col[2].u_pe._1725_/Q u_array.g_row[6].g_col[2].u_pe._1747_/D
+CAT setup array_acc 4.088800 u_array.g_row[7].g_col[5].u_pe._1785_/Q u_array.g_row[7].g_col[5].u_pe._1811_/D
+CAT setup buf 4.464518 u_buf._9552_/Q u_buf._9516_/D
+CAT setup dma 4.434798 u_dma._5138_/Q u_dma._5297_/D
+CAT setup regs 6.277546 u_regs._3073_/Q u_regs._3191_/D
+CAT setup array_out_c_to_x1 1.066248 u_array.g_row[7].g_col[3].u_pe._1750_/Q u_pp.g_lane[3].u_lane._20452_/D
+CAT setup array_out_c_to_pp 1.066248 u_array.g_row[7].g_col[3].u_pe._1750_/Q u_pp.g_lane[3].u_lane._20452_/D
+CAT setup array_row_to_pp 1.100053 u_array.u_drain._114_/Q u_pp.g_lane[0].u_lane._20450_/D
+CAT setup pp_to_ctrl 5.884006 u_pp._17036_/Q u_ctrl.u_pw._827_/D
+CAT setup ctrl_to_pp -0.145631 u_ctrl.u_cfg._2132_/Q u_pp.g_lane[0].u_lane._20652_/D
+CAT setup core_rst_n 4.000404 u_regs._3072_/Q u_array.g_skew[7].g_dly.u_ctl._104_/D
+CAT setup core_rst_to_sram 3.286201 u_regs._3072_/Q u_buf.g_act[2].u_ram.u_macro/A_DIN[61]
+CAT setup array_drain 4.466317 u_array.u_drain._118_/Q u_array.g_row[4].g_col[0].u_pe._1771_/D
+CAT hold sram_in 0.386851 u_pp._15933_/Q u_buf.g_act[2].u_ram.u_macro/A_DIN[6]
+CAT hold sram_out_any 6.021268 u_buf.g_act[0].u_ram.u_macro/A_DOUT[52] u_buf._8676_/D
+CAT setup reg2reg -0.145631 u_ctrl.u_cfg._2132_/Q u_pp.g_lane[0].u_lane._20652_/D
+CAT hold reg2reg 0.386851 u_pp._15933_/Q u_buf.g_act[2].u_ram.u_macro/A_DIN[6]
+CAT setup from_input 4.986746 m_wready u_dma._5297_/D
+CAT setup to_output 4.013878 u_dma._5142_/Q m_req_len[0]
+CAT hold from_input 0.163138 pwdata[8] u_regs._3079_/D
+CAT hold to_output 4.749713 u_dma._5143_/Q m_req_len[1]
+CAT setup same_pp_mul_m1 0.542775 u_pp._15832_/Q u_pp.g_lane[0].u_lane._20483_/D
+CAT setup same_pp_mul_x1 1.688898 u_pp.g_lane[0].u_lane._20433_/Q u_pp.g_lane[0].u_lane._20530_/D
+CAT setup same_array_acc 4.844192 u_array.g_row[0].g_col[0].u_pe._1785_/Q u_array.g_row[0].g_col[0].u_pe._1815_/D
+CAT setup same_array_mult 4.627568 u_array.g_skew[2].g_dly.u_b._09_/Q u_array.g_row[0].g_col[2].u_pe._1747_/D
+CAT setup same_sram_out 2.044848 u_buf.g_act[0].u_ram.u_macro/A_DOUT[0] u_buf._8624_/D
+VAL done 1

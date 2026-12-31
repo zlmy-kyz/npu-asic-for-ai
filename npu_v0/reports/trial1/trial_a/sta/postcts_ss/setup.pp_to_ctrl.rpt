@@ -1,0 +1,71 @@
+Startpoint: u_pp._17036_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_ctrl.u_pw._814_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock source latency
+     2    0.321    1.157    0.936    0.936 ^ clk (in)
+     1    0.010    0.093    0.488    1.424 ^ clkbuf_regs_0_clk/Y (BUFX16)
+     2    0.174    0.173    0.270    1.694 ^ clkbuf_0_clk_regs/Y (BUFX16)
+     2    0.140    0.146    0.297    1.991 ^ clkbuf_1_0_0_clk_regs/Y (BUFX16)
+     4    0.223    0.216    0.334    2.325 ^ clkbuf_2_0_0_clk_regs/Y (BUFX16)
+    16    0.309    0.293    0.427    2.751 ^ clkbuf_4_3_0_clk_regs/Y (BUFX16)
+     6    0.072    0.093    0.303    3.054 ^ clkbuf_8_53_0_clk_regs/Y (BUFX16)
+    10    0.031    0.055    0.179    3.233 ^ clkbuf_leaf_1199_clk_regs/Y (BUFX16)
+                   0.055    0.001    3.233 ^ u_pp._17036_/CK (DFFQX1)
+     2    0.028    0.414    0.627    3.861 ^ u_pp._17036_/Q (DFFQX1)
+     8    0.063    0.350    0.524    4.384 ^ place72137/Y (BUFX3)
+     1    0.007    0.156    0.251    4.635 v u_ctrl.u_pw._608_/Y (INVX1)
+     2    0.009    0.101    0.162    4.798 ^ u_ctrl.u_pw._609_/Y (NOR2X4)
+     2    0.011    0.063    0.102    4.900 v u_ctrl.u_pw._610_/Y (INVX3)
+     2    0.008    0.092    0.110    5.009 ^ u_ctrl.u_pw._677_/Y (NOR2X4)
+     1    0.005    0.074    0.103    5.113 v u_ctrl.u_pw._678_/Y (NAND2X3)
+     2    0.009    0.065    0.089    5.202 ^ u_ctrl.u_pw._679_/Y (INVX3)
+     1    0.008    0.094    0.111    5.312 v u_ctrl.u_pw._681_/Y (NAND2X3)
+     2    0.010    0.053    0.086    5.399 ^ u_ctrl.u_pw._682_/Y (INVX4)
+     1    0.008    0.081    0.092    5.491 v u_ctrl.u_pw._683_/Y (NAND2X4)
+     2    0.010    0.052    0.081    5.571 ^ u_ctrl.u_pw._684_/Y (INVX4)
+     1    0.009    0.086    0.097    5.668 v u_ctrl.u_pw._685_/Y (NAND2X4)
+     2    0.011    0.054    0.084    5.752 ^ u_ctrl.u_pw._686_/Y (INVX4)
+     1    0.009    0.083    0.094    5.846 v u_ctrl.u_pw._687_/Y (NAND2X4)
+     2    0.009    0.049    0.079    5.925 ^ u_ctrl.u_pw._688_/Y (INVX4)
+     1    0.009    0.087    0.095    6.020 v u_ctrl.u_pw._689_/Y (NAND2X4)
+     2    0.010    0.051    0.082    6.102 ^ u_ctrl.u_pw._690_/Y (INVX4)
+     1    0.008    0.080    0.089    6.192 v u_ctrl.u_pw._692_/Y (NAND2X4)
+     2    0.010    0.051    0.079    6.271 ^ u_ctrl.u_pw._693_/Y (INVX4)
+     1    0.009    0.085    0.092    6.363 v u_ctrl.u_pw._694_/Y (NAND2X4)
+     2    0.011    0.055    0.085    6.448 ^ u_ctrl.u_pw._695_/Y (INVX4)
+     2    0.010    0.096    0.102    6.550 v u_ctrl.u_pw._696_/Y (NAND2X4)
+     2    0.013    0.063    0.095    6.645 ^ u_ctrl.u_pw._697_/Y (INVX4)
+     2    0.009    0.091    0.100    6.745 v u_ctrl.u_pw._698_/Y (NAND2X4)
+     1    0.003    0.075    0.248    6.993 v u_ctrl.u_pw._699_/Y (XOR2X2)
+     1    0.007    0.056    0.168    7.162 v hold89025/Y (BUFX3)
+     1    0.002    0.053    0.073    7.234 ^ u_ctrl.u_pw._703_/Y (NOR2X4)
+                   0.053    0.000    7.234 ^ u_ctrl.u_pw._814_/D (DFFQX1)
+                                     7.234   data arrival time
+
+                           10.000   10.000   clock clk (rise edge)
+                            0.000   10.000   clock source latency
+     2    0.318    1.147    0.840   10.840 ^ clk (in)
+     1    0.008    0.091    0.437   11.277 ^ clkbuf_regs_0_clk/Y (BUFX16)
+     2    0.170    0.170    0.241   11.518 ^ clkbuf_0_clk_regs/Y (BUFX16)
+     2    0.136    0.143    0.265   11.783 ^ clkbuf_1_0_0_clk_regs/Y (BUFX16)
+     4    0.216    0.210    0.296   12.080 ^ clkbuf_2_0_0_clk_regs/Y (BUFX16)
+    16    0.270    0.257    0.356   12.435 ^ clkbuf_4_1_0_clk_regs/Y (BUFX16)
+     6    0.055    0.078    0.254   12.689 ^ clkbuf_8_24_0_clk_regs/Y (BUFX16)
+    10    0.021    0.047    0.146   12.834 ^ clkbuf_leaf_68_clk_regs/Y (BUFX16)
+                   0.047    0.000   12.835 ^ u_ctrl.u_pw._814_/CK (DFFQX1)
+                           -0.250   12.585   clock uncertainty
+                            0.245   12.830   clock reconvergence pessimism
+                           -0.100   12.730   library setup time
+                                    12.730   data required time
+---------------------------------------------------------------------------------
+                                    12.730   data required time
+                                    -7.234   data arrival time
+---------------------------------------------------------------------------------
+                                     5.495   slack (MET)
+
+

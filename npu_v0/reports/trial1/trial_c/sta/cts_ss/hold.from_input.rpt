@@ -1,0 +1,41 @@
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _0_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (propagated)
+                            2.000    2.000 v input external delay
+     1    0.009    0.060    0.032    2.032 v rst_n (in)
+     1    0.002    0.036    0.116    2.148 v input91088/Y (BUFX2)
+                   0.036    0.000    2.148 v _0_/D (DFFQX1)
+                                     2.148   data arrival time
+
+                            0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock source latency
+     1    0.031    0.134    0.099    0.099 ^ clk (in)
+     2    0.099    0.079    0.192    0.291 ^ wire91670/Y (BUFX24)
+     1    0.073    0.063    0.177    0.469 ^ wire91669/Y (BUFX24)
+     1    0.090    0.072    0.169    0.638 ^ wire91668/Y (BUFX24)
+     1    0.008    0.038    0.159    0.797 ^ clkbuf_regs_0_clk/Y (BUFX16)
+     2    0.167    0.169    0.239    1.035 ^ clkbuf_0_clk_regs/Y (BUFX16)
+     2    0.084    0.099    0.257    1.292 ^ clkbuf_1_1_0_clk_regs/Y (BUFX16)
+     1    0.075    0.064    0.179    1.471 ^ max_length91677/Y (BUFX24)
+     4    0.222    0.216    0.293    1.764 ^ clkbuf_2_2_0_clk_regs/Y (BUFX16)
+    16    0.264    0.252    0.399    2.163 ^ clkbuf_4_11_0_clk_regs/Y (BUFX16)
+     6    0.069    0.090    0.292    2.455 ^ clkbuf_8_183_0_clk_regs/Y (BUFX16)
+     9    0.036    0.059    0.182    2.638 ^ clkbuf_leaf_986_clk_regs/Y (BUFX16)
+                   0.059    0.001    2.639 ^ _0_/CK (DFFQX1)
+                            0.100    2.739   clock uncertainty
+                            0.000    2.739   clock reconvergence pessimism
+                            0.061    2.800   library hold time
+                                     2.800   data required time
+---------------------------------------------------------------------------------
+                                     2.800   data required time
+                                    -2.148   data arrival time
+---------------------------------------------------------------------------------
+                                    -0.652   slack (VIOLATED)
+
+

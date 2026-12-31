@@ -1,0 +1,68 @@
+Startpoint: u_pp._17328_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_pp._15809_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock source latency
+     1    0.036    0.064    0.049    0.049 ^ clk (in)
+     2    0.107    0.031    0.076    0.125 ^ wire91670/Y (BUFX24)
+     1    0.082    0.028    0.098    0.223 ^ wire91669/Y (BUFX24)
+     1    0.098    0.031    0.084    0.307 ^ wire91668/Y (BUFX24)
+     1    0.010    0.017    0.083    0.389 ^ clkbuf_regs_0_clk/Y (BUFX16)
+     2    0.180    0.075    0.099    0.489 ^ clkbuf_0_clk_regs/Y (BUFX16)
+     2    0.127    0.059    0.124    0.613 ^ clkbuf_1_0_0_clk_regs/Y (BUFX16)
+     4    0.214    0.087    0.138    0.751 ^ clkbuf_2_0_0_clk_regs/Y (BUFX16)
+    16    0.296    0.117    0.177    0.928 ^ clkbuf_4_3_0_clk_regs/Y (BUFX16)
+     6    0.081    0.044    0.150    1.078 ^ clkbuf_8_62_0_clk_regs/Y (BUFX16)
+     9    0.040    0.027    0.083    1.161 ^ clkbuf_leaf_754_clk_regs/Y (BUFX16)
+                   0.027    0.001    1.162 ^ u_pp._17328_/CK (DFFQX1)
+     2    0.017    0.095    0.210    1.372 v u_pp._17328_/Q (DFFQX1)
+    10    0.037    0.047    0.117    1.489 v place86651/Y (BUFX6)
+     9    0.044    0.086    0.126    1.615 v place86644/Y (BUFX3)
+     9    0.043    0.085    0.141    1.756 v place86639/Y (BUFX3)
+     2    0.007    0.038    0.053    1.809 ^ u_pp._08134_/Y (NAND2X2)
+     5    0.084    0.193    0.187    1.996 ^ place75651/Y (BUFX3)
+     2    0.009    0.081    0.125    2.120 v u_pp._09023_/Y (INVX1)
+     1    0.030    0.063    0.118    2.239 v place72046/Y (BUFX3)
+     2    0.009    0.069    0.076    2.315 ^ u_pp._09134_/Y (NAND2X1)
+     1    0.008    0.133    0.134    2.449 v u_pp._09245_/Y (NAND3X1)
+    10    0.075    0.050    0.131    2.580 v place66715/Y (BUFX12)
+     9    0.080    0.050    0.110    2.690 v place66704/Y (BUFX12)
+    10    0.062    0.032    0.103    2.793 v place66685/Y (BUFX16)
+    10    0.044    0.027    0.082    2.874 v place66683/Y (BUFX16)
+     2    0.008    0.026    0.072    2.947 v place66682/Y (BUFX3)
+     1    0.004    0.039    0.040    2.986 ^ u_pp._09701_/Y (NAND2X1)
+     1    0.005    0.110    0.120    3.106 v u_pp._09712_/Y (OAI211X1)
+     1    0.005    0.091    0.070    3.176 ^ u_pp._09723_/Y (OAI21X1)
+     1    0.024    0.148    0.195    3.371 ^ u_pp._09789_/Y (MUX2X1)
+                   0.148    0.002    3.373 ^ u_pp._15809_/D (DFFQX1)
+                                     3.373   data arrival time
+
+                           10.000   10.000   clock clk (rise edge)
+                            0.000   10.000   clock source latency
+     1    0.032    0.058    0.040   10.040 ^ clk (in)
+     2    0.101    0.030    0.066   10.106 ^ wire91670/Y (BUFX24)
+     1    0.078    0.027    0.085   10.192 ^ wire91669/Y (BUFX24)
+     1    0.096    0.031    0.074   10.266 ^ wire91668/Y (BUFX24)
+     1    0.008    0.017    0.073   10.339 ^ clkbuf_regs_0_clk/Y (BUFX16)
+     2    0.176    0.074    0.089   10.428 ^ clkbuf_0_clk_regs/Y (BUFX16)
+     2    0.084    0.043    0.103   10.530 ^ clkbuf_1_1_0_clk_regs/Y (BUFX16)
+     4    0.215    0.086    0.111   10.641 ^ clkbuf_2_3_0_clk_regs/Y (BUFX16)
+     8    0.159    0.069    0.147   10.789 ^ clkbuf_4_13_0_clk_regs/Y (BUFX16)
+     6    0.066    0.037    0.094   10.883 ^ clkbuf_8_208_0_clk_regs/Y (BUFX16)
+    10    0.032    0.024    0.072   10.955 ^ clkbuf_leaf_483_clk_regs/Y (BUFX16)
+                   0.024    0.001   10.956 ^ u_pp._15809_/CK (DFFQX1)
+                           -0.250   10.706   clock uncertainty
+                            0.061   10.767   clock reconvergence pessimism
+                           -0.059   10.709   library setup time
+                                    10.709   data required time
+---------------------------------------------------------------------------------
+                                    10.709   data required time
+                                    -3.373   data arrival time
+---------------------------------------------------------------------------------
+                                     7.336   slack (MET)
+
+

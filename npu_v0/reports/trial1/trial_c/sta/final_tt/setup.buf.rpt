@@ -1,0 +1,64 @@
+Startpoint: u_buf._9552_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_buf._9516_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock source latency
+     1    0.035    0.095    0.072    0.072 ^ clk (in)
+     2    0.106    0.052    0.118    0.190 ^ wire91670/Y (BUFX24)
+     1    0.082    0.043    0.132    0.322 ^ wire91669/Y (BUFX24)
+     1    0.098    0.049    0.119    0.441 ^ wire91668/Y (BUFX24)
+     1    0.009    0.025    0.113    0.554 ^ clkbuf_regs_0_clk/Y (BUFX16)
+     2    0.179    0.115    0.152    0.706 ^ clkbuf_0_clk_regs/Y (BUFX16)
+     2    0.126    0.089    0.184    0.891 ^ clkbuf_1_0_0_clk_regs/Y (BUFX16)
+     4    0.194    0.124    0.202    1.093 ^ clkbuf_2_1_0_clk_regs/Y (BUFX16)
+    16    0.357    0.218    0.275    1.367 ^ clkbuf_4_5_0_clk_regs/Y (BUFX16)
+     6    0.076    0.063    0.219    1.586 ^ clkbuf_8_82_0_clk_regs/Y (BUFX16)
+     9    0.038    0.039    0.121    1.707 ^ clkbuf_leaf_212_clk_regs/Y (BUFX16)
+                   0.039    0.002    1.708 ^ u_buf._9552_/CK (DFFQX1)
+     1    0.014    0.113    0.298    2.006 v u_buf._9552_/Q (DFFQX1)
+     9    0.303    0.109    0.175    2.181 v place87769/Y (BUFX16)
+     2    0.021    0.175    0.262    2.443 ^ u_buf._4859_/Y (NAND2X1P5)
+     2    0.021    0.108    0.193    2.635 ^ place81465/Y (BUFX2)
+     2    0.105    0.075    0.151    2.786 ^ wire106705/Y (BUFX16)
+     2    0.031    0.067    0.173    2.960 ^ place81464/Y (BUFX6)
+     6    0.201    0.119    0.152    3.112 ^ load_slew106674/Y (BUFX16)
+    10    0.066    0.237    0.339    3.451 ^ place81459/Y (BUFX3)
+    10    0.097    0.342    0.394    3.845 ^ place81458/Y (BUFX3)
+     1    0.015    0.101    0.169    4.013 v u_buf._4986_/Y (NOR2X3)
+     1    0.586    0.054    0.154    4.167 v place69319/Y (BUFX32)
+     1    0.005    0.296    0.797    4.964 ^ u_buf._4987_/Y (AOI21X1)
+     1    0.006    0.038    0.190    5.154 ^ wire91353/Y (BUFX6)
+     1    0.033    0.160    0.180    5.335 ^ place67052/Y (BUFX2)
+     1    0.278    0.144    0.192    5.527 ^ wire106354/Y (BUFX16)
+                   0.314    0.148    5.675 ^ u_buf._9516_/D (DFFQX1)
+                                     5.675   data arrival time
+
+                           10.000   10.000   clock clk (rise edge)
+                            0.000   10.000   clock source latency
+     1    0.032    0.086    0.059   10.059 ^ clk (in)
+     2    0.101    0.050    0.103   10.162 ^ wire91670/Y (BUFX24)
+     1    0.078    0.042    0.116   10.278 ^ wire91669/Y (BUFX24)
+     1    0.096    0.048    0.105   10.383 ^ wire91668/Y (BUFX24)
+     1    0.008    0.024    0.100   10.484 ^ clkbuf_regs_0_clk/Y (BUFX16)
+     2    0.175    0.113    0.136   10.620 ^ clkbuf_0_clk_regs/Y (BUFX16)
+     2    0.122    0.086    0.164   10.784 ^ clkbuf_1_0_0_clk_regs/Y (BUFX16)
+     4    0.186    0.120    0.179   10.963 ^ clkbuf_2_1_0_clk_regs/Y (BUFX16)
+    16    0.326    0.200    0.236   11.199 ^ clkbuf_4_5_0_clk_regs/Y (BUFX16)
+     6    0.068    0.059    0.195   11.394 ^ clkbuf_8_84_0_clk_regs/Y (BUFX16)
+    10    0.040    0.039    0.105   11.499 ^ clkbuf_leaf_230_clk_regs/Y (BUFX16)
+                   0.040    0.002   11.501 ^ u_buf._9516_/CK (DFFQX1)
+                           -0.250   11.251   clock uncertainty
+                            0.168   11.420   clock reconvergence pessimism
+                           -0.116   11.303   library setup time
+                                    11.303   data required time
+---------------------------------------------------------------------------------
+                                    11.303   data required time
+                                    -5.675   data arrival time
+---------------------------------------------------------------------------------
+                                     5.628   slack (MET)
+
+

@@ -1,0 +1,89 @@
+Startpoint: u_pp.g_lane[3].u_lane._20441_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_pp.g_lane[3].u_lane._20522_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock source latency
+     1    0.036    0.064    0.049    0.049 ^ clk (in)
+     2    0.107    0.031    0.076    0.125 ^ wire91670/Y (BUFX24)
+     1    0.082    0.028    0.098    0.223 ^ wire91669/Y (BUFX24)
+     1    0.098    0.031    0.084    0.307 ^ wire91668/Y (BUFX24)
+     1    0.010    0.017    0.083    0.389 ^ clkbuf_regs_0_clk/Y (BUFX16)
+     2    0.180    0.075    0.099    0.489 ^ clkbuf_0_clk_regs/Y (BUFX16)
+     2    0.090    0.045    0.116    0.604 ^ clkbuf_1_1_0_clk_regs/Y (BUFX16)
+     4    0.223    0.089    0.127    0.731 ^ clkbuf_2_3_0_clk_regs/Y (BUFX16)
+     8    0.177    0.071    0.146    0.877 ^ clkbuf_4_12_0_clk_regs/Y (BUFX16)
+     6    0.099    0.049    0.147    1.025 ^ clkbuf_8_207_0_clk_regs/Y (BUFX16)
+    10    0.046    0.030    0.101    1.126 ^ clkbuf_leaf_653_clk_regs/Y (BUFX16)
+                   0.030    0.002    1.128 ^ u_pp.g_lane[3].u_lane._20441_/CK (DFFQX1)
+     4    0.022    0.118    0.228    1.356 v u_pp.g_lane[3].u_lane._20441_/Q (DFFQX1)
+     7    0.075    0.142    0.188    1.544 v place86088/Y (BUFX3)
+     2    0.011    0.085    0.115    1.660 ^ u_pp.g_lane[3].u_lane._13787_/Y (INVX1)
+     9    0.067    0.049    0.107    1.767 ^ place74610/Y (BUFX12)
+     4    0.043    0.102    0.140    1.907 ^ place74609/Y (BUFX3)
+     8    0.064    0.148    0.184    2.091 ^ place74608/Y (BUFX3)
+     1    0.003    0.078    0.112    2.202 v u_pp.g_lane[3].u_lane._14263_/Y (OAI22X1)
+     2    0.011    0.140    0.140    2.343 ^ u_pp.g_lane[3].u_lane._14264_/Y (XNOR2X1)
+     2    0.019    0.053    0.122    2.465 ^ place62116/Y (BUFX3)
+     1    0.004    0.068    0.105    2.570 ^ u_pp.g_lane[3].u_lane._14372_/Y (XOR2X1)
+     2    0.008    0.092    0.100    2.670 v u_pp.g_lane[3].u_lane._14375_/Y (NAND2X1)
+     1    0.009    0.067    0.081    2.751 ^ u_pp.g_lane[3].u_lane._14376_/Y (INVX1)
+     1    0.009    0.062    0.051    2.803 v u_pp.g_lane[3].u_lane._14377_/Y (AOI21X2)
+     3    0.013    0.034    0.088    2.891 v place53282/Y (BUFX3)
+     3    0.017    0.074    0.222    3.113 ^ u_pp.g_lane[3].u_lane._14431_/Y (XOR3X2)
+     1    0.005    0.045    0.055    3.169 v u_pp.g_lane[3].u_lane._14466_/Y (NOR2X1)
+     2    0.011    0.085    0.090    3.258 ^ u_pp.g_lane[3].u_lane._14469_/Y (OAI21X2)
+     2    0.008    0.034    0.051    3.309 v u_pp.g_lane[3].u_lane._14470_/Y (INVX2)
+     1    0.005    0.021    0.067    3.376 v place49116/Y (BUFX3)
+     2    0.010    0.078    0.074    3.450 ^ u_pp.g_lane[3].u_lane._14471_/Y (NOR2X2)
+     2    0.008    0.077    0.090    3.540 v u_pp.g_lane[3].u_lane._14481_/Y (NAND3X2)
+     2    0.010    0.029    0.088    3.628 v place48425/Y (BUFX3)
+     2    0.010    0.053    0.181    3.810 ^ u_pp.g_lane[3].u_lane._14482_/Y (XOR3X2)
+     2    0.007    0.059    0.070    3.879 v u_pp.g_lane[3].u_lane._14490_/Y (NAND2X1P5)
+     1    0.004    0.020    0.073    3.953 v place47633/Y (BUFX3)
+     1    0.004    0.066    0.068    4.021 ^ u_pp.g_lane[3].u_lane._14491_/Y (NOR2X1)
+     2    0.023    0.036    0.091    4.113 ^ place47511/Y (BUFX6)
+     1    0.008    0.061    0.069    4.182 v u_pp.g_lane[3].u_lane._14871_/Y (NAND2X1P5)
+     2    0.009    0.028    0.082    4.264 v place47384/Y (BUFX3)
+     1    0.006    0.049    0.054    4.318 ^ u_pp.g_lane[3].u_lane._15629_/Y (NOR2X2)
+     1    0.007    0.042    0.055    4.373 v u_pp.g_lane[3].u_lane._16054_/Y (NAND2X2)
+     1    0.008    0.044    0.049    4.422 ^ u_pp.g_lane[3].u_lane._16107_/Y (NAND3X2)
+     2    0.051    0.030    0.080    4.502 ^ place47134/Y (BUFX16)
+     4    0.020    0.033    0.083    4.585 ^ place47133/Y (BUFX6)
+     2    0.009    0.058    0.070    4.654 v u_pp.g_lane[3].u_lane._16485_/Y (AOI2B1X2)
+     1    0.008    0.079    0.088    4.742 ^ u_pp.g_lane[3].u_lane._16487_/Y (AOAI211X2)
+     1    0.032    0.211    0.224    4.967 ^ u_pp.g_lane[3].u_lane._16488_/Y (XOR2X2)
+                   0.211    0.004    4.971 ^ u_pp.g_lane[3].u_lane._20522_/D (DFFQX1)
+                                     4.971   data arrival time
+
+                           10.000   10.000   clock clk (rise edge)
+                            0.000   10.000   clock source latency
+     1    0.032    0.058    0.040   10.040 ^ clk (in)
+     2    0.101    0.030    0.066   10.106 ^ wire91670/Y (BUFX24)
+     1    0.078    0.027    0.085   10.192 ^ wire91669/Y (BUFX24)
+     1    0.096    0.031    0.074   10.266 ^ wire91668/Y (BUFX24)
+     1    0.008    0.017    0.073   10.339 ^ clkbuf_regs_0_clk/Y (BUFX16)
+     2    0.176    0.074    0.089   10.428 ^ clkbuf_0_clk_regs/Y (BUFX16)
+     2    0.084    0.043    0.103   10.530 ^ clkbuf_1_1_0_clk_regs/Y (BUFX16)
+     4    0.215    0.086    0.111   10.641 ^ clkbuf_2_3_0_clk_regs/Y (BUFX16)
+     8    0.137    0.063    0.146   10.787 ^ clkbuf_4_15_0_clk_regs/Y (BUFX16)
+     4    0.098    0.031    0.076   10.864 ^ max_length91685/Y (BUFX24)
+     6    0.103    0.049    0.099   10.963 ^ clkbuf_8_246_0_clk_regs/Y (BUFX16)
+     5    0.021    0.021    0.073   11.036 ^ clkbuf_leaf_611_clk_regs/Y (BUFX16)
+                   0.021    0.001   11.037 ^ u_pp.g_lane[3].u_lane._20522_/CK (DFFQX1)
+                           -0.250   10.787   clock uncertainty
+                            0.090   10.877   clock reconvergence pessimism
+                           -0.069   10.808   library setup time
+                                    10.808   data required time
+---------------------------------------------------------------------------------
+                                    10.808   data required time
+                                    -4.971   data arrival time
+---------------------------------------------------------------------------------
+                                     5.837   slack (MET)
+
+

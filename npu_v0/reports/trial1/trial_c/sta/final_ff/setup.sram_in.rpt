@@ -1,0 +1,63 @@
+Startpoint: u_buf._9512_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_buf.g_act[1].u_ram.u_macro
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock source latency
+     1    0.036    0.064    0.049    0.049 ^ clk (in)
+     2    0.107    0.031    0.076    0.125 ^ wire91670/Y (BUFX24)
+     1    0.082    0.028    0.098    0.223 ^ wire91669/Y (BUFX24)
+     1    0.098    0.031    0.084    0.307 ^ wire91668/Y (BUFX24)
+     1    0.010    0.017    0.083    0.389 ^ clkbuf_regs_0_clk/Y (BUFX16)
+     2    0.180    0.075    0.099    0.489 ^ clkbuf_0_clk_regs/Y (BUFX16)
+     2    0.127    0.059    0.124    0.613 ^ clkbuf_1_0_0_clk_regs/Y (BUFX16)
+     4    0.195    0.081    0.136    0.749 ^ clkbuf_2_1_0_clk_regs/Y (BUFX16)
+    16    0.363    0.142    0.179    0.928 ^ clkbuf_4_5_0_clk_regs/Y (BUFX16)
+     1    0.239    0.071    0.172    1.100 ^ clkbuf_8_86_0_clk_regs/Y (BUFX16)
+     6    0.092    0.037    0.221    1.321 ^ wire91692/Y (BUFX24)
+    10    0.043    0.028    0.090    1.411 ^ clkbuf_leaf_352_clk_regs/Y (BUFX16)
+                   0.028    0.001    1.413 ^ u_buf._9512_/CK (DFFQX1)
+     1    0.007    0.046    0.163    1.575 ^ u_buf._9512_/Q (DFFQX1)
+     1    0.003    0.019    0.065    1.640 ^ hold94306/Y (BUFX3)
+     1    0.008    0.027    0.061    1.701 ^ hold92621/Y (BUFX3)
+     2    0.695    0.119    0.129    1.831 ^ place87799/Y (BUFX12)
+     2    0.024    0.204    1.018    2.849 v u_buf._5950_/Y (INVX6)
+     6    0.672    0.036    0.141    2.990 v place81248/Y (BUFX44)
+     2    0.011    0.067    0.957    3.947 v place81247/Y (BUFX3)
+     1    0.006    0.074    0.078    4.025 ^ u_buf._8184_/Y (MUXI2X2)
+     1    0.008    0.022    0.081    4.106 ^ place66916/Y (BUFX6)
+     1    0.598    0.067    0.095    4.202 ^ wire91307/Y (BUFX16)
+                   1.235    0.488    4.690 ^ u_buf.g_act[1].u_ram.u_macro/A_DIN[38] (RM_IHPSG13_1P_1024x64_c2_bm_bist)
+                                     4.690   data arrival time
+
+                           10.000   10.000   clock clk (rise edge)
+                            0.000   10.000   clock source latency
+     1    0.032    0.058    0.040   10.040 ^ clk (in)
+     2    0.101    0.030    0.066   10.106 ^ wire91670/Y (BUFX24)
+     1    0.046    0.037    0.088   10.194 ^ delaybuf_0_clk/Y (BUFX12)
+     1    0.044    0.028    0.073   10.267 ^ delaybuf_1_clk/Y (BUFX16)
+     1    0.046    0.029    0.070   10.337 ^ delaybuf_2_clk/Y (BUFX16)
+     1    0.043    0.028    0.070   10.407 ^ delaybuf_3_clk/Y (BUFX16)
+     1    0.046    0.029    0.069   10.475 ^ delaybuf_4_clk/Y (BUFX16)
+     1    0.042    0.027    0.070   10.545 ^ delaybuf_5_clk/Y (BUFX16)
+     1    0.048    0.046    0.082   10.627 ^ delaybuf_6_clk/Y (BUFX8)
+     2    0.138    0.062    0.096   10.723 ^ clkbuf_0_clk/Y (BUFX16)
+     2    0.097    0.046    0.100   10.823 ^ clkbuf_1_1__f_clk/Y (BUFX16)
+     1    0.081    0.027    0.064   10.888 ^ max_length91676/Y (BUFX24)
+     1    0.071    0.026    0.076   10.964 ^ wire91674/Y (BUFX24)
+                   0.043    0.010   10.973 ^ u_buf.g_act[1].u_ram.u_macro/A_CLK (RM_IHPSG13_1P_1024x64_c2_bm_bist)
+                           -0.250   10.723   clock uncertainty
+                            0.019   10.742   clock reconvergence pessimism
+                           -0.647   10.095   library setup time
+                                    10.095   data required time
+---------------------------------------------------------------------------------
+                                    10.095   data required time
+                                    -4.690   data arrival time
+---------------------------------------------------------------------------------
+                                     5.406   slack (MET)
+
+

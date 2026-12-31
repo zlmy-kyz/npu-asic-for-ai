@@ -1,0 +1,37 @@
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _0_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (propagated)
+                            2.000    2.000 v input external delay
+     1    0.008    0.058    0.030    2.030 v rst_n (in)
+     1    0.018    0.124    0.187    2.217 v input76124/Y (BUFX2)
+                   0.124    0.001    2.218 v _0_/D (DFFQX1)
+                                     2.218   data arrival time
+
+                            0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock source latency
+     2    0.321    1.157    0.936    0.936 ^ clk (in)
+     1    0.010    0.093    0.488    1.424 ^ clkbuf_regs_0_clk/Y (BUFX16)
+     2    0.174    0.173    0.270    1.694 ^ clkbuf_0_clk_regs/Y (BUFX16)
+     2    0.140    0.146    0.297    1.991 ^ clkbuf_1_0_0_clk_regs/Y (BUFX16)
+     4    0.196    0.192    0.317    2.308 ^ clkbuf_2_1_0_clk_regs/Y (BUFX16)
+    16    0.350    0.330    0.422    2.730 ^ clkbuf_4_5_0_clk_regs/Y (BUFX16)
+     6    0.102    0.118    0.365    3.095 ^ clkbuf_8_85_0_clk_regs/Y (BUFX16)
+     9    0.045    0.066    0.204    3.299 ^ clkbuf_leaf_1072_clk_regs/Y (BUFX16)
+                   0.066    0.001    3.301 ^ _0_/CK (DFFQX1)
+                            0.100    3.401   clock uncertainty
+                            0.000    3.401   clock reconvergence pessimism
+                            0.050    3.451   library hold time
+                                     3.451   data required time
+---------------------------------------------------------------------------------
+                                     3.451   data required time
+                                    -2.218   data arrival time
+---------------------------------------------------------------------------------
+                                    -1.233   slack (VIOLATED)
+
+

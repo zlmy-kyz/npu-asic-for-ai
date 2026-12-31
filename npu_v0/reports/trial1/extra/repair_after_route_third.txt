@@ -1,0 +1,17 @@
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0094] Found 667 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 667 out of 667 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |    TNS     |  Viol  |  Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpoint
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -1.614 |     -252.6 |    667 | u_pp.g_lane\[0\].u_lane._20647_/D
+    final |       0 |    2424 |      121 |      0 |   170 |    +0.0% |    0.014 |        0.0 |    592 | u_pp.g_lane\[1\].u_lane._20529_/D
+[INFO RSZ-0040] Inserted 121 buffers.
+[INFO RSZ-0051] Resized 2424 instances: 2424 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 170 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 769.12s
+[INFO RSZ-0046] Found 100 endpoints with hold violations.
+    final |       0 |      99 |            0 |    +0.0% |   0.150 |   0.000 | u_regs._2908_/D
+[INFO RSZ-0032] Inserted 99 hold buffers.
+[INFO RSZ-0506] Runtime: 11.07s
