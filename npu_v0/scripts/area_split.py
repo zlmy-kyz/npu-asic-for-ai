@@ -7,6 +7,12 @@ of that multiplier's registers:
   mul_big    x1 * m1, up to and including p_lo2, p_hi2, p3
   mul_small  small7 * m_in, up to and including sp8
   rest       everything else in the lane
+Outside the lanes (4-lane version), in the same way:
+  out.queue      the waiting rows and the selectors in front of them
+  out.to_x1      selectors that feed stage 1 of the lanes: the queue, out_c, the average
+  out.bias1      the bias that is chosen early, with its 8:1 selector
+  out.halves     old_lo, old_hi, q_first: words used or built in two halves
+  out.other      parameters, pooling, control, and cells that serve several of these
 """
 import collections, json, re, sys
 from netlist_nv0 import Netlist, cell_areas, SRAM
@@ -26,7 +32,7 @@ def block(c):
 
 
 reg = {c: N.reg(c) for c in C if N.is_ff(c)}
-local = lambda c: reg[c][0].rsplit(".", 1)[-1]
+local = lambda c: re.sub(r"(\[\d+\])+$", "", reg[c][0].rsplit(".", 1)[-1])
 # endpoints reached by every combinational cell (fan-out cone up to the next register)
 drv = {}
 sinks = collections.defaultdict(list)
@@ -52,6 +58,14 @@ def reach(c):
     memo[c] = frozenset(r); return memo[c]
 
 
+OUT = {"queue": {"queue"}, "to_x1": {"x1"}, "bias1": {"bias1"}, "halves": {"old_lo", "old_hi", "old", "q_first", "pw_data"}}
+
+
+def out_part(c):
+    r = {local(c)} if c in reg else reach(c)
+    return "out." + next((n for n, s in OUT.items() if r and r <= s), "other")
+
+
 def part(c):
     r = {local(c)} if c in reg else reach(c)
     return "mul_big" if r and r <= BIG else "mul_small" if r and r <= SMALL else "rest"
@@ -65,7 +79,7 @@ for c, v in C.items():
     a = A[v["type"]]; keys = [B[block(c)]]
     m = LANE.match(c)
     if m: keys += [L[part(c)], L[f"lane{m.group(2)}"], L[f"lane{m.group(2)}.{part(c)}"]]
-    elif block(c) == "u_pp" or N.top == "npu_pp": keys += [L["outside_lanes"]]
+    elif block(c) == "u_pp" or N.top == "npu_pp": keys += [L["outside_lanes"], L[out_part(c)]]
     for k in keys:
         if v["type"] == SRAM: k["sram"] += 1; k["sram_area"] += a; continue
         k["cells"] += 1; k["area"] += a

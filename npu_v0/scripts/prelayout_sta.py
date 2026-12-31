@@ -36,7 +36,13 @@ PP = [
     ("pp_mul_add", L + r"p_(lo|hi)2", L + r"p3", "more"),
     ("pp_round1", L + r"p3", L + r"hi4", "more"),
     ("pp_clamp", L + r"y5", L + r"(q|pw_data)", "more"),
-    ("pp_bias_to_x1", r"bias", L + r"x1", "more"),
+    ("pp_bias_to_x1", r"(g_lane\[\d+\]\.u_lane\.)?bias1?", L + r"x1", "more"),
+    # 4 lanes only: rows wait in a queue, the bias is chosen one cycle early
+    ("pp_queue_to_x1", r"queue(\[\d+\])*", L + r"x1", "task4"),
+    ("pp_half_qv_to_x1", r"(half|qv)", L + r"x1", "fanout4"),
+    ("pp_row_to_bias1", r"(row|half|qv)", r"(g_lane\[\d+\]\.u_lane\.)?bias1", "task4"),
+    ("pp_pop_to_queue", r"(half|qv)", r"queue(\[\d+\])*", "fanout4"),
+    ("pp_wait_to_7", r"(" + L + r"(q_wait(\[\d+\])*|old)|old_lo)", L + r"(big7|small7)", "more4"),
     ("pp_row_to_x1", r"(g_lane\[\d+\]\.u_lane\.)?(pool_go|go_pool|go_sum)", L + r"x1", "fanout"),
     ("pp_sum_to_x1", L + r"(b10|big10)", L + r"x1", "more"),
 ]
@@ -53,12 +59,42 @@ TOP = [
     ("buf", r"u_buf\..*", r"u_buf\..*", "more"),
     ("dma", r"u_dma\..*", r"u_dma\..*", "more"),
     ("regs", r"u_regs\..*", r"u_regs\..*", "more"),
+    ("array_out_c_to_x1", r"u_array\..*(out_c|sh_out)", r"u_pp\." + L + r"x1", "task"),
     ("array_out_c_to_pp", r"u_array\..*(out_c|sh_out)", r"u_pp\..*", "more"),
     ("array_row_to_pp", r"u_array\..*(out_row|out_valid)", r"u_pp\..*", "fanout"),
     ("pp_to_ctrl", r"u_pp\..*", r"u_ctrl\..*", "more"),
     ("ctrl_to_pp", r"u_ctrl\..*", r"u_pp\..*", "fanout"),
     ("core_rst_n", r"u_regs\.core_rst_n", r".*", "fanout"),
 ]
+
+# repair_design works by the position of the loads and nothing is placed, so now and then it leaves
+# a net as it is (core_rst_n of the 4-lane netlist, 565 loads; in the 8-lane netlist it built a tree).
+# Nets that still have more than 200 loads get a plain tree here, 10 loads to a buffer. Every such net
+# is reported (TREE lines), and the number of connected inputs must be the same before and after.
+TREE = """
+set block [ord::get_db_block]
+proc connected {} { set n 0; foreach i [[ord::get_db_block] getInsts] { foreach t [$i getITerms] { if {[$t isInputSignal] && [$t getNet] ne "NULL"} { incr n } } }; return $n }
+set tree_n 0; set tree_before [connected]
+foreach net [$block getNets] {
+  if {[$net getSigType] ne "SIGNAL" || [$net getName] eq "clk"} { continue }
+  set loads {}
+  foreach t [$net getITerms] { if {[$t isInputSignal]} { lappend loads $t } }
+  if {[llength $loads] <= 200} { continue }
+  puts "TREE [$net getName] [llength $loads]"
+  foreach cell {BUFX3 BUFX6} {
+    if {[llength $loads] <= 10} { break }
+    set next {}
+    for {set i 0} {$i < [llength $loads]} {incr i 10} {
+      set b [odb::dbInst_create $block [[ord::get_db] findMaster $cell] tree_buf_$tree_n]
+      set w [odb::dbNet_create $block tree_net_$tree_n]; incr tree_n
+      foreach t [lrange $loads $i [expr $i + 9]] { $t disconnect; $t connect $w }
+      [$b findITerm Y] connect $w; [$b findITerm A] connect $net
+      lappend next [$b findITerm A]
+    }
+    set loads $next
+  }
+}
+if {[connected] != $tree_before + $tree_n} { puts "TREE lost connections: $tree_before + $tree_n, now [connected]"; exit 1 }""".strip()
 
 
 def main():
@@ -72,6 +108,9 @@ def main():
     def pins(rx, side):
         if rx == "SRAM": return [f"{esc(m)}/A_CLK" for m in mems] if side == "s" else ["@SRAM_IN"]
         return [f"{esc(c)}/{'CK' if side == 's' else 'D'}" for c, (n, b) in regs.items() if re.fullmatch(rx, n)]
+    # classes of the 4-lane version ("...4") exist only if the netlist has a queue
+    four = any(re.search(r"(^|\.)queue(\[|$)", n) for n, _ in regs.values())
+    classes = [(n, s, e, k.rstrip("4")) for n, s, e, k in classes if four or not k.endswith("4")]
     names = os.path.join(out, "classes.tcl"); size = {}
     with open(names, "w") as f:
         f.write("set memin {}\n")
@@ -92,7 +131,7 @@ def main():
             ban = [l.split("#")[0].strip() for l in open(f"{HERE}/../flow/ez130_exclude.cells")]
             t += [f"set_dont_use [get_lib_cells */{c}]" for c in ban if c]
             t += ["initialize_floorplan -utilization 60 -aspect_ratio 1 -core_space 5 -site CoreSite", "buffer_ports -inputs -outputs",
-                  "repair_design", "puts \"AREA [rsz::design_area]\"", f"write_verilog {out}/buffered.nl.v"]
+                  "repair_design", TREE, "puts \"AREA [rsz::design_area]\"", f"write_verilog {out}/buffered.nl.v"]
         t += [f"puts \"WS {tag} {corner} [worst_slack -max]\"",
               "proc one {tag corner name p} { if {[llength $p] == 0} { puts \"CAT $tag $corner $name none\"; return }; set p [lindex $p 0]; puts \"CAT $tag $corner $name [get_property $p slack] [get_full_name [get_property $p startpoint]] [get_full_name [get_property $p endpoint]]\" }"]
         for n, s, e, k in classes:
@@ -126,6 +165,7 @@ def main():
             if w[0] == "WS": res["ws"].setdefault(w[1], {})[w[2]] = float(w[3])
             elif w[0] == "CAT": res["cat"].setdefault(w[1], {}).setdefault(w[2], {})[w[3]] = None if w[4] == "none" else {"slack": float(w[4]), "start": nm(w[5]), "end": nm(w[6])}
             elif w[0] == "DRV": res["drv"].setdefault(w[1], {})[w[2]] = {w[i]: int(w[i + 1]) for i in (3, 5)}
+            elif w[0] == "TREE": res.setdefault("tree_nets", {})[w[1]] = int(w[2])
             elif w[0] == "AREA": res["buffered_area"] = float(w[1])
             elif w[0] == "END": res["ends"].append([float(w[1]), nm(w[2]), nm(w[3])])
     json.dump(res, open(f"{out}/prelayout_sta.json", "w"), indent=1)

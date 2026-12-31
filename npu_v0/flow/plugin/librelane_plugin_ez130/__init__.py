@@ -15,6 +15,7 @@ SYNTH_GENERIC_ABC: true puts the pass back (before / after comparison only).
 """
 import os
 from decimal import Decimal
+from typing import Optional
 from librelane.config import Variable
 from librelane.steps import Step
 from librelane.steps.openroad import DetailedRouting
@@ -27,6 +28,7 @@ class EZ130Synthesis(Synthesis):
     name = "Synthesis"
     config_vars = Synthesis.config_vars + [
         Variable("SYNTH_GENERIC_ABC", bool, "Run LibreLane's generic abc pass before technology mapping.", default=False),
+        Variable("SYNTH_BOOTH_SKIP", Optional[str], "Yosys selection of multipliers that the booth pass leaves alone; unset: none."),
     ]
 
     def get_script_path(self):

@@ -1,0 +1,37 @@
+Startpoint: u_ctrl._1801_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_buf.g_act[1].u_ram.u_macro
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.150    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.150    0.000    0.000 ^ u_ctrl._1801_/CK (DFFQX1)
+     9    0.016    0.248    0.547    0.547 ^ u_ctrl._1801_/Q (DFFQX1)
+     5    0.012    0.153    0.208    0.755 v u_buf._4148_/Y (NAND2X3)
+     3    0.005    0.174    0.219    0.974 ^ u_buf._8096_/Y (NOR2X1)
+     2    0.005    0.099    0.153    1.126 v u_buf._8108_/Y (NOR2X1)
+    10    0.014    0.120    0.140    1.266 ^ u_buf._8109_/Y (INVX2)
+     2    0.003    0.065    0.107    1.374 v u_buf._8346_/Y (NOR2X1)
+     1    0.002    0.051    0.075    1.449 ^ u_buf._8348_/Y (NAND2BX1)
+     1    0.002    0.089    0.110    1.559 v u_buf._8349_/Y (OAI21X1)
+     2    0.016    0.093    0.206    1.765 v u_buf._8350_/Y (BUFX3)
+                   0.123    0.000    1.765 v u_buf.g_act[1].u_ram.u_macro/A_WEN (RM_IHPSG13_1P_1024x64_c2_bm_bist)
+                                     1.765   data arrival time
+
+                   0.150   10.000   10.000   clock clk (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.250    9.750   clock uncertainty
+                            0.000    9.750   clock reconvergence pessimism
+                                     9.750 ^ u_buf.g_act[1].u_ram.u_macro/A_CLK (RM_IHPSG13_1P_1024x64_c2_bm_bist)
+                           -0.414    9.336   library setup time
+                                     9.336   data required time
+---------------------------------------------------------------------------------
+                                     9.336   data required time
+                                    -1.765   data arrival time
+---------------------------------------------------------------------------------
+                                     7.571   slack (MET)
+
+
