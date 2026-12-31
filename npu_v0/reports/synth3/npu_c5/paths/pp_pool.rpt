@@ -1,0 +1,44 @@
+Startpoint: u_pp._16410_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_pp._17729_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.150    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.150    0.000    0.000 ^ u_pp._16410_/CK (DFFQX1)
+     1    0.004    0.077    0.436    0.436 v u_pp._16410_/Q (DFFQX1)
+     5    0.008    0.060    0.084    0.520 ^ u_pp._11570_/Y (INVX3)
+    10    0.018    0.119    0.201    0.721 ^ u_pp._11571_/Y (BUFX3)
+    10    0.015    0.105    0.217    0.938 ^ u_pp._11572_/Y (BUFX3)
+     3    0.006    0.164    0.187    1.125 v u_pp._11597_/Y (NAND2X1)
+     3    0.007    0.262    0.277    1.403 ^ u_pp._11598_/Y (XNOR2X1)
+     2    0.003    0.176    0.253    1.655 v u_pp._11602_/Y (NAND4X2)
+     1    0.002    0.102    0.156    1.811 ^ u_pp._11603_/Y (NOR2X1)
+     4    0.007    0.086    0.259    2.070 ^ u_pp._11660_/Y (AO21X2)
+     1    0.002    0.071    0.104    2.174 v u_pp._11674_/Y (NAND2X1)
+     3    0.007    0.109    0.183    2.356 v u_pp._11678_/Y (AND2X1)
+     2    0.004    0.116    0.151    2.508 ^ u_pp._11682_/Y (OAI21X2)
+     1    0.002    0.077    0.115    2.622 v u_pp._11685_/Y (NAND2X1)
+     2    0.003    0.076    0.092    2.715 ^ u_pp._11687_/Y (NAND2X1)
+     1    0.003    0.072    0.089    2.804 v u_pp._11691_/Y (NOR2X1)
+     1    0.002    0.137    0.165    2.969 ^ u_pp._11694_/Y (OAOI211X2)
+     1    0.001    0.037    0.164    3.133 ^ u_pp._11695_/Y (BUFX3)
+                   0.037    0.000    3.133 ^ u_pp._17729_/D (DFFQX1)
+                                     3.133   data arrival time
+
+                   0.150   10.000   10.000   clock clk (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.250    9.750   clock uncertainty
+                            0.000    9.750   clock reconvergence pessimism
+                                     9.750 ^ u_pp._17729_/CK (DFFQX1)
+                           -0.081    9.669   library setup time
+                                     9.669   data required time
+---------------------------------------------------------------------------------
+                                     9.669   data required time
+                                    -3.133   data arrival time
+---------------------------------------------------------------------------------
+                                     6.536   slack (MET)
+
+

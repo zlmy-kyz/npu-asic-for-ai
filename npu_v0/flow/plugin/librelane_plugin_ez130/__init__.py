@@ -31,6 +31,7 @@ class EZ130Synthesis(Synthesis):
     config_vars = Synthesis.config_vars + [
         Variable("SYNTH_GENERIC_ABC", bool, "Run LibreLane's generic abc pass before technology mapping.", default=False),
         Variable("SYNTH_BOOTH_SKIP", Optional[str], "Yosys selection of multipliers that the booth pass leaves alone; unset: none."),
+        Variable("SYNTH_KEEP_FFS", Optional[str], "Yosys selection of wires; the flip-flops that drive them are copies on purpose and are not merged. unset: none."),
     ]
 
     def get_script_path(self):

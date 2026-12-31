@@ -1,0 +1,37 @@
+Startpoint: u_regs._3072_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_buf.g_act[0].u_ram.u_macro
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.150    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.150    0.000    0.000 ^ u_regs._3072_/CK (DFFQX1)
+     6    0.009    0.152    0.474    0.474 ^ u_regs._3072_/Q (DFFQX1)
+    10    0.015    0.239    0.297    0.771 ^ fanout307/Y (BUFX1)
+    10    0.083    1.209    1.043    1.815 ^ fanout255/Y (BUFX1)
+    10    0.017    0.118    0.541    2.356 ^ u_buf._4184_/Y (BUFX6)
+     1    0.001    0.120    0.181    2.537 v u_buf._4206_/Y (NAND3X1)
+     3    0.004    0.169    0.207    2.743 ^ u_buf._4217_/Y (NOR2BX1)
+     2    0.003    0.078    0.132    2.875 v u_buf._8353_/Y (NOR2X1)
+     1    0.002    0.055    0.236    3.111 v u_buf._8355_/Y (AO31X2)
+     2    0.016    0.093    0.190    3.301 v u_buf._8356_/Y (BUFX3)
+                   0.123    0.000    3.301 v u_buf.g_act[0].u_ram.u_macro/A_WEN (RM_IHPSG13_1P_1024x64_c2_bm_bist)
+                                     3.301   data arrival time
+
+                   0.150   10.000   10.000   clock clk (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.250    9.750   clock uncertainty
+                            0.000    9.750   clock reconvergence pessimism
+                                     9.750 ^ u_buf.g_act[0].u_ram.u_macro/A_CLK (RM_IHPSG13_1P_1024x64_c2_bm_bist)
+                           -0.414    9.336   library setup time
+                                     9.336   data required time
+---------------------------------------------------------------------------------
+                                     9.336   data required time
+                                    -3.301   data arrival time
+---------------------------------------------------------------------------------
+                                     6.035   slack (MET)
+
+

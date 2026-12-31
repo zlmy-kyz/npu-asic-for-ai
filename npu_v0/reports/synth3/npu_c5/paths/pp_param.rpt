@@ -1,0 +1,36 @@
+Startpoint: u_pp._16442_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_pp._18272_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.150    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.150    0.000    0.000 ^ u_pp._16442_/CK (DFFQX1)
+     7    0.011    0.170    0.489    0.489 ^ u_pp._16442_/Q (DFFQX1)
+    10    0.019    0.127    0.254    0.743 ^ u_pp._09333_/Y (BUFX3)
+    10    0.018    0.117    0.230    0.973 ^ u_pp._11000_/Y (BUFX3)
+     1    0.002    0.122    0.209    1.182 ^ u_pp._11111_/Y (MUXI2X1)
+     1    0.001    0.148    0.207    1.389 v u_pp._11556_/Y (OAI211X1)
+     6    0.012    0.421    0.408    1.797 ^ u_pp._12444_/Y (AOI22X1)
+     3    0.010    0.412    0.534    2.331 v u_pp._09806_/Y (NAND3X1)
+     2    0.008    0.238    0.382    2.713 v u_pp._09807_/Y (NAND2BX1)
+     1    0.001    0.084    0.119    2.831 ^ u_pp._09829_/Y (NOR2X3)
+                   0.084    0.000    2.831 ^ u_pp._18272_/D (DFFQX1)
+                                     2.831   data arrival time
+
+                   0.150   10.000   10.000   clock clk (rise edge)
+                            0.000   10.000   clock network delay (ideal)
+                           -0.250    9.750   clock uncertainty
+                            0.000    9.750   clock reconvergence pessimism
+                                     9.750 ^ u_pp._18272_/CK (DFFQX1)
+                           -0.092    9.658   library setup time
+                                     9.658   data required time
+---------------------------------------------------------------------------------
+                                     9.658   data required time
+                                    -2.831   data arrival time
+---------------------------------------------------------------------------------
+                                     6.827   slack (MET)
+
+

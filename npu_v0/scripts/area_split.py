@@ -7,6 +7,8 @@ of that multiplier's registers:
   mul_big    x1 * m1, up to and including p_lo2, p_hi2, p3
   mul_small  small7 * m_in, up to and including sp8
   rest       everything else in the lane
+In the RTL of 7d43014 (spec v0.11) mul_big ends with hi4 and mul_small with r9: both include
+their first rounding, which belonged to "rest" before.
 Outside the lanes (4-lane version), in the same way:
   out.queue      the waiting rows and the selectors in front of them
   out.to_x1      selectors that feed stage 1 of the lanes: the queue, out_c, the average
@@ -71,6 +73,8 @@ def part(c):
     return "mul_big" if r and r <= BIG else "mul_small" if r and r <= SMALL else "rest"
 
 
+if any(local(c) == "a0" for c in reg):         # RTL 7d43014: other stages, the rounding is part of the multiplication
+    BIG, SMALL = {"s2", "c2", "s3", "c3", "hi4"}, {"s8", "c8", "neg8", "r9"}; OUT["to_x1"] = {"a0", "b0"}
 res = {"run": run, "netlist": N.verilog, "area_total": tot, "blocks": {}, "lane_parts": {}, "ff_registers": {}}
 B = collections.defaultdict(lambda: {"cells": 0, "area": 0.0, "ff": 0, "ff_area": 0.0, "sram": 0, "sram_area": 0.0})
 L = collections.defaultdict(lambda: {"cells": 0, "area": 0.0, "ff": 0, "ff_area": 0.0})

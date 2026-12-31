@@ -57,7 +57,7 @@ for k, r in G.items():
     v = r["val"]; r["ffclk"] = (min(ff), max(ff), len(ff)); r["mclk"] = mc
     print(f"| {k} | {float(v['setup_ws']):+.3f} | {float(v['hold_ws']):+.3f} | {v['slew_vio']} | {v['cap_vio']} | {v['wires']} | {min(ff):.3f} / {max(ff):.3f} / {max(ff) - min(ff):.3f} ({len(ff)}) | {' '.join(f'{x:.3f}' for x in mc.values())} |")
 print("\n== same path: class | data delay before layout | final | ratio | slack before | final | same start and end pins")
-for n in ("pp_mul_m1", "pp_mul_x1", "array_acc", "array_mult", "sram_out"):
+for n in [x for x in ("pp_mul_m1", "pp_mul_x1", "pp_add_bias", "pp_mul3_round", "pp_round2_e4", "pp_short_r9", "ctrl", "array_acc", "array_mult", "sram_out") if x in P["kinds"] and (x != "ctrl" or "pp_mul3_round" in P["kinds"])]:
     a = path(f"{pre}/{n}.rpt"); b = path(f"{sta}/final_ss/setup.same_{n}.rpt"); w = path(f"{sta}/final_ss/setup.{n}.rpt"); m = path(f"{sta}/cts_ss/setup.same_{n}.rpt")
     print(f"| {n} | {a['data']:.2f} | cts {m['data']:.2f} | {b['data']:.2f} | {b['data'] / a['data']:.2f} | {a['slack']:+.2f} | {b['slack']:+.2f} | worst of class: {w['data']:.2f} ({w['data'] / a['data']:.2f}x), {w['slack']:+.2f}, gates {a['gates']} -> {b['gates']} |")
     S.setdefault("same", {})[n] = {"pre": a, "cts": m, "final": b, "worst": w}

@@ -1,0 +1,54 @@
+Startpoint: u_buf.g_wgt[0].u_ram.u_macro
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_buf._8924_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock clk (rise edge)
+                              0.0000    0.0000   clock source latency
+     1    0.0363    0.0968    0.0737    0.0737 ^ clk (in)
+     2    0.1089    0.0541    0.1220    0.1957 ^ wire92417/Y (BUFX24)
+     1    0.0467    0.0427    0.1243    0.3200 ^ delaybuf_0_clk/Y (BUFX16)
+     1    0.0475    0.0430    0.1138    0.4338 ^ delaybuf_1_clk/Y (BUFX16)
+     1    0.0453    0.0420    0.1143    0.5481 ^ delaybuf_2_clk/Y (BUFX16)
+     1    0.0434    0.0522    0.1211    0.6692 ^ delaybuf_3_clk/Y (BUFX12)
+     1    0.0443    0.0655    0.1383    0.8076 ^ delaybuf_4_clk/Y (BUFX8)
+     1    0.0445    0.0658    0.1447    0.9522 ^ delaybuf_5_clk/Y (BUFX8)
+     1    0.0432    0.0522    0.1304    1.0826 ^ delaybuf_6_clk/Y (BUFX12)
+     2    0.1415    0.0961    0.1532    1.2358 ^ clkbuf_0_clk/Y (BUFX16)
+     2    0.0838    0.0640    0.1610    1.3968 ^ clkbuf_1_0__f_clk/Y (BUFX16)
+     2    0.1046    0.0521    0.1298    1.5266 ^ wire92421/Y (BUFX24)
+                    0.0754    0.0116    1.5383 ^ u_buf.g_wgt[0].u_ram.u_macro/A_CLK (RM_IHPSG13_1P_1024x64_c2_bm_bist)
+     1    0.0075    0.0460    4.5991    6.1374 ^ u_buf.g_wgt[0].u_ram.u_macro/A_DOUT[44] (RM_IHPSG13_1P_1024x64_c2_bm_bist)
+                    0.0345    0.0002    6.1376 ^ u_buf._8924_/D (DFFQX1)
+                                        6.1376   data arrival time
+
+                             10.0000   10.0000   clock clk (rise edge)
+                              0.0000   10.0000   clock source latency
+     1    0.0323    0.0882    0.0600   10.0600 ^ clk (in)
+     2    0.1030    0.0518    0.1066   10.1666 ^ wire92417/Y (BUFX24)
+     1    0.0767    0.0416    0.1119   10.2785 ^ wire92416/Y (BUFX24)
+     1    0.0949    0.0481    0.1031   10.3816 ^ wire92415/Y (BUFX24)
+     1    0.0100    0.0251    0.1007   10.4823 ^ clkbuf_regs_0_clk/Y (BUFX16)
+     2    0.1743    0.1129    0.1310   10.6133 ^ clkbuf_0_clk_regs/Y (BUFX16)
+     2    0.0819    0.0634    0.1621   10.7754 ^ clkbuf_1_0_0_clk_regs/Y (BUFX16)
+     1    0.0955    0.0483    0.0995   10.8749 ^ max_length92424/Y (BUFX24)
+     3    0.1037    0.0745    0.1389   11.0138 ^ clkbuf_2_0_0_clk_regs/Y (BUFX16)
+     2    0.0667    0.0539    0.1248   11.1386 ^ wire92426/Y (BUFX16)
+    16    0.2049    0.1301    0.1665   11.3050 ^ clkbuf_4_1_0_clk_regs/Y (BUFX16)
+     7    0.0905    0.0683    0.1622   11.4672 ^ clkbuf_8_28_0_clk_regs/Y (BUFX16)
+     8    0.0309    0.0354    0.1068   11.5740 ^ clkbuf_leaf_103_clk_regs/Y (BUFX16)
+                    0.0354    0.0007   11.5746 ^ u_buf._8924_/CK (DFFQX1)
+                             -0.2500   11.3246   clock uncertainty
+                              0.0291   11.3537   clock reconvergence pessimism
+                             -0.0614   11.2923   library setup time
+                                       11.2923   data required time
+-------------------------------------------------------------------------------------
+                                       11.2923   data required time
+                                       -6.1376   data arrival time
+-------------------------------------------------------------------------------------
+                                        5.1546   slack (MET)
+
+

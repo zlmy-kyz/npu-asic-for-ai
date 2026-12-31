@@ -1,0 +1,42 @@
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _0_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (propagated)
+                            2.000    2.000 v input external delay
+     1    0.008    0.058    0.030    2.030 v rst_n (in)
+     1    0.002    0.036    0.115    2.145 v input91801/Y (BUFX2)
+                   0.036    0.000    2.145 v _0_/D (DFFQX1)
+                                     2.145   data arrival time
+
+                            0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock source latency
+     1    0.033    0.140    0.105    0.105 ^ clk (in)
+     2    0.101    0.080    0.196    0.300 ^ wire92417/Y (BUFX24)
+     1    0.073    0.063    0.178    0.478 ^ wire92416/Y (BUFX24)
+     1    0.090    0.072    0.169    0.647 ^ wire92415/Y (BUFX24)
+     1    0.008    0.038    0.159    0.806 ^ clkbuf_regs_0_clk/Y (BUFX16)
+     2    0.167    0.168    0.239    1.045 ^ clkbuf_0_clk_regs/Y (BUFX16)
+     2    0.099    0.112    0.266    1.310 ^ clkbuf_1_1_0_clk_regs/Y (BUFX16)
+     1    0.071    0.062    0.184    1.494 ^ max_length92425/Y (BUFX24)
+     3    0.136    0.142    0.238    1.733 ^ clkbuf_2_2_0_clk_regs/Y (BUFX16)
+     2    0.092    0.105    0.240    1.973 ^ wire92428/Y (BUFX16)
+    16    0.310    0.294    0.369    2.342 ^ clkbuf_4_11_0_clk_regs/Y (BUFX16)
+     7    0.078    0.098    0.304    2.647 ^ clkbuf_8_186_0_clk_regs/Y (BUFX16)
+    10    0.031    0.054    0.180    2.827 ^ clkbuf_leaf_1158_clk_regs/Y (BUFX16)
+                   0.054    0.001    2.828 ^ _0_/CK (DFFQX1)
+                            0.100    2.928   clock uncertainty
+                            0.000    2.928   clock reconvergence pessimism
+                            0.060    2.988   library hold time
+                                     2.988   data required time
+---------------------------------------------------------------------------------
+                                     2.988   data required time
+                                    -2.145   data arrival time
+---------------------------------------------------------------------------------
+                                    -0.843   slack (VIOLATED)
+
+

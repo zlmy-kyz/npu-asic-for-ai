@@ -107,7 +107,7 @@ def main():
     sdc = [f for f in find("*-openroad-cts/resolved.sdc")][0]
     # start and end pin of the worst pre-layout path, for the "same path" comparison
     same = []
-    for n in ("pp_mul_m1", "pp_mul_x1", "array_acc", "array_mult", "sram_out"):
+    for n in [x for x in ("pp_mul_m1", "pp_mul_x1", "pp_add_bias", "pp_mul3_round", "pp_round2_e4", "pp_short_r9", "ctrl", "array_acc", "array_mult", "sram_out") if x in P["kinds"] and (x != "ctrl" or "pp_mul3_round" in P["kinds"])]:
         t = open(f"{pre}/{n}.rpt").read(); esc = lambda x: x.replace("[", "\\[").replace("]", "\\]")
         s = re.search(r"Startpoint: (\S+)", t).group(1); e = re.search(r"Endpoint: (\S+)", t).group(1)
         same.append((n, "{" + esc(s) + ("/A_CLK" if "u_macro" in s else "/CK") + "}", "{" + esc(e) + "/D}"))

@@ -1,0 +1,19 @@
+not assigned: {}
+register | RTL | netlist
+| lane0.s2 | 160 | 151 | bits not there: [0, 1, 2, 3, 4, 39, 79, 119, 159]
+| lane0.c2 | 160 | 139 | bits not there: [0, 1, 2, 3, 4, 40, 41, 42, 43, 44, 80, 81, 82, 83, 84, 120, 121, 122, 123, 124, 159]
+| lane0.s3 | 64 | 53 | bits not there: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 63]
+| lane0.c3 | 64 | 53 | bits not there: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 63]
+| lane0.s8 | 40 | 33 | bits not there: [0, 1, 2, 3, 4, 5, 39]
+| lane0.c8 | 40 | 34 | bits not there: [0, 1, 2, 3, 4, 5]
+| rnd4 | 32 | 31 | bits not there: 
+| rnd_in | 32 | 31 | bits not there: 
+total RTL 5565, netlist 5303
+copies m1 [31, 31, 31, 31] = 124
+copies m_in [31, 31, 31, 31] = 124
+copies e4 [5, 5, 5, 5] = 20
+copies s_in [5, 5, 5, 5] = 20
+copies half_l [1, 1, 1, 1] = 4
+copies wait_l [1, 1, 1, 1] = 4
+blocks {'top': 1, 'u_array': 6956, 'u_buf': 995, 'u_ctrl': 581, 'u_dma': 434, 'u_pp': 5303, 'u_regs': 328} 14598
+u_ctrl {'u_ctrl.ar_pad': 1, 'u_ctrl.ar_addr': 12, 'u_ctrl.p_al': 3, 'u_ctrl.p_last': 1, 'u_ctrl.p_end': 1, 'u_ctrl.p_fin': 1, 'u_ctrl.it_par': 1, 'u_ctrl.it_addr': 11, 'u_ctrl.it_al': 3, 'u_ctrl.it_first': 1, 'u_ctrl.it_last': 1, 'u_ctrl.os7': 12, 'u_ctrl.n_pr': 12, 'u_ctrl.n_pw': 12, 'u_ctrl.g_last': 10, 'u_ctrl.wt_free': 1, 'u_ctrl.wa': 11, 'u_ctrl.w0': 11, 'u_ctrl.stopped': 1, 'u_ctrl.step': 4, 'u_ctrl.since': 6, 'u_ctrl.pr_valid': 1, 'u_ctrl.pool_rd': 1, 'u_ctrl.par_we': 1, 'u_ctrl.par_need': 1, 'u_ctrl.par_load': 1, 'u_ctrl.par_i': 4, 'u_ctrl.par_d': 3, 'u_ctrl.pa': 11, 'u_ctrl.p_valid': 1, 'u_ctrl.net_done': 1, 'u_ctrl.layer': 7, 'u_ctrl.it_valid': 1, 'u_ctrl.it_end': 1, 'u_ctrl.img_here': 1, 'u_ctrl.img_free': 1, 'u_ctrl.have': 4, 'u_ctrl.fresh': 1, 'u_ctrl.first_layer': 1, 'u_ctrl.ar_valid': 1, 'u_ctrl.u_cfg.cfg_zp_sum': 8, 'u_ctrl.u_cfg.cfg_zp_out': 8, 'u_ctrl.u_cfg.cfg_zp_old': 8, 'u_ctrl.u_cfg.wd': 6, 'u_ctrl.u_cfg.wbase': 12, 'u_ctrl.u_cfg.cfg_sum_lo': 8, 'u_ctrl.u_cfg.cfg_sum_hi': 8, 'u_ctrl.u_cfg.slices': 7, 'u_ctrl.u_cfg.cfg_s_sum': 5, 'u_ctrl.u_cfg.cfg_s_in': 5, 'u_ctrl.u_cfg.rbase': 12, 'u_ctrl.u_cfg.pad_val': 8, 'u_ctrl.u_cfg.out_step': 12, 'u_ctrl.u_cfg.cfg_old_big': 1, 'u_ctrl.u_cfg.n': 2, 'u_ctrl.u_cfg.cfg_m_sum': 31, 'u_ctrl.u_cfg.cfg_m_in': 31, 'u_ctrl.u_cfg.cfg_lo': 8, 'u_ctrl.u_cfg.c_net_last': 1, 'u_ctrl.u_cfg.kind': 2, 'u_ctrl.u_cfg.cfg_pool': 1, 'u_ctrl.u_cfg.k': 10, 'u_ctrl.u_cfg.c_img_free': 1, 'u_ctrl.u_cfg.cfg_hi': 8, 'u_ctrl.u_cfg.h': 8, 'u_ctrl.u_cfg.cin': 10, 'u_ctrl.u_cfg.cfg_ch_step': 12, 'u_ctrl.u_cfg.cfg_add': 1, 'u_ctrl.u_gen.y0': 10, 'u_ctrl.u_gen.y': 10, 'u_ctrl.u_gen.x0': 8, 'u_ctrl.u_gen.x': 8, 'u_ctrl.u_gen.tail': 1, 'u_ctrl.u_gen.run': 1, 'u_ctrl.u_gen.r': 2, 'u_ctrl.u_gen.q_valid': 1, 'u_ctrl.u_gen.q_last': 1, 'u_ctrl.u_gen.q_fin': 1, 'u_ctrl.u_gen.q_end': 1, 'u_ctrl.u_gen.q_al': 3, 'u_ctrl.u_gen.i': 2, 'u_ctrl.u_gen.g': 7, 'u_ctrl.u_gen.ci': 10, 'u_ctrl.u_gen.a_row': 12, 'u_ctrl.u_gen.a_line': 12, 'u_ctrl.u_gen.a_ch': 12, 'u_ctrl.u_gen.a_blk': 12, 'u_ctrl.u_pr.n': 12, 'u_ctrl.u_pr.i': 3, 'u_ctrl.u_pr.g': 10, 'u_ctrl.u_pr.pr_addr': 12, 'u_ctrl.u_pw.n': 12, 'u_ctrl.u_pw.i': 3, 'u_ctrl.u_pw.g': 10, 'u_ctrl.u_pw.pw_addr': 12}

@@ -1,0 +1,45 @@
+Startpoint: m_rdata[11] (input port clocked by clk)
+Endpoint: u_dma._5172_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (propagated)
+                            2.000    2.000 v input external delay
+     1    0.010    0.026    0.014    2.014 v m_rdata[11] (in)
+     1    0.005    0.020    0.057    2.071 v hold92834/Y (BUFX3)
+     2    0.071    0.179    0.158    2.229 v input91692/Y (BUFX2)
+     1    0.024    0.054    0.132    2.361 v hold92835/Y (BUFX3)
+     1    0.004    0.066    0.074    2.435 ^ u_dma._3394_/Y (NOR2X1)
+     1    0.002    0.026    0.037    2.472 v u_dma._3395_/Y (AOI21X1)
+                   0.026    0.000    2.472 v u_dma._5172_/D (DFFQX1)
+                                     2.472   data arrival time
+
+                            0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock source latency
+     1    0.037    0.064    0.050    0.050 ^ clk (in)
+     2    0.110    0.034    0.078    0.129 ^ wire92417/Y (BUFX24)
+     1    0.081    0.028    0.092    0.221 ^ wire92416/Y (BUFX24)
+     1    0.097    0.031    0.082    0.303 ^ wire92415/Y (BUFX24)
+     1    0.012    0.018    0.083    0.386 ^ clkbuf_regs_0_clk/Y (BUFX16)
+     2    0.179    0.075    0.093    0.479 ^ clkbuf_0_clk_regs/Y (BUFX16)
+     2    0.106    0.051    0.130    0.609 ^ clkbuf_1_1_0_clk_regs/Y (BUFX16)
+     3    0.127    0.058    0.121    0.729 ^ clkbuf_2_3_0_clk_regs/Y (BUFX16)
+     2    0.090    0.045    0.097    0.826 ^ wire92429/Y (BUFX16)
+    16    0.391    0.150    0.161    0.987 ^ clkbuf_4_14_0_clk_regs/Y (BUFX16)
+     7    0.105    0.054    0.202    1.189 ^ clkbuf_8_234_0_clk_regs/Y (BUFX16)
+     9    0.039    0.027    0.089    1.279 ^ clkbuf_leaf_709_clk_regs/Y (BUFX16)
+                   0.027    0.002    1.281 ^ u_dma._5172_/CK (DFFQX1)
+                            0.100    1.381   clock uncertainty
+                            0.000    1.381   clock reconvergence pessimism
+                            0.018    1.399   library hold time
+                                     1.399   data required time
+---------------------------------------------------------------------------------
+                                     1.399   data required time
+                                    -2.472   data arrival time
+---------------------------------------------------------------------------------
+                                     1.073   slack (MET)
+
+

@@ -1,0 +1,6 @@
+Only the clock tree step was repeated, from the same placement (runs/trial_d/35-openroad-detailedplacement). scripts/clock_spread.py,
+slow corner, no derate, wires estimated from the placement.
+trial_d: 14598 flip-flops 2.143 .. 2.775, spread 0.633; SRAM 2.204 .. 2.349; WS 1.658746076332942 slew 6 cap 0
+d_cts3: 14598 flip-flops 2.737 .. 2.980, spread 0.243; SRAM 2.831 .. 2.838; WS 1.4561747775307285 slew 6 cap 0
+trial_d_cts0: 14598 flip-flops 2.737 .. 2.980, spread 0.243; SRAM 2.831 .. 2.838; WS 1.4561747775307285 slew 6 cap 0
+trial_d = CTS_CLK_MAX_WIRE_LENGTH 500; trial_d_cts0 = 0 (no limit); d_cts3 = 0 and CTS_OBSTRUCTION_AWARE, which gave the same layout as trial_d_cts0; d_cts2 = 1000, no result (out of memory, three runs at once)

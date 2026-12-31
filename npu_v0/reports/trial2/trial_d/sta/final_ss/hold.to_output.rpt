@@ -1,0 +1,42 @@
+Startpoint: u_dma._5138_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: m_wvalid (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock source latency
+     1    0.032    0.136    0.091    0.091 ^ clk (in)
+     2    0.102    0.081    0.174    0.265 ^ wire92417/Y (BUFX24)
+     1    0.076    0.065    0.166    0.432 ^ wire92416/Y (BUFX24)
+     1    0.095    0.075    0.158    0.589 ^ wire92415/Y (BUFX24)
+     1    0.010    0.039    0.150    0.740 ^ clkbuf_regs_0_clk/Y (BUFX16)
+     2    0.174    0.174    0.214    0.954 ^ clkbuf_0_clk_regs/Y (BUFX16)
+     2    0.099    0.113    0.252    1.206 ^ clkbuf_1_1_0_clk_regs/Y (BUFX16)
+     3    0.120    0.128    0.236    1.441 ^ clkbuf_2_3_0_clk_regs/Y (BUFX16)
+     2    0.085    0.100    0.207    1.648 ^ wire92429/Y (BUFX16)
+     6    0.112    0.122    0.226    1.874 ^ clkbuf_4_15_0_clk_regs/Y (BUFX16)
+     4    0.086    0.071    0.168    2.042 ^ max_length92435/Y (BUFX24)
+     7    0.088    0.101    0.199    2.240 ^ clkbuf_8_250_0_clk_regs/Y (BUFX16)
+     8    0.031    0.054    0.167    2.408 ^ clkbuf_leaf_618_clk_regs/Y (BUFX16)
+                   0.054    0.001    2.409 ^ u_dma._5138_/CK (DFFQX1)
+     1    0.005    0.085    0.363    2.771 v u_dma._5138_/Q (DFFQX1)
+     2    0.007    0.056    0.157    2.928 v place88315/Y (BUFX3)
+     1    0.041    0.257    0.281    3.209 v output91904/Y (BUFX2)
+                   0.257    0.002    3.211 v m_wvalid (out)
+                                     3.211   data arrival time
+
+                            0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (propagated)
+                            0.100    0.100   clock uncertainty
+                            0.000    0.100   clock reconvergence pessimism
+                           -2.000   -1.900   output external delay
+                                    -1.900   data required time
+---------------------------------------------------------------------------------
+                                    -1.900   data required time
+                                    -3.211   data arrival time
+---------------------------------------------------------------------------------
+                                     5.111   slack (MET)
+
+

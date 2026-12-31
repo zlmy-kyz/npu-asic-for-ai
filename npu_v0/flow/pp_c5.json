@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "version": 2,
+    "flow": "Classic",
+    "substituting_steps": {
+      "Yosys.Synthesis": "EZ130.Synthesis"
+    }
+  },
+  "DESIGN_NAME": "npu_pp",
+  "VERILOG_FILES": [
+    "dir::../rtl/pp_lane.sv",
+    "dir::../rtl/npu_pp.sv"
+  ],
+  "VERILOG_DEFINES": [
+    "SYNTHESIS"
+  ],
+  "USE_SLANG": true,
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 10,
+  "RUN_LINTER": true,
+  "SYNTH_HIERARCHY_MODE": "deferred_flatten",
+  "SLANG_ARGUMENTS": [
+    "--keep-hierarchy"
+  ],
+  "SYNTH_STRATEGY": "AREA 3",
+  "PNR_CORNERS": [
+    "max_ss_1p08v_125c"
+  ],
+  "SYNTH_KEEP_FFS": "w:half w:g_lane*half_l %u w:g_lane*wait_l %u"
+}

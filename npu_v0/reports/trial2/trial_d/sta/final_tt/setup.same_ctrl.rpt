@@ -1,0 +1,88 @@
+Startpoint: u_ctrl.u_cfg._2272_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_ctrl.u_gen._2718_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock source latency
+     1    0.036    0.097    0.074    0.074 ^ clk (in)
+     2    0.109    0.054    0.122    0.196 ^ wire92417/Y (BUFX24)
+     1    0.081    0.043    0.127    0.323 ^ wire92416/Y (BUFX24)
+     1    0.097    0.049    0.116    0.439 ^ wire92415/Y (BUFX24)
+     1    0.012    0.026    0.114    0.553 ^ clkbuf_regs_0_clk/Y (BUFX16)
+     2    0.178    0.115    0.147    0.699 ^ clkbuf_0_clk_regs/Y (BUFX16)
+     2    0.088    0.067    0.183    0.883 ^ clkbuf_1_0_0_clk_regs/Y (BUFX16)
+     3    0.131    0.089    0.152    1.035 ^ clkbuf_2_1_0_clk_regs/Y (BUFX16)
+    16    0.317    0.195    0.265    1.300 ^ clkbuf_4_7_0_clk_regs/Y (BUFX16)
+     7    0.082    0.066    0.213    1.513 ^ clkbuf_8_113_0_clk_regs/Y (BUFX16)
+     9    0.035    0.037    0.118    1.631 ^ clkbuf_leaf_432_clk_regs/Y (BUFX16)
+                   0.037    0.001    1.632 ^ u_ctrl.u_cfg._2272_/CK (DFFQX1)
+     5    0.022    0.174    0.343    1.975 v u_ctrl.u_cfg._2272_/Q (DFFQX1)
+     4    0.018    0.158    0.180    2.155 ^ u_ctrl.u_gen._1699_/Y (NOR2X3)
+     4    0.018    0.114    0.148    2.303 v u_ctrl.u_gen._1721_/Y (NAND2X3)
+     1    0.004    0.030    0.124    2.427 v place74979/Y (BUFX3)
+     1    0.006    0.131    0.123    2.550 ^ u_ctrl.u_gen._1821_/Y (AND3BX1)
+     1    0.004    0.062    0.148    2.699 ^ u_ctrl.u_gen._1832_/Y (XOR3X1)
+     1    0.004    0.048    0.065    2.763 v u_ctrl.u_gen._1843_/Y (NOR3X1)
+     2    0.017    0.041    0.121    2.884 v place62442/Y (BUFX6)
+     1    0.006    0.053    0.061    2.946 ^ u_ctrl.u_gen._2210_/Y (NAND3X2)
+     2    0.036    0.075    0.138    3.083 ^ wire106533/Y (BUFX6)
+     2    0.009    0.047    0.121    3.204 ^ place57175/Y (BUFX3)
+     2    0.015    0.131    0.132    3.336 v u_ctrl.u_gen._2232_/Y (MUXI2X2)
+     1    0.004    0.064    0.094    3.431 ^ u_ctrl._1006_/Y (NAND2X1)
+     2    0.009    0.143    0.149    3.579 v u_ctrl._1007_/Y (AOI21BX1)
+     1    0.003    0.030    0.131    3.710 v place53823/Y (BUFX3)
+     1    0.010    0.197    0.183    3.894 ^ u_ctrl._1008_/Y (NOR2BX1)
+     2    0.012    0.042    0.165    4.059 ^ place52620/Y (BUFX6)
+     2    0.016    0.246    0.227    4.286 v u_ctrl.u_gen._1825_/Y (NAND2X1)
+     2    0.017    0.152    0.198    4.484 ^ u_ctrl.u_gen._2328_/Y (NOR2X3)
+     2    0.015    0.063    0.096    4.580 v u_ctrl.u_gen._2329_/Y (INVX3)
+     2    0.010    0.100    0.103    4.683 ^ u_ctrl.u_gen._2330_/Y (NOR2X3)
+     2    0.009    0.040    0.067    4.750 v u_ctrl.u_gen._2622_/Y (INVX3)
+     2    0.008    0.097    0.101    4.851 ^ u_ctrl.u_gen._2623_/Y (NOR2X2)
+     1    0.007    0.041    0.067    4.918 v u_ctrl.u_gen._2624_/Y (INVX2)
+     2    0.007    0.073    0.079    4.997 ^ u_ctrl.u_gen._2626_/Y (NOR2X3)
+     1    0.004    0.044    0.128    5.125 ^ u_ctrl.u_gen._2627_/Y (AND2X1P5)
+     2    0.011    0.050    0.108    5.233 ^ hold94904/Y (BUFX3)
+     2    0.010    0.069    0.079    5.312 v u_ctrl.u_gen._2628_/Y (NAND2X3)
+     2    0.006    0.063    0.082    5.393 ^ u_ctrl.u_gen._2630_/Y (NOR2X3)
+     3    0.009    0.069    0.146    5.540 ^ u_ctrl.u_gen._2632_/Y (AND2X1P5)
+     1    0.005    0.064    0.082    5.621 v u_ctrl.u_gen._2633_/Y (NAND2X1P5)
+     2    0.007    0.073    0.087    5.708 ^ u_ctrl.u_gen._2634_/Y (INVX1)
+     1    0.004    0.089    0.100    5.808 v u_ctrl.u_gen._2635_/Y (NAND2X1)
+     2    0.007    0.078    0.096    5.905 ^ u_ctrl.u_gen._2636_/Y (INVX1)
+     1    0.005    0.088    0.104    6.009 v u_ctrl.u_gen._2637_/Y (NAND2X1)
+     2    0.007    0.083    0.101    6.110 ^ u_ctrl.u_gen._2638_/Y (INVX1)
+     2    0.007    0.040    0.116    6.225 ^ place47480/Y (BUFX3)
+     1    0.007    0.113    0.116    6.341 v u_ctrl.u_gen._2639_/Y (NAND2X1)
+     1    0.003    0.097    0.099    6.441 v u_ctrl.u_gen._2643_/Y (NOR3BX1P5)
+                   0.097    0.000    6.441 v u_ctrl.u_gen._2718_/D (DFFQX1)
+                                     6.441   data arrival time
+
+                           10.000   10.000   clock clk (rise edge)
+                            0.000   10.000   clock source latency
+     1    0.032    0.088    0.060   10.060 ^ clk (in)
+     2    0.103    0.052    0.107   10.167 ^ wire92417/Y (BUFX24)
+     1    0.077    0.042    0.112   10.279 ^ wire92416/Y (BUFX24)
+     1    0.095    0.048    0.103   10.382 ^ wire92415/Y (BUFX24)
+     1    0.010    0.025    0.101   10.482 ^ clkbuf_regs_0_clk/Y (BUFX16)
+     2    0.174    0.113    0.131   10.613 ^ clkbuf_0_clk_regs/Y (BUFX16)
+     2    0.082    0.063    0.162   10.775 ^ clkbuf_1_0_0_clk_regs/Y (BUFX16)
+     3    0.125    0.085    0.135   10.910 ^ clkbuf_2_1_0_clk_regs/Y (BUFX16)
+    16    0.286    0.177    0.227   11.137 ^ clkbuf_4_7_0_clk_regs/Y (BUFX16)
+     7    0.075    0.061    0.175   11.312 ^ clkbuf_8_112_0_clk_regs/Y (BUFX16)
+    10    0.035    0.037    0.104   11.416 ^ clkbuf_leaf_426_clk_regs/Y (BUFX16)
+                   0.037    0.001   11.417 ^ u_ctrl.u_gen._2718_/CK (DFFQX1)
+                           -0.250   11.167   clock uncertainty
+                            0.163   11.330   clock reconvergence pessimism
+                           -0.062   11.268   library setup time
+                                    11.268   data required time
+---------------------------------------------------------------------------------
+                                    11.268   data required time
+                                    -6.441   data arrival time
+---------------------------------------------------------------------------------
+                                     4.827   slack (MET)
+
+

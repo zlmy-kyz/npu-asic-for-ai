@@ -46,12 +46,37 @@ PP = [
     ("pp_row_to_x1", r"(g_lane\[\d+\]\.u_lane\.)?(pool_go|go_pool|go_sum)", L + r"x1", "fanout"),
     ("pp_sum_to_x1", L + r"(b10|big10)", L + r"x1", "more"),
 ]
+# RTL 7d43014 (spec v0.11): no stage has more than one long carry chain; classes of TASK.md "step 2, second try".
+# Registers outside the lanes can carry the name of a port of lane 0, so the lane prefix is optional (O).
+O = r"(?:g_lane\[\d+\]\.)?(?:u_lane\.)?"
+PP11 = [
+    ("pp_sel", r".*", L + r"[ab]0", "task"),
+    ("pp_sel_queue", O + r"queue(\[\d+\])*", L + r"[ab]0", "more"),
+    ("pp_sel_half", O + r"(half_l|wait_l|half|qv)", L + r"[ab]0", "fanout"),
+    ("pp_sel_other", O + r"(bias1?|b10|big10|pool_\w+|go_\w+)", L + r"[ab]0", "more"),
+    ("pp_add_bias", L + r"[ab]0", L + r"x1", "task"),
+    ("pp_mul1_x1", L + r"x1", L + r"[sc]2", "task"),
+    ("pp_mul1_m1", L + r"m1", L + r"[sc]2", "task"),
+    ("pp_mul2", L + r"[sc]2", L + r"[sc]3", "task"),
+    ("pp_mul3_round", L + r"[sc]3", L + r"hi4", "task"),
+    ("pp_round2_hi4", L + r"hi4", L + r"y5", "task"),
+    ("pp_round2_e4", O + r"(e4|rnd4)", L + r"y5", "task"),
+    ("pp_clamp", O + r"(y5|zp5|lo5|hi5|lo5_z|hi5_z)", L + r"(q|pw_data)", "task"),
+    ("pp_short_small7", O + r"(small7|m_in|neg8|s8_d)", L + r"([sc]8|neg8)", "task"),
+    ("pp_short_add", O + r"([sc]8|neg8)", L + r"r9", "task"),
+    ("pp_short_r9", O + r"(r9|s_in|rnd_in)", L + r"b10", "task"),
+    ("pp_param", O + r"(mult|shift|row1|row4|two)(\[\d+\])*", O + r"(m1|e4|rnd4)", "task"),
+    ("pp_wait_to_7", O + r"(q_wait(\[\d+\])*|old|old_lo)", L + r"(big7|small7|s8_d)", "more"),
+    ("pp_row_to_bias1", O + r"(row|half|qv)", O + r"bias1", "more"),
+    ("pp_pop_to_queue", O + r"(half|qv)", O + r"queue(\[\d+\])*", "fanout"),
+    ("pp_pool", O + r"(pool_\w+)", O + r"(pool_\w+)", "more"),
+]
 U = lambda c: [(n, r"u_pp\." + s, r"u_pp\." + e, k) for n, s, e, k in c]
-TOP = [
+top = lambda pp, x1: [
     ("sram_out", "SRAM", r"u_buf\.(a_q|w_q)", "task"),
     ("sram_out_any", "SRAM", r".*", "more"),
     ("sram_in", r"(?!u_regs\.core_rst).*", "SRAM", "task"),
-    *U(PP),
+    *U(pp),
     ("ctrl", r"u_ctrl\..*", r"u_ctrl\..*", "task"),
     ("array", r"u_array\..*", r"u_array\..*", "task"),
     ("array_mult", r"u_array\..*", r"u_array\..*\.u_pe\.prod\w*", "task"),
@@ -59,11 +84,14 @@ TOP = [
     ("buf", r"u_buf\..*", r"u_buf\..*", "more"),
     ("dma", r"u_dma\..*", r"u_dma\..*", "more"),
     ("regs", r"u_regs\..*", r"u_regs\..*", "more"),
-    ("array_out_c_to_x1", r"u_array\..*(out_c|sh_out)", r"u_pp\." + L + r"x1", "task"),
+    ("array_out_c_to_x1", r"u_array\..*(out_c|sh_out)", r"u_pp\." + L + x1, "task"),
     ("array_out_c_to_pp", r"u_array\..*(out_c|sh_out)", r"u_pp\..*", "more"),
     ("array_row_to_pp", r"u_array\..*(out_row|out_valid)", r"u_pp\..*", "fanout"),
     ("pp_to_ctrl", r"u_pp\..*", r"u_ctrl\..*", "more"),
     ("ctrl_to_pp", r"u_ctrl\..*", r"u_pp\..*", "fanout"),
+    ("buf_to_pp", r"u_buf\..*", r"u_pp\..*", "more"),
+    ("pp_any", r".*", r"u_pp\..*", "more"),           # everything that ends in the post-processing or in the controller:
+    ("ctrl_any", r".*", r"u_ctrl\..*", "more"),       # nothing may be missed by the classes above
     ("core_rst_n", r"u_regs\.core_rst_n", r".*", "fanout"),
     # asked for in the step 2 trial
     ("core_rst_to_sram", r"u_regs\.core_rst_n", "SRAM", "fanout"),
@@ -102,10 +130,13 @@ if {[connected] != $tree_before + $tree_n} { puts "TREE lost connections: $tree_
 
 def main():
     run, out = sys.argv[1:3]; os.makedirs(out, exist_ok=True); out = os.path.abspath(out)
-    N = Netlist(run); classes = TOP if N.top == "npu_top" else PP
+    N = Netlist(run)
     sdc = glob.glob(f"{run}/*-openroad-staprepnr/{SS}/resolved.sdc") or glob.glob(f"{run}/*-openroad-staprepnr/*_ss_1p08v_125c/resolved.sdc")
     sdc = os.path.abspath(sdc[0])
     regs = {c: N.reg(c) for c in N.cells if N.is_ff(c)}; mems = [c for c in N.cells if N.is_mem(c)]
+    v11 = any(re.search(r"u_lane\.a0$", n) for n, _ in regs.values())
+    pp, x1 = (PP11, r"[ab]0") if v11 else (PP, r"x1")
+    classes = top(pp, x1) if N.top == "npu_top" else pp
     esc = lambda n: n.replace("[", "\\[").replace("]", "\\]")
     pin = {}
     def pins(rx, side):
