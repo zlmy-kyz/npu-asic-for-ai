@@ -20,6 +20,7 @@ import tflite_ref as ref                                       # noqa: E402
 from check_timing import ALIGN, BANK, FLOW, MAP                # noqa: E402
 from model import GAP, N, Layer, resnet8                       # noqa: E402
 
+LANES = 4                   # columns of the post-processing
 RD = 3                      # request to output, all read ports of the buffer
 CFGW, PARW = 4, 9           # setting words in front of the first slice of a layer, parameter words
 K33S1, K33S2, K11S1, K11S2, POOL = range(5)
@@ -237,13 +238,17 @@ class Err(Exception):
 
 
 class Sim:
-    # l1, l2: out_valid to the write, without / with shortcut; pr_at: out_valid to the shortcut read;
-    # x2: out_valid to the second use of the multiplier; cfg: cycles from the start of a layer to
+    # A row goes through the lanes in 8 / LANES parts, one a cycle; s = cycle of its first part in
+    # stage 1. That is the cycle on out_c, or later if the lanes are still busy with the rows before.
+    # l1, l2: s to the write, without / with shortcut; pr_at: s to the shortcut read; sum: s to the
+    # first use of the old word; x2: s to the second pass in stage 1; queue: rows that can wait;
+    # par: last item of a slice to the first parameter word of the next; gap_add: least distance
+    # of two last items in a layer with shortcut; cfg: cycles from the start of a layer to
     # the first request; load2use: last weight word written to the first request that needs the
     # slice; free2load: last item of a slice to the first DMA write done in its bank (the
     # request is one cycle earlier);
     # next: last write of a layer to the start of the next one.
-    T = dict(l1=6, l2=16, pr_at=3, x2=10, cfg=8, load2use=4, free2load=4, next=2, pool=11)
+    T = dict(l1=7, l2=23, pr_at=8, sum=12, x2=16, queue=4, par=33, gap_add=32, cfg=8, load2use=4, free2load=4, next=2)
 
     def __init__(self, layers, wb=2, gap=2, burst=16, lat=0, maps=MAP, bug=None, resident=False, img_at="s3_a", **kw):
         self.T = {**Sim.T, **kw}
@@ -285,7 +290,8 @@ class Sim:
         self.par = [None] * PARW                # parameter registers: raw words
         self.par_slice = [None] * PARW
         self.log = {}
-        self.stat = dict(wait_slice=0, wait_param=0, wait_gap=0, wait_img=0)
+        self.stat = dict(wait_slice=0, wait_param=0, wait_gap=0, wait_img=0, queue=0)
+        self.free, self.queue, self.half = 0, [], []         # lanes: next free cycle; waiting rows; parts of a word
 
     # ---- helpers
     trace = None            # a list: every request is noted as (cycle on the port, port, details)
@@ -322,44 +328,72 @@ class Sim:
         raw = np.concatenate(self.par[first:first + n])
         return int(raw.view("<i4")[i]) if n == 4 else int(raw[i])
 
+    def collect(self, t, y):
+        """the parts of a word are written together"""
+        self.half.append(y)
+        if len(self.half) == N // LANES:
+            self.at(t, "pw", np.concatenate(self.half))
+            self.half = []
+
     def pp_events(self):
         for w, v, s in self.par_ev.pop(self.t, []):
             self.par[w], self.par_slice[w] = v, s
         t, c = self.t, self.c
+        parts = N // LANES
         # reads come before the write of the same cycle: a write is seen one cycle later
-        for e in sorted(self.ev.pop(t, []), key=lambda e: e[0] == "pw"):
+        todo = sorted(self.ev.pop(t, []), key=lambda e: e[0] == "pw")
+        for e in todo:                          # a row can add its first part
             op = e[0]
             if op == "row":
                 _, i, s, acc = e
+                s0 = max(t, self.free)
+                self.free = s0 + parts
+                self.queue = [x for x in self.queue + [s0 + parts - 1] if x > t]   # last cycle in the queue
+                self.stat["queue"] = max(self.stat["queue"], len(self.queue))
+                if len(self.queue) > self.T["queue"]:
+                    raise Err(f"cycle {t}: {len(self.queue)} rows are waiting for the lanes")
+                for n in range(parts):
+                    x = "part", i, s, n, acc[n * LANES:(n + 1) * LANES]
+                    if s0 + n == t:
+                        todo.append(x)
+                    else:
+                        self.at(s0 + n, *x)
+                if c["add"]:
+                    self.at(s0 + self.T["pr_at"], "pr", next(self.pr_addr))
+            elif op == "part":
+                _, i, s, n, acc = e
                 x = acc + self.parword(0, 4, i, s)
                 if np.abs(x).max() >= 2**31:
                     raise Err("S1 overflow")
                 self.use_mul(t + 1, "conv")
-                self.at(t + 1, "mult", i, s, x)
-                if c["add"]:
-                    self.at(t + self.T["pr_at"], "pr", next(self.pr_addr))
+                self.at(t + 1, "mult", i, s, n, x)
             elif op == "mult":
-                self.at(t + 3, "shift", e[1], e[2], (e[3] * self.parword(4, 4, e[1], e[2]) + (1 << 30)) >> 31)
-            elif op == "shift":                 # t + 4 of the row: shift register is read
-                y = np.clip(hw_shift(e[3], self.parword(8, 1, e[1], e[2])) + c["zp_out"], c["lo"], c["hi"])
+                self.at(t + 3, "shift", *e[1:4], (e[4] * self.parword(4, 4, e[1], e[2]) + (1 << 30)) >> 31)
+            elif op == "shift":                 # 4 after stage 1: shift register is read
+                y = np.clip(hw_shift(e[4], self.parword(8, 1, e[1], e[2])) + c["zp_out"], c["lo"], c["hi"])
                 if c["add"]:
-                    self.at(t + 2, "sum", y)
+                    self.at(t - 4 + self.T["sum"], "sum", e[3], y)
                 else:
-                    self.at(t - 4 + self.T["l1"], "pw", y)
+                    self.collect(t - 4 - e[3] + self.T["l1"], y)
             elif op == "pr":
                 self.claim(e[1] // BANK, "shortcut read")
                 self.note(t, "pr", e[1], True)
                 self.old.append((t + RD, self.act[e[1]].copy()))
             elif op == "sum":                   # y and the old word are both in registers now
-                due, old = self.old.popleft() if self.old else (None, None)
-                if due != t:
+                n = e[1]
+                due, old = self.old[0] if self.old else (None, None)
+                # kept in a register until the next word is there
+                if due is None or not due + 1 <= t <= due + parts:
                     raise Err(f"cycle {t}: old word arrives in cycle {due}")
-                y, o = e[1] - c["zp_out"], old - c["zp_old"]
+                if n == parts - 1:
+                    self.old.popleft()
+                y, o = e[2] - c["zp_out"], old[n * LANES:(n + 1) * LANES] - c["zp_old"]
                 big, small = (o, y) if c["old_big"] else (y, o)
                 x = (big << 19) + hw_shift((small * c["m_in"] + (1 << 10)) >> 11, c["s_in"])
-                self.use_mul(t - 6 + self.T["x2"] + 1, "sum")
+                s1 = t - self.T["sum"]          # this part in stage 1, first pass
+                self.use_mul(s1 + self.T["x2"] + 1, "sum")
                 v = np.clip(hw_mbqm(x, c["m_sum"], c["s_sum"]) + c["zp_sum"], c["sum_lo"], c["sum_hi"])
-                self.at(t - 6 + self.T["l2"], "pw", v)
+                self.collect(s1 - n + self.T["l2"], v)
             elif op == "pool":
                 self.claim(e[1] // BANK, "pool read")
                 self.note(t, "pr", e[1], False)
@@ -459,7 +493,8 @@ class Sim:
         pool_n, pool_w = 0, 0
         if pool:
             self.pw_addr = iter(range(c["wbase"], c["wbase"] + c["cin"]))
-        item, last_u = None, -GAP
+        gap = T["gap_add"] if c["add"] else GAP
+        item, last_u = None, -gap
         par_g, par_i, par_from = 0, 0, run
         A, B = [], []
         while nxt or item or self.to_write or par_i < PARW:
@@ -492,7 +527,7 @@ class Sim:
                         self.freed[s0 + g] = t + T["free2load"]
                         self.note(t + 1, "wt_free")
                         if g + 1 < c["slices"]:
-                            par_g, par_i, par_from = g + 1, 0, t + RD + 3 * N + 2
+                            par_g, par_i, par_from = g + 1, 0, t + T["par"]
                 item = None
             elif par_i < PARW and t >= par_from and self.ready(s0 + par_g):
                 a = self.slice_addr(s0 + par_g) + (CFGW if par_g == 0 else 0) + c["k"] + par_i
@@ -511,7 +546,7 @@ class Sim:
                     go, why = False, "wait_img"
                 elif it and not self.ready(s0 + it[0]):
                     go, why = False, "wait_slice"
-                elif it and it[4] and self.bug != "no_gap" and t + 1 - last_u < GAP:
+                elif it and it[4] and self.bug != "no_gap" and t + 1 - last_u < gap:
                     go, why = False, "wait_gap"
                 elif it and it[4] and self.bug != "no_param_wait" and (par_g != it[0] or par_i < PARW):
                     go, why = False, "wait_param"

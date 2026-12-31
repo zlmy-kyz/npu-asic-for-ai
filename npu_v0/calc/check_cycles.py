@@ -2,7 +2,7 @@
 different memories, random layers, and variants that are broken on purpose.
 Everything is compared with the TFLite reference kernels.
 
-Usage: python check_cycles.py [quick]        about half a minute, 8 processes
+Usage: python check_cycles.py        about half a minute, 8 processes
 """
 import sys
 import time
@@ -49,11 +49,11 @@ def rand_layer(rng):
             return kind, l
 
 
-def rand_run(seed, bug=None):
+def rand_run(seed, bug=None, **kw):
     """random layers, one after the other, DMA of random speed; returns
-    (error or None, cycles spent waiting for the 22-cycle rule)"""
+    (error or None, cycles spent waiting for the distance of two blocks, without and with shortcut)"""
     rng = np.random.default_rng(1000 + seed)
-    gap_waits = 0
+    gap_waits = [0, 0]
     for _ in range(150):
         kind, l = rand_layer(rng)
         add = bool(rng.integers(2)) and l.k >= 1
@@ -63,7 +63,7 @@ def rand_run(seed, bug=None):
         old = (rng.integers(-128, 128, (l.cout, l.ho, l.wo)), float(rng.uniform(0.01, 0.1)), int(rng.integers(-128, 128)))
         want, _, _ = q.quantize(x, 0.05, int(rng.integers(-128, 128)), old)
         sim = m.Sim([q], bug=bug, wb=int(rng.choice([2, 2, 3, 10])), gap=int(rng.choice([2, 3, 8])),
-                    maps={"a": int(banks[0]) * 1024, "b": int(banks[1]) * 1024})
+                    maps={"a": int(banks[0]) * 1024, "b": int(banks[1]) * 1024}, **kw)
         sim.sl_end = len(sim.slices)
         # outside the image (only possible in the last word of a row) nothing is stored here
         sim.act[sim.maps["a"]:sim.maps["a"] + x.size // 8] = x.reshape(-1, 8)
@@ -74,11 +74,11 @@ def rand_run(seed, bug=None):
         try:
             sim.layer(q, 0)
         except m.Err as e:
-            return f"{l.name} {l.cin}x{l.h}x{l.w} K={l.k}: {e}", 0
+            return f"{l.name} {l.cin}x{l.h}x{l.w} K={l.k}: {e}", [0, 0]
         got = sim.read_map(sim.maps["b"], want.shape)
         if not np.array_equal(got, want):
-            return f"{l} add {add}: {(got != want).sum()} of {want.size} wrong", 0
-        gap_waits += sim.stat["wait_gap"]
+            return f"{l} add {add}: {(got != want).sum()} of {want.size} wrong", [0, 0]
+        gap_waits[add] += sim.stat["wait_gap"]
     return None, gap_waits
 
 
@@ -113,7 +113,7 @@ def orders():
 def job(a):
     kind, name, arg = a
     t = time.time()
-    r = net(**arg) if kind == "net" else rand_run(*arg) if kind == "rand" else orders()
+    r = net(**arg) if kind == "net" else rand_run(*arg[:2], **(arg[2] if len(arg) > 2 else {})) if kind == "rand" else orders()
     return kind, name, r, time.time() - t
 
 
@@ -133,8 +133,10 @@ def main():
     }
     T = m.Sim.T
     bad = {
-        "shortcut read 4 cycles later": dict(kw=dict(pr_at=T["pr_at"] + 4)),
-        "second pass of the multiplier 3 cycles earlier": dict(kw=dict(x2=T["x2"] - 3)),
+        "shortcut read 1 cycle later": dict(kw=dict(pr_at=T["pr_at"] + 1)),
+        "second pass of the multiplier 1 cycle earlier": dict(kw=dict(x2=T["x2"] - 1)),
+        "parameters 1 cycle earlier": dict(kw=dict(par=T["par"] - 1)),
+        "only 3 rows can wait": dict(kw=dict(queue=3)),
         "slice given back after its first block": dict(kw=dict(bug="free_early")),
         "slice used when its first word is there": dict(kw=dict(bug="use_early")),
         "next image loaded during s2_a": dict(kw=dict(img_at="s2_a")),
@@ -142,9 +144,14 @@ def main():
         "output of s2_a in the input bank": dict(kw=dict(maps={**MAP, "y2": 1024})),
         "pooled vector on top of the next image": dict(kw=dict(maps={**MAP, "v": 2048, "out": 4080})),
     }
+    worse = {                               # only small layers show it
+        "shortcut layers 22 cycles apart": dict(gap_add=22),
+        "shortcut layers 31 cycles apart": dict(gap_add=31),
+    }
     jobs = [("net", k, v) for k, v in good.items()] + [("net", "!" + k, {**v, "images": 2}) for k, v in bad.items()]
     jobs += [("rand", f"random layers {s}", (s,)) for s in range(8)]
     jobs += [("rand", "!in_last without the 22-cycle rule", (0, "no_gap")), ("order", "request order", 0)]
+    jobs += [("rand", "!" + k, (0, None, v)) for k, v in worse.items()]
     t = time.time()
     with Pool(8) as p:
         res = p.map(job, jobs, chunksize=1)
@@ -155,8 +162,8 @@ def main():
             ok &= r[0] is None
             print(f"counters against requests() of buffer_v0: {r[0] or 'identical'}, {r[1]:,} requests")
         elif kind == "rand" and name[0] != "!":
-            ok &= r[0] is None and r[1] > 0
-            print(f"{name}: {r[0] or '150 layers right'}, {r[1]} cycles waiting for the 22-cycle rule")
+            ok &= r[0] is None and min(r[1]) > 0
+            print(f"{name}: {r[0] or '150 layers right'}, {r[1]} cycles waiting for the distance of two blocks (without, with shortcut)")
         elif name[0] == "!":
             ok &= r[0] is not None
             print(f"broken on purpose ({name[1:]}): {'caught, ' + r[0] if r[0] else 'MISSED'}")

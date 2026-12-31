@@ -1,4 +1,4 @@
-// npu_ctrl.sv (npu_v0 spec v0.7) : controller. Runs the layers of a network one after
+// npu_ctrl.sv (npu_v0 spec v0.8) : controller. Runs the layers of a network one after
 // the other: reads the 4 setting words in front of the first weight slice of a layer,
 // then requests activation words, items and parameter words from the buffer and
 // addresses the results of the post-processing.
@@ -6,11 +6,12 @@
 // Every output is a register: what is decided in cycle t-1 is on the port in cycle t.
 // T0 = first setting word on the port, u = last item of a block on the port.
 //   T0 .. T0+3   setting words            T0+8   first activation word, first parameter
-//   u+22         earliest next last item  u+29   earliest parameter of the next slice
+//   u+22         earliest next last item; in a layer with shortcut u+32
+//   u+33         earliest parameter of the next slice
 //   e+2          T0 of the next layer, e = last result written
 // An activation word waits while the item that comes with it
 //   - belongs to a slice that is not loaded yet,
-//   - is a last item and less than 22 cycles behind the one before, or
+//   - is a last item and less than 22 (shortcut: 32) cycles behind the one before, or
 //   - is a last item and the 9 parameter words of its slice are not all requested;
 // in the first layer also until the image is there.
 module npu_ctrl #(
@@ -157,14 +158,14 @@ module npu_ctrl #(
     {p_al, p_last, p_end, p_fin} <= {c_al, c_last, c_end, c_fin};
   end
 
-  // ---- cycles since the last item of a block: 28 in cycle u, 0 from u+28 on ----
-  logic [4:0] since;
+  // ---- cycles since the last item of a block: 32 in cycle u, 0 from u+32 on ----
+  logic [5:0] since;
   always_ff @(posedge clk)
     if (!rst_n)                 since <= '0;
-    else if (p_valid && p_last) since <= 5'd28;
-    else if (since != '0)       since <= since - 5'd1;
-  // the word goes out in the next cycle, its item one later: 22 cycles after u
-  assign gap_ok = since <= 5'd8 && !(p_valid && p_last);
+    else if (p_valid && p_last) since <= 6'd32;
+    else if (since != '0)       since <= since - 6'd1;
+  // the word goes out in the next cycle, its item one later: 22 or 32 cycles after u
+  assign gap_ok = since <= (cfg_add ? 6'd2 : 6'd12) && !(p_valid && p_last);
 
   // ---- weight port: setting words, items, parameter words ----
   logic [WAW-1:0] w0, wa, pa, w_next;       // item 0 of the slice; next item; next parameter

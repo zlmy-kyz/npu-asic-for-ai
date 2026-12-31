@@ -23,7 +23,7 @@ F_RUN, F_PAR, F_ROW, F_PR, F_SR, F_PW, F_CHECK = (1 << i for i in range(7))
 FLAGS, ROW, IN_A, OUT_C, PR, PW, CFG = 0, 1, 2, 10, 42, 50, 58
 CFG_LEN = 20
 I32 = np.iinfo(np.int32)
-GAP, FIRST = 22, 4                  # rows of two blocks; last row to the next parameter word
+GAP, GAP_ADD, FIRST = 22, 32, 8     # rows of two blocks, with shortcut; last row to the next parameter word
 
 
 def cfg_bytes(c):
@@ -68,26 +68,27 @@ class Vectors:
     def layer(self, c, slices):
         """slices: list of (parameter words, out_c [block, 8 rows, 8], old or None, expected bytes)"""
         t0, rng = self.t, self.rng
-        lat = 16 if c["add"] else 6
+        lat = 23 if c["add"] else 7                             # n = 0 .. 7: row in t+n, result in t+2n+lat
         t_par, t_row, end = t0, t0, t0
         for words, acc, old, want in slices:
             t_row = max(t_row, self.params(t_par, words, rng.integers(2)))
             for b in range(len(acc)):
                 t = t_row + np.arange(8)
+                t2 = t + np.arange(8)
                 row = 7 - np.arange(8)
                 self.put(t, OUT_C, acc[b][row].astype("<i4").view(np.uint8).reshape(8, 32))
                 self.r[t, ROW] = row
                 self.flag(t, F_ROW)
                 if c["add"]:
-                    self.flag(t + 2, F_SR)
-                    self.flag(t + 6, F_PR)
-                    self.put(t + 6, PR, old[b][row].astype(np.int8).view(np.uint8))
-                self.flag(t + lat, F_PW)
-                self.put(t + lat, PW, want[b][row].astype(np.int8).view(np.uint8))
+                    self.flag(t2 + 7, F_SR)
+                    self.flag(t2 + 11, F_PR)
+                    self.put(t2 + 11, PR, old[b][row].astype(np.int8).view(np.uint8))
+                self.flag(t2 + lat, F_PW)
+                self.put(t2 + lat, PW, want[b][row].astype(np.int8).view(np.uint8))
                 self.numbers += 64
-                end = t_row + 7 + lat
-                t_par = t_row + 7 + FIRST                       # the shifts of the last row are still needed
-                t_row += GAP + (int(rng.integers(0, 9)) if rng.integers(2) else 0)
+                end = t_row + 14 + lat
+                t_par = t_row + 7 + FIRST                       # the bias of the last row is still needed
+                t_row += (GAP_ADD if c["add"] else GAP) + (int(rng.integers(0, 9)) if rng.integers(2) else 0)
         self.r[t0:end + 1, CFG:CFG + CFG_LEN] = cfg_bytes(c)
         self.t = end + 1
 
@@ -106,11 +107,11 @@ class Vectors:
                 self.put(t, PR, x[c, w].astype(np.int8).view(np.uint8))
                 self.flag(t, F_PR)
                 t += 1
-            self.flag(t - 1 + 8, F_PW)
-            self.put(t - 1 + 8, PW, np.r_[want[c], np.zeros(7, np.int64)].astype(np.int8).view(np.uint8))
+            self.flag(t - 1 + 9, F_PW)
+            self.put(t - 1 + 9, PW, np.r_[want[c], np.zeros(7, np.int64)].astype(np.int8).view(np.uint8))
             self.numbers += 1
-        self.r[t0:t + 8, CFG:CFG + CFG_LEN] = cfg_bytes(dict(pool=1, ch_step=step, lo=-128, hi=127))
-        self.t = t + 8
+        self.r[t0:t + 9, CFG:CFG + CFG_LEN] = cfg_bytes(dict(pool=1, ch_step=step, lo=-128, hi=127))
+        self.t = t + 9
 
     def write(self, path):
         n = self.t + 20
@@ -237,7 +238,7 @@ def pixels(rng, total, n):
 
 def main():
     kind, seed, path, rows = sys.argv[1], int(sys.argv[2]), sys.argv[3], int(sys.argv[4])
-    v = Vectors(seed, 200 + (rows * 5 if kind != "pool" else 185_000))
+    v = Vectors(seed, 200 + (rows * 7 if kind != "pool" else 185_000))
     rng = v.rng
     if kind == "random":
         done = 0
@@ -251,7 +252,7 @@ def main():
         for part in np.array_split(x, max(1, len(x) // 1000)):
             v.pool(part)
         for _ in range(12):         # other sizes; the parameters of the other channels must not matter
-            step = 1 << int(rng.integers(0, 10))
+            step = 1 << int(rng.integers(1, 10))        # a result takes the lanes 2 cycles
             x = rng.choice([rng.integers(-128, 128, (5, step, 8)), np.full((5, step, 8), -128), np.full((5, step, 8), 127)])
             v.pool(x, zeros=False)
             if rng.integers(2):

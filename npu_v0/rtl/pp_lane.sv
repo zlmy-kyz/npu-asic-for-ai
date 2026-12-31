@@ -1,15 +1,17 @@
-// pp_lane.sv (npu_v0 spec v0.7) : post-processing, data path of one column.
+// pp_lane.sv (npu_v0 spec v0.8) : post-processing, data path of one lane: column j
+// in one cycle, column j + 4 in the next.
 //   first pass   x = out_c + bias,  y = x * m / 2^(31+e),  q = clamp(y + zp)
 //   second pass  x = A + B, the two shortcut inputs on a common scale; same path
 // Rounding as in the reference kernels of TFLite, two steps:
 //   hi = (x * m + 2^30) >> 31                 to the nearest, a half goes up
 //   y  = (hi + 2^(e-1) - (hi < 0)) >> e       to the nearest, a half goes away from 0
-// Registers are named after the stage they end: x1 .. y5, q; d7 .. b10 for the
-// shortcut (cycles after the row on out_c). All control is in npu_pp.
+// Registers are named after the stage they end: x1 .. y5, q; big7 .. b10 for the
+// shortcut. Between q and stage 7 a result waits 6 cycles, until the first pass of
+// the whole block is through stage 1. All control is in npu_pp.
 module pp_lane (
   input  logic               clk,
   // stage 1: what goes in; at most one of the three is 1
-  input  logic               go_row,        // out_c is a row of the array
+  input  logic               go_row,        // out_c is from a row of the array
   input  logic               go_pool,       // pool_x is a finished sum
   input  logic               go_sum,        // second pass: A + B
   input  logic signed [31:0] out_c,
@@ -21,7 +23,7 @@ module pp_lane (
   input  logic signed [7:0]  lo5,
   input  logic signed [7:0]  hi5,
   // shortcut
-  input  logic signed [7:0]  old,           // old value, together with q
+  input  logic signed [7:0]  old,           // old value, together with the result behind the wait
   input  logic               old_big,       // the old values have the larger scale
   input  logic signed [7:0]  zp_new,
   input  logic signed [7:0]  zp_old,
@@ -77,17 +79,19 @@ module pp_lane (
     else if (z > 33'(hi5)) q <= hi5;
     else                   q <= z[7:0];
 
-  // ---- shortcut, 7 .. 10: q and the old value on the scale of stage 1 ----
+  // ---- shortcut: wait, then 7 .. 10: q and the old value on the scale of stage 1 ----
+  logic [5:0][7:0]    q_wait;
   logic signed [8:0]  d_new, d_old, big7, big8, big9, small7;
   logic signed [31:0] m_in_s;
   logic signed [39:0] sp;
   logic signed [29:0] sp8;                                   // product >> 10
   logic signed [28:0] r9;
-  assign d_new  = 9'(q)   - 9'(zp_new);
+  assign d_new  = 9'($signed(q_wait[5])) - 9'(zp_new);
   assign d_old  = 9'(old) - 9'(zp_old);
   assign m_in_s = {1'b0, m_in};
   assign sp     = small7 * m_in_s;
   always_ff @(posedge clk) begin
+    q_wait <= {q_wait[4:0], q};
     big7   <= old_big ? d_old : d_new;
     small7 <= old_big ? d_new : d_old;
     sp8    <= sp[39:10];
