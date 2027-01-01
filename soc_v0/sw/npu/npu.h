@@ -26,6 +26,9 @@
 #define NPU_IRQ      REG32(NPU_BASE + 0x1C)      // causes; write 1 to clear
 #define NPU_DUMP_SRC REG32(NPU_BASE + 0x20)
 #define NPU_DUMP_DST REG32(NPU_BASE + 0x24)      // a write starts
+#define NPU_IMG_BUF  REG32(NPU_BASE + 0x28)      // where the image goes in the buffer of the NPU, NPU_BUF()
+#define NPU_RES_BUF  REG32(NPU_BASE + 0x2C)      // and where the result is
+#define NPU_BUF(word, words) ((uint32_t)(words) << 16 | (word))
 
 enum { NPU_RUN = 1, NPU_IRQ_ON = 4, NPU_CLEAR = 8 };                                     // CTRL
 enum { NPU_BUSY = 1, NPU_STOPPED = 2, NPU_BAD_HEAD = 4, NPU_BAD_MEM = 8 };               // STATUS

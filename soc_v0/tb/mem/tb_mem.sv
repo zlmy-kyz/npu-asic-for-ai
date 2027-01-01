@@ -85,6 +85,9 @@ module tb_mem;
   typedef enum {NOBODY, NPU, SOBEL} user_t;
   user_t       last = NOBODY, due = NOBODY;                        // who had the last request; who must have the next one
   int          fly = 0, dues = 0;                                  // reads without an answer; how often it was decided who is next
+  int          round = 0, kept = 0;                                // requests of `last` since it got the channel; how often it went on and the other one waited
+  bit          more = 1'b0, free = 1'b0, tie = 1'b0;               // `last` has wanted to go on ever since; nobody wanted the channel one cycle ago; due because both asked at once
+  int          ties [2][2];                                        // [last one was the Sobel][it had done TURN requests]
 
   always @(negedge clk) begin
     busy = busy_for > 0;
@@ -132,6 +135,8 @@ module tb_mem;
           got_w = 0;
           asks  = 0;
           s = b_we ? WR : RD;
+          // its first request comes in the next cycle: now and then the Sobel starts in the same one
+          if (!direct && c_left == 0 && chance(200)) begin c_left = $urandom_range(60, 1); pc = 1000; end
         end
         RD: if (m_rvalid && m_rready) begin
           if (m_rerr != !b_in) bad($sformatf("m_rerr is %0d for address %h", m_rerr, b_addr));
@@ -191,12 +196,26 @@ module tb_mem;
         if (a_wait > TURN || c_wait > TURN) bad("no change of hands");
         if (a_wait == TURN || c_wait == TURN) limit++;
       end
-      // ---- who has nothing to do gives the channel away: a burst of the NPU is done and the Sobel waits, or the other way round ----
+      // ---- who must have the next request. Only the requests are looked at, nothing of the arbiter ----
+      //   the channel is free and both ask in the same cycle: the last one again, unless it has done TURN requests in this round
+      //   the last one has nothing to do and the other one waits: the other one
+      //   the last one wants to go on and has not done TURN requests in this round: the last one, whoever waits
+      more = more && (last == NPU ? dut.a_req_valid : c_req_valid);
+      if (free && fly == 0 && dut.a_req_valid && c_req_valid && last != NOBODY) begin
+        tie = 1'b1;
+        due = (last == NPU) == (round < TURN) ? NPU : SOBEL;
+        ties[int'(last == SOBEL)][int'(round >= TURN)]++;
+      end
+      free = !dut.a_req_valid && !c_req_valid;
       if (nice_mem_req_valid && nice_mem_req_ready) begin
         automatic user_t me = dut.a_req_valid && dut.a_req_ready ? NPU : SOBEL;
-        if (due != NOBODY && due != me) bad($sformatf("%s keeps the channel, it had nothing to do and the other one waited", me.name()));
-        if (due != NOBODY) dues++;
-        last = me; due = NOBODY;
+        if (due != NOBODY && due != me) bad(tie ? $sformatf("both asked in the same cycle, %s had done %0d requests: must be for %s", last.name(), round, due.name())
+                                                : $sformatf("%s keeps the channel, it had nothing to do and the other one waited", me.name()));
+        if (me != last && last != NOBODY && more && round < TURN) bad($sformatf("%s is stopped after %0d requests and wanted more", last.name(), round));
+        if (me == last && round < TURN && (me == NPU ? c_req_valid : dut.a_req_valid)) kept++;
+        if (due != NOBODY && !tie) dues++;
+        round = me == last ? round + 1 : 1;
+        last = me; due = NOBODY; tie = 1'b0; more = 1'b1;
       end else if (fly == 0) begin
         if (last == NPU && c_req_valid && !dut.a_req_valid) due = SOBEL;
         if (last == SOBEL && dut.a_req_valid && !c_req_valid) due = NPU;
@@ -248,7 +267,7 @@ module tb_mem;
       repeat ($urandom_range(4, 1)) @(negedge clk);
       if (dut.state != 0 || dut.u_arb.own || dut.u_arb.turn != 0 || dut.u_arb.fly != 0) bad("reset: a control register is not cleared");
       foreach (ram[i]) good[i] = ram[i];
-      s = WAIT; pause = $urandom_range(5); m_req_valid = 1'b0; m_wvalid = 1'b0; c_req_valid = 1'b0; c_taken = 1'b1; c_left = 0; c_want.delete(); a_wait = 0; c_wait = 0; held = 0; last = NOBODY; due = NOBODY; fly = 0;
+      s = WAIT; pause = $urandom_range(5); m_req_valid = 1'b0; m_wvalid = 1'b0; c_req_valid = 1'b0; c_taken = 1'b1; c_left = 0; c_want.delete(); a_wait = 0; c_wait = 0; held = 0; last = NOBODY; due = NOBODY; fly = 0; tie = 1'b0; more = 1'b0; free = 1'b0; round = 0;
       rst = 1'b0;
       resets++;
     end
@@ -262,6 +281,9 @@ module tb_mem;
       for (int i = 1; i <= 16; i++) begin if (lens_r[i] < lo) lo = lens_r[i]; if (lens_w[i] < lo) lo = lens_w[i]; end
       $display("%0d bursts, every length read and written at least %0d times, outside the RAM %0d reads and %0d writes", bursts, lo, outs_r, outs_w);
       $display("%0d changes of hands, %0d because the owner had nothing to do, limit of %0d requests reached %0d times, %0d resets, longest wait of the NPU %0d cycles", turns, dues, TURN, limit, resets, held_max);
+      $display("both asked in the same cycle: last one NPU, goes on %0d times, had done %0d and gives way %0d times; last one Sobel, %0d and %0d times. Went on although the other one waited %0d times",
+               ties[0][0], TURN, ties[0][1], ties[1][0], ties[1][1], kept);
+      if (ties[0][0] == 0 || ties[0][1] == 0 || ties[1][0] == 0 || ties[1][1] == 0 || kept == 0) bad("a case of taking turns was never tried");
       if (limit == 0) bad($sformatf("the limit of %0d requests was never reached", TURN));
       if (lo == 0 || outs_r == 0 || outs_w == 0 || turns == 0 || dues == 0 || resets == 0) bad("something was never tried");
     end

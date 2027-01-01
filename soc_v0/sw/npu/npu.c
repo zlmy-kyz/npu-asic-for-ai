@@ -9,7 +9,9 @@ int npu_init(const void *weights) {
   NPU_CTRL = NPU_CLEAR;
   while (NPU_CTRL & NPU_CLEAR) if (csr_read(mcycle) - t > npu_limit) return NPU_TIMEOUT;
   waited = 0;
-  NPU_STOP = 0;
+  NPU_STOP = 0;                                           // a clear leaves these three as they are
+  NPU_IMG_BUF = NPU_BUF(2048, 384);                       // ResNet-8, as after a reset
+  NPU_RES_BUF = NPU_BUF(3056, 10);
   NPU_WGT_ADDR = (uint32_t)weights;
   npu_barrier();
   NPU_CTRL = NPU_RUN;

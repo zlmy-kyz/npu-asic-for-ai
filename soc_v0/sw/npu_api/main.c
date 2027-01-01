@@ -39,6 +39,11 @@ static void addresses(void) {
   expect("the same for an address", NPU_WGT_ADDR == 0x80808080u);
   NPU_STOP = 0;
 }
+// one image after npu_init(), whatever was in the registers before
+static int image_right(void) {
+  for (int i = 0; i < 10; i++) out.c[i].score = 99;
+  return !npu_init(npu_weights) && !npu_start(&in, &out) && npu_wait() > 0 && !wrong(&out, 0);
+}
 int main(void) {
   static const int8_t V[][10] = {{5, 1, 2, 3, 4, 0, -1, -2, -3, -4}, {1, 2, 3, 4, -128, -5, -6, 0, 6, 7}, {-9, -8, -7, -6, -5, -4, -3, -2, -128, -10}, {-128, -127, -126, -125, 127, -1, 126, 0, 1, 2}};
   static const uint8_t RIGHT[] = {0, 9, 7, 4};
@@ -58,8 +63,12 @@ int main(void) {
   // STOP left behind by another program: npu_init() must switch it off, or the image never ends
   uint32_t limit = npu_limit; npu_limit = 1000000;
   NPU_STOP = 0x80 | 1;
-  good = !npu_init(npu_weights) && !npu_start(&in, &out) && npu_wait() > 0 && !wrong(&out, 0);
-  expect("npu_init after STOP was on", good);
+  expect("npu_init after STOP was on", image_right());
+  // the same for the places in the buffer: with these values every score would be wrong, without an error
+  NPU_IMG_BUF = NPU_BUF(0, 8);
+  expect("npu_init after IMG_BUF was changed", image_right());
+  NPU_RES_BUF = NPU_BUF(100, 1);
+  expect("npu_init after RES_BUF was changed", image_right());
   // stopped after layer 1, it does not go on: npu_wait() must give up, not before its time
   puts_("npu_wait, the image never ends: "); uart_flush();
   npu_limit = 150000;
@@ -68,7 +77,7 @@ int main(void) {
   good = e == NPU_TIMEOUT && t >= npu_limit && t < npu_limit + 1000 && (NPU_STATUS & NPU_STOPPED);
   puts_(good ? "gives up, ok\n" : "WRONG\n"); bad += !good;
   npu_limit = limit;
-  expect("works afterwards", !npu_init(npu_weights) && !npu_start(&in, &out) && npu_wait() > 0 && !wrong(&out, 0));
+  expect("works afterwards", image_right());
   puts_(bad ? "FAIL\n" : "PASS\n");
   return bad != 0;
 }

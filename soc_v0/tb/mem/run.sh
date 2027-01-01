@@ -18,7 +18,7 @@ verilator --binary -O3 -j 4 --assert --x-initial unique --x-assign unique -Wno-f
 pids=(); bad=0
 for s in ${SEEDS:-1 2 3 4 5 6 7 8}; do
   ( timeout 300 "$out/obj/Vtb_mem" "+n=$n" +verilator+rand+reset+2 "+verilator+seed+$s" 2>&1 | grep -v '^- ' > "$out/seed$s.log" || true
-    if grep -q '^PASS' "$out/seed$s.log"; then echo "ok   seed $s: $(head -1 "$out/seed$s.log")"; echo "     $(sed -n 2p "$out/seed$s.log")"; else echo "BAD  seed $s"; head -4 "$out/seed$s.log"; exit 1; fi ) & pids+=($!)
+    if grep -q '^PASS' "$out/seed$s.log"; then printf '%s\n' "$(sed -n "1s/^/ok   seed $s: /p;2,3s/^/     /p" "$out/seed$s.log")"; else echo "BAD  seed $s"; head -4 "$out/seed$s.log"; exit 1; fi ) & pids+=($!)
 done
 for p in "${pids[@]}"; do wait "$p" || bad=1; done
 if [ $bad = 0 ]; then echo PASS; else echo FAILED; fi

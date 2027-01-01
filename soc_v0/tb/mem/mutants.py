@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mutants.py RUN_OUT [WORD] : does tb_mem notice errors? RUN_OUT: folder made by run.sh, its
+"""mutants.py RUN_OUT [REGEX] : does tb_mem notice errors? RUN_OUT: folder made by run.sh, its
 rslice.sv is used. Each error is put into a copy of the RTL, one at a time, and the test must fail
 for the reason given. First it runs as often without an error and must pass, or nothing counts.
 Exit code 0: all found."""
@@ -17,6 +17,8 @@ RTL = HERE.parent.parent / "rtl"
 N, A = "npu_mem.sv", "mem_arb.sv"
 KEEP = [("  assign own_valid   =", "  logic [2:0]    idle;\n  always_ff @(posedge clk) idle <= rst || nice_mem_req_valid || fly != '0 ? '0 : idle + 3'(!(&idle));\n  assign own_valid   ="),
         ("if (other_valid && !nice_mem_req_valid && fly == '0) begin", "if (other_valid && !nice_mem_req_valid && fly == '0 && (%s || stop || &idle)) begin")]
+CALM = ("  assign own_valid   =", "  logic          calm;                      // nobody wanted the channel one cycle ago\n  always_ff @(posedge clk) calm <= !rst && !a_req_valid && !c_req_valid;\n  assign own_valid   =")
+STOP = "assign stop        = other_valid && turn == TW'(TURN);"
 M = [  # what, file, old, new, why it must fail
     ("read: halves the wrong way round", N, "assign m_rdata     = {a_rsp_rdata, low};", "assign m_rdata     = {low, a_rsp_rdata};", r"read word 0 of"),
     ("write: halves the wrong way round", N, "half ? m_wdata[63:32] : m_wdata[31:0]", "half ? m_wdata[31:0] : m_wdata[63:32]", r"m_wdone, but word 0 of .* is not in the RAM"),
@@ -49,9 +51,14 @@ M = [  # what, file, old, new, why it must fail
     # rules for taking turns: 32 is what the module must have by itself, and a burst that is done gives way
     ("1024 requests in a row allowed", N, "parameter int          TURN     = 32 ", "parameter int          TURN     = 1024 ", r"no change of hands"),
     ("33 requests in a row allowed", N, "parameter int          TURN     = 32 ", "parameter int          TURN     = 33 ", r"no change of hands"),
-    ("only 31 requests in a row allowed", N, "parameter int          TURN     = 32 ", "parameter int          TURN     = 31 ", r"the limit of 32 requests was never reached"),
+    ("only 31 requests in a row allowed", N, "parameter int          TURN     = 32 ", "parameter int          TURN     = 31 ", r"(NPU|SOBEL) is stopped after 31 requests"),
     ("arbiter: NPU keeps the channel for 8 cycles more", A, [KEEP[0], (KEEP[1][0], KEEP[1][1] % "!own")], None, r"NPU keeps the channel"),
     ("arbiter: Sobel keeps the channel for 8 cycles more", A, [KEEP[0], (KEEP[1][0], KEEP[1][1] % "own")], None, r"SOBEL keeps the channel"),
+    ("arbiter: both at once, the other one gets it", A, [CALM, ("if (other_valid && !nice_mem_req_valid && fly == '0) begin", "if (other_valid && fly == '0 && (!nice_mem_req_valid || (calm && turn != '0))) begin"),
+                                                        (STOP, "assign stop        = other_valid && (turn == TW'(TURN) || (calm && turn != '0));")], None, r"both asked in the same cycle, (NPU|SOBEL) had done ([1-9]|[12]\d|3[01]) requests"),
+    ("arbiter: both at once, the last one again after 32", A, [CALM, (STOP, "assign stop        = other_valid && turn == TW'(TURN) && !calm;")], None, r"both asked in the same cycle, (NPU|SOBEL) had done (3[2-9]|[4-9]\d|\d{3,}) requests"),
+    ("arbiter: NPU stopped after 8 requests", A, [(STOP, "assign stop        = other_valid && (turn == TW'(TURN) || (own && turn >= TW'(8)));")], None, r"NPU is stopped after 8 requests"),
+    ("arbiter: Sobel stopped after 8 requests", A, [(STOP, "assign stop        = other_valid && (turn == TW'(TURN) || (!own && turn >= TW'(8)));")], None, r"SOBEL is stopped after 8 requests"),
 ]
 rslice = Path(sys.argv[1]) / "soc/rtl/core/rslice.sv"
 
@@ -84,7 +91,7 @@ for what, f, old, new, must in M:
         n = (RTL / f).read_text(encoding="utf-8").count(a)
         assert n == 1 and a != b, (what, a, n)
 if len(sys.argv) > 2:
-    M = [m for m in M if sys.argv[2] in m[0]]
+    M = [m for m in M if re.search(sys.argv[2], m[0])]
 _, code, why = one(("without an error", N, [], None, "."))
 print("%-6s without an error" % ("ok" if code == "MISSED" else "BAD"), flush=True)
 if code != "MISSED":
