@@ -53,6 +53,9 @@ build_npu()  {                                                                  
   build "$1" tb_npu "-GWB=$3" "$ARRAY"/rtl/*.sv "$ARRAY/tb/pe_array_sva.sv" "$BUF/rtl/npu_buf.sv" "$4" "$BUF/tb/npu_buf_sva.sv" \
     "$2"/*.sv "$TB/npu_pp_sva.sv" "$TB/npu_dma_sva.sv" "$TB/mem_model.sv"
 }
+build_gls()  {                                                                                              # name rtl-directory; the testbench for a netlist, with the RTL
+  build "$1" tb_npu +define+GLS +define+SYNTHESIS "$TB/gls_sram.sv" "$ARRAY"/rtl/*.sv "$BUF/rtl/npu_buf.sv" "$SRAM" "$2"/*.sv "$TB/mem_model.sv"
+}
 build_regs() { build "$1" tb_regs "$2/npu_regs.sv"; }                                                        # name rtl-directory
 build_sys()  {                                                                                              # name verilator-arguments
   build "$1" tb_sys "${@:2}" "$ARRAY"/rtl/*.sv "$ARRAY/tb/pe_array_sva.sv" "$BUF"/rtl/*.sv "$BUF/tb/npu_buf_sva.sv" \
@@ -93,6 +96,12 @@ mut() {  # name test
   esac
   rm -rf "$W/build/mut_$1"
 }
+mut_gls() {  # name test-arguments...            the same from outside only, as in run_gls.sh
+  export OBJCACHE=$W/cxx.sh MAKEFLAGS="OPT_FAST=-O1 OPT_SLOW=-O0"
+  build_gls "gls_$1" "$W/mut/$1"
+  play "gls_$1" caught "gls_$1" "+dir=$W/files" "${@:2}"
+  rm -rf "$W/build/gls_$1"
+}
 build_prog() {                                                                                              # the ARM program on the RTL, cocotb
   python3 "$W/npu_v0/board/pack.py" "$W/board" > "$LOGS/pack.log" 2>&1
   mkdir "$W/prog"; cd "$W/prog" || return
@@ -114,7 +123,7 @@ prog() {  # name expectation(pass | caught) directory-of-npu.py test(or all)
 npu_files() { python3 "$TB/npu_files.py" "$W/files" > "$LOGS/npu_files.log" 2>&1; }
 one() { vec "$1" "${@:3}"; play "$1" pass "$2" "+vec=$W/vec/$1"; rm -f "$W/vec/$1"; }
 bad() { vec "$1" "${@:3}"; play "$1" caught "$2" "+vec=$W/vec/$1"; rm -f "$W/vec/$1"; }
-export -f lint build build_pp build_ctrl build_dma build_axi build_board build_npu build_regs build_sys vec play mut one bad npu_files build_prog prog
+export -f mut_gls build_gls lint build build_pp build_ctrl build_dma build_axi build_board build_npu build_regs build_sys vec play mut one bad npu_files build_prog prog
 
 python3 "$TB/mutants.py" "$RTL" "$W/mut" || exit 1
 python3 "$TB/mutants.py" --programs "$W/npu_v0/board" "$W/mut_prog" || exit 1
@@ -122,6 +131,7 @@ CTRL="$RTL/layer_cfg.sv $RTL/out_walk.sv $RTL/ar_gen.sv $RTL/npu_ctrl.sv"
 {
   for w in 2 10; do echo "build_npu npu$w $RTL $w $SRAM"; done
   for w in 2 10; do echo "build_board board$w $w"; done
+  echo "build_gls gls $RTL"
   echo "build_axi axi $FPGA"
   echo "build_regs regs $RTL"
   echo "lint lint_npu_regs npu_regs $RTL/npu_regs.sv"
@@ -167,6 +177,25 @@ CTRL="$RTL/layer_cfg.sv $RTL/out_walk.sv $RTL/ar_gen.sv $RTL/npu_ctrl.sv"
   echo "play npu_cpu              pass npu2 $N +test=cpu +lat=5"
   echo "play npu_error            pass npu2 $N +test=error +lat=5"
   echo "play npu_error_resident   pass npu10 $N +test=error +resident +lat=3"
+  echo "play npu_regs             pass npu2 $N +test=regs"
+  for k in 1 2; do echo "play npu_rand$k            pass npu2 $N +test=rand +layers=$k +lat=5 +slow=50"; done
+  # the testbench for a netlist (run_gls.sh looks only at the ports): right with the RTL, and it notices mistakes
+  echo "play gls_regs             pass gls $N +test=regs +base=FFFC0000"
+  echo "play gls_rand1            pass gls $N +test=rand +layers=1 +base=33300000"
+  echo "play gls_rand2            pass gls $N +test=rand +layers=2 +lat=6 +slow=40 +base=CCCC0000"
+  echo "play gls_stop             pass gls $N +test=stop +lat=5 +base=AAA80000"
+  echo "play gls_images           pass gls $N +test=images +steady=201608"
+  echo "play gls_slow             pass gls $N +test=images +lat=10 +slow=40 +base=55540000"
+  echo "play gls_cpu              pass gls $N +test=cpu +lat=5"
+  echo "play gls_error            pass gls $N +test=error +lat=5"
+  echo "play gls_clear            pass gls $N +test=clear +images=4 +lat=9 +slow=70"
+  echo "mut_gls r7_takes_writes_for_others +test=regs"
+  echo "mut_gls x7_second_rounding_of_shortcut +test=rand +layers=1"
+  echo "mut_gls c4_right_edge_not_padded +test=stop +lat=5"
+  echo "mut_gls d2_image_place_not_free +test=images"
+  echo "mut_gls y4_run_ignored +test=cpu +lat=5"
+  echo "mut_gls d8_magic_not_checked +test=error +lat=5"
+  echo "mut_gls t1_controller_not_cleared +test=clear +images=4 +lat=9 +slow=70"
   # the block for the FPGA: its own SRAM shell, AXI port
   for s in 1 2; do echo "play axi_dma_seed$s pass axi +iter=1000 +verilator+seed+$s"; done
   echo "play board_images         pass board2 $N +test=images"
@@ -191,5 +220,5 @@ CTRL="$RTL/layer_cfg.sv $RTL/out_walk.sv $RTL/ar_gen.sv $RTL/npu_ctrl.sv"
 } | xargs -P "$JOBS" -I{} bash -c '{}'
 
 { verilator --version; cat "$W"/res/*; } | tee "$LOGS/summary.txt"
-want=$(( 13 + 6 + 11 + 6 + 3 + 12 + 10 + 1 + $(python3 "$TB/mutants.py" --programs | wc -l) + 4 + 10 + 3 + $(python3 "$TB/mutants.py" --list | wc -l) ))
+want=$(( 19 + 13 + 6 + 11 + 6 + 3 + 12 + 10 + 1 + $(python3 "$TB/mutants.py" --programs | wc -l) + 4 + 10 + 3 + $(python3 "$TB/mutants.py" --list | wc -l) ))
 [ "$(ls "$W/res" | wc -l)" -eq "$want" ] && ! grep -q '^BAD' "$LOGS/summary.txt"

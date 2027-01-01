@@ -3,12 +3,12 @@ OK   axi_dma_seed1: PASS: 600 normal, 212 clear, 188 error runs, 7770976 cycles,
 OK   axi_dma_seed2: PASS: 610 normal, 210 clear, 180 error runs, 7244028 cycles, 1453443 words written into the buffer, 126562 bursts, 0 errors
 OK   board_clear1: PASS: 1 results, 24 layers, 35402 words compared, 606369 cycles, 0 errors, 0 of them assertions
 OK   board_clear2: PASS: 1 results, 20 layers, 29258 words compared, 488330 cycles, 0 errors, 0 of them assertions
-OK   board_cpu: PASS: 2 results, 22 layers, 21652 words compared, 410635 cycles, 0 errors, 0 of them assertions
+OK   board_cpu: PASS: 2 results, 22 layers, 21652 words compared, 425639 cycles, 0 errors, 0 of them assertions
 OK   board_error: PASS: 1 results, 28 layers, 30868 words compared, 574641 cycles, 0 errors, 0 of them assertions
 OK   board_images: PASS: 3 results, 33 layers, 32478 words compared, 605958 cycles, 0 errors, 0 of them assertions
 OK   board_images_lat30: PASS: 3 results, 33 layers, 32478 words compared, 614551 cycles, 0 errors, 0 of them assertions
 OK   board_images_resident: PASS: 3 results, 33 layers, 32478 words compared, 632369 cycles, 0 errors, 0 of them assertions
-OK   board_stop: PASS: 2 results, 22 layers, 32478 words compared, 455099 cycles, 0 errors, 0 of them assertions
+OK   board_stop: PASS: 2 results, 22 layers, 32478 words compared, 455097 cycles, 0 errors, 0 of them assertions
 OK   ctrl_nets10: PASS: 116707 cycles, 98364 requests compared, 0 errors
 OK   ctrl_nets11: PASS: 84176 cycles, 94827 requests compared, 0 errors
 OK   ctrl_nets12: PASS: 79536 cycles, 70524 requests compared, 0 errors
@@ -26,6 +26,22 @@ OK   dma_wb2_seed1: PASS: 728 normal, 225 clear, 247 error runs, 8532709 cycles,
 OK   dma_wb2_seed2: PASS: 719 normal, 232 clear, 249 error runs, 9216625 cycles, 1881896 words written into the buffer, 161326 bursts, 0 errors
 OK   dma_wb3_seed1: PASS: 723 normal, 220 clear, 257 error runs, 9254359 cycles, 1903916 words written into the buffer, 164207 bursts, 0 errors
 OK   dma_wb3_seed2: PASS: 723 normal, 234 clear, 243 error runs, 9345689 cycles, 1821347 words written into the buffer, 158000 bursts, 0 errors
+OK   gls_c4_right_edge_not_padded: caught by files: cycle 15677: layer 1 of image 1 (dump): 322 of 2048 words wrong
+OK   gls_clear: PASS: 1 results, 11 layers, 0 words compared, 270332 cycles, 0 errors, 0 of them assertions
+OK   gls_cpu: PASS: 2 results, 22 layers, 0 words compared, 425830 cycles, 0 errors, 0 of them assertions
+OK   gls_d2_image_place_not_free: caught by files: cycle 202583: result of job 0 in the memory is wrong
+OK   gls_d8_magic_not_checked: caught by files: cycle 202794: cause of the interrupt is 0001, expected 0100
+OK   gls_error: PASS: 1 results, 11 layers, 0 words compared, 574026 cycles, 0 errors, 0 of them assertions
+OK   gls_images: PASS: 3 results, 33 layers, 0 words compared, 605805 cycles, 0 errors, 0 of them assertions
+OK   gls_r7_takes_writes_for_others: caught by files: memory port: outside of the memory, time 19395
+OK   gls_rand1: PASS: 66 results, 0 layers, 6424 words compared, 639996 cycles, 0 errors, 0 of them assertions
+OK   gls_rand2: PASS: 66 results, 0 layers, 5876 words compared, 789034 cycles, 0 errors, 0 of them assertions
+OK   gls_regs: PASS: 1 results, 0 layers, 2048 words compared, 14154 cycles, 0 errors, 0 of them assertions
+OK   gls_slow: PASS: 3 results, 33 layers, 0 words compared, 609976 cycles, 0 errors, 0 of them assertions
+OK   gls_stop: PASS: 2 results, 22 layers, 10826 words compared, 447769 cycles, 0 errors, 0 of them assertions
+OK   gls_t1_controller_not_cleared: caught by files: cycle 714335: no interrupt after 400000 cycles, waiting for 0001
+OK   gls_x7_second_rounding_of_shortcut: caught by files: cycle 18780: random layer 2: 13 of 42 words wrong
+OK   gls_y4_run_ignored: caught by files: cycle 405705: the image that had to wait is ready 181721 cycles after run
 OK   lint_npu_axi: 0 warnings
 OK   lint_npu_ctrl_wb10: 0 warnings
 OK   lint_npu_ctrl_wb2: 0 warnings
@@ -192,15 +208,18 @@ OK   mut_z9_burst_cut_by_error: caught by +iter=250: run 12, cycle 187882: the b
 OK   npu_clear1: PASS: 1 results, 20 layers, 29258 words compared, 494154 cycles, 0 errors, 0 of them assertions
 OK   npu_clear2: PASS: 1 results, 21 layers, 29258 words compared, 490663 cycles, 0 errors, 0 of them assertions
 OK   npu_clear3: PASS: 1 results, 18 layers, 23114 words compared, 375195 cycles, 0 errors, 0 of them assertions
-OK   npu_cpu: PASS: 2 results, 22 layers, 21652 words compared, 410832 cycles, 0 errors, 0 of them assertions
+OK   npu_cpu: PASS: 2 results, 22 layers, 21652 words compared, 425831 cycles, 0 errors, 0 of them assertions
 OK   npu_error: PASS: 1 results, 28 layers, 30868 words compared, 574026 cycles, 0 errors, 0 of them assertions
 OK   npu_error_resident: PASS: 1 results, 22 layers, 21652 words compared, 470128 cycles, 0 errors, 0 of them assertions
 OK   npu_images: PASS: 3 results, 33 layers, 32478 words compared, 605805 cycles, 0 errors, 0 of them assertions
 OK   npu_images_lat30: PASS: 3 results, 33 layers, 32478 words compared, 610448 cycles, 0 errors, 0 of them assertions
 OK   npu_images_resident: PASS: 3 results, 33 layers, 32478 words compared, 624400 cycles, 0 errors, 0 of them assertions
 OK   npu_images_slow: PASS: 3 results, 33 layers, 32478 words compared, 609976 cycles, 0 errors, 0 of them assertions
-OK   npu_stop: PASS: 2 results, 22 layers, 32478 words compared, 447770 cycles, 0 errors, 0 of them assertions
-OK   npu_stop_resident: PASS: 2 results, 22 layers, 32478 words compared, 460443 cycles, 0 errors, 0 of them assertions
+OK   npu_rand1: PASS: 66 results, 0 layers, 6424 words compared, 749832 cycles, 0 errors, 0 of them assertions
+OK   npu_rand2: PASS: 66 results, 0 layers, 5876 words compared, 748007 cycles, 0 errors, 0 of them assertions
+OK   npu_regs: PASS: 1 results, 0 layers, 2048 words compared, 14154 cycles, 0 errors, 0 of them assertions
+OK   npu_stop: PASS: 2 results, 22 layers, 32478 words compared, 447769 cycles, 0 errors, 0 of them assertions
+OK   npu_stop_resident: PASS: 2 results, 22 layers, 32478 words compared, 460549 cycles, 0 errors, 0 of them assertions
 OK   p1_weights_stay_in_the_cache: caught by selftest_passes: STOPPED: wrong header: is WGT_ADDR right?
 OK   p2_image_stays_in_the_cache: caught by selftest_passes:   expected [-76, -45, 7, 16, -128, -85, 39, -105, -14, -113]
 OK   p3_old_result_from_the_cache: caught by selftest_passes:   expected [-76, -45, 7, 16, -128, -85, 39, -105, -14, -113]

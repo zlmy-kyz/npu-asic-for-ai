@@ -6,25 +6,25 @@ COCOTB_TEST_MODULES=test_board COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb_board TOPLEV
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/opt/npu-venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /opt/npu-venv/bin/python
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
-     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798738270
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798772257
      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /opt/npu-venv/lib/python3.12/site-packages/cocotb
      0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.054 2026-11-01
      0.00ns INFO     cocotb.regression                  Running tests
      0.00ns INFO     cocotb.regression                  running test_board.selftest_passes (1/3)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:2047: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:2047: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:2047: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:2047: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
 clock of the NPU: 100.0 MHz
 3 images, 0 with a wrong result
 cycles per image: 202908
@@ -35,48 +35,48 @@ with the ARM side: 2.04 ms per image
 PASS
 6109379.00ns INFO     cocotb.regression                  test_board.selftest_passes passed
 6109379.00ns INFO     cocotb.regression                  running test_board.every_layer (2/3)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:2047: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:2047: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:2047: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:2047: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
 11679995.00ns INFO     cocotb.regression                  test_board.every_layer passed
 11679995.00ns INFO     cocotb.regression                  running test_board.errors_are_reported (3/3)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:2047: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:2047: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
-%Warning: /tmp/tmp.CoZBWToO6I/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:9: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:2047: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:2047: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:10211: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
+%Warning: /tmp/tmp.r74sZtMBTc/run_program/mem.hex:383: $readmem file ended before specified final address (IEEE 1800-2023 21.4)
 13731679.00ns INFO     cocotb.regression                  test_board.errors_are_reported passed
 13731679.00ns INFO     cocotb.regression                  ****************************************************************************************
                                                         ** TEST                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         ****************************************************************************************
-                                                        ** test_board.selftest_passes       PASS     6109379.00          36.38     167920.59  **
-                                                        ** test_board.every_layer           PASS     5570616.00          31.36     177654.78  **
-                                                        ** test_board.errors_are_reported   PASS     2051684.00           5.03     408202.26  **
+                                                        ** test_board.selftest_passes       PASS     6109379.00          37.30     163806.22  **
+                                                        ** test_board.every_layer           PASS     5570616.00          33.74     165105.90  **
+                                                        ** test_board.errors_are_reported   PASS     2051684.00           5.52     371950.64  **
                                                         ****************************************************************************************
-                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0             13731679.00          72.77     188693.08  **
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0             13731679.00          76.56     179352.97  **
                                                         ****************************************************************************************
 - (null):0: Verilog $finish
