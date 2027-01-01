@@ -1,0 +1,166 @@
+--- a/rtl/soc/soc.sv
++++ b/rtl/soc/soc.sv
+@@ -7,6 +7,17 @@
+   parameter logic [31:0] RESET_PC = 32'h8003_F000
+ ) (
+   input  logic          clk, rst,
++  // test only: a second master on the memory channel of the core, see sim/stress.h
++  input  logic          x_req_valid,
++  output logic          x_req_ready,
++  input  logic [31:0]   x_req_addr,
++  input  logic          x_req_read,
++  input  logic [31:0]   x_req_wdata,
++  input  logic [3:0]    x_req_wmask,
++  output logic          x_rsp_valid,
++  input  logic          x_rsp_ready,
++  output logic [31:0]   x_rsp_rdata,
++  output logic [8:0]    x_cov,
+   input  logic          uart_rxd,
+   output logic          uart_txd,
+   input  logic [3:0]    btn,
+@@ -39,7 +50,21 @@
+   logic                   msip, mtip, meip;
+   logic [63:0]            mtime;
+   core #(.RESET_PC(RESET_PC)) u_core (.*);
+-  nice_sobel u_nice (.*);
++  logic        nq_valid, nq_ready, nq_read, nr_valid, nr_ready;
++  logic [31:0] nq_addr, nq_wdata, nr_rdata;
++  logic [3:0]  nq_wmask;
++  nice_sobel u_nice (.nice_mem_req_valid(nq_valid), .nice_mem_req_ready(nq_ready), .nice_mem_req_addr(nq_addr), .nice_mem_req_wdata(nq_wdata),
++    .nice_mem_req_read(nq_read), .nice_mem_req_wmask(nq_wmask), .nice_mem_rsp_valid(nr_valid), .nice_mem_rsp_ready(nr_ready), .nice_mem_rsp_rdata(nr_rdata), .*);
++  mem_arb u_arb (.clk, .rst,
++    .a_req_valid(x_req_valid), .a_req_ready(x_req_ready), .a_req_addr(x_req_addr), .a_req_read(x_req_read), .a_req_wdata(x_req_wdata), .a_req_wmask(x_req_wmask),
++    .a_rsp_valid(x_rsp_valid), .a_rsp_ready(x_rsp_ready), .a_rsp_rdata(x_rsp_rdata),
++    .c_req_valid(nq_valid), .c_req_ready(nq_ready), .c_req_addr(nq_addr), .c_req_read(nq_read), .c_req_wdata(nq_wdata), .c_req_wmask(nq_wmask),
++    .c_rsp_valid(nr_valid), .c_rsp_ready(nr_ready), .c_rsp_rdata(nr_rdata),
++    .nice_mem_req_valid, .nice_mem_req_ready, .nice_mem_req_addr, .nice_mem_req_read, .nice_mem_req_wdata, .nice_mem_req_wmask,
++    .nice_mem_rsp_valid, .nice_mem_rsp_ready, .nice_mem_rsp_rdata);
++  // what the request at the head of the channel meets in the core
++  assign x_cov = {nq_valid, u_core.trap_q, u_core.rdq, u_core.bst != 0, nice_mem_rsp_valid && !nice_mem_rsp_ready,
++                  u_core.sbh_go, u_core.ld1, u_core.nm.rd, u_core.nm_v};
+ 
+   logic [2:0]        psel, pready;
+   logic              penable, pwrite;
+--- a/sim/stress.h
++++ b/sim/stress.h
+@@ -0,0 +1,79 @@
++// A second master on the memory channel of the core, for step 2 of soc_v0. It stands for the
++// NPU: it reads and writes the RAM at any time, whatever the CPU is doing. Off unless the
++// environment variable S2_SEED is set.
++//   writes   only into LO..HI, which no test program uses (checked with every load and store
++//            of the program); they go into the RAM of the reference model as well, so the
++//            comparison of the whole RAM at the end covers them
++//   reads    there: must give exactly what was written before, the channel keeps the order
++//            elsewhere: must give a value the word had while the read was under way; half of
++//            them go to words the program has just stored to
++// S2_STAT = file, one line of counts per run is added to it.
++#pragma once
++#include <cstdint>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <deque>
++#include <random>
++#include <string>
++#include <vector>
++
++struct Stress {
++  static constexpr uint32_t LO = 0x8003A000u, HI = 0x8003C000u;
++  enum { CYC, REQ, WR, LD_R, LD_W, SB_R, SB_W, BOTH, STALL, BUS, REDIR, TRAP, SOBEL, CHANGED, NC };
++  struct Req { bool rd; uint32_t a, d; int m; };
++  struct Fly { uint32_t a; bool strict; std::vector<uint32_t> ok; };
++  bool on = false; std::mt19937 r; std::deque<Req> q; std::deque<Fly> fly; int gap = 50, mode = 0, left = 0, hold = 0;
++  uint64_t n[NC]{};
++  uint32_t rnd(uint32_t k) { return r() % k; }
++  void init(const std::string& elf) {
++    const char* s = getenv("S2_SEED"); if (!s) return;
++    on = true; uint32_t h = 2166136261u; for (char c : elf.substr(elf.find_last_of('/') + 1)) h = (h ^ (uint8_t)c) * 16777619u;
++    std::seed_seq q0{(uint32_t)atoi(s), h}; r.seed(q0);
++  }
++  static bool inside(uint32_t a) { return a >= LO && a < HI; }
++  void burst(const std::deque<uint32_t>& recent) {
++    if (left <= 0) { mode = rnd(6); left = 1 + rnd(40); }
++    left--;
++    bool bst = mode == 0 || mode == 1 || mode == 3; int len = bst ? 2 * (1 + rnd(16)) : 1 + rnd(3);
++    bool wr = mode == 1 || (mode != 0 && rnd(2)); uint32_t a = LO + 4 * rnd((HI - LO) / 4 - 32);
++    if (!wr && rnd(2)) a = !recent.empty() && rnd(2) ? recent[rnd(recent.size())] : 0x80000000u + 4 * rnd(0x3F000 / 4 - 32);
++    for (int i = 0; i < len; i++) {
++      bool w = mode == 2 && inside(a) ? rnd(2) : wr;
++      q.push_back({!w, a + 4 * i, (uint32_t)r(), w && !bst ? (int)rnd(16) : 15});
++    }
++    gap = mode == 4 ? 50 + rnd(400) : rnd(4) ? 3 + rnd(8) : rnd(40);      // the CPU must get on as well
++  }
++  // Called once per cycle with the clock low: sets the inputs for the next edge, sees what that edge will do.
++  template <class D, class M, class E> void step(D* dut, std::vector<uint8_t>& ram, const std::deque<uint32_t>& recent, bool stop, M mem, E err) {
++    if (!on) return;
++    char b[200];
++    for (auto& f : fly) if (!f.strict) { uint32_t v = mem(f.a); if (f.ok.back() != v) { f.ok.push_back(v); n[CHANGED]++; } }
++    if (stop) q.clear(); else if (q.empty() && gap-- <= 0) burst(recent);
++    if (hold > 0) hold--; else if (mode == 5 && !stop && rnd(8) == 0) hold = rnd(25);
++    bool v = !q.empty(); Req z = v ? q.front() : Req{(bool)rnd(2), (uint32_t)r(), (uint32_t)r(), (int)rnd(16)};
++    dut->x_req_valid = v; dut->x_req_read = z.rd; dut->x_req_addr = z.a; dut->x_req_wdata = z.d; dut->x_req_wmask = z.m;
++    dut->x_rsp_ready = stop || (hold == 0 && (mode != 3 || rnd(2)));
++    dut->eval();
++    if (dut->x_rsp_valid && dut->x_rsp_ready) {
++      if (fly.empty()) { err("通道：没有读请求，却来了响应"); return; }
++      Fly& f = fly.front(); uint32_t d = dut->x_rsp_rdata; bool good = false; for (uint32_t x : f.ok) good |= x == d;
++      if (!good) { snprintf(b, sizeof b, "通道读错：[%08x] 应该是 %08x，读到 %08x%s", f.a, f.ok.back(), d, f.strict ? "" : "（程序的内存）"); err(b); return; }
++      fly.pop_front();
++    }
++    if (v && dut->x_req_ready) {
++      uint32_t o = z.a & 0x3FFFF, w; n[REQ]++; memcpy(&w, &ram[o], 4);
++      if (z.rd) fly.push_back({z.a, inside(z.a), {inside(z.a) ? w : mem(z.a)}});
++      else { n[WR]++; for (int i = 0; i < 4; i++) if (z.m >> i & 1) ram[o + i] = z.d >> 8 * i; }
++      q.pop_front();
++    }
++    uint32_t c = dut->x_cov; bool nv = c & 1, rd = c & 2, ld = c & 4, sb = c & 8; n[CYC]++;
++    if (nv) { n[rd ? LD_R : LD_W] += ld; n[rd ? SB_R : SB_W] += sb; n[BOTH] += ld && sb; n[BUS] += c >> 5 & 1; n[REDIR] += c >> 6 & 1; n[TRAP] += c >> 7 & 1; }
++    n[STALL] += c >> 4 & 1; n[SOBEL] += (c >> 8 & 1) && v;
++  }
++  void finish() {
++    const char* f = getenv("S2_STAT"); if (!on || !f) return;
++    std::string s; for (uint64_t x : n) s += std::to_string(x) + " "; s += "\n";
++    if (FILE* p = fopen(f, "a")) { fwrite(s.data(), 1, s.size(), p); fclose(p); }
++  }
++};
+--- a/sim/tb.cpp
++++ b/sim/tb.cpp
+@@ -12,6 +12,7 @@
+ #endif
+ #include "../model/iss.h"
+ #include "../model/nice_model.h"
++#include "stress.h"
+ #include <deque>
+ #include <memory>
+ #ifndef ISSUE_W
+@@ -46,6 +47,8 @@
+   std::deque<std::string> log; bool inject[32]{}; std::deque<uint32_t> recent;                 // 最近 8 个 store 的地址：结束时可能还在写缓冲里
+   auto err = [&](const std::string& m) { if (!fail) { for (auto& l : log) printf("%s\n", l.c_str()); printf("周期 %llu：%s\n", (unsigned long long)cyc, m.c_str()); } fail = true; };
+   char b[400];
++  Stress xs; xs.init(elf);
++  auto peek = [&](uint32_t a) { uint32_t i = (a & 0x3FFFF) >> 4; switch (a >> 2 & 3) { case 0: return (uint32_t)BANK(0)[i]; case 1: return (uint32_t)BANK(1)[i]; case 2: return (uint32_t)BANK(2)[i]; default: return (uint32_t)BANK(3)[i]; } };
+   const int TW = 1 + 32 + 32 + 1 + 5 + 32 + 1 + 1 + 32 + 32 + 4;
+   while (!fail && tail < 200) {
+     dut->rst = cyc < 5; dut->clk = 1; dut->eval();
+@@ -72,6 +75,7 @@
+       Commit c = iss.step();
+       snprintf(b, sizeof b, "  %llu [%d] pc=%08x insn=%08x %s x%u=%08x %s", (unsigned long long)cyc, i, pc, insn, we ? "写" : "  ", rd, data, st ? "store" : ""); log.push_back(b); if (log.size() > 24) log.pop_front();
+       if (we && (int)rd == watch) printf("%s\n", b);
++      if (xs.on && (c.load || c.store) && Stress::inside(c.addr)) { err("测试程序用到了留给通道的内存"); break; }
+       if (c.trap) { snprintf(b, sizeof b, "参考模型在 pc=%08x 发生异常 %u，RTL 却提交了 pc=%08x", c.pc, c.cause, pc); err(b); break; }
+       if (c.pc != pc || c.insn != insn) { snprintf(b, sizeof b, "pc 不同：参考 %08x/%08x，RTL %08x/%08x", c.pc, c.insn, pc, insn); err(b); break; }
+       if (c.rd_we != we || (we && c.rd != rd)) { snprintf(b, sizeof b, "pc=%08x 写寄存器不同：参考 we=%d x%u，RTL we=%d x%u", pc, c.rd_we, c.rd, we, rd); err(b); break; }
+@@ -92,10 +96,13 @@
+       else { Commit c = iss.step(); if (!c.trap || c.cause != ca || c.pc != pc) { snprintf(b, sizeof b, "异常不同：参考 trap=%d cause=%u pc=%08x，RTL cause=%u pc=%08x", c.trap, c.cause, c.pc, ca, pc); err(b); } snprintf(b, sizeof b, "  %llu 异常 %u pc=%08x", (unsigned long long)cyc, ca, pc); }
+       log.push_back(b); if (stopff && ca == 1) err("取指地址越界"); }
+     hist[nc]++;
++    xs.step(dut.get(), iss.ram, recent, code >= 0, peek, err);
+     if (code >= 0) tail++;
+     if (cyc - last > 200000) err("20 万拍没有提交指令，卡死了");
+     if (cyc > maxc) { if (rx.empty() && maxc) { err("超过周期上限"); } }
+   }
++  if (!fail && !xs.fly.empty()) err("通道：有读请求没有等到响应");
++  xs.finish();
+   if (!fail && !nocheck) for (uint32_t i = 0; i < 16384 && !fail; i++) { uint32_t w[4] = {BANK(0)[i], BANK(1)[i], BANK(2)[i], BANK(3)[i]}; for (int k = 0; k < 4; k++) { uint32_t r; memcpy(&r, &iss.ram[i * 16 + k * 4], 4); uint32_t ra = 0x80000000u + i * 16 + k * 4; if (r != w[k] && std::find(recent.begin(), recent.end(), ra) == recent.end()) { snprintf(b, sizeof b, "结束后 RAM 不同：[%08x] 参考 %08x，RTL %08x", ra, r, w[k]); err(b); break; } } }
+ #ifdef TRACE
+   if (tf) tf->close();

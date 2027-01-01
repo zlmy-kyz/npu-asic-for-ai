@@ -1,0 +1,29 @@
+SoC fd3f821 with the NPU (npu_v0 RTL 7d43014), 100 MHz, Vivado 2019.2, soc_v0/fpga/impl.tcl 80
+issue_width,target_mhz,wns_ns,whs_ns,fmax_mhz,lut,ff,bram,dsp,place_directive,vivado,time
+3,100.00,0.370,0.022,103.8,39290,23186,84,12,Explore,2019.2,2027-01-01 00:25
+
+AP: 综合完成，估计 WNS = 2.167 ns
+AP: 布局布线完成，WNS = 0.370 ns，WHS = 0.022 ns
+AP: 宽度 3 目标 100.00 MHz  WNS 0.370  WHS 0.022  估计 Fmax 103.8 MHz  LUT 39290  FF 23186  BRAM 84  DSP 12
+DONE wns 0.370 whs 0.022
+AP: 码流 D:/npu/.claude/worktrees/npu_v0/soc_v0/build/v5/build/vivado/w3_div80/top.bit
+sha256 of top.bit: bc58c7d3c7fe3bba78b25bd3c3f188f61541e9d067f2fc6e0a46c7deb7fc63db
+
+|              Instance              |             Module            | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP48 Blocks |
++------------------------------------+-------------------------------+------------+------------+---------+------+-------+--------+--------+--------------+
+| fpga_top                           |                         (top) |      39290 |      36945 |    2210 |  135 | 23186 |     76 |     16 |           12 |
+|   u_soc                            |                           soc |      38204 |      35859 |    2210 |  135 | 23181 |     76 |     16 |           12 |
+|     u_apb                          |                    apb_bridge |        352 |        352 |       0 |    0 |    89 |      0 |      0 |            0 |
+|     u_core                         |                          core |      15344 |      13532 |    1782 |   30 |  7156 |      0 |     16 |            4 |
+|     u_mem                          |                       npu_mem |         76 |         76 |       0 |    0 |    78 |      0 |      0 |            0 |
+|     u_nice                         |                    nice_sobel |       3824 |       3538 |     280 |    6 |  2460 |      0 |      0 |            8 |
+|     u_npu                          |                       npu_top |      17868 |      17729 |      40 |   99 | 13057 |     12 |      0 |            0 |
+|     u_ram                          |                           tcm |        363 |        363 |       0 |    0 |     0 |     64 |      0 |            0 |
+|     u_uart                         |                          uart |        273 |        165 |     108 |    0 |   135 |      0 |      0 |            0 |
+
+worst path of each kind (start -> end):
+Slack (MET) :             0.370ns  (required time - arrival time)
+  Source:                 u_soc/u_core/u_ifu/pc0_reg[6]/C
+  Destination:            u_soc/u_ram/g_bank[3].u/mem_reg_0_0/ADDRBWRADDR[3]
+  Data Path Delay:        8.722ns  (logic 0.456ns (5.228%)  route 8.266ns (94.772%))
+  Logic Levels:           0

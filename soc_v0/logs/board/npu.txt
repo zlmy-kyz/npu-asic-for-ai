@@ -1,0 +1,41 @@
+== npu_layers
+   layer 1: 2048 words, 0 bytes wrong
+   layer 2: 2048 words, 0 bytes wrong
+   layer 3: 2048 words, 0 bytes wrong
+   layer 4: 1024 words, 0 bytes wrong
+   layer 5: 1024 words, 0 bytes wrong
+   layer 6: 1024 words, 0 bytes wrong
+   layer 7: 512 words, 0 bytes wrong
+   layer 8: 512 words, 0 bytes wrong
+   layer 9: 512 words, 0 bytes wrong
+   layer 10: 64 words, 0 bytes wrong
+   layer 11: 10 words, 0 bytes wrong
+ok   npu_layers
+== npu_test
+   NPU test, 32 photos, clock 100000000 Hz
+   32 photos, 0 wrong, 201779 to 201813 cycles
+   CPU at the same time: 79432 cycles instead of 72644, 5 rounds, 0 different
+ok   npu_test
+== npu_err
+
+ok   npu_err
+== npu_mix
+   68 Sobel runs, 0 words different; 2127 cycles alone, at most 3488 with the NPU; 0 images wrong
+ok   npu_mix
+== npu_irq
+   interrupt of the NPU off: ok
+   interrupts: NPU 20, UART 3000 (both at once 7), timer 1024, without a reason 0
+   images 20, wrong 0; bytes 3000, wrong 0, overflow 0; rounds 44, different 0
+ok   npu_irq
+== hello_npu
+   [npu behind it: 2 images, 0 wrong]
+ok   hello_npu
+== ctest_npu
+   [npu behind it: 4 images, 0 wrong]
+ok   ctest_npu
+== coremark_npu
+   Total time (secs): 16
+   CoreMark/MHz     : 6.686
+   [npu behind it: 8981 images, 0 wrong]
+ok   coremark_npu
+PASS

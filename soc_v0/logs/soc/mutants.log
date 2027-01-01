@@ -1,0 +1,13 @@
+found  top: registers of the NPU at another address       npu_layers FAIL(程序报错)  tohost=0x3  周期 12538  指令 24493  IPC 1.954
+found  top: interrupt of the NPU not connected            npu_irq    周期 2500001：超过周期上限
+found  top: interrupt of the UART not connected           npu_irq    周期 2500001：超过周期上限
+found  top: Sobel sees the answers for the NPU            npu_mix    周期 162728：pc=80000a68 x15 不同：参考 5e2a1e20，RTL 322a1e20
+found  top: NPU never reset                               npu_mix    NPU at the start: in use before
+found  top: NPU may use half of the RAM only              npu_layers   周期 18360  指令 26246  IPC 1.430 NPU: 82 accesses to the RAM, 0 cycles with the Sobel waiting as well
+found  driver: pixels without - 128                       npu_test   photo 0: wrong
+found  driver: errors not looked at                       npu_err    周期 2500001：超过周期上限
+found  driver: does not wait for the end                  npu_test   photo 0: wrong
+found  driver: does not look whether there is room        npu_err    third image refused: WRONG
+found  driver: no clear before a new start                npu_err    third image refused: WRONG
+found  program: starts the NPU, then writes the image     npu_test   photo 0: wrong
+12 errors, 0 not found

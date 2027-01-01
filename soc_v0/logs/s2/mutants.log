@@ -1,0 +1,17 @@
+found  channel does not wait for a load                               without the second master: missed  周期 889：通道读错：[8003ac14] 应该是 b87282da，读到 00000000
+found  channel does not wait for the store buffer                     without the second master: missed  周期 218：通道读错：[8003a344] 应该是 00000000，读到 a7c38ffe
+found  read although the answer has no place, one on the way          without the second master: missed  周期 257：通道读错：[8003b8cc] 应该是 00000000，读到 fb203973
+found  read although the answer has no place, both full               without the second master: missed  周期 268：通道读错：[80020450] 应该是 82853d24，读到 c9729252（程序的内存）
+found  write of the channel or a store goes to the address of a load  without the second master: found   周期 150：pc=8000014c x6 不同：参考 fb203973，RTL dbc944ea
+found  address of the channel one request late                        without the second master: found   周期 257：通道读错：[8002043c] 应该是 fb203973，读到 00000000（程序的内存）
+found  data of the channel one request late                           without the second master: found   周期 1042：通道读错：[8003bac8] 应该是 7500a6da，读到 108bebf3
+found  byte mask of the channel ignored                               without the second master: missed  周期 8420：结束后 RAM 不同：[8003a1fc] 参考 842e9f65，RTL 842e9ff4
+found  a write gets an answer                                         without the second master: found   周期 61：通道：没有读请求，却来了响应
+found  store buffer and channel: wrong one first                      without the second master: missed  周期 1046：通道读错：[8003bad0] 应该是 3b9c976d，读到 ffffffe5
+found  arbiter: changes hands with reads under way                    without the second master: missed  周期 1838：通道：没有读请求，却来了响应
+found  arbiter: answers of the Sobel go to both                       without the second master: missed  周期 1838：通道：没有读请求，却来了响应
+found  arbiter: the one without the channel is told ready             without the second master: missed  周期 201828：20 万拍没有提交指令，卡死了
+found  arbiter: counts writes as reads under way                      without the second master: missed  周期 201828：20 万拍没有提交指令，卡死了
+found  arbiter: data of the wrong one                                 without the second master: missed  周期 1042：通道读错：[8003bac8] 应该是 7500a6da，读到 00000000
+15 errors, 0 not found
+
