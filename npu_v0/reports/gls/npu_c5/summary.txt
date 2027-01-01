@@ -1,0 +1,82 @@
+# 2027-01-01T03:22:40Z Verilator 5.054 2026-11-01 rev v5.054
+# testbench: commit 1001dbf
+# 9ef4c83dde57396e979c99059f7ca42459573b311f02e596fdb4aa26842fc974  /work/npu_v0/flow/runs/npu_c5/06-ez130-synthesis/npu_top.nl.v
+# 2d161497cd9cba8a9fdc7f59ef2fb8ea6a8f79cd45bbb1026262aafe0a1fe5e7  /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz
+# 030ab84b191b8d1ad236a773d083c993b045565fa7a42d954100da58a3ab5b12  /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/verilog/ez130_8t.v
+# d0a6258f8e9c93d1d5b1f78c0a1d66f30d28b1ad8037e5e07f53d1a4e3670b12  /foss/pdks/ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_core_behavioral_bm_bist.v
+# 158caff4bb375d802e9446110325b96151192e7e1f1adc4b287f5c3a6609238b  /foss/pdks/ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_1024x64_c2_bm_bist.v
+# b27c51431997e15cecab06ae1130042a4119a0b6cd279de4ea176e7964fb3f2b  /work/npu_v0/tb/run_gls.sh
+# 1d88a62fa0b91395f5539c314d8807fbdb8b0784640369a659f7d581992a21e7  /work/npu_v0/tb/gls_cells.py
+# e7e284438bee0d9a56faae6bbb0e0bc685ca0581e1d50065c24f0deb91063129  /work/npu_v0/tb/gls_sram.sv
+# a2e5e107e6fb84d80357cd138079408834ca05cea4e35aa2c76df328fd4ffedf  /work/npu_v0/tb/mem_model.sv
+# 9fbda3a62a0c13af76a97f7e5b06feabe4274ddcbbf1eb21437da9ba05d6504a  /work/npu_v0/tb/tb_npu.sv
+# 23390544fb7f93eaeb93d2ba2dbfb5654b987d1a41423ebede518b2078996bad  /work/npu_v0/tb/npu_files.py
+model own: built in 1033 s
+model pdk: built in 1044 s
+all simulations: 7728 s
+OK cells compared with the library: PASS: 98 cells, 1074 comparisons, 0 differences
+OK netlist: 136657 cells of 98 kinds, 14598 flip-flops, 6 SRAMs; 0 cells without logic left out
+OK   own clear seed 1: PASS: 1 results, 11 layers, 0 words compared, 403931 cycles, 0 errors, 0 of them assertions
+OK   own cpu seed 1: PASS: 2 results, 22 layers, 0 words compared, 425838 cycles, 0 errors, 0 of them assertions
+OK   own error seed 1: PASS: 1 results, 11 layers, 0 words compared, 574024 cycles, 0 errors, 0 of them assertions
+OK   own images seed 1: PASS: 3 results, 33 layers, 0 words compared, 605803 cycles, 0 errors, 0 of them assertions
+OK   own rand1 seed 1: PASS: 66 results, 0 layers, 6424 words compared, 639992 cycles, 0 errors, 0 of them assertions
+OK   own rand2 seed 1: PASS: 66 results, 0 layers, 5876 words compared, 790260 cycles, 0 errors, 0 of them assertions
+OK   own regs seed 1: PASS: 1 results, 0 layers, 2048 words compared, 14180 cycles, 0 errors, 0 of them assertions
+OK   own slow seed 1: PASS: 3 results, 33 layers, 0 words compared, 610260 cycles, 0 errors, 0 of them assertions
+OK   own stop seed 1: PASS: 2 results, 22 layers, 10826 words compared, 447774 cycles, 0 errors, 0 of them assertions
+OK   pdk clear seed 1: PASS: 1 results, 11 layers, 0 words compared, 364847 cycles, 0 errors, 0 of them assertions
+OK   pdk clear seed 2: PASS: 1 results, 11 layers, 0 words compared, 269217 cycles, 0 errors, 0 of them assertions
+OK   pdk clear seed 3: PASS: 1 results, 11 layers, 0 words compared, 458916 cycles, 0 errors, 0 of them assertions
+OK   pdk clear seed 4: PASS: 1 results, 11 layers, 0 words compared, 339780 cycles, 0 errors, 0 of them assertions
+OK   pdk clear seed 5: PASS: 1 results, 11 layers, 0 words compared, 368466 cycles, 0 errors, 0 of them assertions
+OK   pdk cpu seed 1: PASS: 2 results, 22 layers, 0 words compared, 425833 cycles, 0 errors, 0 of them assertions
+OK   pdk cpu seed 2: PASS: 2 results, 22 layers, 0 words compared, 425828 cycles, 0 errors, 0 of them assertions
+OK   pdk cpu seed 3: PASS: 2 results, 22 layers, 0 words compared, 425831 cycles, 0 errors, 0 of them assertions
+OK   pdk cpu seed 4: PASS: 2 results, 22 layers, 0 words compared, 425830 cycles, 0 errors, 0 of them assertions
+OK   pdk cpu seed 5: PASS: 2 results, 22 layers, 0 words compared, 425828 cycles, 0 errors, 0 of them assertions
+OK   pdk error seed 1: PASS: 1 results, 11 layers, 0 words compared, 574022 cycles, 0 errors, 0 of them assertions
+OK   pdk error seed 2: PASS: 1 results, 11 layers, 0 words compared, 574024 cycles, 0 errors, 0 of them assertions
+OK   pdk error seed 3: PASS: 1 results, 11 layers, 0 words compared, 574020 cycles, 0 errors, 0 of them assertions
+OK   pdk error seed 4: PASS: 1 results, 11 layers, 0 words compared, 574026 cycles, 0 errors, 0 of them assertions
+OK   pdk error seed 5: PASS: 1 results, 11 layers, 0 words compared, 574022 cycles, 0 errors, 0 of them assertions
+OK   pdk images seed 1: PASS: 3 results, 33 layers, 0 words compared, 605801 cycles, 0 errors, 0 of them assertions
+OK   pdk images seed 2: PASS: 3 results, 33 layers, 0 words compared, 605803 cycles, 0 errors, 0 of them assertions
+OK   pdk images seed 3: PASS: 3 results, 33 layers, 0 words compared, 605802 cycles, 0 errors, 0 of them assertions
+OK   pdk images seed 4: PASS: 3 results, 33 layers, 0 words compared, 605803 cycles, 0 errors, 0 of them assertions
+OK   pdk images seed 5: PASS: 3 results, 33 layers, 0 words compared, 605798 cycles, 0 errors, 0 of them assertions
+OK   pdk rand1 seed 1: PASS: 66 results, 0 layers, 6424 words compared, 639983 cycles, 0 errors, 0 of them assertions
+OK   pdk rand1 seed 2: PASS: 66 results, 0 layers, 6424 words compared, 639994 cycles, 0 errors, 0 of them assertions
+OK   pdk rand1 seed 3: PASS: 66 results, 0 layers, 6424 words compared, 639984 cycles, 0 errors, 0 of them assertions
+OK   pdk rand1 seed 4: PASS: 66 results, 0 layers, 6424 words compared, 639995 cycles, 0 errors, 0 of them assertions
+OK   pdk rand1 seed 5: PASS: 66 results, 0 layers, 6424 words compared, 640035 cycles, 0 errors, 0 of them assertions
+OK   pdk rand2 seed 1: PASS: 66 results, 0 layers, 5876 words compared, 801041 cycles, 0 errors, 0 of them assertions
+OK   pdk rand2 seed 2: PASS: 66 results, 0 layers, 5876 words compared, 789716 cycles, 0 errors, 0 of them assertions
+OK   pdk rand2 seed 3: PASS: 66 results, 0 layers, 5876 words compared, 791338 cycles, 0 errors, 0 of them assertions
+OK   pdk rand2 seed 4: PASS: 66 results, 0 layers, 5876 words compared, 791336 cycles, 0 errors, 0 of them assertions
+OK   pdk rand2 seed 5: PASS: 66 results, 0 layers, 5876 words compared, 793032 cycles, 0 errors, 0 of them assertions
+OK   pdk regs seed 1: PASS: 1 results, 0 layers, 2048 words compared, 16179 cycles, 0 errors, 0 of them assertions
+OK   pdk regs seed 2: PASS: 1 results, 0 layers, 2048 words compared, 16198 cycles, 0 errors, 0 of them assertions
+OK   pdk regs seed 3: PASS: 1 results, 0 layers, 2048 words compared, 16228 cycles, 0 errors, 0 of them assertions
+OK   pdk regs seed 4: PASS: 1 results, 0 layers, 2048 words compared, 14162 cycles, 0 errors, 0 of them assertions
+OK   pdk regs seed 5: PASS: 1 results, 0 layers, 2048 words compared, 14199 cycles, 0 errors, 0 of them assertions
+OK   pdk slow seed 1: PASS: 3 results, 33 layers, 0 words compared, 609892 cycles, 0 errors, 0 of them assertions
+OK   pdk slow seed 2: PASS: 3 results, 33 layers, 0 words compared, 610232 cycles, 0 errors, 0 of them assertions
+OK   pdk slow seed 3: PASS: 3 results, 33 layers, 0 words compared, 610062 cycles, 0 errors, 0 of them assertions
+OK   pdk slow seed 4: PASS: 3 results, 33 layers, 0 words compared, 609955 cycles, 0 errors, 0 of them assertions
+OK   pdk slow seed 5: PASS: 3 results, 33 layers, 0 words compared, 610064 cycles, 0 errors, 0 of them assertions
+OK   pdk stop seed 1: PASS: 2 results, 22 layers, 10826 words compared, 447763 cycles, 0 errors, 0 of them assertions
+OK   pdk stop seed 2: PASS: 2 results, 22 layers, 10826 words compared, 447765 cycles, 0 errors, 0 of them assertions
+OK   pdk stop seed 3: PASS: 2 results, 22 layers, 10826 words compared, 447773 cycles, 0 errors, 0 of them assertions
+OK   pdk stop seed 4: PASS: 2 results, 22 layers, 10826 words compared, 447772 cycles, 0 errors, 0 of them assertions
+OK   pdk stop seed 5: PASS: 2 results, 22 layers, 10826 words compared, 447764 cycles, 0 errors, 0 of them assertions
+fault 36: NOT CAUGHT: INVX1 A of \u_pp.g_lane[0].u_lane._15817_
+fault 40: NOT CAUGHT: XNOR2X1 B of \u_pp.g_lane[1].u_lane._15321_
+fault 44: NOT CAUGHT: DFFQX1 D of \u_pp.g_lane[1].u_lane._22234_
+fault 45: NOT CAUGHT: NAND2X1 A of \u_pp.g_lane[2].u_lane._11876_
+fault 49: NOT CAUGHT: AOI2B1X1 C of \u_pp.g_lane[2].u_lane._17979_
+fault 53: NOT CAUGHT: NAND2X1 A of \u_pp.g_lane[3].u_lane._15201_
+fault 56: NOT CAUGHT: OAI21X1 A of \u_pp.g_lane[3].u_lane._19287_
+fault 60: NOT CAUGHT: DFFQX1 D of \u_pp.g_lane[3].u_lane._22408_
+OK   52 of 60 spoiled gates were noticed (at least 80 %)
+GATE LEVEL PASS

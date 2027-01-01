@@ -1,0 +1,4 @@
+condition | setup | hold: into SRAM, from inputs, FF to FF, from SRAM | spread FF+SRAM (FF alone) | A_CLK | clock slew: port, worst, pins over 0.60 of all | data slew (SRAM pins) | cap | SRAM read
+ss_x1.16 | +0.287 | +0.086: +0.478, +0.086, +0.634, +6.504 | 0.338 (0.288) | 2.393..2.499 | 0.226, 0.462 u_buf.g_act[0].u_ram.u_macro/A_CLK, 0 of 20788 | 83 (62) | 0 | +1.356
+tt_x1.16 | +3.861 | +0.195: +0.195, +0.681, +0.366, +3.775 | 0.200 (0.200) | 1.534..1.623 | 0.148, 0.382 u_buf.g_act[0].u_ram.u_macro/A_CLK, 0 of 20788 | 28 (26) | 0 | +4.710
+ff_x1.16 | +5.885 | +0.032: +0.032, +1.017, +0.205, +2.221 | 0.152 (0.152) | 1.045..1.128 | 0.097, 0.338 u_buf.g_act[0].u_ram.u_macro/A_CLK, 0 of 20788 | 21 (21) | 0 | +6.629

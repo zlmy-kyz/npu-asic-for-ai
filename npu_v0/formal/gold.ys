@@ -1,0 +1,16 @@
+# RTL of npu_top -> flip-flops, SRAM black boxes and simple gates, with nothing optimised. Called by run.sh.
+# proc, memory and techmap only translate; opt_expr and opt_clean are not run on purpose, and opt_merge never:
+# the registers that are copies on purpose have to stay apart.
+read_verilog -sv -lib ../flow/sram_stub.v
+read_slang -D SYNTHESIS --top npu_top ../../array_v0/rtl/pe_os.sv ../../array_v0/rtl/skew_dly.sv ../../array_v0/rtl/skew_dly_rst.sv ../../array_v0/rtl/drain_ctrl.sv ../../array_v0/rtl/pe_array.sv ../../buffer_v0/rtl/sram_1024x64.sv ../../buffer_v0/rtl/npu_buf.sv ../rtl/pp_lane.sv ../rtl/npu_pp.sv ../rtl/out_walk.sv ../rtl/ar_gen.sv ../rtl/layer_cfg.sv ../rtl/npu_ctrl.sv ../rtl/npu_dma.sv ../rtl/npu_regs.sv ../rtl/npu_top.sv
+hierarchy -check -top npu_top
+setattr -set keep 1 t:*dff*
+stat
+proc -noopt
+flatten
+memory_collect
+memory_map
+setattr -set keep 1 t:*dff*
+async2sync
+dffunmap
+stat

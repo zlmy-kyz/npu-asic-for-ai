@@ -1,0 +1,11 @@
+condition | setup | hold: into SRAM, from inputs, FF to FF, from SRAM | spread FF+SRAM (FF alone) | A_CLK | clock slew: port, worst, pins over 0.60 of all | data slew (SRAM pins) | cap | SRAM read
+ss_x1 | +0.937 | -0.261: -0.261, +0.075, +0.093, +6.296 | 0.533 (0.533) | 2.234..2.342 | 0.207, 0.460 clkbuf_4_5_0_clk_regs_m6/A, 0 of 20787 | 172 (87) | 0 | +1.395
+ss_x1.16 | +0.407 | -0.244: -0.244, -0.048, +0.082, +6.248 | 0.605 (0.605) | 2.367..2.492 | 0.227, 0.515 clkbuf_4_5_0_clk_regs_m6/A, 0 of 20787 | 271 (118) | 3 | +1.346
+ff_x1 | +6.160 | -0.188: -0.188, +1.036, -0.062, +2.093 | 0.355 (0.355) | 0.970..1.061 | 0.090, 0.387 clkbuf_4_5_0_clk_regs_m6/A, 0 of 20787 | 62 (56) | 2 | +6.639
+ff_x1.16 | +5.952 | -0.181: -0.181, +0.974, -0.079, +2.059 | 0.397 (0.397) | 1.027..1.132 | 0.098, 0.430 clkbuf_4_5_0_clk_regs_m6/A, 0 of 20787 | 81 (67) | 7 | +6.620
+u_buf.g_act[0].u_ram.u_macro | net clknet_1_1__leaf_clk | pins 2 | direct 788 um | along the wire 939 um | whole net 939 um
+u_buf.g_act[1].u_ram.u_macro | net clknet_1_1__leaf_clk_m1 | pins 2 | direct 763 um | along the wire 769 um | whole net 769 um
+u_buf.g_act[2].u_ram.u_macro | net clknet_1_0__leaf_clk | pins 2 | direct 746 um | along the wire 750 um | whole net 750 um
+u_buf.g_act[3].u_ram.u_macro | net clknet_1_0__leaf_clk_m1 | pins 2 | direct 769 um | along the wire 762 um | whole net 762 um
+u_buf.g_wgt[0].u_ram.u_macro | net clknet_1_0__leaf_clk_m2 | pins 2 | direct 433 um | along the wire 523 um | whole net 523 um
+u_buf.g_wgt[1].u_ram.u_macro | net clknet_1_1__leaf_clk_m2 | pins 2 | direct 430 um | along the wire 1014 um | whole net 1014 um

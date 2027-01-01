@@ -1,0 +1,20 @@
+# Supplement to the PDK deck (step 0 finding). The PDK writes the wide-line
+# spacing rules (M1.e, M1.f, Mn.e, Mn.f, TM2.bR) as  all.sep(wide, ...). When BOTH
+# lines are wide, each wide line lies on its own copy in the other layer, KLayout
+# treats the pair as shielded and reports nothing. The same rules with
+# "transparent" find them. Values are read from the PDK's sg13g2_tech_default.json.
+require 'json'
+source($input, $topcell)
+report("wide-line spacing, both lines wide", $report)
+threads($threads.to_i)
+deep
+val = JSON.parse(File.read($drc_json_default))["drc_rules"]
+[["M1.e", 8, "M1_e"], ["M1.f", 8, "M1_f"], ["M2.e", 10, "Mn_e"], ["M2.f", 10, "Mn_f"], ["M3.e", 30, "Mn_e"], ["M3.f", 30, "Mn_f"],
+ ["M4.e", 50, "Mn_e"], ["M4.f", 50, "Mn_f"], ["M5.e", 67, "Mn_e"], ["M5.f", 67, "Mn_f"], ["TM2.bR", 134, "TM2_bR"]].each do |n, l, k|
+  s, w, r = val.fetch(k).to_f, val.fetch(k + "_w").to_f, val.fetch(k + "_cr").to_f
+  raise "no value for #{k}" unless s > 0 && w > 0 && r > 0
+  m = input(l, 0); wide = m.sized(-0.5 * w.um).sized(0.5 * w.um)
+  puts "#{n}: space #{s}, wider than #{w}, parallel run over #{r}; wide shapes #{wide.count}"
+  m.sep(wide, s.um, projection_limits(r.um + 0.001.um, nil), transparent).output(n, "#{n} with both lines wide: space #{s}")
+end
+puts "wide-line spacing completed"
