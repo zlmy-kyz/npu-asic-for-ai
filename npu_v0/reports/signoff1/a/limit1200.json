@@ -1,0 +1,326 @@
+{
+ "ss_x1": {
+  "setup": 1.5842181348496909,
+  "hold": -0.891932553061168,
+  "ffs": 14598,
+  "sram_clocks": 6,
+  "macros": 6,
+  "max": {
+   "into_sram": [
+    3.209117,
+    "u_regs._3072_/Q",
+    "u_buf.g_act[3].u_ram.u_macro/A_DIN[32]"
+   ],
+   "from_sram": [
+    1.584218,
+    "u_buf.g_wgt[0].u_ram.u_macro/A_DOUT[44]",
+    "u_buf._8924_/D"
+   ],
+   "from_inputs": [
+    5.075738,
+    "paddr[7]",
+    "u_regs._3207_/D"
+   ],
+   "to_outputs": [
+    4.143204,
+    "u_dma._5328_/Q",
+    "m_wdata[53]"
+   ],
+   "ff_to_ff": [
+    2.165991,
+    "u_pp.g_lane[2].u_lane._21717_/Q",
+    "u_pp.g_lane[2].u_lane._22031_/D"
+   ]
+  },
+  "min": {
+   "into_sram": [
+    -0.891933,
+    "u_buf._9529_/Q",
+    "u_buf.g_wgt[1].u_ram.u_macro/A_DIN[55]"
+   ],
+   "from_sram": [
+    6.376292,
+    "u_buf.g_act[0].u_ram.u_macro/A_DOUT[1]",
+    "u_buf._8625_/D"
+   ],
+   "from_inputs": [
+    -0.455147,
+    "rst_n",
+    "_0_/D"
+   ],
+   "to_outputs": [
+    4.78811,
+    "u_dma._5353_/Q",
+    "m_req_addr[8]"
+   ],
+   "ff_to_ff": [
+    -0.06839,
+    "u_array.g_skew[5].g_dly.u_b._03_/Q",
+    "u_array.g_skew[5].g_dly.u_b._11_/D"
+   ]
+  },
+  "spread": 0.24259500000000012,
+  "first": [
+   2.189962,
+   "u_array.g_row[1].g_col[0].u_pe._1744_/CK"
+  ],
+  "last": [
+   2.432557,
+   "u_pp.g_lane[1].u_lane._22212_/CK"
+  ],
+  "ff_spread": 0.24259500000000012,
+  "sram_clock": [
+   2.260116,
+   2.266796
+  ],
+  "slew": [
+   [
+    "u_buf.g_act[2].u_ram.u_macro/A_DIN[16]",
+    0.5952,
+    0.6528
+   ],
+   [
+    "u_buf.g_act[2].u_ram.u_macro/A_DIN[18]",
+    0.5952,
+    0.6494
+   ],
+   [
+    "u_buf.g_act[1].u_ram.u_macro/A_DIN[13]",
+    0.5952,
+    0.6406
+   ],
+   [
+    "u_buf.g_act[1].u_ram.u_macro/A_DIN[18]",
+    0.5952,
+    0.6152
+   ],
+   [
+    "u_buf.g_act[1].u_ram.u_macro/A_DIN[15]",
+    0.5952,
+    0.6138
+   ],
+   [
+    "u_buf.g_act[2].u_ram.u_macro/A_DIN[17]",
+    0.5952,
+    0.609
+   ]
+  ],
+  "cap": [],
+  "slew_sram": 6,
+  "clock_pins": 20555,
+  "clock_slew_max": [
+   0.3747,
+   "u_buf.g_act[3].u_ram.u_macro/A_CLK"
+  ],
+  "clock_slew_port": 0.1984,
+  "clock_slew_over_0.60": [],
+  "sram_clock_slew_max": 0.3747
+ },
+ "ss_x1.16": {
+  "setup": 1.5595933874670693,
+  "hold": -0.8822256508377354,
+  "ffs": 14598,
+  "sram_clocks": 6,
+  "macros": 6,
+  "max": {
+   "into_sram": [
+    2.685375,
+    "u_regs._3072_/Q",
+    "u_buf.g_act[3].u_ram.u_macro/A_DIN[32]"
+   ],
+   "from_sram": [
+    1.559593,
+    "u_buf.g_wgt[0].u_ram.u_macro/A_DOUT[44]",
+    "u_buf._8924_/D"
+   ],
+   "from_inputs": [
+    4.866401,
+    "paddr[7]",
+    "u_regs._3207_/D"
+   ],
+   "to_outputs": [
+    3.936282,
+    "u_dma._5328_/Q",
+    "m_wdata[53]"
+   ],
+   "ff_to_ff": [
+    1.600797,
+    "u_pp.g_lane[2].u_lane._21717_/Q",
+    "u_pp.g_lane[2].u_lane._22031_/D"
+   ]
+  },
+  "min": {
+   "into_sram": [
+    -0.882226,
+    "u_buf._9529_/Q",
+    "u_buf.g_wgt[1].u_ram.u_macro/A_DIN[55]"
+   ],
+   "from_sram": [
+    6.341403,
+    "u_buf.g_act[0].u_ram.u_macro/A_DOUT[1]",
+    "u_buf._8625_/D"
+   ],
+   "from_inputs": [
+    -0.624318,
+    "rst_n",
+    "_0_/D"
+   ],
+   "to_outputs": [
+    4.960282,
+    "u_dma._5353_/Q",
+    "m_req_addr[8]"
+   ],
+   "ff_to_ff": [
+    -0.083228,
+    "u_array.g_skew[5].g_dly.u_b._03_/Q",
+    "u_array.g_skew[5].g_dly.u_b._11_/D"
+   ]
+  },
+  "spread": 0.28088199999999963,
+  "first": [
+   2.332978,
+   "u_array.g_row[1].g_col[0].u_pe._1744_/CK"
+  ],
+  "last": [
+   2.61386,
+   "u_pp.g_lane[1].u_lane._22212_/CK"
+  ],
+  "ff_spread": 0.28088199999999963,
+  "sram_clock": [
+   2.401937,
+   2.409567
+  ],
+  "slew": [
+   [
+    "u_buf.g_act[2].u_ram.u_macro/A_DIN[16]",
+    0.5952,
+    0.7287
+   ],
+   [
+    "u_buf.g_act[2].u_ram.u_macro/A_DIN[18]",
+    0.5952,
+    0.7228
+   ],
+   [
+    "u_buf.g_act[1].u_ram.u_macro/A_DIN[13]",
+    0.5952,
+    0.7175
+   ],
+   [
+    "u_buf.g_act[1].u_ram.u_macro/A_DIN[15]",
+    0.5952,
+    0.6862
+   ],
+   [
+    "u_buf.g_act[1].u_ram.u_macro/A_DIN[18]",
+    0.5952,
+    0.6861
+   ],
+   [
+    "u_buf.g_act[2].u_ram.u_macro/A_DIN[17]",
+    0.5952,
+    0.6805
+   ],
+   [
+    "u_buf.g_act[1].u_ram.u_macro/A_DIN[17]",
+    0.5952,
+    0.6606
+   ],
+   [
+    "u_buf.g_act[2].u_ram.u_macro/A_DIN[13]",
+    0.5952,
+    0.6588
+   ],
+   [
+    "u_buf.g_act[3].u_ram.u_macro/A_DIN[61]",
+    0.5952,
+    0.6447
+   ],
+   [
+    "u_buf.g_act[1].u_ram.u_macro/A_DIN[12]",
+    0.5952,
+    0.6433
+   ],
+   [
+    "u_buf.g_act[2].u_ram.u_macro/A_DIN[15]",
+    0.5952,
+    0.6421
+   ],
+   [
+    "u_buf.g_wgt[0].u_ram.u_macro/A_DIN[23]",
+    0.5952,
+    0.6351
+   ],
+   [
+    "u_buf.g_act[1].u_ram.u_macro/A_DIN[14]",
+    0.5952,
+    0.6341
+   ],
+   [
+    "u_buf.g_act[0].u_ram.u_macro/A_DIN[63]",
+    0.5952,
+    0.623
+   ],
+   [
+    "u_buf.g_act[2].u_ram.u_macro/A_DIN[14]",
+    0.5952,
+    0.6091
+   ],
+   [
+    "u_buf.g_wgt[1].u_ram.u_macro/A_DIN[23]",
+    0.5952,
+    0.6051
+   ],
+   [
+    "u_buf.g_act[0].u_ram.u_macro/A_DIN[58]",
+    0.5952,
+    0.6043
+   ],
+   [
+    "u_buf.g_act[3].u_ram.u_macro/A_DIN[7]",
+    0.5952,
+    0.6013
+   ],
+   [
+    "u_buf.g_act[1].u_ram.u_macro/A_DIN[48]",
+    0.5952,
+    0.5999
+   ],
+   [
+    "u_buf.g_act[0].u_ram.u_macro/A_DIN[9]",
+    0.5952,
+    0.5998
+   ],
+   [
+    "u_buf.g_act[1].u_ram.u_macro/A_ADDR[4]",
+    0.5952,
+    0.5989
+   ],
+   [
+    "u_buf.g_wgt[0].u_ram.u_macro/A_DIN[56]",
+    0.5952,
+    0.5961
+   ],
+   [
+    "u_buf.g_wgt[0].u_ram.u_macro/A_DIN[0]",
+    0.5952,
+    0.596
+   ],
+   [
+    "u_buf.g_act[2].u_ram.u_macro/A_DIN[62]",
+    0.5952,
+    0.5959
+   ]
+  ],
+  "cap": [],
+  "slew_sram": 24,
+  "clock_pins": 20555,
+  "clock_slew_max": [
+   0.4284,
+   "u_buf.g_act[3].u_ram.u_macro/A_CLK"
+  ],
+  "clock_slew_port": 0.2172,
+  "clock_slew_over_0.60": [],
+  "sram_clock_slew_max": 0.4284
+ }
+}

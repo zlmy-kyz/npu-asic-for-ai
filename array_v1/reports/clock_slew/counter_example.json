@@ -1,0 +1,254 @@
+{
+ "folder": "gds/n8_r3",
+ "args": [
+  "--addcap",
+  "clknet_leaf_0_clk",
+  "0.8"
+ ],
+ "limit": 0.6,
+ "corners": {
+  "min_ss_1p08v_125c": {
+   "pins": 9127,
+   "ff_clock_pins": 6956,
+   "port": 0.2294,
+   "worst": [
+    0.745,
+    "g_skew[7].g_dly.u_ctl._097_/CK"
+   ],
+   "over_0.60": [
+    [
+     0.745,
+     "g_skew[7].g_dly.u_ctl._097_/CK"
+    ],
+    [
+     0.7449,
+     "u_drain._123_/CK"
+    ],
+    [
+     0.7449,
+     "g_skew[7].g_dly.u_ctl._108_/CK"
+    ],
+    [
+     0.7449,
+     "g_skew[7].g_dly.u_ctl._105_/CK"
+    ],
+    [
+     0.7449,
+     "g_skew[7].g_dly.u_ctl._104_/CK"
+    ],
+    [
+     0.7449,
+     "g_skew[7].g_dly.u_ctl._102_/CK"
+    ],
+    [
+     0.7444,
+     "g_skew[7].g_dly.u_ctl._107_/CK"
+    ],
+    [
+     0.7444,
+     "g_skew[7].g_dly.u_ctl._106_/CK"
+    ],
+    [
+     0.7444,
+     "g_skew[7].g_dly.u_ctl._089_/CK"
+    ],
+    [
+     0.7444,
+     "g_skew[7].g_dly.u_ctl._088_/CK"
+    ],
+    [
+     0.7444,
+     "clkbuf_leaf_0_clk/Y"
+    ]
+   ],
+   "tool_slew_vio": 0,
+   "tool_slew_vio_with_clock_path_0.10": 0
+  },
+  "min_tt_1p20v_25c": {
+   "pins": 9127,
+   "ff_clock_pins": 6956,
+   "port": 0.1491,
+   "worst": [
+    0.4856,
+    "u_drain._123_/CK"
+   ],
+   "over_0.60": [],
+   "tool_slew_vio": 0,
+   "tool_slew_vio_with_clock_path_0.10": 0
+  },
+  "min_ff_1p32v_m40c": {
+   "pins": 9127,
+   "ff_clock_pins": 6956,
+   "port": 0.0972,
+   "worst": [
+    0.3147,
+    "u_drain._123_/CK"
+   ],
+   "over_0.60": [],
+   "tool_slew_vio": 0,
+   "tool_slew_vio_with_clock_path_0.10": 0
+  },
+  "nom_ss_1p08v_125c": {
+   "pins": 9127,
+   "ff_clock_pins": 6956,
+   "port": 0.2622,
+   "worst": [
+    0.7466,
+    "g_skew[7].g_dly.u_ctl._102_/CK"
+   ],
+   "over_0.60": [
+    [
+     0.7466,
+     "g_skew[7].g_dly.u_ctl._102_/CK"
+    ],
+    [
+     0.7466,
+     "g_skew[7].g_dly.u_ctl._097_/CK"
+    ],
+    [
+     0.7465,
+     "u_drain._123_/CK"
+    ],
+    [
+     0.7465,
+     "g_skew[7].g_dly.u_ctl._108_/CK"
+    ],
+    [
+     0.7465,
+     "g_skew[7].g_dly.u_ctl._105_/CK"
+    ],
+    [
+     0.7465,
+     "g_skew[7].g_dly.u_ctl._104_/CK"
+    ],
+    [
+     0.746,
+     "g_skew[7].g_dly.u_ctl._107_/CK"
+    ],
+    [
+     0.746,
+     "g_skew[7].g_dly.u_ctl._106_/CK"
+    ],
+    [
+     0.746,
+     "g_skew[7].g_dly.u_ctl._089_/CK"
+    ],
+    [
+     0.746,
+     "g_skew[7].g_dly.u_ctl._088_/CK"
+    ],
+    [
+     0.746,
+     "clkbuf_leaf_0_clk/Y"
+    ]
+   ],
+   "tool_slew_vio": 0,
+   "tool_slew_vio_with_clock_path_0.10": 0
+  },
+  "nom_tt_1p20v_25c": {
+   "pins": 9127,
+   "ff_clock_pins": 6956,
+   "port": 0.1703,
+   "worst": [
+    0.4867,
+    "u_drain._123_/CK"
+   ],
+   "over_0.60": [],
+   "tool_slew_vio": 0,
+   "tool_slew_vio_with_clock_path_0.10": 0
+  },
+  "nom_ff_1p32v_m40c": {
+   "pins": 9127,
+   "ff_clock_pins": 6956,
+   "port": 0.1107,
+   "worst": [
+    0.3154,
+    "u_drain._123_/CK"
+   ],
+   "over_0.60": [],
+   "tool_slew_vio": 0,
+   "tool_slew_vio_with_clock_path_0.10": 0
+  },
+  "max_ss_1p08v_125c": {
+   "pins": 9127,
+   "ff_clock_pins": 6956,
+   "port": 0.2973,
+   "worst": [
+    0.7483,
+    "u_drain._123_/CK"
+   ],
+   "over_0.60": [
+    [
+     0.7483,
+     "u_drain._123_/CK"
+    ],
+    [
+     0.7483,
+     "g_skew[7].g_dly.u_ctl._108_/CK"
+    ],
+    [
+     0.7483,
+     "g_skew[7].g_dly.u_ctl._105_/CK"
+    ],
+    [
+     0.7483,
+     "g_skew[7].g_dly.u_ctl._104_/CK"
+    ],
+    [
+     0.7483,
+     "g_skew[7].g_dly.u_ctl._102_/CK"
+    ],
+    [
+     0.7483,
+     "g_skew[7].g_dly.u_ctl._097_/CK"
+    ],
+    [
+     0.7477,
+     "g_skew[7].g_dly.u_ctl._107_/CK"
+    ],
+    [
+     0.7477,
+     "g_skew[7].g_dly.u_ctl._106_/CK"
+    ],
+    [
+     0.7477,
+     "g_skew[7].g_dly.u_ctl._089_/CK"
+    ],
+    [
+     0.7477,
+     "g_skew[7].g_dly.u_ctl._088_/CK"
+    ],
+    [
+     0.7477,
+     "clkbuf_leaf_0_clk/Y"
+    ]
+   ],
+   "tool_slew_vio": 0,
+   "tool_slew_vio_with_clock_path_0.10": 0
+  },
+  "max_tt_1p20v_25c": {
+   "pins": 9127,
+   "ff_clock_pins": 6956,
+   "port": 0.1932,
+   "worst": [
+    0.4878,
+    "u_drain._123_/CK"
+   ],
+   "over_0.60": [],
+   "tool_slew_vio": 0,
+   "tool_slew_vio_with_clock_path_0.10": 0
+  },
+  "max_ff_1p32v_m40c": {
+   "pins": 9127,
+   "ff_clock_pins": 6956,
+   "port": 0.1248,
+   "worst": [
+    0.3161,
+    "u_drain._123_/CK"
+   ],
+   "over_0.60": [],
+   "tool_slew_vio": 0,
+   "tool_slew_vio_with_clock_path_0.10": 0
+  }
+ }
+}

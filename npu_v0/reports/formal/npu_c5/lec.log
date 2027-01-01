@@ -1,0 +1,16 @@
+# gold /tmp/tmp.DWmsHC1KYa/gold.json c74c3b3ea039c1529076df2db97fa25809cf6fbbf6faf90de61e7a66393c2056
+# gate /work/npu_v0/flow/runs/npu_c5/06-ez130-synthesis/npu_top.nl.v 9ef4c83dde57396e979c99059f7ca42459573b311f02e596fdb4aa26842fc974
+# pairing pairing.txt b4e6519c60b8c36d51ed12f507220949a807aff6501d186fcfdb925d6f23983f
+gold: 15044 flip-flops, 6 SRAMs; clock pins traced to clk 15050, wrong 0
+gate: 14598 flip-flops, 6 SRAMs; clock pins traced to clk 14604, wrong 0
+gold classes: {'pair': 14592, 'const': 185, 'merge': 5, 'unused': 260, 'job': 2}  gate classes: {'pair': 14592, 'copy': 2, 'job': 4}
+points: {'ff': 14598, 'sram': 1710, 'port': 139} together 16447 ; side proofs: {'const': 185, 'merge': 5, 'reset': 7} ; points that look at job, proved in two cases: 56 ; undefined (x) bits of the RTL, left free: 6378 ; graph nodes 439212 ; 22 s
+nets of the RTL without a driver: 703 [('#153975', 1), ('#153976', 1), ('#153977', 1), ('#153978', 1), ('#153979', 1), ('#153980', 1), ('#153981', 1), ('#153982', 1), ('#155754', 1), ('#155746', 1), ('#155738', 1), ('#155755', 1)]
+same node in both: 5218; different in simulation: 0; for abc: 11482; 24 s
+211 groups
+  1902 of 11482 proved, 148 groups to go; 34 s
+  9299 of 11482 proved, 31 groups to go; 70 s
+points proved by a proof of the same shape: 6585
+slowest groups (s, points, first): [(15, 64, 'u_array.g_row[1].g_col[0].u_pe.prod_q[1]'), (12, 64, 'u_array.g_row[0].g_col[0].u_pe.prod_q[1]'), (12, 67, 'u_ctrl.n_pw[1]'), (1, 29, 'u_pp.g_lane[1].u_lane.b10[0]'), (0, 64, 'u_pp.g_lane[1].u_lane.c2[125]'), (0, 29, 'u_pp.g_lane[0].u_lane.b10[0]')]
+points proved equal 16447 of 16447; side proofs 197 of 197; DIFFERENT 0 []; NOT FINISHED 0; 87 s
+EQUIVALENT

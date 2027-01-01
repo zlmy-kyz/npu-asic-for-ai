@@ -1,0 +1,243 @@
+{
+ "gate_array": {
+  "change": "u_array.g_row[3].g_col[4].u_pe._0866_: NAND2X1 -> NOR2X2",
+  "expected": [
+   "different",
+   "^u_array\\.g_row\\[3\\]"
+  ],
+  "caught": true,
+  "reported": [
+   "u_array.g_row[3].g_col[4].u_pe.prod_q[10]",
+   "u_array.g_row[3].g_col[4].u_pe.prod_q[11]",
+   "u_array.g_row[3].g_col[4].u_pe.prod_q[12]",
+   "u_array.g_row[3].g_col[4].u_pe.prod_q[13]",
+   "u_array.g_row[3].g_col[4].u_pe.prod_q[14]",
+   "u_array.g_row[3].g_col[4].u_pe.prod_q[15]",
+   "u_array.g_row[3].g_col[4].u_pe.prod_q[6]",
+   "u_array.g_row[3].g_col[4].u_pe.prod_q[7]"
+  ],
+  "reported_count": 10,
+  "elsewhere": [],
+  "exit": 1
+ },
+ "gate_pp": {
+  "change": "\\u_pp.g_lane[0].u_lane._21564_ before u_pp.g_lane[0].u_lane.hi4[20]: XNOR2X2 -> XOR2X2",
+  "expected": [
+   "different",
+   "^u_pp\\.g_lane\\[0\\]\\.u_lane\\.hi4\\[20\\]$"
+  ],
+  "caught": true,
+  "reported": [
+   "u_pp.g_lane[0].u_lane.hi4[20]"
+  ],
+  "reported_count": 1,
+  "elsewhere": [],
+  "exit": 1
+ },
+ "gate_dma": {
+  "change": "u_dma._3531_: NAND2X1 -> NOR2X2",
+  "expected": [
+   "different",
+   "^u_dma\\."
+  ],
+  "caught": true,
+  "reported": [
+   "u_dma.h_addr[2]",
+   "u_dma.h_addr[3]"
+  ],
+  "reported_count": 2,
+  "elsewhere": [],
+  "exit": 1
+ },
+ "gate_ctrl": {
+  "change": "u_ctrl.u_cfg._1821_: NAND2X1 -> NOR2X2",
+  "expected": [
+   "different",
+   "^(u_ctrl\\.|u_buf\\.\\S*/A_)"
+  ],
+  "caught": true,
+  "reported": [
+   "u_ctrl.u_cfg.slices[3]"
+  ],
+  "reported_count": 1,
+  "elsewhere": [],
+  "exit": 1
+ },
+ "gate_small_mul": {
+  "change": "\\u_pp.g_lane[0].u_lane._11845_ before u_pp.g_lane[0].u_lane.s8[6]: XOR2X2 -> XNOR2X2",
+  "expected": [
+   "different",
+   "^u_pp\\.g_lane\\[0\\]\\.u_lane\\.(s8\\[6\\]|c8\\[7\\])$"
+  ],
+  "caught": true,
+  "reported": [
+   "u_pp.g_lane[0].u_lane.s8[6]"
+  ],
+  "reported_count": 1,
+  "elsewhere": [],
+  "exit": 1
+ },
+ "gate_small_mul_abc": {
+  "change": "\\u_pp.g_lane[0].u_lane._11845_ before u_pp.g_lane[0].u_lane.s8[6]: XOR2X2 -> XNOR2X2",
+  "expected": [
+   "different",
+   "^u_pp\\.g_lane\\[0\\]\\.u_lane\\.(s8\\[6\\]|c8\\[7\\])$"
+  ],
+  "caught": true,
+  "reported": [
+   "u_pp.g_lane[0].u_lane.s8[6]"
+  ],
+  "reported_count": 1,
+  "elsewhere": [],
+  "exit": 1
+ },
+ "clock_ff": {
+  "change": "CK of \\u_dma._5147_ inverted",
+  "expected": [
+   "pairing",
+   "clock is inverted"
+  ],
+  "caught": true,
+  "reported": [
+   "gate: u_dma._5147_: clock is inverted"
+  ],
+  "reported_count": 1,
+  "elsewhere": [],
+  "exit": 2
+ },
+ "clock_sram": {
+  "change": "A_CLK of \\u_buf.g_act[1].u_ram.u_macro inverted",
+  "expected": [
+   "pairing",
+   "A_CLK: clock is inverted"
+  ],
+  "caught": true,
+  "reported": [
+   "gate: u_buf.g_act[1].u_ram.u_macro/A_CLK: clock is inverted"
+  ],
+  "reported_count": 1,
+  "elsewhere": [],
+  "exit": 2
+ },
+ "sram_din": {
+  "change": "u_buf.g_act[1].u_ram.u_macro/A_DIN",
+  "expected": [
+   "different",
+   "g_act\\[1\\]\\.u_ram\\.u_macro/A_DIN\\[(5|40)\\]$"
+  ],
+  "caught": true,
+  "reported": [
+   "u_buf.g_act[1].u_ram.u_macro/A_DIN[40]",
+   "u_buf.g_act[1].u_ram.u_macro/A_DIN[5]"
+  ],
+  "reported_count": 2,
+  "elsewhere": [],
+  "exit": 1
+ },
+ "sram_bist": {
+  "change": "u_buf.g_act[1].u_ram.u_macro/A_BIST_EN",
+  "expected": [
+   "different",
+   "g_act\\[1\\]\\.u_ram\\.u_macro/A_BIST_EN$"
+  ],
+  "caught": true,
+  "reported": [
+   "u_buf.g_act[1].u_ram.u_macro/A_BIST_EN"
+  ],
+  "reported_count": 1,
+  "elsewhere": [],
+  "exit": 1
+ },
+ "sram_dly": {
+  "change": "u_buf.g_act[1].u_ram.u_macro/A_DLY",
+  "expected": [
+   "different",
+   "g_act\\[1\\]\\.u_ram\\.u_macro/A_DLY$"
+  ],
+  "caught": true,
+  "reported": [
+   "u_buf.g_act[1].u_ram.u_macro/A_DLY"
+  ],
+  "reported_count": 1,
+  "elsewhere": [],
+  "exit": 1
+ },
+ "job_code": {
+  "change": "next state of u_dma.job[1] and u_dma.job[2] exchanged",
+  "expected": [
+   "different",
+   "^u_dma\\.job one-hot bit [12]$"
+  ],
+  "caught": true,
+  "reported": [
+   "u_dma.job one-hot bit 1",
+   "u_dma.job one-hot bit 2"
+  ],
+  "reported_count": 2,
+  "elsewhere": [],
+  "exit": 1
+ },
+ "copies_merged": {
+  "change": "u_pp.g_lane[1].u_lane.m_in[7] taken out, its loads moved to u_pp.g_lane[0].u_lane.m_in[7]",
+  "expected": [
+   "pairing",
+   "gold register u_pp\\.g_lane\\[1\\]\\.u_lane\\.m_in\\[7\\]: 0 partners"
+  ],
+  "caught": true,
+  "reported": [
+   "gold register u_pp.g_lane[1].u_lane.m_in[7]: 0 partners by name and not in the table"
+  ],
+  "reported_count": 1,
+  "elsewhere": [],
+  "exit": 2
+ },
+ "table_const": {
+  "change": "table: 'unused u_pp.g_lane[0].u_lane.s3[63]' -> 'const u_pp.g_lane[0].u_lane.s3[63] 0'",
+  "expected": [
+   "different",
+   "s3\\[63\\] stays 0$"
+  ],
+  "caught": true,
+  "reported": [
+   "u_pp.g_lane[0].u_lane.s3[63] stays 0"
+  ],
+  "reported_count": 1,
+  "elsewhere": [],
+  "exit": 1
+ },
+ "table_unused": {
+  "change": "table: 'const u_pp.g_lane[0].u_lane.c3[9] 0' -> 'unused u_pp.g_lane[0].u_lane.c3[9]'",
+  "expected": [
+   "different",
+   "^u_pp\\.g_lane\\[0\\]\\.u_lane\\."
+  ],
+  "caught": true,
+  "reported": [
+   "u_pp.g_lane[0].u_lane.hi4[0]",
+   "u_pp.g_lane[0].u_lane.hi4[10]",
+   "u_pp.g_lane[0].u_lane.hi4[11]",
+   "u_pp.g_lane[0].u_lane.hi4[12]",
+   "u_pp.g_lane[0].u_lane.hi4[13]",
+   "u_pp.g_lane[0].u_lane.hi4[14]",
+   "u_pp.g_lane[0].u_lane.hi4[15]",
+   "u_pp.g_lane[0].u_lane.hi4[16]"
+  ],
+  "reported_count": 32,
+  "elsewhere": [],
+  "exit": 1
+ },
+ "table_line": {
+  "change": "table: 'unused u_buf.win[3]' -> ''",
+  "expected": [
+   "pairing",
+   "gold register u_buf\\.win\\[3\\]: 0 partners"
+  ],
+  "caught": true,
+  "reported": [
+   "gold register u_buf.win[3]: 0 partners by name and not in the table"
+  ],
+  "reported_count": 1,
+  "elsewhere": [],
+  "exit": 2
+ }
+}

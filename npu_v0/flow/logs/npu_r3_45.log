@@ -1,0 +1,210 @@
+[18:06:25] INFO     Starting a new run of the 'Classic'' flow with   flow.py:654
+                    the tag 'r_s'.                                              
+[18:06:25] INFO     Starting…                                  sequential.py:339
+[18:06:25] INFO     Skipping step 'Verilator Lint'…            sequential.py:370
+[18:06:25] INFO     Skipping step 'Lint Timing Error Checker'… sequential.py:370
+[18:06:25] INFO     Skipping step 'Lint Errors Checker'…       sequential.py:370
+[18:06:25] INFO     Skipping step 'Lint Warnings Checker'…     sequential.py:370
+[18:06:26] INFO     Skipping step 'Generate JSON Header'…      sequential.py:370
+[18:06:26] INFO     Skipping step 'Synthesis'…                 sequential.py:370
+[18:06:26] INFO     Skipping step 'Unmapped Cells Checker'…    sequential.py:370
+[18:06:26] INFO     Skipping step 'Yosys Synth Checks'…        sequential.py:370
+[18:06:26] INFO     Skipping step 'Netlist Assign Statement    sequential.py:370
+                    Checker'…                                                   
+[18:06:26] INFO     Skipping step 'Check SDC Files'…           sequential.py:370
+[18:06:26] INFO     Skipping step 'Check Macro Instances'…     sequential.py:370
+[18:06:26] INFO     Skipping step 'STA (Pre-PnR)'…             sequential.py:370
+[18:06:26] INFO     Skipping step 'Floorplan Init'…            sequential.py:370
+[18:06:26] INFO     Skipping step 'Dump RC Values'…            sequential.py:370
+[18:06:26] INFO     Skipping step 'Check Antenna Properties of sequential.py:370
+                    Macros Pins in Their LEF Views'…                            
+[18:06:26] INFO     Skipping step 'Set Power Connections'…     sequential.py:370
+[18:06:26] INFO     Skipping step 'Manual Macro Placement'…    sequential.py:370
+[18:06:26] INFO     Skipping step 'Share Tie Cells of Macros'… sequential.py:370
+[18:06:26] INFO     Skipping step 'Cut Rows'…                  sequential.py:370
+[18:06:26] INFO     Skipping step 'Tap/Decap Insertion'…       sequential.py:370
+[18:06:26] INFO     Skipping step 'Add PDN obstructions'…      sequential.py:370
+[18:06:26] INFO     Skipping step 'Generate PDN'…              sequential.py:370
+[18:06:27] INFO     Skipping step 'Remove PDN obstructions'…   sequential.py:370
+[18:06:27] INFO     Skipping step 'Add Obstructions'…          sequential.py:370
+[18:06:27] INFO     Skipping step 'Global Placement Skip IO'…  sequential.py:370
+[18:06:27] INFO     Skipping step 'I/O Placement'…             sequential.py:370
+[18:06:27] INFO     Skipping step 'Custom I/O Placement'…      sequential.py:370
+[18:06:27] INFO     Skipping step 'Apply DEF Template'…        sequential.py:370
+[18:06:27] INFO     Skipping step 'Global Placement'…          sequential.py:370
+[18:06:27] INFO     Skipping step 'Write Verilog Header'…      sequential.py:370
+[18:06:27] INFO     Skipping step 'Power Grid Violation        sequential.py:370
+                    Checker'…                                                   
+[18:06:27] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[18:06:27] INFO     Skipping step 'Repair Design (Post-Global  sequential.py:370
+                    Placement)'…                                                
+[18:06:27] INFO     Skipping step 'Manual Global Placement'…   sequential.py:370
+[18:06:27] INFO     Skipping step 'Detailed Placement'…        sequential.py:370
+[18:06:27] INFO     Skipping step 'Clock Tree Synthesis'…      sequential.py:370
+[18:06:27] INFO     Skipping step 'One Clock Trunk Buffer per  sequential.py:370
+                    Place'…                                                     
+[18:06:27] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[18:06:27] INFO     Skipping step 'Resizer Timing              sequential.py:370
+                    Optimizations (Post-Clock Tree                              
+                    Synthesis)'…                                                
+[18:06:27] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[18:06:27] INFO     Skipping step 'Global Routing, Net Order   sequential.py:370
+                    by Seed'…                                                   
+[18:06:27] INFO     Skipping step 'Check Antennas'…            sequential.py:370
+[18:06:28] INFO     Skipping step 'Repairs after Global        sequential.py:370
+                    Routing in One Process'…                                    
+[18:06:28] INFO     Skipping step 'Last Repairs after Global   sequential.py:370
+                    Routing'…                                                   
+─────────────────────────────── Shorten Detours ────────────────────────────────
+[18:06:28] VERBOSE  Running 'EZ130.ShortenDetours' at               step.py:1140
+                    'runs/r_s/01-ez130-shortendetours'…                         
+[18:06:28] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[18:06:28] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/r_s/01-ez130-shortendetours/ez130-shorten             
+                    detours.log'…                                               
++ define_corners max_ss_1p08v_125c                                              
+Reading timing models for corner max_ss_1p08v_125c…                             
+Reading timing library for the 'max_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner max_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+Reading timing library for the 'max_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_1024x64_c2_bm_bist
+_slow_1p08V_125C.lib.gz'…                                                       
++ read_liberty -corner max_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_1024x64_c2_bm_bist_
+slow_1p08V_125C.lib.gz                                                          
+Reading OpenROAD database at                                                    
+'/work/npu_v0/flow/runs/npu_r3/44-ez130-postgrtrounds/npu_top.odb'…             
++ read_db /work/npu_v0/flow/runs/npu_r3/44-ez130-postgrtrounds/npu_top.odb      
++ read_current_sdc                                                              
+Reading design constraints file at '/work/npu_v0/flow/ez130_h10_sram15.sdc'…    
++ read_sdc /work/npu_v0/flow/ez130_h10_sram15.sdc                               
+[INFO] Using clock clk                                                          
+[INFO] Setting output delay to: 2.0                                             
+[INFO] Setting input delay to: 2.0                                              
+[INFO] Setting load to: 0.033442                                                
+[INFO] Setting clock uncertainty to: 0.25                                       
+[INFO] Setting clock transition to: 0.15                                        
+[INFO] Setting timing derate to: 5.0%                                           
+[18:06:30] WARNING  [STA-0122] cell 'WELLTAP' not found.         openroad.py:323
+[18:06:30] WARNING  [STA-0122] cell 'FILL*' not found.           openroad.py:323
+[INFO] detour: net62618 1619100 650740 1456560 844300 1158467 844365 1160897    
+650740 1456560                                                                  
+[INFO] 1 nets take a detour                                                     
+[INFO] net62618: 1619 -> 498 um                                                 
+Setting global connections for newly added cells…                               
+[INFO] Setting global connections...                                            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_act\[0\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_act\[1\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_act\[2\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_act\[3\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_wgt\[0\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_wgt\[1\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_act\[0\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_act\[1\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_act\[2\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_act\[3\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_wgt\[0\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_wgt\[1\].u_ram.u_macro            
+[INFO ODB-0403] 0 connections made, 0 conflicts skipped.                        
+Updating metrics…                                                               
+Cell type report:                        Count         Area                     
+  Macro                                      6   1583676.84                     
+  Tap cell                               12603     53356.06                     
+  Antenna cell                             343       968.08                     
+  Tie cell                                 539      2281.91                     
+  Buffer                                     8        45.16                     
+  Clock buffer                            2199     34139.75                     
+  Timing Repair Buffer                   77014    470780.55                     
+  Inverter                               16163     68683.10                     
+  Clock inverter                           892      3971.12                     
+  Sequential cell                        14598    329611.16                     
+  Multi-Input combinational cell         91083    700538.03                     
+  Total                                 215448   3248051.77                     
+Writing OpenROAD database to                                                    
+'/work/npu_v0/flow/runs/r_s/01-ez130-shortendetours/npu_top.odb'…               
+Writing netlist to                                                              
+'/work/npu_v0/flow/runs/r_s/01-ez130-shortendetours/npu_top.nl.v'…              
+Writing powered netlist to                                                      
+'/work/npu_v0/flow/runs/r_s/01-ez130-shortendetours/npu_top.pnl.v'…             
+Writing layout to                                                               
+'/work/npu_v0/flow/runs/r_s/01-ez130-shortendetours/npu_top.def'…               
+Writing timing constraints to                                                   
+'/work/npu_v0/flow/runs/r_s/01-ez130-shortendetours/npu_top.sdc'…               
+[18:07:34] INFO     Skipping step 'Diodes on Ports'…           sequential.py:370
+[18:07:34] INFO     Gating variable for step                   sequential.py:362
+                    'Odb.HeuristicDiodeInsertion' set to                        
+                    'False'- the step will be skipped.                          
+[18:07:34] INFO     Skipping step 'Heuristic Diode Insertion'… sequential.py:370
+[18:07:34] INFO     Gating variable for step                   sequential.py:362
+                    'OpenROAD.RepairAntennas' set to 'False'-                   
+                    the step will be skipped.                                   
+[18:07:34] INFO     Skipping step 'Antenna Repair'…            sequential.py:370
+[18:07:34] INFO     Gating variable for step                   sequential.py:362
+                    'OpenROAD.ResizerTimingPostGRT' set to                      
+                    'False'- the step will be skipped.                          
+[18:07:34] INFO     Skipping step 'Resizer Timing              sequential.py:370
+                    Optimizations (Post-Global Routing)'…                       
+[18:07:34] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[18:07:34] INFO     Skipping step 'Detailed Routing'…          sequential.py:370
+[18:07:34] INFO     Skipping step 'Antenna Repair with         sequential.py:370
+                    Margin'…                                                    
+[18:07:34] INFO     Skipping step 'Remove Obstructions'…       sequential.py:370
+[18:07:34] INFO     Skipping step 'Check Antennas'…            sequential.py:370
+[18:07:34] INFO     Skipping step 'Routing DRC Checker'…       sequential.py:370
+[18:07:35] INFO     Skipping step 'Report Disconnected Pins'…  sequential.py:370
+[18:07:35] INFO     Skipping step 'Disconnected Pins Checker'… sequential.py:370
+[18:07:35] INFO     Skipping step 'Report Wire Length'…        sequential.py:370
+[18:07:35] INFO     Skipping step 'Wire Length Threshold       sequential.py:370
+                    Checker'…                                                   
+[18:07:35] INFO     Skipping step 'Fill Insertion'…            sequential.py:370
+[18:07:35] INFO     Skipping step 'Generate Cell Frequency     sequential.py:370
+                    Tables'…                                                    
+[18:07:35] INFO     Skipping step 'Parasitics (RC)             sequential.py:370
+                    Extraction'…                                                
+[18:07:35] INFO     Skipping step 'STA (Post-PnR)'…            sequential.py:370
+[18:07:35] INFO     Skipping step 'IR Drop Report'…            sequential.py:370
+[18:07:35] INFO     Skipping step 'GDSII Stream Out (Magic)'…  sequential.py:370
+[18:07:35] INFO     Skipping step 'GDSII Stream Out            sequential.py:370
+                    (KLayout)'…                                                 
+[18:07:35] INFO     Skipping step 'Render Image (w/ KLayout)'… sequential.py:370
+[18:07:35] INFO     Skipping step 'Write LEF (Magic)'…         sequential.py:370
+[18:07:35] INFO     Skipping step 'Check Antenna Properties of sequential.py:370
+                    Pins in The Generated Design LEF view'…                     
+[18:07:35] INFO     Skipping step 'KLayout vs. Magic XOR'…     sequential.py:370
+[18:07:35] INFO     Skipping step 'XOR Difference Checker'…    sequential.py:370
+[18:07:35] INFO     Skipping step 'DRC'…                       sequential.py:370
+[18:07:35] INFO     Skipping step 'Design Rule Check           sequential.py:370
+                    (KLayout)'…                                                 
+[18:07:35] INFO     Skipping step 'Magic DRC Checker'…         sequential.py:370
+[18:07:36] INFO     Skipping step 'KLayout DRC Checker'…       sequential.py:370
+[18:07:36] INFO     Skipping step 'SPICE Extraction'…          sequential.py:370
+[18:07:36] INFO     Skipping step 'Illegal Overlap Checker'…   sequential.py:370
+[18:07:36] INFO     Gating variable for step 'Netgen.LVS' set  sequential.py:362
+                    to 'False'- the step will be skipped.                       
+[18:07:36] INFO     Skipping step 'Netgen LVS'…                sequential.py:370
+[18:07:36] INFO     Gating variable for step 'Checker.LVS' set sequential.py:362
+                    to 'False'- the step will be skipped.                       
+[18:07:36] INFO     Skipping step 'LVS Error Checker'…         sequential.py:370
+[18:07:36] INFO     Gating variable for step 'Yosys.EQY' set   sequential.py:362
+                    to 'False'- the step will be skipped.                       
+[18:07:36] INFO     Skipping step 'Equivalence Check'…         sequential.py:370
+[18:07:36] INFO     Skipping step 'Setup Timing Violations     sequential.py:370
+                    Checker'…                                                   
+[18:07:36] INFO     Skipping step 'Hold Timing Violations      sequential.py:370
+                    Checker'…                                                   
+[18:07:36] INFO     Skipping step 'Max Slew Violations         sequential.py:370
+                    Checker'…                                                   
+[18:07:36] INFO     Skipping step 'Max Cap Violations          sequential.py:370
+                    Checker'…                                                   
+[18:07:36] INFO     Skipping step 'Report Manufacturability'…  sequential.py:370
+[18:07:36] INFO     Saving views to                                 state.py:209
+                    '/work/npu_v0/flow/runs/r_s/final'…                         
+[18:07:37] INFO     Flow complete.                             sequential.py:413
+Classic' - Stage 85 - Report Manufacturability ━━━━━━━━━━━━━━━━━━━ 85/85 0:01:11
+
+[18:07:37] WARNING  The following warnings were generated by the     flow.py:699
+                    flow:                                                       
+[18:07:37] WARNING  [EZ130.ShortenDetours] [STA-0122] cell 'WELLTAP' flow.py:701
+                    not found. (and 1 similar warnings)                         
