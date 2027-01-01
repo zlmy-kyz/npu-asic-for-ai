@@ -1,13 +1,13 @@
 #include "npu.h"
 
-#define LIMIT 20000000u                                   // cycles; an image takes about 202000
+uint32_t npu_limit = 20000000u;                           // an image takes about 202000
 static uint32_t waited;                                   // images npu_wait() has reported
 
 int npu_init(const void *weights) {
   uint32_t t = csr_read(mcycle);
   if ((uint32_t)weights & 127) return NPU_ERR_ALIGN;
   NPU_CTRL = NPU_CLEAR;
-  while (NPU_CTRL & NPU_CLEAR) if (csr_read(mcycle) - t > LIMIT) return NPU_TIMEOUT;
+  while (NPU_CTRL & NPU_CLEAR) if (csr_read(mcycle) - t > npu_limit) return NPU_TIMEOUT;
   waited = 0;
   NPU_STOP = 0;
   NPU_WGT_ADDR = (uint32_t)weights;
@@ -42,7 +42,7 @@ int npu_wait(void) {
     int e = npu_error();
     if (e) return e;
     if ((NPU_STATUS >> 16) != (waited & 0xFFFF)) break;
-    if (csr_read(mcycle) - t > LIMIT) return NPU_TIMEOUT;
+    if (csr_read(mcycle) - t > npu_limit) return NPU_TIMEOUT;
   }
   waited++;
   npu_barrier();                                          // the result must be read after

@@ -7,7 +7,7 @@
 // Inputs change at the falling edge, everything is looked at just before the rising edge.
 // +n=N bursts of the NPU; seed by +verilator+seed+S. The last line says PASS or FAIL.
 module tb_mem;
-  localparam int TURN = 32;
+  localparam int TURN = 32;                 // from the spec; the module must have it by itself
   logic clk = 1'b0;
   always #5 clk = !clk;
   logic        rst = 1'b1;
@@ -21,7 +21,7 @@ module tb_mem;
   logic        nice_mem_req_valid, nice_mem_req_ready, nice_mem_req_read, nice_mem_rsp_valid, nice_mem_rsp_ready;
   logic [31:0] nice_mem_req_addr, nice_mem_req_wdata, nice_mem_rsp_rdata;
   logic [3:0]  nice_mem_req_wmask;
-  npu_mem #(.TURN(TURN)) dut (.*);
+  npu_mem dut (.*);
 
   // ---- the core: like core.sv, "busy" stands for its own loads and stores ----
   typedef struct packed {logic rd; logic [17:2] a; logic [31:0] d; logic [3:0] m;} req_t;
@@ -82,6 +82,9 @@ module tb_mem;
   logic [31:0] c_want [$];
   bit          c_taken = 1'b1;
   int          a_wait = 0, c_wait = 0;                             // requests of the other one while this one waits
+  typedef enum {NOBODY, NPU, SOBEL} user_t;
+  user_t       last = NOBODY, due = NOBODY;                        // who had the last request; who must have the next one
+  int          fly = 0, dues = 0;                                  // reads without an answer; how often it was decided who is next
 
   always @(negedge clk) begin
     busy = busy_for > 0;
@@ -188,6 +191,17 @@ module tb_mem;
         if (a_wait > TURN || c_wait > TURN) bad("no change of hands");
         if (a_wait == TURN || c_wait == TURN) limit++;
       end
+      // ---- who has nothing to do gives the channel away: a burst of the NPU is done and the Sobel waits, or the other way round ----
+      if (nice_mem_req_valid && nice_mem_req_ready) begin
+        automatic user_t me = dut.a_req_valid && dut.a_req_ready ? NPU : SOBEL;
+        if (due != NOBODY && due != me) bad($sformatf("%s keeps the channel, it had nothing to do and the other one waited", me.name()));
+        if (due != NOBODY) dues++;
+        last = me; due = NOBODY;
+      end else if (fly == 0) begin
+        if (last == NPU && c_req_valid && !dut.a_req_valid) due = SOBEL;
+        if (last == SOBEL && dut.a_req_valid && !c_req_valid) due = NPU;
+      end
+      fly += int'(nice_mem_req_valid && nice_mem_req_ready && nice_mem_req_read) - int'(nice_mem_rsp_valid && nice_mem_rsp_ready);
       // ---- nothing may stand still ----
       held = (s == ASK || s == RD || s == WR || s == DONE) && !(m_rvalid && m_rready) && !(m_wvalid && m_wready) && !(m_wdone) ? held + 1 : 0;
       if (held > held_max) held_max = held;
@@ -234,7 +248,7 @@ module tb_mem;
       repeat ($urandom_range(4, 1)) @(negedge clk);
       if (dut.state != 0 || dut.u_arb.own || dut.u_arb.turn != 0 || dut.u_arb.fly != 0) bad("reset: a control register is not cleared");
       foreach (ram[i]) good[i] = ram[i];
-      s = WAIT; pause = $urandom_range(5); m_req_valid = 1'b0; m_wvalid = 1'b0; c_req_valid = 1'b0; c_taken = 1'b1; c_left = 0; c_want.delete(); a_wait = 0; c_wait = 0; held = 0;
+      s = WAIT; pause = $urandom_range(5); m_req_valid = 1'b0; m_wvalid = 1'b0; c_req_valid = 1'b0; c_taken = 1'b1; c_left = 0; c_want.delete(); a_wait = 0; c_wait = 0; held = 0; last = NOBODY; due = NOBODY; fly = 0;
       rst = 1'b0;
       resets++;
     end
@@ -247,8 +261,9 @@ module tb_mem;
       automatic int lo = lens_r[1];
       for (int i = 1; i <= 16; i++) begin if (lens_r[i] < lo) lo = lens_r[i]; if (lens_w[i] < lo) lo = lens_w[i]; end
       $display("%0d bursts, every length read and written at least %0d times, outside the RAM %0d reads and %0d writes", bursts, lo, outs_r, outs_w);
-      $display("%0d changes of hands, limit of %0d requests reached %0d times, %0d resets, longest wait of the NPU %0d cycles", turns, TURN, limit, resets, held_max);
-      if (lo == 0 || outs_r == 0 || outs_w == 0 || turns == 0 || limit == 0 || resets == 0) bad("something was never tried");
+      $display("%0d changes of hands, %0d because the owner had nothing to do, limit of %0d requests reached %0d times, %0d resets, longest wait of the NPU %0d cycles", turns, dues, TURN, limit, resets, held_max);
+      if (limit == 0) bad($sformatf("the limit of %0d requests was never reached", TURN));
+      if (lo == 0 || outs_r == 0 || outs_w == 0 || turns == 0 || dues == 0 || resets == 0) bad("something was never tried");
     end
     $display("%s: %0d errors", err == 0 ? "PASS" : "FAIL", err);
     $finish;

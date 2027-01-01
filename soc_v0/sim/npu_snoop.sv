@@ -1,33 +1,96 @@
 // npu_snoop.sv : simulation only, bound into the SoC (soc_v0 spec, "验证计划").
 //   - every word the NPU writes into the RAM is told to the test bench, which puts it into the
 //     RAM of the reference model as well. So the CPU can be compared instruction by
-//     instruction although somebody else writes its memory.
-//   - counts how often NPU and Sobel want the channel at the same time
+//     instruction although somebody else writes its memory. The words are taken at the port of
+//     the NPU, not from the requests npu_mem makes of them: if npu_mem writes something else,
+//     the RAMs differ.
+//   - the rules for taking turns on the memory channel ("和 Sobel 轮流"). Seen from the requests
+//     only, nothing of the arbiter is used.
 //   - the NPU needs a reset of at least 4 cycles
+//   - tells the test bench when the NPU is at rest (npu_at_rest)
 import "DPI-C" function void npu_ram_write(input int unsigned addr, input int unsigned data);
 import "DPI-C" function void npu_count(input int what);
+import "DPI-C" function void npu_most(input int what, input int value);
+import "DPI-C" function void npu_rest(input int yes);
 
 module npu_snoop (
   input logic        clk, rst,
-  input logic        a_req_valid, a_req_ready, a_req_read, c_req_valid,
-  input logic [31:0] a_req_addr, a_req_wdata
+  input logic        m_req_valid, m_req_ready, m_wvalid, m_wready,
+  input logic [31:0] m_req_addr,
+  input logic [63:0] m_wdata,
+  input logic        a_req_valid, a_req_ready, a_req_read, a_rsp_valid, a_rsp_ready,
+  input logic        c_req_valid, c_req_ready, c_req_read, c_rsp_valid, c_rsp_ready
 );
+  localparam int LIMIT = 32;                // requests in a row while the other one waits
   int low = 0;
+  logic [31:0] w_addr;                      // next word of the burst
+  typedef enum {NOBODY, NPU, SOBEL} who_t;
+  who_t last = NOBODY, due = NOBODY;        // who had the last request; who must have the next one
+  int   fly = 0, row = 0;                   // reads without an answer; requests in a row while the other one waits
+  logic more = 0;                           // the Sobel has wanted to go on ever since its last request
+  logic a_go, c_go;
+  assign a_go = a_req_valid && a_req_ready;
+  assign c_go = c_req_valid && c_req_ready;
+
   always @(posedge clk) begin
-    if (!rst && a_req_valid && a_req_ready) begin
-      if (!a_req_read) npu_ram_write(a_req_addr, a_req_wdata);
-      npu_count(0);
-    end
-    if (!rst && a_req_valid && c_req_valid) npu_count(1);
-    if (rst) low <= low + 1;
-    else begin
+    if (rst) begin
+      low  <= low + 1;
+      last <= NOBODY;
+      due  <= NOBODY;
+      fly  <= 0;
+      row  <= 0;
+      more <= 0;
+    end else begin
       if (low != 0 && low < 4) $error("reset of the NPU only %0d cycles long", low);
       low <= 0;
+
+      if (m_req_valid && m_req_ready) w_addr <= {m_req_addr[31:3], 3'd0};
+      else if (m_wvalid && m_wready) begin
+        if (w_addr >= 32'h8000_0000 && w_addr < 32'h8004_0000) begin
+          npu_ram_write(w_addr, m_wdata[31:0]);
+          npu_ram_write(w_addr + 32'd4, m_wdata[63:32]);
+        end
+        w_addr <= w_addr + 32'd8;
+      end
+
+      if (a_go) npu_count(0);
+      if (a_req_valid && c_req_valid) npu_count(1);
+
+      // ---- taking turns ----
+      fly <= fly + int'(a_go && a_req_read) + int'(c_go && c_req_read) - int'(a_rsp_valid && a_rsp_ready) - int'(c_rsp_valid && c_rsp_ready);
+      if (a_go || c_go) begin
+        automatic who_t me = a_go ? NPU : SOBEL;
+        automatic int   n  = (a_go ? c_req_valid : a_req_valid) ? (me == last ? row : 0) + 1 : 0;
+        if (a_go && c_go) $error("NPU and Sobel have the channel at the same time");
+        if (me != last && last != NOBODY && fly != 0) $error("the channel changes hands with %0d reads under way", fly);
+        if (n > LIMIT) $error("%s: %0d requests in a row and the other one waits", me.name(), n);
+        if (due != NOBODY && due != me) $error("%s keeps the channel, it had nothing to do and the other one waited", me.name());
+        if (a_go && last == SOBEL && more && c_req_valid) npu_count(2);
+        npu_most(a_go ? 1 : 0, n);
+        row  <= n;
+        last <= me;
+        due  <= NOBODY;
+      end else if (fly == 0 && a_req_valid != c_req_valid)       // only one wants it, and it is free
+        due <= a_req_valid ? (last == SOBEL ? NPU : NOBODY) : (last == NPU ? SOBEL : NOBODY);
+      more <= c_go || (more && c_req_valid);
     end
   end
 endmodule
 
-bind npu_mem npu_snoop u_snoop (.clk, .rst, .a_req_valid, .a_req_ready, .a_req_read, .c_req_valid, .a_req_addr, .a_req_wdata);
+bind npu_mem npu_snoop u_snoop (.clk, .rst, .m_req_valid, .m_req_ready, .m_wvalid, .m_wready, .m_req_addr, .m_wdata,
+  .a_req_valid, .a_req_ready, .a_req_read, .a_rsp_valid, .a_rsp_ready, .c_req_valid, .c_req_ready, .c_req_read, .c_rsp_valid, .c_rsp_ready);
+
+// CTRL, STATUS and IRQ read as after a reset: nothing runs, nothing is queued, no interrupt
+module npu_at_rest (input logic clk, rst_n, run, irq_on, clearing, busy, dumping, irq, input logic [1:0] job_room, input logic [3:0] cause);
+  logic rest, was = 1;
+  assign rest = rst_n && !run && !irq_on && !clearing && !busy && !dumping && !irq && job_room == 2'd2 && cause == '0;
+  always @(posedge clk) if (rest != was) begin
+    npu_rest(int'(rest));
+    was <= rest;
+  end
+endmodule
+
+bind npu_regs npu_at_rest u_rest (.clk, .rst_n, .run, .irq_on, .clearing, .busy, .dumping, .irq, .job_room, .cause);
 
 // The core counts on registers that are 0 at power-up, as in the FPGA: without that it writes
 // once into the RAM and into its register file at the very first clock edge, before the reset

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """mutants.py DIR [WORD] : does step 2 notice errors? DIR: folder made by run.sh. Each error is
 put into a copy of it, one at a time; the random programs must fail with the second master on.
+First they run without an error, as they are in DIR, and must pass, or nothing counts.
 They also run with it off, to see what the tests of the SoC would have found before.
 Exit code 0: all found. JOBS = copies at a time (4), N = programs (100)."""
 import os
@@ -34,14 +35,15 @@ N = os.environ.get("N", "100")
 
 
 def one(m):
-    what, f, old, new = m
+    what, f, old, new = m                   # f None: no error
     t = tempfile.mkdtemp(prefix="s2mut_")
     try:
         for x in ("rtl", "sim", "model", "scripts", "tools"):
             shutil.copytree(os.path.join(root, x), os.path.join(t, x))
-        p = os.path.join(t, f)
-        s = open(p, encoding="utf-8").read()
-        open(p, "w", encoding="utf-8").write(s.replace(old, new))
+        if f:
+            p = os.path.join(t, f)
+            s = open(p, encoding="utf-8").read()
+            open(p, "w", encoding="utf-8").write(s.replace(old, new))
         r = subprocess.run(["bash", "sim/build.sh", "3"], cwd=t, capture_output=True, text=True)
         if r.returncode:
             return what, None, None, r.stdout[-300:] + r.stderr[-300:]
@@ -64,6 +66,12 @@ for what, f, old, new in M:
     assert n == 1 and old != new, (what, n)
 if len(sys.argv) > 2:
     M = [m for m in M if sys.argv[2] in m[0]]
+_, on, off, why = one(("without an error", None, None, None))
+print("%-6s without an error" % ("ok" if on is False and off is False else "BAD"), flush=True)
+if on is not False or off is not False:
+    print(why)
+    print("the programs fail without an error, so they prove nothing: FAILED")
+    sys.exit(2)
 missed = 0
 with ThreadPoolExecutor(int(os.environ.get("JOBS", 4))) as ex:
     for what, on, off, why in ex.map(one, M):

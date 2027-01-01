@@ -10,6 +10,8 @@
 // written before npu_start() is in the RAM when the NPU looks for it. Only the compiler has to
 // be told (npu_barrier). Do not touch an image or a result while the NPU has it.
 // npu_start() and npu_wait() do not expect to be interrupted by each other.
+// When a program ends, sys_reboot() clears the NPU (sw/common/lib.c): images that are not finished
+// are lost, and the next program finds the NPU at rest, without an interrupt.
 #pragma once
 #include "soc.h"
 
@@ -34,6 +36,7 @@ enum { NPU_FULL = -1, NPU_ERR_ALIGN = -2, NPU_ERR_HEAD = -3, NPU_ERR_MEM = -4, N
 typedef struct { uint32_t w[NPU_PIXELS / 4]; } __attribute__((aligned(8))) npu_image_t;
 typedef struct { struct { int8_t score; int8_t unused[7]; } c[10]; } __attribute__((aligned(8))) npu_result_t;
 
+extern uint32_t npu_limit;                                // cycles npu_init() and npu_wait() wait at most
 #define npu_barrier() __asm__ volatile("" ::: "memory")
 
 int  npu_init(const void *weights);                       // 0, or an error

@@ -2,7 +2,7 @@
 setup.sh DIR npu, with the programs built (tools/build_sw.py) and the bitstream loaded
 (soc_v0/fpga/program.tcl). PORT: COM8 for example.
 
-    npu_board.py DIR PORT test                 all test programs of the NPU
+    npu_board.py DIR PORT test [NAME ...]      all test programs of the NPU, or those named, in that order
     npu_board.py DIR PORT demo [PICTURE ...]   sends pictures, the board says what it sees;
                                                without pictures: made-up ones
 The demo compares every answer with the one of the TFLite reference on the PC.
@@ -30,20 +30,27 @@ board = rvtool.Board(sys.argv[2], int(os.environ.get("BAUD", 921600)))
 
 def tests():
     sent = bytes((i * 7 + 3) & 255 for i in range(3000))        # for npu_irq
-    table = [("npu_layers", r"^PASS", b""), ("npu_test", r"^PASS", b""), ("npu_err", r"^PASS", b""), ("npu_mix", r"^PASS", b""),
-             ("npu_irq", r"^PASS", sent), ("hello_npu", r"332833500.*\n\n\[npu behind it: \d+ images, 0 wrong", b""),
-             ("ctest_npu", r"\[npu behind it: \d+ images, 0 wrong", b""),
-             ("coremark_npu", r"Correct operation validated(?s:.*)\[npu behind it: \d+ images, 0 wrong", b"")]
+    old = r"timer \d+, software 5, uart 5 interrupts, 0 wrong results"
+    # name, program, what it must say, what is sent to it. The programs follow each other without a
+    # reset; leave_*: end with the interrupt of the NPU on, and the old program after them must not notice
+    table = [("npu_layers", "npu_layers", r"^PASS", b""), ("npu_test", "npu_test", r"^PASS", b""), ("npu_err", "npu_err", r"^PASS", b""),
+             ("npu_api", "npu_api", r"^PASS", b""), ("npu_mix", "npu_mix", r"^PASS", b""), ("npu_irq", "npu_irq", r"^PASS", sent),
+             ("hello", "hello", r"332833500", b""),
+             ("leave_trap", "npu_leave", r"NPU pending, the program ends in a trap\n\n\[trap\] mcause=0x00000002", b"T"), ("irq_test", "irq_test", old, b""),
+             ("leave_return", "npu_leave", r"NPU pending, the program returns", b"R"), ("irq_test", "irq_test", old, b""),
+             ("hello_npu", "hello_npu", r"332833500.*\n\n\[npu behind it: \d+ images, 0 wrong", b""),
+             ("ctest_npu", "ctest_npu", r"\[npu behind it: \d+ images, 0 wrong", b""),
+             ("coremark_npu", "coremark_npu", r"Correct operation validated(?s:.*)\[npu behind it: \d+ images, 0 wrong", b"")]
     only, bad = sys.argv[4:], 0
-    for name, must, send in table:
-        if only and name not in only:
-            continue
+    if only:
+        table = [next(x for x in table if x[0] == n) for n in only]
+    for name, program, must, send in table:
         print("== " + name, flush=True)
-        out = board.run(str(dir_ / "build/sw" / (name + ".bin")), timeout=40, echo=False, send=send)
+        out = board.run(str(dir_ / "build/sw" / (program + ".bin")), timeout=float(os.environ.get("SILENT", 40)), echo=False, send=send)
         ok = re.search(must, out, re.M) is not None
         if name == "ctest_npu":
             ok &= out.startswith((dir_ / "sw/ctest/expected.txt").read_text(encoding="utf-8").rstrip("\n"))
-        keep = r"photos,|CPU at|Sobel runs|^interrupt|^images|behind it|CoreMark/MHz|Total time|WRONG|FAIL|\[trap|bytes wrong"
+        keep = r"photos,|interrupt|CPU at|Sobel runs|^images|behind it|CoreMark/MHz|Total time|WRONG|FAIL|\[trap|bytes wrong"
         print("\n".join("   " + x for x in out.splitlines() if re.search(keep, x)))
         print("%s %s" % ("ok  " if ok else "BAD ", name), flush=True)
         bad += not ok
