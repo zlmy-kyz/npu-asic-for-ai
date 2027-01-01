@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # run_all.sh OUT : everything of soc_v0 that runs in simulation, in WSL: steps 2, 3 and 4 and the
-# errors put in on purpose for each. OUT: new folder, in the file system of WSL. About 7 minutes.
+# errors put in on purpose for each. OUT: new folder, in the file system of WSL. About 10 minutes.
 # Output of each part in OUT/*.log. Exit code 0: all passed.
 set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd); out=${1:?usage: run_all.sh OUT}
