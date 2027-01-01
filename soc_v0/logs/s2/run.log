@@ -1,19 +1,19 @@
-SoC fd3f821 in /root/s2c, with s2.patch
+SoC fd3f821 in /root/fix/all/s2, with s2.patch
 lint of mem_arb: no warning
 ok   riscv, seed 1: riscv-tests（发射宽度 3）：93/93 通过；跳过 3 个：rv32ui/ma_data（要求硬件支持不对齐�
 ok   riscv, seed 2: riscv-tests（发射宽度 3）：93/93 通过；跳过 3 个：rv32ui/ma_data（要求硬件支持不对齐�
 ok   riscv, seed 3: riscv-tests（发射宽度 3）：93/93 通过；跳过 3 个：rv32ui/ma_data（要求硬件支持不对齐�
 ok   random, seed 1: 随机测试（发射宽度 3）：300/300 通过，共比对 1463165 条指令
-second master off: CoreMark/MHz : 7.238
 ok   random, seed 2: 随机测试（发射宽度 3）：300/300 通过，共比对 1476243 条指令
+second master off: CoreMark/MHz : 7.238
 ok   random, seed 3: 随机测试（发射宽度 3）：300/300 通过，共比对 1451781 条指令
 ok   ctest, seed 1: 自写 C 测试（发射宽度 3）：全部一致，每份输出 328 字节
 ok   echo, seed 1: PASS  tohost=0x1  周期 13598  指令 9273  IPC 0.682
 ok   echo, seed 2: PASS  tohost=0x1  周期 13494  指令 7952  IPC 0.589
 ok   hello, seed 1: PASS  tohost=0x1  周期 28567  指令 12213  IPC 0.428
 ok   hello, seed 2: PASS  tohost=0x1  周期 28516  指令 11601  IPC 0.407
-ok   irq_test, seed 2: PASS  tohost=0x1  周期 854351  指令 257532  IPC 0.301
 ok   irq_test, seed 1: PASS  tohost=0x1  周期 843796  指令 257213  IPC 0.305
+ok   irq_test, seed 2: PASS  tohost=0x1  周期 854351  指令 257532  IPC 0.301
 ok   coremark_sim, seed 2: PASS  tohost=0x1  周期 2162325  指令 3014888  IPC 1.394
 ok   coremark_sim, seed 1: PASS  tohost=0x1  周期 2186428  指令 3015172  IPC 1.379
 ok   sobel, seed 1: PASS  tohost=0x1  周期 8764434  指令 11229906  IPC 1.281
@@ -34,4 +34,3 @@ ok   sobel, seed 2: PASS  tohost=0x1  周期 8815655  指令 11229204  IPC 1.274
         7325  word changed while it was read
         1204  runs
 PASS
-

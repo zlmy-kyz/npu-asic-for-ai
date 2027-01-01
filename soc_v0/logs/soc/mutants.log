@@ -1,13 +1,48 @@
-found  top: registers of the NPU at another address       npu_layers FAIL(程序报错)  tohost=0x3  周期 12538  指令 24493  IPC 1.954
-found  top: interrupt of the NPU not connected            npu_irq    周期 2500001：超过周期上限
-found  top: interrupt of the UART not connected           npu_irq    周期 2500001：超过周期上限
-found  top: Sobel sees the answers for the NPU            npu_mix    周期 162728：pc=80000a68 x15 不同：参考 5e2a1e20，RTL 322a1e20
-found  top: NPU never reset                               npu_mix    NPU at the start: in use before
-found  top: NPU may use half of the RAM only              npu_layers   周期 18360  指令 26246  IPC 1.430 NPU: 82 accesses to the RAM, 0 cycles with the Sobel waiting as well
-found  driver: pixels without - 128                       npu_test   photo 0: wrong
-found  driver: errors not looked at                       npu_err    周期 2500001：超过周期上限
-found  driver: does not wait for the end                  npu_test   photo 0: wrong
-found  driver: does not look whether there is room        npu_err    third image refused: WRONG
-found  driver: no clear before a new start                npu_err    third image refused: WRONG
-found  program: starts the NPU, then writes the image     npu_test   photo 0: wrong
-12 errors, 0 not found
+ok     without an error: npu_layers   915188 cycles
+ok     without an error: npu_test     6964351 cycles
+ok     without an error: npu_err      1254040 cycles
+ok     without an error: npu_api      756552 cycles
+ok     without an error: npu_mix      1969062 cycles
+ok     without an error: npu_irq      1430633 cycles
+ok     without an error: reset        2168976 cycles
+ok     without an error: npu_reboot   1189831 cycles
+ok     without an error: reboot_blind 1189831 cycles
+ok     without an error: demo         2469918 cycles
+ok     without an error: board        
+ok     without an error: old          
+ok     without an error: stuck        119970 cycles
+found  top: registers of the NPU at another address         npu_layers   tohost=0x3
+found  top: registers of the NPU only once                  npu_api      registers again every 256 bytes: WRONG
+found  top: NPU also answers at 0x10003000                  npu_api      other addresses: a write does nothing: WRONG
+found  top: interrupt of the NPU not connected              npu_irq      nobody 0, NPU 0, UART 10, both 10;
+found  top: interrupt of the UART not connected             npu_irq      nobody 0, NPU 10, UART 0, both 10;
+found  top: interrupts xor instead of or                    npu_irq      nobody 0, NPU 10, UART 10, both 0;
+found  top: Sobel sees the answers for the NPU              npu_mix      不同：参考
+found  top: NPU never reset                                 reset        in use before
+found  top: NPU may use half of the RAM only                npu_layers   layer 1: does not stop, status 19
+found  npu_mem: 1024 requests in a row allowed              npu_mix      SOBEL: 33 requests in a row and the other one waits
+found  arbiter: NPU keeps the channel for 8 cycles more     npu_mix      NPU keeps the channel
+found  npu_mem: writes something else beside the scores     npu_err      周期 1254040：结束后 RAM 不同
+found  driver: pixels without - 128                         npu_test     32 photos, 32 wrong
+found  driver: odd address, pixels without - 128            npu_api      npu_image, address + 1: WRONG
+found  driver: errors not looked at                         npu_err      周期 2508081：超过周期上限
+found  driver: does not wait for the end                    npu_test     photo 0: wrong
+found  driver: waits for ever                               npu_api      周期 1513105：超过周期上限
+found  driver: npu_init waits for ever                      stuck        npu_init: 周期 239941：超过周期上限
+found  driver: does not look whether there is room          npu_err      third image refused: WRONG
+found  driver: no clear before a new start                  npu_err      image: WRONG
+found  driver: npu_init leaves STOP on                      npu_api      npu_init after STOP was on: WRONG
+found  driver: npu_class finds the worst                    npu_api      npu_class: WRONG
+found  driver: npu_class does not look at the last one      npu_api      npu_class: WRONG
+found  program: starts the NPU, then writes the image       npu_test     32 photos, 1 wrong
+found  demo: does not wait for the NPU                      demo         picture 0: class 0, 0 cycles, WRONG
+found  end: NPU not cleared                                 npu_reboot   周期 224171：the boot program starts and the NPU is not cleared
+found  end: NPU not cleared, seen by the next program       reboot_blind next program: irq_test周期 2379663：超过周期上限
+found  end: NPU not cleared, whole board                    board        BAD  irq_test
+found  end: interrupt off, but the image goes on            reboot_blind its memory: WRONG, written by the NPU
+found  end: does not wait for the burst under way           npu_reboot   the boot program starts and the NPU is not cleared
+found  end: waits for ever                                  stuck        end of the program: 周期 239941：超过周期上限
+found  end: main() returns past sys_reboot()                npu_reboot   周期 1189609：the boot program starts and the NPU is not cleared
+found  end: main() returns past sys_reboot(), whole board   board        BAD  irq_test
+found  end: old programs changed as well                    old          coremark_sim: DIFFERENT
+34 errors, 0 not found
