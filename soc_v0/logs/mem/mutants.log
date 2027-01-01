@@ -1,33 +1,37 @@
 ok     without an error
-found  read: halves the wrong way round                   cycle 74: read word 0 of 8001cfc8: 44555858e5c4f6ac, must be e5c4f6ac44555858
-found  write: halves the wrong way round                  cycle 58: m_wdone, but word 0 of 8001a9a8 is not in the RAM
-found  m_wdone without reading back                       cycle 36: a request too few
+found  read: halves the wrong way round                   cycle 124: read word 0 of 80019e00: 22eb4e77bdd37b2d, must be bdd37b2d22eb4e77
+found  write: halves the wrong way round                  cycle 48: m_wdone, but word 0 of 8001fc80 is not in the RAM
+found  m_wdone without reading back                       cycle 46: a request too few
 found  m_wdone when the read is taken, not answered       cycle 45: m_wdone, but word 15 of 8001fc80 is not in the RAM
 found  address not checked                                cycle 54: a request too many
 found  address: top bit not checked                       cycle 212: a request too many
 found  address: lowest bit not checked                    cycle 54: a request too many
 found  takes data although the NPU is not ready           cycle 5554: read word 2 of 80019600: f08156d17131af53, must be af8dd92fca42bc60
 found  last half word not written                         cycle 45: m_wready without a write
-found  last half word not written, but taken              cycle 9440: m_wready without a write
-found  no m_wdone after an error                          cycle 264: m_werr without m_wdone
-found  no m_werr                                          cycle 64: m_werr is 0 for address 80059c18
-found  m_rerr only with the first word                    cycle 299: m_rerr is 0 for address 8005c8c8
-found  state not reset                                    cycle 27596: reset: a control register is not cleared
+found  last half word not written, but taken              cycle 27673: m_wready without a write
+found  no m_wdone after an error                          cycle 64: m_werr without m_wdone
+found  no m_werr                                          cycle 264: m_werr is 0 for address 81001a30
+found  m_rerr only with the first word                    cycle 517: m_rerr is 0 for address 8083ff28
+found  state not reset                                    cycle 45462: reset: a control register is not cleared
 found  half not cleared for a new burst                   cycle 44: request 31 of the burst at 8001fc80: read 1, address 8001fcf8
 found  one word too few for length 16                     cycle 20423: the NPU waits for ever
 found  reads back the wrong word                          cycle 45: request 32 of the burst at 8001fc80: read 1, address 8001fd00
-found  one cycle too slow                                 cycle 451: direct: first word after 8 cycles
+found  one cycle too slow                                 cycle 77: direct: first word after 8 cycles
 found  arbiter: changes hands with reads under way        cycle 5538: read word 0 of 80019600: 929e79f6e0fed319, must be 1ca468c1bed7a2f8
-found  arbiter: never gives way                           cycle 6568: no change of hands
+found  arbiter: never gives way                           cycle 5672: no change of hands
 found  arbiter: gives way one request late                cycle 5741: no change of hands
 found  arbiter: turn not cleared                          cycle 25532: the NPU waits for ever
-found  arbiter: owner not reset                           cycle 66629: reset: a control register is not cleared
-found  arbiter: reads under way not reset                 cycle 24668: reset: a control register is not cleared
-found  arbiter: byte mask of the NPU for both             cycle 6643: Sobel: 1bb31aa6, must be 1b5b960a
-found  arbiter: reads of the Sobel seen as writes         cycle 9118: read word 7 of 8003f700: ddec6ebf92547e9e, must be ceecec1992547e9e
-found  1024 requests in a row allowed                     cycle 7529: no change of hands
+found  arbiter: owner not reset                           cycle 24668: reset: a control register is not cleared
+found  arbiter: reads under way not reset                 cycle 48793: reset: a control register is not cleared
+found  arbiter: byte mask of the NPU for both             cycle 8945: Sobel: 5f1b62f9, must be 5fd46270
+found  arbiter: reads of the Sobel seen as writes         cycle 6862: read word 3 of 8003f200: 9092af4f96c9261b, must be 3a92af1796c9261b
+found  1024 requests in a row allowed                     cycle 8208: no change of hands
 found  33 requests in a row allowed                       cycle 5741: no change of hands
-found  only 31 requests in a row allowed                  cycle 1657189: the limit of 32 requests was never reached
+found  only 31 requests in a row allowed                  cycle 5590: NPU is stopped after 31 requests and wanted more
 found  arbiter: NPU keeps the channel for 8 cycles more   cycle 5664: NPU keeps the channel, it had nothing to do and the other one waited
 found  arbiter: Sobel keeps the channel for 8 cycles more cycle 5897: SOBEL keeps the channel, it had nothing to do and the other one waited
-31 errors, 0 not found
+found  arbiter: both at once, the other one gets it       cycle 6659: both asked in the same cycle, NPU had done 23 requests: must be for NPU
+found  arbiter: both at once, the last one again after 32 cycle 11378: both asked in the same cycle, NPU had done 65 requests: must be for SOBEL
+found  arbiter: NPU stopped after 8 requests              cycle 5911: NPU is stopped after 8 requests and wanted more
+found  arbiter: Sobel stopped after 8 requests            cycle 6505: SOBEL is stopped after 8 requests and wanted more
+35 errors, 0 not found

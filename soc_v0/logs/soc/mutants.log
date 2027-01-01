@@ -1,16 +1,16 @@
-ok     without an error: npu_layers   915188 cycles
-ok     without an error: npu_test     6964351 cycles
-ok     without an error: npu_err      1254040 cycles
-ok     without an error: npu_api      756552 cycles
-ok     without an error: npu_mix      1969062 cycles
-ok     without an error: npu_irq      1430633 cycles
-ok     without an error: reset        2168976 cycles
-ok     without an error: npu_reboot   1189831 cycles
-ok     without an error: reboot_blind 1189831 cycles
-ok     without an error: demo         2469918 cycles
+ok     without an error: npu_layers   915193 cycles
+ok     without an error: npu_test     6964258 cycles
+ok     without an error: npu_err      1254024 cycles
+ok     without an error: npu_api      1166259 cycles
+ok     without an error: npu_mix      1969076 cycles
+ok     without an error: npu_irq      1431404 cycles
+ok     without an error: reset        2168981 cycles
+ok     without an error: npu_reboot   1190081 cycles
+ok     without an error: reboot_blind 1190081 cycles
+ok     without an error: demo         2469924 cycles
 ok     without an error: board        
 ok     without an error: old          
-ok     without an error: stuck        119970 cycles
+ok     without an error: stuck        119962 cycles
 found  top: registers of the NPU at another address         npu_layers   tohost=0x3
 found  top: registers of the NPU only once                  npu_api      registers again every 256 bytes: WRONG
 found  top: NPU also answers at 0x10003000                  npu_api      other addresses: a write does nothing: WRONG
@@ -22,27 +22,29 @@ found  top: NPU never reset                                 reset        in use 
 found  top: NPU may use half of the RAM only                npu_layers   layer 1: does not stop, status 19
 found  npu_mem: 1024 requests in a row allowed              npu_mix      SOBEL: 33 requests in a row and the other one waits
 found  arbiter: NPU keeps the channel for 8 cycles more     npu_mix      NPU keeps the channel
-found  npu_mem: writes something else beside the scores     npu_err      周期 1254040：结束后 RAM 不同
+found  npu_mem: writes something else beside the scores     npu_err      周期 1254024：结束后 RAM 不同
 found  driver: pixels without - 128                         npu_test     32 photos, 32 wrong
 found  driver: odd address, pixels without - 128            npu_api      npu_image, address + 1: WRONG
-found  driver: errors not looked at                         npu_err      周期 2508081：超过周期上限
+found  driver: errors not looked at                         npu_err      周期 2508049：超过周期上限
 found  driver: does not wait for the end                    npu_test     photo 0: wrong
-found  driver: waits for ever                               npu_api      周期 1513105：超过周期上限
-found  driver: npu_init waits for ever                      stuck        npu_init: 周期 239941：超过周期上限
+found  driver: waits for ever                               npu_api      周期 2332519：超过周期上限
+found  driver: npu_init waits for ever                      stuck        npu_init: 周期 239925：超过周期上限
 found  driver: does not look whether there is room          npu_err      third image refused: WRONG
 found  driver: no clear before a new start                  npu_err      image: WRONG
 found  driver: npu_init leaves STOP on                      npu_api      npu_init after STOP was on: WRONG
+found  driver: npu_init leaves IMG_BUF as it is             npu_api      npu_init after IMG_BUF was changed: WRONG
+found  driver: npu_init leaves RES_BUF as it is             npu_api      npu_init after RES_BUF was changed: WRONG
 found  driver: npu_class finds the worst                    npu_api      npu_class: WRONG
 found  driver: npu_class does not look at the last one      npu_api      npu_class: WRONG
 found  program: starts the NPU, then writes the image       npu_test     32 photos, 1 wrong
 found  demo: does not wait for the NPU                      demo         picture 0: class 0, 0 cycles, WRONG
-found  end: NPU not cleared                                 npu_reboot   周期 224171：the boot program starts and the NPU is not cleared
-found  end: NPU not cleared, seen by the next program       reboot_blind next program: irq_test周期 2379663：超过周期上限
+found  end: NPU not cleared                                 npu_reboot   周期 224182：the boot program starts and the NPU is not cleared
+found  end: NPU not cleared, seen by the next program       reboot_blind next program: irq_test周期 2380163：超过周期上限
 found  end: NPU not cleared, whole board                    board        BAD  irq_test
 found  end: interrupt off, but the image goes on            reboot_blind its memory: WRONG, written by the NPU
 found  end: does not wait for the burst under way           npu_reboot   the boot program starts and the NPU is not cleared
-found  end: waits for ever                                  stuck        end of the program: 周期 239941：超过周期上限
-found  end: main() returns past sys_reboot()                npu_reboot   周期 1189609：the boot program starts and the NPU is not cleared
+found  end: waits for ever                                  stuck        end of the program: 周期 239925：超过周期上限
+found  end: main() returns past sys_reboot()                npu_reboot   周期 1189856：the boot program starts and the NPU is not cleared
 found  end: main() returns past sys_reboot(), whole board   board        BAD  irq_test
 found  end: old programs changed as well                    old          coremark_sim: DIFFERENT
-34 errors, 0 not found
+36 errors, 0 not found

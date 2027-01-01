@@ -1,19 +1,27 @@
 SoC fd3f821 in /root/fix/all/mem/soc
 ok   lint, no warning
-ok   seed 5: 400000 bursts, every length read and written at least 7384 times, outside the RAM 25146 reads and 25163 writes
-     980971 changes of hands, 827874 because the owner had nothing to do, limit of 32 requests reached 59209 times, 1548 resets, longest wait of the NPU 222 cycles
-ok   seed 1: 400000 bursts, every length read and written at least 7475 times, outside the RAM 24970 reads and 25144 writes
-     971711 changes of hands, 818870 because the owner had nothing to do, limit of 32 requests reached 59284 times, 1597 resets, longest wait of the NPU 237 cycles
-ok   seed 7: 400000 bursts, every length read and written at least 7493 times, outside the RAM 24911 reads and 24979 writes
-     975488 changes of hands, 821549 because the owner had nothing to do, limit of 32 requests reached 59636 times, 1553 resets, longest wait of the NPU 255 cycles
-ok   seed 4: 400000 bursts, every length read and written at least 7517 times, outside the RAM 25037 reads and 25032 writes
-     973845 changes of hands, 819774 because the owner had nothing to do, limit of 32 requests reached 59419 times, 1534 resets, longest wait of the NPU 222 cycles
-ok   seed 2: 400000 bursts, every length read and written at least 7470 times, outside the RAM 25112 reads and 25089 writes
-     979586 changes of hands, 824531 because the owner had nothing to do, limit of 32 requests reached 59862 times, 1599 resets, longest wait of the NPU 254 cycles
-ok   seed 8: 400000 bursts, every length read and written at least 7571 times, outside the RAM 24845 reads and 25168 writes
-     971981 changes of hands, 816843 because the owner had nothing to do, limit of 32 requests reached 60397 times, 1592 resets, longest wait of the NPU 255 cycles
-ok   seed 3: 400000 bursts, every length read and written at least 7490 times, outside the RAM 25004 reads and 25384 writes
-     972368 changes of hands, 819487 because the owner had nothing to do, limit of 32 requests reached 59484 times, 1552 resets, longest wait of the NPU 235 cycles
-ok   seed 6: 400000 bursts, every length read and written at least 7518 times, outside the RAM 25166 reads and 25407 writes
-     972578 changes of hands, 817590 because the owner had nothing to do, limit of 32 requests reached 59570 times, 1605 resets, longest wait of the NPU 240 cycles
+ok   seed 1: 400000 bursts, every length read and written at least 7480 times, outside the RAM 24977 reads and 25238 writes
+     1007861 changes of hands, 837238 because the owner had nothing to do, limit of 32 requests reached 65962 times, 1615 resets, longest wait of the NPU 245 cycles
+     both asked in the same cycle: last one NPU, goes on 15438 times, had done 32 and gives way 8671 times; last one Sobel, 21802 and 512 times. Went on although the other one waited 8857792 times
+ok   seed 2: 400000 bursts, every length read and written at least 7395 times, outside the RAM 25154 reads and 25000 writes
+     1006246 changes of hands, 834519 because the owner had nothing to do, limit of 32 requests reached 66540 times, 1631 resets, longest wait of the NPU 258 cycles
+     both asked in the same cycle: last one NPU, goes on 15448 times, had done 32 and gives way 8700 times; last one Sobel, 21928 and 506 times. Went on although the other one waited 8885334 times
+ok   seed 4: 400000 bursts, every length read and written at least 7545 times, outside the RAM 25260 reads and 25046 writes
+     1015113 changes of hands, 842596 because the owner had nothing to do, limit of 32 requests reached 67017 times, 1667 resets, longest wait of the NPU 247 cycles
+     both asked in the same cycle: last one NPU, goes on 15736 times, had done 32 and gives way 8732 times; last one Sobel, 21934 and 478 times. Went on although the other one waited 8931777 times
+ok   seed 3: 400000 bursts, every length read and written at least 7440 times, outside the RAM 25065 reads and 24958 writes
+     1014117 changes of hands, 841660 because the owner had nothing to do, limit of 32 requests reached 66965 times, 1602 resets, longest wait of the NPU 213 cycles
+     both asked in the same cycle: last one NPU, goes on 15710 times, had done 32 and gives way 8846 times; last one Sobel, 21848 and 515 times. Went on although the other one waited 8912201 times
+ok   seed 8: 400000 bursts, every length read and written at least 7497 times, outside the RAM 25143 reads and 25125 writes
+     1013972 changes of hands, 842048 because the owner had nothing to do, limit of 32 requests reached 67651 times, 1644 resets, longest wait of the NPU 253 cycles
+     both asked in the same cycle: last one NPU, goes on 15791 times, had done 32 and gives way 8669 times; last one Sobel, 21944 and 508 times. Went on although the other one waited 8916914 times
+ok   seed 5: 400000 bursts, every length read and written at least 7517 times, outside the RAM 24855 reads and 25213 writes
+     1013996 changes of hands, 842106 because the owner had nothing to do, limit of 32 requests reached 66850 times, 1602 resets, longest wait of the NPU 249 cycles
+     both asked in the same cycle: last one NPU, goes on 15838 times, had done 32 and gives way 8976 times; last one Sobel, 21576 and 520 times. Went on although the other one waited 8903409 times
+ok   seed 7: 400000 bursts, every length read and written at least 7474 times, outside the RAM 25046 reads and 25028 writes
+     1010542 changes of hands, 838307 because the owner had nothing to do, limit of 32 requests reached 66926 times, 1625 resets, longest wait of the NPU 238 cycles
+     both asked in the same cycle: last one NPU, goes on 15985 times, had done 32 and gives way 8625 times; last one Sobel, 21963 and 525 times. Went on although the other one waited 8910335 times
+ok   seed 6: 400000 bursts, every length read and written at least 7478 times, outside the RAM 24984 reads and 25004 writes
+     1016506 changes of hands, 843569 because the owner had nothing to do, limit of 32 requests reached 67150 times, 1619 resets, longest wait of the NPU 219 cycles
+     both asked in the same cycle: last one NPU, goes on 16079 times, had done 32 and gives way 8780 times; last one Sobel, 22000 and 526 times. Went on although the other one waited 8929455 times
 PASS
