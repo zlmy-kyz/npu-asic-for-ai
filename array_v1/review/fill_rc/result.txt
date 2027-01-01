@@ -1,0 +1,29 @@
+fill shapes 195313 {'Metal1': 5925, 'Metal2': 46901, 'Metal3': 58196, 'Metal4': 30162, 'Metal5': 39474, 'TopMetal1': 7692, 'TopMetal2': 6963}
+SPEF min: same as delivered
+added 195313 fill shapes as VGND
+SPEF nom: same as delivered
+added 195313 fill shapes as VGND
+SPEF max: same as delivered
+added 195313 fill shapes as VGND
+base min done
+base nom done
+base max done
+fill min done
+fill nom done
+fill max done
+corner              setup            hold             raw skew         slew, cap with fill
+min_ss_1p08v_125c   2.936 -> 2.838  0.436 -> 0.456  0.067 -> 0.084  0, 0
+min_tt_1p20v_25c    5.557 -> 5.495  0.234 -> 0.247  0.062 -> 0.074  0, 0
+min_ff_1p32v_m40c   6.455 -> 6.441  0.112 -> 0.119  0.062 -> 0.074  0, 0
+nom_ss_1p08v_125c   2.343 -> 2.229  0.457 -> 0.358  0.074 -> 0.094  0, 0
+nom_tt_1p20v_25c    5.197 -> 5.124  0.247 -> 0.261  0.068 -> 0.083  0, 0
+nom_ff_1p32v_m40c   6.373 -> 6.358  0.122 -> 0.122  0.068 -> 0.082  0, 0
+max_ss_1p08v_125c   1.714 -> 1.582  0.419 -> 0.229  0.082 -> 0.106  0, 0
+max_tt_1p20v_25c    4.816 -> 4.732  0.260 -> 0.267  0.075 -> 0.093  0, 0
+max_ff_1p32v_m40c   6.285 -> 6.268  0.128 -> 0.122  0.075 -> 0.090  0, 0
+
+hold, 0.10 ns uncertainty already taken off, register to register
+launch base_min, capture fill_min: 5951 paths, worst +0.0861 (was +0.1280, capture +0.0419 later, split at clkbuf_0_clk/Y), below zero: 0
+launch base_max, capture fill_max: 5869 paths, worst +0.0787 (was +0.1370, capture +0.0583 later, split at clkbuf_0_clk/Y), below zero: 0
+launch base_min, capture base_max: 5951 paths, worst +0.0729 (was +0.1193, capture +0.0464 later, split at clkbuf_0_clk/Y), below zero: 0
+launch base_min, capture fill_max: 5951 paths, worst +0.0181 (was +0.1280, capture +0.1099 later, split at clkbuf_0_clk/Y), below zero: 0
