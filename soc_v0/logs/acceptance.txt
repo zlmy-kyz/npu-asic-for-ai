@@ -1,0 +1,17 @@
+Acceptance from a fresh clone of commit 2a04d4e, 2027-01-01
+
+soc_v0/tb/run_all.sh, in WSL:
+clone at 2a04d4e
+ok   step3, 32 s: PASS
+ok   step3_errors, 51 s: 26 errors, 0 not found
+ok   step2, 118 s: PASS
+ok   step2_errors, 106 s: 15 errors, 0 not found
+ok   step4, 97 s: PASS
+ok   step4_errors, 81 s: 12 errors, 0 not found
+ALL PASS
+
+Vivado, soc_v0/fpga/impl.tcl 80: wns 0.370 whs 0.022
+top.bit: 4045564 bytes of configuration data, identical to the one of soc_v0/logs/fpga/impl_100.txt; only the time in the file header differs
+
+on the board, bitstream and programs of the clone: soc_v0/tools/npu_board.py test: PASS
+  32 photos, 0 wrong, 201779 to 201813 cycles; CoreMark 6.685 with 8982 images behind it, 0 wrong
