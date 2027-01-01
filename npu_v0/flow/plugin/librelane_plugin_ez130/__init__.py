@@ -28,9 +28,10 @@ patches the installed one at run time and stops if it does not find exactly the
 code it expects.
 SYNTH_GENERIC_ABC: true puts the pass back (before / after comparison only).
 """
+import glob
 import os
 from decimal import Decimal
-from typing import Optional
+from typing import List, Optional
 from librelane.config import Variable
 from librelane.steps import Step
 from librelane.steps.openroad import CTS, DetailedPlacement, DetailedRouting, GlobalRouting, OpenROADStep, RepairDesignPostGRT, ResizerTimingPostGRT
@@ -187,8 +188,18 @@ class EZ130PostGRTRounds(EZ130PostGRTRepair):
         return env
 
 
+class RouteBase:
+    """EZ_ROUTE_BASE: the step of this run in which the global router counted its tracks for the last time."""
+    def prepare_env(self, env, state):
+        env = super().prepare_env(env, state)
+        base = sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(self.step_dir)), "*-ez130-postgrtrounds")))
+        assert base, "no EZ130.PostGRTRounds in this run"
+        env["EZ_ROUTE_BASE"] = base[-1]
+        return env
+
+
 @Step.factory.register()
-class EZ130ShortenDetours(PluginDir, OpenROADStep):
+class EZ130ShortenDetours(RouteBase, PluginDir, OpenROADStep):
     """A new route, by itself and without overflow, for each net that still takes a detour. Nothing else changes."""
     id = "EZ130.ShortenDetours"
     name = "Shorten Detours"
@@ -196,25 +207,31 @@ class EZ130ShortenDetours(PluginDir, OpenROADStep):
     def get_script_path(self):
         return os.path.join(os.path.dirname(os.path.abspath(__file__)), "shorten_detours.tcl")
 
+    def prepare_env(self, env, state):
+        env = super().prepare_env(env, state)
+        env["EZ_SHORTEN_NETS"] = ""
+        return env
+
 
 @Step.factory.register()
-class EZ130SramBuffers(EZ130PostGRTRepair):
+class EZ130ShortenNets(RouteBase, PluginDir, OpenROADStep):
+    """The same for the nets named in EZ_SHORTEN_NETS only."""
+    id = "EZ130.ShortenNets"
+    name = "Shorten Named Nets"
+    config_vars = merged(OpenROADStep) + [Variable("EZ_SHORTEN_NETS", List[str], "Nets that get a new, shorter route.")]
+
+    def get_script_path(self):
+        return os.path.join(os.path.dirname(os.path.abspath(__file__)), "shorten_detours.tcl")
+
+
+@Step.factory.register()
+class EZ130SramBuffers(RouteBase, EZ130PostGRTRepair):
     """A buffer beside each SRAM input pin that is above its slew limit or close to it. No other route changes."""
     id = "EZ130.SramBuffers"
     name = "Buffers at SRAM Inputs"
 
     def get_script_path(self):
         return os.path.join(os.path.dirname(os.path.abspath(__file__)), "sram_buffers.tcl")
-
-
-@Step.factory.register()
-class EZ130LastDiodes(EZ130PostGRTRepair):
-    """One more diode for the gates that are close to the antenna limit after the last changes. No other route changes."""
-    id = "EZ130.LastDiodes"
-    name = "Last Antenna Diodes"
-
-    def get_script_path(self):
-        return os.path.join(os.path.dirname(os.path.abspath(__file__)), "last_diodes.tcl")
 
 
 # LibreLane's common/dpl.tcl and common/grt.tcl have no option for the two things below, so they are patched in a copy of the

@@ -21,7 +21,7 @@ v, x = w("spread", max); row("时钟到达差", f"{v:.3f}（{x}）", v <= 0.40, 
 n = sum(len(d["slew"]) for d in S.values()); row("slew，数据和 SRAM 的脚", f"{n} 条", n == 0, "0")
 n = sum(len(d["clock_slew_over_0.60"]) for d in S.values()); v, x = w("clock_slew_max", max); row("slew，时钟脚", f"{n} 条，最大 {v[0]:.3f}（{x}）", n == 0, "0")
 n = sum(len(d["cap"]) for d in S.values()); row("cap", f"{n} 条", n == 0, "0")
-row("全局布线溢出", a.overflow, a.overflow == 0, "0"); row("绕远的线", a.detours, a.detours == 0, "0"); row("走线没接到的脚", a.unrouted, a.unrouted == 0, "0")
+row("全局布线溢出，最后一步之后重新数", a.overflow, a.overflow == 0, "0"); row("绕远的线", a.detours, a.detours == 0, "0"); row("走线没接到的脚", a.unrouted, a.unrouted == 0, "0")
 n = {d["ffs"] for d in S.values()}; row("触发器", *((lambda z: (z, z == 14598))(n.pop() if len(n) == 1 else None)), "14,598")
 n = {(d["macros"], d["sram_clocks"]) for d in S.values()}; row("SRAM", 6 if n == {(6, 6)} else str(n), n == {(6, 6)}, "6")
 row("复制的触发器", a.copies, a.copies == 296, "296"); row("没接上电源网的 SRAM 电源脚（共 18 个）", a.power_bad, a.power_bad == 0, "0")

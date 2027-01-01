@@ -1,13 +1,14 @@
 # Used by sram_buffers.tcl and shorten_detours.tcl: routes for a few nets, without the global router.
-# Free tracks per routing cell (capacity after the margin, less the wires), as the global router left them in the database
+# usage and capacity per routing cell, as the global router left them in the database
 proc write_grid {file} {
-    set grid [[ord::get_db_block] getGCellGrid]; set tech [ord::get_db_tech]; set xs [$grid getGridX]; set ys [$grid getGridY]
-    set f [open $file w]; puts $f "X $xs"; puts $f "Y $ys"
+    set grid [[ord::get_db_block] getGCellGrid]; set tech [ord::get_db_tech]; set nx [llength [$grid getGridX]]; set ny [llength [$grid getGridY]]
+    foreach v [concat [$grid getGridX] [$grid getGridY]] { if { $v % 6300 } { puts "\[ERROR\] routing cells are not 6.3 um"; exit 1 } }
+    set f [open $file w]
     foreach name {Metal2 Metal3 Metal4 Metal5 TopMetal1} {
         set layer [$tech findLayer $name]
-        for {set y 0} {$y < [llength $ys]} {incr y} {
+        for {set y 0} {$y < $ny} {incr y} {
             set row "$name $y"
-            for {set x 0} {$x < [llength $xs]} {incr x} { append row " [expr {int([$grid getCapacity $layer $x $y] - [$grid getUsage $layer $x $y])}]" }
+            for {set x 0} {$x < $nx} {incr x} { append row " [$grid getUsage $layer $x $y] [$grid getCapacity $layer $x $y]" }
             puts $f $row
         }
     }
@@ -22,7 +23,7 @@ proc write_nets {nets file} {
             if { $pin eq "NULL" } { continue }
             set b [$pin getBBox]; set layer "Metal1"
             if { [[[$pin getInst] getMaster] isBlock] } { set layer [[lindex [[lindex [[$pin getMTerm] getMPins] 0] getGeometry] 0] getTechLayer]; set layer [$layer getName] }
-            append row " $layer [expr {([$b xMin] + [$b xMax]) / 2}] [expr {([$b yMin] + [$b yMax]) / 2}]"
+            append row " $layer [$b xMin] [$b yMin] [$b xMax] [$b yMax]"
         }
         puts $f $row
         foreach guide [$net getGuides] { set b [$guide getBox]; puts $f "G [[$guide getLayer] getName] [[$guide getViaLayer] getName] [$b xMin] [$b yMin] [$b xMax] [$b yMax]" }
@@ -33,9 +34,9 @@ proc write_nets {nets file} {
 # shorter > 0: instead, a new route for each net that can have one at least that many um shorter; returns these nets
 proc mend_routes {nets dir {shorter {}}} {
     set tech [ord::get_db_tech]
-    write_grid $dir/grid.txt; write_nets $nets $dir/nets.txt
-    exec python3 $::env(EZ_PLUGIN_DIR)/mend_routes.py $dir/grid.txt $dir/nets.txt $dir/guides.txt {*}$shorter >@ stdout
-    file delete $dir/grid.txt
+    write_grid $dir/grid.txt; write_all_guides $dir/now.guide; write_nets $nets $dir/nets.txt
+    exec python3 $::env(EZ_PLUGIN_DIR)/mend_routes.py $dir/grid.txt $dir/nets.txt $dir/guides.txt $::env(EZ_ROUTE_BASE)/after_grt.guide $dir/now.guide {*}$shorter >@ stdout
+    file delete $dir/grid.txt $dir/now.guide
     foreach net $nets { set by_name([$net getName]) $net }
     set changed [list]
     foreach line [split [string trim [read [open $dir/guides.txt]]] "\n"] {

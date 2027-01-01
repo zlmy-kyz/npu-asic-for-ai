@@ -13,8 +13,9 @@ python3 scripts/layout_ffs.py $R ${L}npu_top.odb "$O/ffs.json" > /dev/null; pyth
 python3 scripts/route_detours.py $G > "$O/detours.txt" 2>&1; wait $S || { echo "stage_check failed"; exit 1; }
 cp "$T/summary.json" "$O/"; n() { python3 -c "import json,sys; d=json.load(open('$1')); print($2)"; }
 det=$(grep -oP 'um: \K\d+' "$O/detours.txt" | head -1); 
-# overflow: the last table of the global router. EZ130.ShortenDetours has none: it only uses cells with a free track and stops if there are none
-ovf=$(ls -d $R/[0-9]*-*/ | while read d; do grep -hP '^Total\s' $d*.log 2>/dev/null | tail -1; done | tail -1 | awk '{print $NF}')
+# overflow after the last step, counted from its guides; the router's own table is from EZ130.PostGRTRounds
+B=$(ls -d $R/[0-9]*-ez130-postgrtrounds | tail -1); python3 scripts/recount_overflow.py $B $G "$O/overflow.json" > "$O/overflow.txt" 2>&1
+ovf=$(python3 -c "import json; d=json.load(open('$O/overflow.json')); print(d['overflow'] if not d['clock_trunks_changed'] and not d['cells_with_less_usage_than_wires'] else '')" 2>/dev/null)
 # pins that the estimated wires do not reach: the numbers of such a net are wrong (the router says so only in the log)
 miss=$(grep -ho 'EST-0026.*' $T/*_x*.log | sort -u | wc -l); [ $(ls $T/*_x*.log | wc -l) = 9 ] || miss=
 python3 scripts/b_table.py "$T/summary.json" ${miss:+--unrouted $miss} ${det:+--detours $det} ${ovf:+--overflow $ovf} --copies $(n "$O/ffs.json" "d['copies']") --power-bad $(n "$O/macro_power.json" "d['count'] if d['complete'] else 99") > "$O/table.md"; rc=$?; exit $rc

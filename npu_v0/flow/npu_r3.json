@@ -10,8 +10,8 @@
       "OpenROAD.RepairDesignPostGRT": "EZ130.PostGRTRepair",
       "+EZ130.PostGRTRepair": "EZ130.PostGRTRounds",
       "+EZ130.PostGRTRounds": "EZ130.ShortenDetours",
-      "+EZ130.ShortenDetours": "EZ130.SramBuffers",
-      "+EZ130.SramBuffers": "EZ130.LastDiodes",
+      "+EZ130.ShortenDetours": "EZ130.ShortenNets",
+      "+EZ130.ShortenNets": "EZ130.SramBuffers",
       "+OpenROAD.DetailedRouting": "EZ130.AntennaMargin"
     }
   },
@@ -121,6 +121,7 @@
   "RT_MAX_LAYER": "TopMetal1",
   "LAYERS_RC": {"min_*": {"Metal1": {"res": 0.000844, "cap": 0.0001615}, "Metal2": {"res": 0.000515, "cap": 0.00016065}, "Metal3": {"res": 0.000515, "cap": 0.0001598}, "Metal4": {"res": 0.000515, "cap": 0.0001615}, "Metal5": {"res": 0.000515, "cap": 0.00014025}, "TopMetal1": {"res": 1.1e-05, "cap": 0.0002125}}, "nom_*": {"Metal1": {"res": 0.000844, "cap": 0.00019}, "Metal2": {"res": 0.000515, "cap": 0.000189}, "Metal3": {"res": 0.000515, "cap": 0.000188}, "Metal4": {"res": 0.000515, "cap": 0.00019}, "Metal5": {"res": 0.000515, "cap": 0.000165}, "TopMetal1": {"res": 1.1e-05, "cap": 0.00025}}, "max_*": {"Metal1": {"res": 0.000844, "cap": 0.0002204}, "Metal2": {"res": 0.000515, "cap": 0.00021924}, "Metal3": {"res": 0.000515, "cap": 0.00021808}, "Metal4": {"res": 0.000515, "cap": 0.0002204}, "Metal5": {"res": 0.000515, "cap": 0.0001914}, "TopMetal1": {"res": 1.1e-05, "cap": 0.00029}}},
   "VIAS_R": {"*": {"Via1": {"res": 0.02}, "Via2": {"res": 0.02}, "Via3": {"res": 0.02}, "Via4": {"res": 0.02}, "TopVia1": {"res": 0.004}}},
+  "EZ_SHORTEN_NETS": ["clknet_1_1__leaf_clk"],
   "EZ_GRT_SEED": 1,
   "RUN_ANTENNA_REPAIR": false,
   "RUN_POST_GRT_DESIGN_REPAIR": true,
@@ -136,6 +137,7 @@
   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
   "GRT_ANTENNA_REPAIR_MARGIN": 20,
   "DRT_ANTENNA_REPAIR_ITERS": 0,
+  "EZ_ANTENNA_REPAIR_ITERS": 1,
   "PNR_SDC_FILE": "dir::ez130_h10_sram15.sdc",
   "SIGNOFF_SDC_FILE": "dir::ez130_h10_sram15.sdc",
   "ERRORS_ON_UNMATCHED_IO": "both",
