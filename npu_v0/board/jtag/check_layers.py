@@ -8,7 +8,8 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(sys.argv[1]).resolve())]
 import numpy as np                                              # noqa: E402
 
-from npu import Npu, NpuError                                   # noqa: E402
+from npu import IRQ, Npu, NpuError                              # noqa: E402
+from pynq import MMIO                                           # noqa: E402
 
 folder = Path(sys.argv[1])
 npu = Npu(folder)
@@ -71,5 +72,25 @@ npu._wait(lambda s: (s >> 16) == 2, "two images")
 gap = npu.regs.read(0x18)
 got = np.array([npu._result(slot) for slot in range(2)])
 check("two images back to back", (got == want[:2]).all(), "%d cycles for the second one" % gap)
+
+# the interrupt: IRQ_F2P[0] is number 61, bit 29 of the first status register of the interrupt
+# controller. That shows the line itself, nothing has to be switched on in the ARM.
+def line():
+    return gic.read(0xD04) >> 29 & 1
+
+
+gic, seen = MMIO(0xF8F01000, 0x1000), []
+for enable in (0, 4):
+    npu.reset()
+    npu.regs.write(0, enable | 1)
+    seen.append(line())
+    npu._queue(images[0], 0)
+    npu._wait(lambda s: (s >> 16) == 1, "the image")
+    seen.append(line())
+    seen.append(npu.regs.read(IRQ) & 1)
+    npu.regs.write(IRQ, 0xF)
+    seen.append(line())
+check("interrupt: line before, line after, cause, line cleared", seen == [0, 0, 1, 0, 0, 1, 1, 0],
+      "not enabled %s, enabled %s" % (seen[:4], seen[4:]))
 print("PASS" if ok else "FAILED")
 sys.exit(not ok)
