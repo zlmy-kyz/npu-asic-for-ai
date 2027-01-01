@@ -1,0 +1,20 @@
+RTL 写法检查：通过
+已生成 build/sim_w3/Vsoc
+riscv-tests（发射宽度 3）：93/93 通过；跳过 3 个：rv32ui/ma_data（要求硬件支持不对齐访存；这个核按规范允许的方式报异常）；rv32mi/breakpoint（测的是可选的调试触发器（tselect 等 CSR），没有实现）；rv32mi/pmpaddr（测的是可选的物理内存保护（PMP），没有实现）
+随机测试（发射宽度 3）：300/300 通过，共比对 1418035 条指令
+自写 C 测试（发射宽度 3）：全部一致，每份输出 328 字节
+hello：PASS
+irq_test：PASS
+echo：PASS
+sobel：PASS   320x240 150 1232570 38673 31.8x 16.0 6563 OK
+coremark：CoreMark/MHz : 7.238
+已生成 build/sim_w2/Vsoc
+riscv-tests（发射宽度 2）：93/93 通过；跳过 3 个：rv32ui/ma_data（要求硬件支持不对齐访存；这个核按规范允许的方式报异常）；rv32mi/breakpoint（测的是可选的调试触发器（tselect 等 CSR），没有实现）；rv32mi/pmpaddr（测的是可选的物理内存保护（PMP），没有实现）
+随机测试（发射宽度 2）：300/300 通过，共比对 1396432 条指令
+自写 C 测试（发射宽度 2）：全部一致，每份输出 328 字节
+hello：PASS
+irq_test：PASS
+echo：PASS
+sobel：PASS   320x240 150 1395830 38673 36.0x 18.1 6563 OK
+coremark：CoreMark/MHz : 6.426
+全部通过
