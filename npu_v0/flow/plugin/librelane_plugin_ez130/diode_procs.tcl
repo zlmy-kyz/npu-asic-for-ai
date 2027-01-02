@@ -27,6 +27,9 @@ proc add_diodes {gates master pin_name prefix} {
 }
 # legal places with few changes: only cells that overlap move, the clock tree stays. Diodes that land more than 40 um away are
 # taken out again. Returns the cells that have moved.
+# A cell that the placer only mirrored sideways is turned back. One that it turned over is left alone: that is a new cell, which comes
+# in as R0 whatever its row is. Turning those back too left 509 buffers upside down in full run 1 (ISSUES_npu_v0.md no. 148).
+proc up {orient} { return [expr {$orient in {R0 MY}}] }
 proc place_gently {max_x max_y diodes} {
     set held {}; set before {}; set want {}; set moved {}; set back 0; set far 0
     foreach i [[ord::get_db_block] getInsts] { if { [string match "clkbuf_*" [$i getName]] && [$i getPlacementStatus] eq "PLACED" } { $i setPlacementStatus FIRM; lappend held $i } }
@@ -34,7 +37,7 @@ proc place_gently {max_x max_y diodes} {
     foreach d $diodes { lappend want $d [$d getLocation] }
     log_cmd detailed_placement -max_displacement [list $max_x $max_y] -use_diamond_legalizer
     foreach {d l} $want { lassign $l x y; lassign [$d getLocation] a b; if { abs($a - $x) + abs($b - $y) > 40000 } { odb::dbInst_destroy $d; set gone($d) 1; incr far } }
-    foreach {i l o} $before { if { [info exists gone($i)] } { continue }; if { [$i getLocation] ne $l } { lappend moved $i } elseif { [$i getOrient] ne $o } { $i setOrient $o; $i setLocation {*}$l; incr back } }
+    foreach {i l o} $before { if { [info exists gone($i)] } { continue }; if { [$i getLocation] ne $l } { lappend moved $i } elseif { [$i getOrient] ne $o && [up $o] == [up [$i getOrient]] } { $i setOrient $o; $i setLocation {*}$l; incr back } }
     foreach i $held { $i setPlacementStatus PLACED }
     check_placement -verbose
     puts "\[INFO\] [llength $moved] cells moved, $back turned back, [llength $held] clock buffers held, $far of [llength $diodes] diodes taken out again"

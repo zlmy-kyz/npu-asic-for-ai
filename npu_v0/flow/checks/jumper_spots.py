@@ -25,6 +25,7 @@ def route(n):
             p = q
         elif o == D.TECH_VIA:
             v = d.getTechVia(); a, c = LY[v.getBottomLayer().getName()], LY[v.getTopLayer().getName()]; via.append((a, p)); k = c if k == a else a
+def MA(m): return [(x[0], x[1].getName()) for x in m.getPartialMetalArea() if x[1]]   # metal of the pin inside its cell, by layer (LEF)
 class U(dict):
     def f(s, x):
         s.setdefault(x, x)
@@ -32,7 +33,7 @@ class U(dict):
         return x
     def j(s, a, c): s[s.f(a)] = s.f(c)
 def on(pt, s): return s[1][0] <= pt[0] <= s[2][0] and s[1][1] <= pt[1] <= s[2][1]
-def ratio(seg, via, pins, L):   # cumulative ratio of every gate up to layer L; None = joined to a diffusion
+def ratio(seg, via, pins, L, inner=True):   # cumulative ratio of every gate up to layer L; None = joined to a diffusion
     res = {i: 0. for i, *_ in pins}
     for m in range(1, L + 1):
         u = U(); S = [s for s in seg if s[0] <= m]; V = [v for v in via if v[0] < m]
@@ -47,29 +48,37 @@ def ratio(seg, via, pins, L):   # cumulative ratio of every gate up to layer L; 
             for j in range(i):
                 if V[j][1] == p and abs(V[j][0] - a) <= 1: u.j(("v", i), ("v", j))
         g = collections.defaultdict(float); diff = set(); area = collections.defaultdict(float); at = {}
-        for i, box, ga, df in pins:
+        for i, box, ga, df, pl, own in pins:   # pl: the layer of the pin. SRAM pins are on Metal2, the cells' on Metal1
             r = None
-            for j, (a, p) in enumerate(V):
-                if a == 1 and box[0] <= p[0] <= box[2] and box[1] <= p[1] <= box[3]: r = u.f(("v", j)); break
+            if m >= pl:
+                for j, (a, p) in enumerate(V):
+                    if pl in (a, a + 1) and box[0] <= p[0] <= box[2] and box[1] <= p[1] <= box[3]: r = u.f(("v", j)); break
+                if r is None:
+                    for j, s in enumerate(S):
+                        if s[0] == pl and s[1][0] - 100 <= box[2] and s[2][0] + 100 >= box[0] and s[1][1] - 100 <= box[3] and s[2][1] + 100 >= box[1]: r = u.f(("s", j)); break
             if r is None: r = ("p", i)
             at[i] = r; g[r] += ga
             if df: diff.add(r)
+            if m == pl and inner: area[r] += own   # OpenROAD leaves this metal out, KLayout counts it
         for j, s in enumerate(S):
             if s[0] == m: area[u.f(("s", j))] += (s[2][0] - s[1][0] + s[2][1] - s[1][1]) / 1e3 * W[m]
-        for i, box, ga, df in pins:
+        for i, box, ga, df, pl, own in pins:
             if at[i] in diff: res[i] = None
             elif res[i] is not None and ga: res[i] += area[at[i]] / g[at[i]]
     return res
 W = {LY[l.getName()]: l.getWidth() / 1e3 for l in T.getLayers() if l.getType() == "ROUTING"}
-jobs = []; stat = collections.Counter(); byname = {re.sub(r"\\", "", i.getName()): i for i in b.getInsts()}
+full = {}; jobs = []; stat = collections.Counter(); byname = {re.sub(r"\\", "", i.getName()): i for i in b.getInsts()}
 for (nn, pp), (L, rep) in bad.items():
     n = b.findNet(nn) or b.findNet(nn.replace("[", "\\[").replace("]", "\\]")); seg, via = route(n); pins = []
     for t in n.getITerms():
         m = t.getMTerm(); q = t.getBBox(); am = m.getDefaultAntennaModel(); ga = sum(x[0] for x in am.getGateArea()) if am and am.getGateArea() else 0
-        pins.append((re.sub(r"\\", "", t.getInst().getName()) + "/" + m.getName(), (q.xMin(), q.yMin(), q.xMax(), q.yMax()), ga, t.isOutputSignal() or not ga))
-    key = re.sub(r"\\", "", pp); mine = ratio(seg, via, pins, L).get(key); jobs.append((nn, key, L, rep, mine, seg, via, pins))
+        pl = min(LY[l.getName()] for l, r in t.getGeometries() if l.getName() in LY); own = sum(a for a, l in MA(m) if l == NM[pl]) if t.getInst().getMaster().isBlock() else 0   # metal inside the macro
+        pins.append((re.sub(r"\\", "", t.getInst().getName()) + "/" + m.getName(), (q.xMin(), q.yMin(), q.xMax(), q.yMax()), ga, t.isOutputSignal() or not ga, pl, own))
+    key = re.sub(r"\\", "", pp); mine = ratio(seg, via, pins, L, False).get(key); jobs.append((nn, key, L, rep, mine, seg, via, pins)); full[key] = ratio(seg, via, pins, L).get(key)
 json.dump([(j[0], j[1], j[2], j[3], j[4]) for j in jobs], open(os.environ["OUT"], "w"))
-print("gates", len(jobs), "my ratio / reported:", sorted(round(j[4] / j[3], 2) if j[4] else 0 for j in jobs)[::12])
+print("gates", len(jobs), "my ratio / reported:", sorted(round(j[4] / j[3], 3) if j[4] else 0 for j in jobs)[::12])
+for j in jobs:
+    if j[4] is None or not .97 < j[4] / j[3] < 1.03 or "u_macro" in j[1]: print("  ", j[1], "reported", round(j[3], 1), "mine", j[4] and round(j[4], 1), "ratio", j[4] and round(j[4] / j[3], 3), "with the metal inside the macro", full[j[1]] and round(full[j[1]], 1))
 # places: every 210 nm along the wires of the failing layer
 cand = []; grid = collections.defaultdict(list)
 for k, (nn, key, L, rep, mine, seg, via, pins) in enumerate(jobs):
