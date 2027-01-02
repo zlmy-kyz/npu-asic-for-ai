@@ -1,0 +1,299 @@
+Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2019.2 (win64) Build 2708876 Wed Nov  6 21:40:23 MST 2019
+| Date         : Sat Jan  2 00:07:12 2027
+| Host         : -
+| Command      : report_cdc -details -return_string
+| Design       : fpga_top
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.11 2014-09-11
+------------------------------------------------------------------------------------
+
+CDC Report
+
+ID      Severity  Count  Description
+------  --------  -----  -------------------------------------------------------
+CDC-3   Info         15  1-bit synchronized with ASYNC_REG property
+CDC-6   Warning       4  Multi-bit synchronized with ASYNC_REG property
+CDC-9   Info          2  Asynchronous reset synchronized with ASYNC_REG property
+CDC-15  Warning     236  Clock enable controlled CDC structure detected
+
+Source Clock: clk_u
+Destination Clock: clk_npu_u
+CDC Type: User Ignored
+
+Row  ID      Severity  Description                                              Depth  Exception            Source (From)                                    Destination (To)
+---  ------  --------  -------------------------------------------------------  -----  -------------------  -----------------------------------------------  --------------------------------------
+  1  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[0]/C                u_soc/u_cdc/u_apb/d_data_reg[0]/D
+  2  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[1]/C                u_soc/u_cdc/u_apb/d_data_reg[1]/D
+  3  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[2]/C                u_soc/u_cdc/u_apb/d_data_reg[2]/D
+  4  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[3]/C                u_soc/u_cdc/u_apb/d_data_reg[3]/D
+  5  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[4]/C                u_soc/u_cdc/u_apb/d_data_reg[4]/D
+  6  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[5]/C                u_soc/u_cdc/u_apb/d_data_reg[5]/D
+  7  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[6]/C                u_soc/u_cdc/u_apb/d_data_reg[6]/D
+  8  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[7]/C                u_soc/u_cdc/u_apb/d_data_reg[7]/D
+  9  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[8]/C                u_soc/u_cdc/u_apb/d_data_reg[8]/D
+ 10  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[9]/C                u_soc/u_cdc/u_apb/d_data_reg[9]/D
+ 11  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[10]/C               u_soc/u_cdc/u_apb/d_data_reg[10]/D
+ 12  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[11]/C               u_soc/u_cdc/u_apb/d_data_reg[11]/D
+ 13  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[12]/C               u_soc/u_cdc/u_apb/d_data_reg[12]/D
+ 14  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[13]/C               u_soc/u_cdc/u_apb/d_data_reg[13]/D
+ 15  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[14]/C               u_soc/u_cdc/u_apb/d_data_reg[14]/D
+ 16  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[15]/C               u_soc/u_cdc/u_apb/d_data_reg[15]/D
+ 17  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[16]/C               u_soc/u_cdc/u_apb/d_data_reg[16]/D
+ 18  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[17]/C               u_soc/u_cdc/u_apb/d_data_reg[17]/D
+ 19  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[18]/C               u_soc/u_cdc/u_apb/d_data_reg[18]/D
+ 20  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[19]/C               u_soc/u_cdc/u_apb/d_data_reg[19]/D
+ 21  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[20]/C               u_soc/u_cdc/u_apb/d_data_reg[20]/D
+ 22  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[21]/C               u_soc/u_cdc/u_apb/d_data_reg[21]/D
+ 23  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[22]/C               u_soc/u_cdc/u_apb/d_data_reg[22]/D
+ 24  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[23]/C               u_soc/u_cdc/u_apb/d_data_reg[23]/D
+ 25  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[24]/C               u_soc/u_cdc/u_apb/d_data_reg[24]/D
+ 26  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[25]/C               u_soc/u_cdc/u_apb/d_data_reg[25]/D
+ 27  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[26]/C               u_soc/u_cdc/u_apb/d_data_reg[26]/D
+ 28  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[27]/C               u_soc/u_cdc/u_apb/d_data_reg[27]/D
+ 29  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[28]/C               u_soc/u_cdc/u_apb/d_data_reg[28]/D
+ 30  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[29]/C               u_soc/u_cdc/u_apb/d_data_reg[29]/D
+ 31  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[30]/C               u_soc/u_cdc/u_apb/d_data_reg[30]/D
+ 32  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[31]/C               u_soc/u_cdc/u_apb/d_data_reg[31]/D
+ 33  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[34]/C               u_soc/u_cdc/u_apb/d_data_reg[34]/D
+ 34  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[35]/C               u_soc/u_cdc/u_apb/d_data_reg[35]/D
+ 35  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[36]/C               u_soc/u_cdc/u_apb/d_data_reg[36]/D
+ 36  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[37]/C               u_soc/u_cdc/u_apb/d_data_reg[37]/D
+ 37  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[38]/C               u_soc/u_cdc/u_apb/d_data_reg[38]/D
+ 38  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[39]/C               u_soc/u_cdc/u_apb/d_data_reg[39]/D
+ 39  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_hold_reg[40]/C               u_soc/u_cdc/u_apb/d_data_reg[40]/D
+ 40  CDC-3   Info      1-bit synchronized with ASYNC_REG property                   3  Asynch Clock Groups  u_soc/u_cdc/u_apb/s_tog_reg/C                    u_soc/u_cdc/u_apb/u_req/s_reg[0][0]/D
+ 41  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_done/s_hold_reg[0]/C               u_soc/u_cdc/u_done/d_data_reg[0]/D
+ 42  CDC-3   Info      1-bit synchronized with ASYNC_REG property                   3  Asynch Clock Groups  u_soc/u_cdc/u_done/s_tog_reg/C                   u_soc/u_cdc/u_done/u_req/s_reg[0][0]/D
+ 43  CDC-9   Info      Asynchronous reset synchronized with ASYNC_REG property      3  Asynch Clock Groups  u_soc/rst_cdc_reg/C                              u_soc/u_cdc/u_n_up/s0_reg/CLR
+ 44  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_0_5/RAMA/CLK       u_soc/u_cdc/u_rd/r_data_reg[0]/D
+ 45  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_0_5/RAMA_D1/CLK    u_soc/u_cdc/u_rd/r_data_reg[1]/D
+ 46  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_0_5/RAMB/CLK       u_soc/u_cdc/u_rd/r_data_reg[2]/D
+ 47  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_0_5/RAMB_D1/CLK    u_soc/u_cdc/u_rd/r_data_reg[3]/D
+ 48  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_0_5/RAMC/CLK       u_soc/u_cdc/u_rd/r_data_reg[4]/D
+ 49  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_0_5/RAMC_D1/CLK    u_soc/u_cdc/u_rd/r_data_reg[5]/D
+ 50  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_6_11/RAMA/CLK      u_soc/u_cdc/u_rd/r_data_reg[6]/D
+ 51  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_6_11/RAMA_D1/CLK   u_soc/u_cdc/u_rd/r_data_reg[7]/D
+ 52  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_6_11/RAMB/CLK      u_soc/u_cdc/u_rd/r_data_reg[8]/D
+ 53  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_6_11/RAMB_D1/CLK   u_soc/u_cdc/u_rd/r_data_reg[9]/D
+ 54  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_6_11/RAMC/CLK      u_soc/u_cdc/u_rd/r_data_reg[10]/D
+ 55  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_6_11/RAMC_D1/CLK   u_soc/u_cdc/u_rd/r_data_reg[11]/D
+ 56  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_12_17/RAMA/CLK     u_soc/u_cdc/u_rd/r_data_reg[12]/D
+ 57  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_12_17/RAMA_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[13]/D
+ 58  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_12_17/RAMB/CLK     u_soc/u_cdc/u_rd/r_data_reg[14]/D
+ 59  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_12_17/RAMB_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[15]/D
+ 60  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_12_17/RAMC/CLK     u_soc/u_cdc/u_rd/r_data_reg[16]/D
+ 61  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_12_17/RAMC_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[17]/D
+ 62  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_18_23/RAMA/CLK     u_soc/u_cdc/u_rd/r_data_reg[18]/D
+ 63  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_18_23/RAMA_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[19]/D
+ 64  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_18_23/RAMB/CLK     u_soc/u_cdc/u_rd/r_data_reg[20]/D
+ 65  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_18_23/RAMB_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[21]/D
+ 66  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_18_23/RAMC/CLK     u_soc/u_cdc/u_rd/r_data_reg[22]/D
+ 67  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_18_23/RAMC_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[23]/D
+ 68  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_24_29/RAMA/CLK     u_soc/u_cdc/u_rd/r_data_reg[24]/D
+ 69  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_24_29/RAMA_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[25]/D
+ 70  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_24_29/RAMB/CLK     u_soc/u_cdc/u_rd/r_data_reg[26]/D
+ 71  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_24_29/RAMB_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[27]/D
+ 72  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_24_29/RAMC/CLK     u_soc/u_cdc/u_rd/r_data_reg[28]/D
+ 73  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_24_29/RAMC_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[29]/D
+ 74  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_30_35/RAMA/CLK     u_soc/u_cdc/u_rd/r_data_reg[30]/D
+ 75  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_30_35/RAMA_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[31]/D
+ 76  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_30_35/RAMB/CLK     u_soc/u_cdc/u_rd/r_data_reg[32]/D
+ 77  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_30_35/RAMB_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[33]/D
+ 78  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_30_35/RAMC/CLK     u_soc/u_cdc/u_rd/r_data_reg[34]/D
+ 79  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_30_35/RAMC_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[35]/D
+ 80  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_36_41/RAMA/CLK     u_soc/u_cdc/u_rd/r_data_reg[36]/D
+ 81  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_36_41/RAMA_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[37]/D
+ 82  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_36_41/RAMB/CLK     u_soc/u_cdc/u_rd/r_data_reg[38]/D
+ 83  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_36_41/RAMB_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[39]/D
+ 84  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_36_41/RAMC/CLK     u_soc/u_cdc/u_rd/r_data_reg[40]/D
+ 85  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_36_41/RAMC_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[41]/D
+ 86  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_42_47/RAMA/CLK     u_soc/u_cdc/u_rd/r_data_reg[42]/D
+ 87  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_42_47/RAMA_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[43]/D
+ 88  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_42_47/RAMB/CLK     u_soc/u_cdc/u_rd/r_data_reg[44]/D
+ 89  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_42_47/RAMB_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[45]/D
+ 90  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_42_47/RAMC/CLK     u_soc/u_cdc/u_rd/r_data_reg[46]/D
+ 91  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_42_47/RAMC_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[47]/D
+ 92  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_48_53/RAMA/CLK     u_soc/u_cdc/u_rd/r_data_reg[48]/D
+ 93  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_48_53/RAMA_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[49]/D
+ 94  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_48_53/RAMB/CLK     u_soc/u_cdc/u_rd/r_data_reg[50]/D
+ 95  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_48_53/RAMB_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[51]/D
+ 96  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_48_53/RAMC/CLK     u_soc/u_cdc/u_rd/r_data_reg[52]/D
+ 97  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_48_53/RAMC_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[53]/D
+ 98  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_54_59/RAMA/CLK     u_soc/u_cdc/u_rd/r_data_reg[54]/D
+ 99  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_54_59/RAMA_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[55]/D
+100  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_54_59/RAMB/CLK     u_soc/u_cdc/u_rd/r_data_reg[56]/D
+101  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_54_59/RAMB_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[57]/D
+102  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_54_59/RAMC/CLK     u_soc/u_cdc/u_rd/r_data_reg[58]/D
+103  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_54_59/RAMC_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[59]/D
+104  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_60_64/RAMA/CLK     u_soc/u_cdc/u_rd/r_data_reg[60]/D
+105  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_60_64/RAMA_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[61]/D
+106  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_60_64/RAMB/CLK     u_soc/u_cdc/u_rd/r_data_reg[62]/D
+107  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_60_64/RAMB_D1/CLK  u_soc/u_cdc/u_rd/r_data_reg[63]/D
+108  CDC-15  Warning   Clock enable controlled CDC structure detected               0  Asynch Clock Groups  u_soc/u_cdc/u_rd/mem_reg_0_15_60_64/RAMC/CLK     u_soc/u_cdc/u_rd/r_data_reg[64]/D
+109  CDC-6   Warning   Multi-bit synchronized with ASYNC_REG property               3  Asynch Clock Groups  u_soc/u_cdc/u_rd/w_gray_reg[4:0]/C               u_soc/u_cdc/u_rd/u_w2r/s_reg[0][4:0]/D
+110  CDC-3   Info      1-bit synchronized with ASYNC_REG property                   3  Asynch Clock Groups  u_soc/u_cdc/u_req/d_tog_reg/C                    u_soc/u_cdc/u_req/u_ack/s_reg[0][0]/D
+111  CDC-6   Warning   Multi-bit synchronized with ASYNC_REG property               3  Asynch Clock Groups  u_soc/u_cdc/u_wr/r_gray_reg[4:0]/C               u_soc/u_cdc/u_wr/u_r2w/s_reg[0][4:0]/D
+
+Source Clock: clk_npu_u
+Destination Clock: clk_u
+CDC Type: User Ignored
+
+Row  ID      Severity  Description                                     Depth  Exception            Source (From)                                    Destination (To)
+---  ------  --------  ----------------------------------------------  -----  -------------------  -----------------------------------------------  --------------------------------------
+  1  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[0]/C                u_soc/u_cdc/u_apb/s_ret_reg[0]/D
+  2  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[1]/C                u_soc/u_cdc/u_apb/s_ret_reg[1]/D
+  3  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[2]/C                u_soc/u_cdc/u_apb/s_ret_reg[2]/D
+  4  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[3]/C                u_soc/u_cdc/u_apb/s_ret_reg[3]/D
+  5  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[4]/C                u_soc/u_cdc/u_apb/s_ret_reg[4]/D
+  6  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[5]/C                u_soc/u_cdc/u_apb/s_ret_reg[5]/D
+  7  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[6]/C                u_soc/u_cdc/u_apb/s_ret_reg[6]/D
+  8  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[7]/C                u_soc/u_cdc/u_apb/s_ret_reg[7]/D
+  9  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[8]/C                u_soc/u_cdc/u_apb/s_ret_reg[8]/D
+ 10  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[9]/C                u_soc/u_cdc/u_apb/s_ret_reg[9]/D
+ 11  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[10]/C               u_soc/u_cdc/u_apb/s_ret_reg[10]/D
+ 12  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[11]/C               u_soc/u_cdc/u_apb/s_ret_reg[11]/D
+ 13  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[12]/C               u_soc/u_cdc/u_apb/s_ret_reg[12]/D
+ 14  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[13]/C               u_soc/u_cdc/u_apb/s_ret_reg[13]/D
+ 15  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[14]/C               u_soc/u_cdc/u_apb/s_ret_reg[14]/D
+ 16  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[15]/C               u_soc/u_cdc/u_apb/s_ret_reg[15]/D
+ 17  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[16]/C               u_soc/u_cdc/u_apb/s_ret_reg[16]/D
+ 18  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[17]/C               u_soc/u_cdc/u_apb/s_ret_reg[17]/D
+ 19  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[18]/C               u_soc/u_cdc/u_apb/s_ret_reg[18]/D
+ 20  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[19]/C               u_soc/u_cdc/u_apb/s_ret_reg[19]/D
+ 21  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[20]/C               u_soc/u_cdc/u_apb/s_ret_reg[20]/D
+ 22  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[21]/C               u_soc/u_cdc/u_apb/s_ret_reg[21]/D
+ 23  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[22]/C               u_soc/u_cdc/u_apb/s_ret_reg[22]/D
+ 24  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[23]/C               u_soc/u_cdc/u_apb/s_ret_reg[23]/D
+ 25  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[24]/C               u_soc/u_cdc/u_apb/s_ret_reg[24]/D
+ 26  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[25]/C               u_soc/u_cdc/u_apb/s_ret_reg[25]/D
+ 27  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[26]/C               u_soc/u_cdc/u_apb/s_ret_reg[26]/D
+ 28  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[27]/C               u_soc/u_cdc/u_apb/s_ret_reg[27]/D
+ 29  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[28]/C               u_soc/u_cdc/u_apb/s_ret_reg[28]/D
+ 30  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[29]/C               u_soc/u_cdc/u_apb/s_ret_reg[29]/D
+ 31  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[30]/C               u_soc/u_cdc/u_apb/s_ret_reg[30]/D
+ 32  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_hold_reg[31]/C               u_soc/u_cdc/u_apb/s_ret_reg[31]/D
+ 33  CDC-3   Info      1-bit synchronized with ASYNC_REG property          3  Asynch Clock Groups  u_soc/u_cdc/u_apb/d_tog_reg/C                    u_soc/u_cdc/u_apb/u_ack/s_reg[0][0]/D
+ 34  CDC-3   Info      1-bit synchronized with ASYNC_REG property          4  Asynch Clock Groups  u_soc/u_cdc/n_rst_n_reg/C                        u_soc/u_cdc/u_c_up/s_reg[0][0]/D
+ 35  CDC-3   Info      1-bit synchronized with ASYNC_REG property          3  Asynch Clock Groups  u_soc/u_cdc/u_done/d_tog_reg/C                   u_soc/u_cdc/u_done/u_ack/s_reg[0][0]/D
+ 36  CDC-3   Info      1-bit synchronized with ASYNC_REG property          3  Asynch Clock Groups  u_soc/u_npu/u_regs/irq_reg/C                     u_soc/u_cdc/u_irq/s_reg[0][0]/D
+ 37  CDC-6   Warning   Multi-bit synchronized with ASYNC_REG property      3  Asynch Clock Groups  u_soc/u_cdc/u_rd/r_gray_reg[4:0]/C               u_soc/u_cdc/u_rd/u_r2w/s_reg[0][4:0]/D
+ 38  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[0]/C                u_soc/u_cdc/u_req/d_data_reg[0]/D
+ 39  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[1]/C                u_soc/u_cdc/u_req/d_data_reg[1]/D
+ 40  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[2]/C                u_soc/u_cdc/u_req/d_data_reg[2]/D
+ 41  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[3]/C                u_soc/u_cdc/u_req/d_data_reg[3]/D
+ 42  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[4]/C                u_soc/u_cdc/u_req/d_data_reg[4]/D
+ 43  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[8]/C                u_soc/u_cdc/u_req/d_data_reg[8]/D
+ 44  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[9]/C                u_soc/u_cdc/u_req/d_data_reg[9]/D
+ 45  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[10]/C               u_soc/u_cdc/u_req/d_data_reg[10]/D
+ 46  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[11]/C               u_soc/u_cdc/u_req/d_data_reg[11]/D
+ 47  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[12]/C               u_soc/u_cdc/u_req/d_data_reg[12]/D
+ 48  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[13]/C               u_soc/u_cdc/u_req/d_data_reg[13]/D
+ 49  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[14]/C               u_soc/u_cdc/u_req/d_data_reg[14]/D
+ 50  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[15]/C               u_soc/u_cdc/u_req/d_data_reg[15]/D
+ 51  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[16]/C               u_soc/u_cdc/u_req/d_data_reg[16]/D
+ 52  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[17]/C               u_soc/u_cdc/u_req/d_data_reg[17]/D
+ 53  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[18]/C               u_soc/u_cdc/u_req/d_data_reg[18]/D
+ 54  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[19]/C               u_soc/u_cdc/u_req/d_data_reg[19]/D
+ 55  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[20]/C               u_soc/u_cdc/u_req/d_data_reg[20]/D
+ 56  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[21]/C               u_soc/u_cdc/u_req/d_data_reg[21]/D
+ 57  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[22]/C               u_soc/u_cdc/u_req/d_data_reg[22]/D
+ 58  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[23]/C               u_soc/u_cdc/u_req/d_data_reg[23]/D
+ 59  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[24]/C               u_soc/u_cdc/u_req/d_data_reg[24]/D
+ 60  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[25]/C               u_soc/u_cdc/u_req/d_data_reg[25]/D
+ 61  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[26]/C               u_soc/u_cdc/u_req/d_data_reg[26]/D
+ 62  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[27]/C               u_soc/u_cdc/u_req/d_data_reg[27]/D
+ 63  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[28]/C               u_soc/u_cdc/u_req/d_data_reg[28]/D
+ 64  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[29]/C               u_soc/u_cdc/u_req/d_data_reg[29]/D
+ 65  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[30]/C               u_soc/u_cdc/u_req/d_data_reg[30]/D
+ 66  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[31]/C               u_soc/u_cdc/u_req/d_data_reg[31]/D
+ 67  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[32]/C               u_soc/u_cdc/u_req/d_data_reg[32]/D
+ 68  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[33]/C               u_soc/u_cdc/u_req/d_data_reg[33]/D
+ 69  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[34]/C               u_soc/u_cdc/u_req/d_data_reg[34]/D
+ 70  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[35]/C               u_soc/u_cdc/u_req/d_data_reg[35]/D
+ 71  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[36]/C               u_soc/u_cdc/u_req/d_data_reg[36]/D
+ 72  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_req/s_hold_reg[37]/C               u_soc/u_cdc/u_req/d_data_reg[37]/D
+ 73  CDC-3   Info      1-bit synchronized with ASYNC_REG property          3  Asynch Clock Groups  u_soc/u_cdc/u_req/s_tog_reg/C                    u_soc/u_cdc/u_req/u_req/s_reg[0][0]/D
+ 74  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_0_5/RAMA/CLK       u_soc/u_cdc/u_wr/r_data_reg[0]/D
+ 75  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_0_5/RAMA_D1/CLK    u_soc/u_cdc/u_wr/r_data_reg[1]/D
+ 76  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_0_5/RAMB/CLK       u_soc/u_cdc/u_wr/r_data_reg[2]/D
+ 77  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_0_5/RAMB_D1/CLK    u_soc/u_cdc/u_wr/r_data_reg[3]/D
+ 78  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_0_5/RAMC/CLK       u_soc/u_cdc/u_wr/r_data_reg[4]/D
+ 79  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_0_5/RAMC_D1/CLK    u_soc/u_cdc/u_wr/r_data_reg[5]/D
+ 80  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_6_11/RAMA/CLK      u_soc/u_cdc/u_wr/r_data_reg[6]/D
+ 81  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_6_11/RAMA_D1/CLK   u_soc/u_cdc/u_wr/r_data_reg[7]/D
+ 82  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_6_11/RAMB/CLK      u_soc/u_cdc/u_wr/r_data_reg[8]/D
+ 83  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_6_11/RAMB_D1/CLK   u_soc/u_cdc/u_wr/r_data_reg[9]/D
+ 84  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_6_11/RAMC/CLK      u_soc/u_cdc/u_wr/r_data_reg[10]/D
+ 85  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_6_11/RAMC_D1/CLK   u_soc/u_cdc/u_wr/r_data_reg[11]/D
+ 86  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_12_17/RAMA/CLK     u_soc/u_cdc/u_wr/r_data_reg[12]/D
+ 87  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_12_17/RAMA_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[13]/D
+ 88  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_12_17/RAMB/CLK     u_soc/u_cdc/u_wr/r_data_reg[14]/D
+ 89  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_12_17/RAMB_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[15]/D
+ 90  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_12_17/RAMC/CLK     u_soc/u_cdc/u_wr/r_data_reg[16]/D
+ 91  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_12_17/RAMC_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[17]/D
+ 92  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_18_23/RAMA/CLK     u_soc/u_cdc/u_wr/r_data_reg[18]/D
+ 93  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_18_23/RAMA_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[19]/D
+ 94  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_18_23/RAMB/CLK     u_soc/u_cdc/u_wr/r_data_reg[20]/D
+ 95  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_18_23/RAMB_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[21]/D
+ 96  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_18_23/RAMC/CLK     u_soc/u_cdc/u_wr/r_data_reg[22]/D
+ 97  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_18_23/RAMC_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[23]/D
+ 98  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_24_29/RAMA/CLK     u_soc/u_cdc/u_wr/r_data_reg[24]/D
+ 99  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_24_29/RAMA_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[25]/D
+100  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_24_29/RAMB/CLK     u_soc/u_cdc/u_wr/r_data_reg[26]/D
+101  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_24_29/RAMB_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[27]/D
+102  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_24_29/RAMC/CLK     u_soc/u_cdc/u_wr/r_data_reg[28]/D
+103  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_24_29/RAMC_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[29]/D
+104  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_30_35/RAMA/CLK     u_soc/u_cdc/u_wr/r_data_reg[30]/D
+105  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_30_35/RAMA_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[31]/D
+106  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_30_35/RAMB/CLK     u_soc/u_cdc/u_wr/r_data_reg[32]/D
+107  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_30_35/RAMB_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[33]/D
+108  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_30_35/RAMC/CLK     u_soc/u_cdc/u_wr/r_data_reg[34]/D
+109  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_30_35/RAMC_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[35]/D
+110  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_36_41/RAMA/CLK     u_soc/u_cdc/u_wr/r_data_reg[36]/D
+111  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_36_41/RAMA_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[37]/D
+112  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_36_41/RAMB/CLK     u_soc/u_cdc/u_wr/r_data_reg[38]/D
+113  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_36_41/RAMB_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[39]/D
+114  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_36_41/RAMC/CLK     u_soc/u_cdc/u_wr/r_data_reg[40]/D
+115  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_36_41/RAMC_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[41]/D
+116  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_42_47/RAMA/CLK     u_soc/u_cdc/u_wr/r_data_reg[42]/D
+117  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_42_47/RAMA_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[43]/D
+118  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_42_47/RAMB/CLK     u_soc/u_cdc/u_wr/r_data_reg[44]/D
+119  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_42_47/RAMB_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[45]/D
+120  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_42_47/RAMC/CLK     u_soc/u_cdc/u_wr/r_data_reg[46]/D
+121  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_42_47/RAMC_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[47]/D
+122  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_48_53/RAMA/CLK     u_soc/u_cdc/u_wr/r_data_reg[48]/D
+123  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_48_53/RAMA_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[49]/D
+124  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_48_53/RAMB/CLK     u_soc/u_cdc/u_wr/r_data_reg[50]/D
+125  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_48_53/RAMB_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[51]/D
+126  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_48_53/RAMC/CLK     u_soc/u_cdc/u_wr/r_data_reg[52]/D
+127  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_48_53/RAMC_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[53]/D
+128  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_54_59/RAMA/CLK     u_soc/u_cdc/u_wr/r_data_reg[54]/D
+129  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_54_59/RAMA_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[55]/D
+130  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_54_59/RAMB/CLK     u_soc/u_cdc/u_wr/r_data_reg[56]/D
+131  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_54_59/RAMB_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[57]/D
+132  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_54_59/RAMC/CLK     u_soc/u_cdc/u_wr/r_data_reg[58]/D
+133  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_54_59/RAMC_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[59]/D
+134  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_60_63/RAMA/CLK     u_soc/u_cdc/u_wr/r_data_reg[60]/D
+135  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_60_63/RAMA_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[61]/D
+136  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_60_63/RAMB/CLK     u_soc/u_cdc/u_wr/r_data_reg[62]/D
+137  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Asynch Clock Groups  u_soc/u_cdc/u_wr/mem_reg_0_15_60_63/RAMB_D1/CLK  u_soc/u_cdc/u_wr/r_data_reg[63]/D
+138  CDC-6   Warning   Multi-bit synchronized with ASYNC_REG property      3  Asynch Clock Groups  u_soc/u_cdc/u_wr/w_gray_reg[4:0]/C               u_soc/u_cdc/u_wr/u_w2r/s_reg[0][4:0]/D
+
+Source Clock: input port clock
+Destination Clock: clk_u
+CDC Type: No Common Primary Clock
+
+Row  ID     Severity  Description                                              Depth  Exception   Source (From)  Destination (To)
+---  -----  --------  -------------------------------------------------------  -----  ----------  -------------  --------------------------
+  1  CDC-9  Info      Asynchronous reset synchronized with ASYNC_REG property      4  False Path  btn[0]         rsync_reg[0]/PRE
+  2  CDC-3  Info      1-bit synchronized with ASYNC_REG property                   2  False Path  btn[0]         u_soc/u_gpio/s0_reg[0]/D
+  3  CDC-3  Info      1-bit synchronized with ASYNC_REG property                   2  False Path  btn[1]         u_soc/u_gpio/s0_reg[1]/D
+  4  CDC-3  Info      1-bit synchronized with ASYNC_REG property                   2  False Path  btn[2]         u_soc/u_gpio/s0_reg[2]/D
+  5  CDC-3  Info      1-bit synchronized with ASYNC_REG property                   2  False Path  btn[3]         u_soc/u_gpio/s0_reg[3]/D
+  6  CDC-3  Info      1-bit synchronized with ASYNC_REG property                   2  False Path  sw[0]          u_soc/u_gpio/s0_reg[4]/D
+  7  CDC-3  Info      1-bit synchronized with ASYNC_REG property                   2  False Path  sw[1]          u_soc/u_gpio/s0_reg[5]/D
+  8  CDC-3  Info      1-bit synchronized with ASYNC_REG property                   3  False Path  uart_rx        u_soc/u_uart/sync_reg[0]/D
+
+

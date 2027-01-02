@@ -20,6 +20,8 @@ set CK_TABLE {
 # how many endpoints each row must have: apb, req, done; 41 + 38 + 1 without the 5 address bits that
 # nobody uses or that are always 0 (paddr 1:0, m_req_addr 2:0); 32; twice 5; 64 + 65; 1; 3 stages; 1
 set CK_COUNT {3 3 75 32 10 10 129 1 3 1}
+# the clock of the NPU: clk_npu_u, in the version with the MMCM (slide) Vivado calls it clk_npu_u_1
+proc ck_npu {} { return [get_property NAME [get_clocks -of_objects [get_pins u_bck_npu/O]]] }
 proc ck {ok text} { puts "M7 [expr {$ok ? {ok } : {BAD}}] $text"; if {!$ok} { incr ::ck_bad } }
 
 # the first line of every kind, a kind is a pair of names without the numbers
@@ -28,7 +30,8 @@ proc ck_first {said a b} { upvar $said s; regsub -all {\d+} "$a $b" # k; if {[in
 proc ck_cross {} {
   global CK_TABLE CK_COUNT AP_OUT; set ::ck_bad 0
   array set n {}; array set worst {}; set strange 0; set loose 0; set total 0; array set said {}
-  foreach {f t} {clk_u clk_npu_u clk_npu_u clk_u} {
+  set N [ck_npu]
+  foreach {f t} [list clk_u $N $N clk_u] {
     set ps [get_timing_paths -quiet -from [get_clocks $f] -to [get_clocks $t] -max_paths 5000 -nworst 1]
     foreach p $ps {
       incr total
@@ -59,12 +62,12 @@ proc ck_cross {} {
   }
   # Both clocks come from clk125, so Vivado takes them for related and report_cdc leaves the paths between
   # them out without a word. For the report only they are called asynchronous; then the constraints are read again
-  set_clock_groups -name ck_tmp -asynchronous -group [get_clocks clk_u] -group [get_clocks clk_npu_u]
+  set_clock_groups -name ck_tmp -asynchronous -group [get_clocks clk_u] -group [get_clocks $N]
   set r [report_cdc -details -return_string]; set fh [open [file join $AP_OUT cdc_details.rpt] w]; puts $fh $r; close $fh
   reset_timing; read_xdc [file join $::AP_ROOT fpga pynq_z2.xdc]
   array unset ids; array set ids {}; set crit 0; set odd 0; set rows 0; set dir 0
   foreach l [split [string map {"\r" ""} $r] "\n"] {
-    if {[regexp {^Source Clock: (clk_u|clk_npu_u)$} $l -> dir]} { continue }; if {[regexp {^Source Clock:} $l]} { set dir 0 }
+    if {[regexp {^Source Clock: (clk_u|clk_npu_u\S*)$} $l -> dir]} { continue }; if {[regexp {^Source Clock:} $l]} { set dir 0 }
     if {![regexp {^\s*\d+\s+(CDC-\d+)\s+(Critical|Warning|Info)\s} $l -> id sev]} { continue }
     incr ids($sev,$id); if {$dir ne "0"} { incr rows }
     if {$sev eq "Critical"} { incr crit; puts "M7     $l" }
@@ -83,7 +86,7 @@ proc ck_cross {} {
 
 proc ck_all {{mhz 155} {npu 100}} {
   global AP_OUT; set bad [ck_cross]; set ::ck_bad $bad
-  foreach {c f} [list clk_u $mhz clk_npu_u $npu] {
+  foreach {c f} [list clk_u $mhz [ck_npu] $npu] {
     set per [get_property PERIOD [get_clocks $c]]
     ck [expr {abs(1000.0/$per - $f) < 0.05}] "$c: $per ns, $f MHz"
     foreach {t o} {setup max hold min} {
@@ -93,8 +96,16 @@ proc ck_all {{mhz 155} {npu 100}} {
   }
   set r [report_timing_summary -return_string -max_paths 1 -check_timing_verbose]; set fh [open [file join $AP_OUT m7_summary.rpt] w]; puts $fh $r; close $fh
   ck [regexp {All user specified timing constraints are met} $r] "Vivado: all timing constraints met, pulse widths as well"
-  foreach w {no_clock constant_clock pulse_width_clock unconstrained_internal_endpoints multiple_clock generated_clocks loops partial_input_delay partial_output_delay latch_loops} {
-    set m -1; regexp "checking $w \\((\\d+)\\)" $r -> m; ck [expr {$m == 0}] "check_timing $w: $m"
+  # every "There are N" of a section; the ports with a false path are the slow pins: 4 buttons, 2 switches and
+  # the serial input, 4 LEDs and the serial output
+  array set may {no_input_delay 7 no_output_delay 5}
+  foreach w {no_clock constant_clock pulse_width_clock unconstrained_internal_endpoints no_input_delay no_output_delay multiple_clock generated_clocks loops partial_input_delay partial_output_delay latch_loops} {
+    set i [string last "checking $w\n" [string map {"\r" ""} $r]]; set m {}; set slow 0
+    if {$i >= 0} {
+      set j [string first "checking " [string map {"\r" ""} $r] [expr {$i+9}]]; set z [string range [string map {"\r" ""} $r] $i [expr {$j < 0 ? $i+900 : $j}]]
+      foreach {all num rest} [regexp -all -inline -line {^\s*There (?:are|is) (\d+) (.*)$} $z] { if {[string match "*but user has a false path*" $rest]} { set slow $num } else { lappend m $num } }
+    }
+    ck [expr {[llength $m] && [lindex [lsort -integer $m] end] == 0 && $slow == ([info exists may($w)] ? $may($w) : 0)}] "check_timing $w: $m[expr {$slow ? ", slow pins with a false path: $slow" : ""}]"
   }
   set r [report_bus_skew -return_string]; set fh [open [file join $AP_OUT bus_skew.rpt] w]; puts $fh $r; close $fh
   set sl {}; foreach {all s} [regexp -all -inline -line {^Slack \((?:MET|VIOLATED)\) :\s+(-?[\d.]+)ns} $r] { lappend sl $s }

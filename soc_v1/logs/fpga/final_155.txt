@@ -1,0 +1,49 @@
+M7 ok  paths between the clocks: 267 endpoints, 0 not in the table of the spec
+M7 ok  each with its set_max_delay -datapath_only, 0 without or with more time
+M7 ok  toggle, request              3 endpoints of   3,  6.45 ns, slack 4.628
+M7 ok  toggle, answer               3 endpoints of   3,  6.45 ns, slack 4.829
+M7 ok  data of a handshake         75 endpoints of  75, 10.00 ns, slack 7.841
+M7 ok  data of the answer          32 endpoints of  32, 10.00 ns, slack 7.891
+M7 ok  write counter of a FIFO     10 endpoints of  10,  6.45 ns, slack 4.94
+M7 ok  read counter of a FIFO      10 endpoints of  10,  6.45 ns, slack 4.375
+M7 ok  data of a FIFO             129 endpoints of 129, 10.00 ns, slack 6.471
+M7 ok  interrupt                    1 endpoints of   1,  6.45 ns, slack 4.36
+M7 ok  reset                        3 endpoints of   3,  6.45 ns, slack 4.928
+M7 ok  reset is over                1 endpoints of   1,  6.45 ns, slack 4.865
+M7     report_cdc Info,CDC-3: 15
+M7     report_cdc Info,CDC-9: 2
+M7     report_cdc Warning,CDC-15: 236
+M7     report_cdc Warning,CDC-6: 4
+M7 ok  report_cdc looked at 249 crossings between the two clocks
+M7 ok  report_cdc: 0 critical
+M7 ok  report_cdc: 0 warnings that are not a gray counter or data of a handshake or FIFO
+M7 ok  clk_u: 6.452 ns, 155 MHz
+M7 ok  clk_u: setup 0.043 ns
+M7 ok  clk_u: hold 0.011 ns
+M7 ok  clk_npu_u: 10.000 ns, 100 MHz
+M7 ok  clk_npu_u: setup 0.577 ns
+M7 ok  clk_npu_u: hold 0.010 ns
+M7 ok  Vivado: all timing constraints met, pulse widths as well
+M7 ok  check_timing no_clock: 0
+M7 ok  check_timing constant_clock: 0
+M7 ok  check_timing pulse_width_clock: 0
+M7 ok  check_timing unconstrained_internal_endpoints: 0 0
+M7 ok  check_timing no_input_delay: 0, slow pins with a false path: 7
+M7 ok  check_timing no_output_delay: 0 0, slow pins with a false path: 5
+M7 ok  check_timing multiple_clock: 0
+M7 ok  check_timing generated_clocks: 0
+M7 ok  check_timing loops: 0
+M7 ok  check_timing partial_input_delay: 0
+M7 ok  check_timing partial_output_delay: 0
+M7 ok  check_timing latch_loops: 0
+M7 ok  bus skew of the 4 counters, slack: 5.662 5.580 5.984 5.958
+M7 ok  exceptions: false_path 2, max_delay 19, bus_skew 4, multicycle 0, clock_groups 0, min_delay 0
+M7 ok  clocked cells of the NPU: 13328, not on clk_npu: 0; others on clk_npu: 0
+M7 ok  nets not routed: 0
+M7 ok  latches: 0
+M7 ok  DRC: no error and no critical warning
+M7 PASS 0
+IMPL final 155 MHz setup 0.043 hold 0.010
+IMPL PASS
+IMPL final DONE
+bc0d329b91982041afc2658bec7844cd896edd871e5509d485d3581a7efc6690 *top.bit

@@ -20,8 +20,9 @@ int main(void) {
     while (!stop && queued < done + 2) { if (npu_start(&in[queued % PHOTOS], &out[queued % 2])) { bad++; break; } queued++; }
     for (int i = 0; i < 64; i++) {
       s = s * 1103515245u + 12345u; uint32_t v = s ^ s >> 16;
-      NPU_DUMP_SRC = v; diff += NPU_DUMP_SRC != (v & 0x1FFF7FFFu); acc += 2;
+      NPU_DUMP_SRC = v; diff += NPU_DUMP_SRC != (v & 0x1FFF7FFFu);
     }
+    acc++;                                                 // 128 accesses; one by one 32 bits are not enough for 30 minutes
     while ((NPU_STATUS >> 16) != (done & 0xFFFF)) {
       int c = npu_wait();
       if (c < 0) { printf_("npu_wait: %d after %u images\nFAIL\n", c, done); return 1; }
@@ -29,10 +30,10 @@ int main(void) {
       if (done > 1) { if ((uint32_t)c < lo) lo = c; if ((uint32_t)c > hi) hi = c; }
       done++;
     }
-    if (t >= shown + 10) { shown = t; printf_("%u s: %u images, %u wrong; %u accesses, %u wrong\n", t, done, bad, acc, diff); }
+    if (t >= shown + 10) { shown = t; printf_("%u s: %u images, %u wrong; %u x 128 accesses, %u wrong\n", t, done, bad, acc, diff); }
     if (stop && done == queued) break;
   }
-  printf_("npu_long: %u s, %u images, %u wrong, %u to %u cycles; %u accesses to a register, %u wrong\n", sec, done, bad, lo, hi, acc, diff);
+  printf_("npu_long: %u s, %u images, %u wrong, %u to %u cycles; %u x 128 accesses to a register, %u wrong\n", sec, done, bad, lo, hi, acc, diff);
   puts_(bad || diff || done < 2 ? "FAIL\n" : "PASS\n");
   return bad || diff || done < 2;
 }

@@ -75,6 +75,17 @@
 +    .clk, .rst, .clk_npu, .uart_rxd(uart_rx), .uart_txd(uart_tx), .btn, .sw, .led,
      .trc(), .trc_trap(), .trc_trap_pc(), .trc_trap_cause(), .trc_lwb(), .trc_lwb_rd(), .trc_lwb_data());
  endmodule
+--- a/fpga/netsim.tcl
++++ b/fpga/netsim.tcl
+@@ -28,7 +28,7 @@
+   set_property SIM_COLLISION_CHECK NONE [get_cells -hier -filter {REF_NAME =~ RAMB*}]
+   # 2. BUFG 并联
+   if {[llength [get_cells -quiet u_bck_e3]]} { foreach {k c n l} [lrange $::SK_BUFG 4 end] { disconnect_net -objects [get_pins $c/I]; connect_net -hierarchical -net clk_u -objects [get_pins $c/I] } }
+-  foreach c [get_cells -filter {REF_NAME == BUFG && NAME =~ u_bck*}] { set n [get_nets -of_objects [get_pins $c/I]]; if {$n ne "clk_u"} { error "ap_netsim：$c 还接在 $n 上，没有并联" } }
++  foreach c [get_cells -filter {REF_NAME == BUFG && NAME =~ u_bck* && NAME != u_bck_npu}] { set n [get_nets -of_objects [get_pins $c/I]]; if {$n ne "clk_u"} { error "ap_netsim：$c 还接在 $n 上，没有并联" } }
+   write_verilog -mode funcsim -force [file join $d net.v]
+   close_design
+   # 3. 编译、仿真
 --- a/fpga/pynq_z2.xdc
 +++ b/fpga/pynq_z2.xdc
 @@ -21,3 +21,41 @@
@@ -146,7 +157,16 @@
  # 从 synth.dcp 开始布局布线，把最差的建立余量尽量往上推。目标周期可以比做得到的更紧，跑完用 ap_fmax 按实际余量定频率。
  #   place   布局策略。Explore、ExtraPostPlacementOpt 比较好；ExtraTimingOpt 会让 Vivado 2019.2 崩溃
  #   over    布局时多压的裕量（ns），布线前去掉。目标周期减去它，大约比做得到的紧 0.2 ns 最好，压过头反而更差
-@@ -385,13 +389,13 @@
+@@ -344,6 +348,8 @@
+   catch { close_project }; open_checkpoint $AP_SYN
+   ap_dsp_in
+   opt_design -directive Explore
++  # soc_v1：phys_opt_design 会拆并逻辑，Vivado 2019.2 改坏过一次。这一份是“改之前”，布线以后用 netcmp.py 和它比全部逻辑
++  write_checkpoint -force [file join [file dirname $AP_SYN] opt.dcp]
+   # Sobel 放右上角，给核让出中间
+   create_pblock pb_nice; add_cells_to_pblock pb_nice [get_cells u_soc/u_nice]
+   resize_pblock pb_nice -add {SLICE_X62Y100:SLICE_X113Y149 DSP48_X3Y40:DSP48_X4Y59}
+@@ -385,13 +391,13 @@
  proc sk_refine {directive rounds} {
    global AP_OUT; set t0 [clock seconds]; set v0 -99; set stall 0
    catch { close_project }; open_checkpoint [file join $AP_OUT try_$directive.dcp]; set_param general.maxThreads 8; sk_keep
@@ -162,7 +182,7 @@
        sk_measure $f.txt 0.7
      }
      # 乙：把不够的集中到少数几条，留给物理优化
-@@ -401,7 +405,7 @@
+@@ -401,7 +407,7 @@
      sk_note "  第 $k 轮乙：$a → [sk_st]（[expr {[clock seconds]-$t0}] 秒）"
      set stall [expr {$v < $v0+0.004 ? $stall+1 : 0}]; if {$v > $v0} { set v0 $v }; if {$stall >= 2} { break }
    }
@@ -171,7 +191,7 @@
      sk_exact skew_z$k; sk_apply [file join $AP_OUT skew_z$k].map; set b $::sk_best; sk_keep; sk_note "  收尾第 $k 次：[sk_st]"
      if {[ap_wns min] >= 0 && $::sk_best <= $b+0.002} { break }
    }
-@@ -417,7 +421,7 @@
+@@ -417,7 +423,7 @@
    foreach d $routes {
      set v [expr {[info exists tried($d)] ? $tried($d) : [sk_try $d]}]
      if {$T-$v > $giveup || $v < $::sk_best-0.05} { sk_note "$d 预计只有 [format %.3f [expr {$T-$v}]] ns，不接着优化"; continue }

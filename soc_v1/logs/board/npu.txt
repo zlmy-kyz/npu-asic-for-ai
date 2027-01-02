@@ -1,0 +1,61 @@
+== npu_layers
+   layer 1: 2048 words, 0 bytes wrong
+   layer 2: 2048 words, 0 bytes wrong
+   layer 3: 2048 words, 0 bytes wrong
+   layer 4: 1024 words, 0 bytes wrong
+   layer 5: 1024 words, 0 bytes wrong
+   layer 6: 1024 words, 0 bytes wrong
+   layer 7: 512 words, 0 bytes wrong
+   layer 8: 512 words, 0 bytes wrong
+   layer 9: 512 words, 0 bytes wrong
+   layer 10: 64 words, 0 bytes wrong
+   layer 11: 10 words, 0 bytes wrong
+ok   npu_layers
+== npu_test
+   NPU test, 32 photos, clock 155000000 Hz
+   32 photos, 0 wrong, 201907 to 201951 cycles
+   CPU at the same time: 77517 cycles instead of 73600, 8 rounds, 0 different
+ok   npu_test
+== npu_err
+
+ok   npu_err
+== npu_api
+
+ok   npu_api
+== npu_mix
+   64 x 64: 108 Sobel runs, 0 words different; 2127 cycles alone, at most 4361 with the NPU; 0 images wrong
+   320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5319 with the NPU; 0 images wrong
+ok   npu_mix
+== npu_irq
+   interrupt of the NPU off: ok
+   interrupts: NPU 29, UART 2962 (both at once 14), timer 1530, without a reason 0
+   images 19, wrong 0; bytes 3000, wrong 0, overflow 0; rounds 68, different 0
+ok   npu_irq
+== hello
+
+ok   hello
+== leave_trap
+   interrupt of the NPU pending, the program ends in a trap
+   [trap] mcause=0x00000002 mepc=0x80000888 mtval=0x00000000
+ok   leave_trap
+== irq_test
+   timer 1110, software 5, uart 5 interrupts, 0 wrong results
+ok   irq_test
+== leave_return
+   interrupt of the NPU pending, the program returns
+ok   leave_return
+== irq_test
+   timer 1107, software 5, uart 5 interrupts, 0 wrong results
+ok   irq_test
+== hello_npu
+   [npu behind it: 2 images, 0 wrong]
+ok   hello_npu
+== ctest_npu
+   [npu behind it: 4 images, 0 wrong]
+ok   ctest_npu
+== coremark_npu
+   Total time (secs): 18
+   CoreMark/MHz     : 6.935
+   [npu behind it: 14335 images, 0 wrong]
+ok   coremark_npu
+PASS
