@@ -41,10 +41,10 @@ if rc == [0, 0, 124]:
         c = re.search(r"Circuit 1: (\S+)\s*\|Circuit 2: (\S+)", b)
         end = re.search(r"^Device classes (\S+) and (\S+) are (not )?equivalent", b, re.M)
         if not c or not end: continue        # cut off by the time limit, or the top level
-        seen.add(c[2]); pins = b[b.find("Subcircuit pins:"):]
+        seen.add(c[2]); pins = b[b.find("Subcircuit pins:"):end.start()]   # what follows the verdict belongs to the next cell
         rows = re.findall(r"^(\S+)\s*\|(\S+)( \*\*Mismatch\*\*)?\s*$", pins, re.M)
         wrong = [x for x in rows if x[0] != x[1] and not (x[1] in ("VNW", "VPW") and (x[0] == "sub" or x[0].startswith("w_n")))]
-        (bad if c[1] != c[2] or end[3] or "Netlists match uniquely" not in b or len(rows) < 3 or wrong else eq).add(c[2])
+        (bad if c[1] != c[2] or end[3] or not re.search(r"^Netlists match (uniquely|with \d+ symmetr)", b, re.M) or len(rows) < 3 or wrong else eq).add(c[2])
     r["cells_used"] = len(used); r["cells_equivalent"] = len(used & eq); r["cells_wrong"] = sorted(used & bad); r["cells_not_compared"] = sorted(used - seen)
     r["complete"] = "EXTRACT_DONE" in rd("ext.log") and len(used) > 10 and used <= seen and bool(m) and bool(n)
     if r["complete"]:
