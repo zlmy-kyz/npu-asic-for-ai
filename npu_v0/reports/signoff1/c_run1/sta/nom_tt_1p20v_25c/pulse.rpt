@@ -1,0 +1,13 @@
+# min_pulse_width: violators, then the worst pin (nothing below this line: the libraries give no such limit)
+# corner nom_tt_1p20v_25c
+# netlist /work/npu_v0/flow/runs/npu_r3/diag/final/nl/npu_top.nl.v
+# spef diag/final/spef/nom/npu_top.nom.spef
+# sdc /work/npu_v0/flow/runs/npu_r3/diag/resolved.sdc
+# lib /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_tt_1p20v_25c.lib.gz
+# sram lib /foss/pdks/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_1024x64_c2_bm_bist_typ_1p20V_25C.lib.gz
+
+                                      Required    Actual
+Pin                                      Width     Width     Slack
+------------------------------------------------------------------
+u_buf._8933_/CK (low)                   0.2832    4.9564    4.6732 (MET)
+

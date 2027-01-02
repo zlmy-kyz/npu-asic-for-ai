@@ -22,7 +22,7 @@ set rules [list]
 foreach layer [[ord::get_db_tech] getLayers] {
     if { [$layer getType] ne "ROUTING" || ![$layer hasDefaultAntennaRule] } { continue }
     set rule [$layer getDefaultAntennaRule]
-    if { [$rule getCAR] != 200.0 || [$rule hasAreaFactor] } { puts "\[ERROR\] [$layer getName]: antenna rule is not the expected one"; exit 1 }
+    if { [$rule getCAR] != 200.0 || ([$rule hasAreaFactor] && [$rule getAreaFactor] != 1.0) } { puts "\[ERROR\] [$layer getName]: antenna rule is not the expected one"; exit 1 }
     lappend rules $rule
 }
 if { [llength $rules] != 7 } { puts "\[ERROR\] antenna rule on [llength $rules] layers, expected 7"; exit 1 }

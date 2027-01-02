@@ -16,7 +16,7 @@ quick)
   for d in $R/*-openroad-stapostpnr; do ln -s $d $I/; done
   python3 $K/stage_final.py "$(ls -d $R/*-klayout-xor | tail -1)/state_out.json" $I/final || exit 2
   tm fill bash $K/fill.sh $(ls $I/final/gds/*.gds) $G $S/fill.log || exit 2
-  tm sta python3 $J/sta_signoff.py $I $S/sta --par 3 > $S/sta.txt 2>&1; tail -11 $S/sta.txt
+  DUMP=1 tm sta python3 $J/sta_signoff.py $I $S/sta --par 3 > $S/sta.txt 2>&1; tail -11 $S/sta.txt
   tm antenna_m deck antenna_m; tm antenna_v deck antenna_v;;
 long)
   [ -s $G ] || { echo "no filled layout, run quick first"; exit 2; }

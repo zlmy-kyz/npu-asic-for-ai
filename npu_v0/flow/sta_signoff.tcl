@@ -91,6 +91,12 @@ close $h
 puts "VAL unannotated_real $real"
 puts "VAL unannotated_idle $idle"
 
+if {[info exists ::env(DUMP)]} {  # slack of every end point, with the derate, compared with the estimate before detailed routing (est_vs_real.py)
+  set h [open $o/pins.slack w]
+  foreach p [all_registers -data_pins] { puts $h "[string map {\\ {}} [get_full_name $p]] [get_property $p slack_min] [get_property $p slack_max]" }
+  close $h
+}
+
 # raw skew: last minus first clock arrival at the clock pins of all flip-flops and of the SRAMs together, without
 # uncertainty (never part of an arrival) and with the derate taken out
 set_timing_derate -early 1.0

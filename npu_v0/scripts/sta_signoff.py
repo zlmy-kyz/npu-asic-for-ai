@@ -97,7 +97,7 @@ def one(spefdir, nl, sdc, extra, out, c, ml, tied):
     r["partially_unannotated_drivers"] = int(m2[1]) if m2 else None
     r["check_setup_other"] = [l for l in t.splitlines() if l.startswith("Warning") and not any(re.search(x, l) for x in SECT.values())]
     # clock pins one by one against 0.60 ns
-    al = {m[1]: float(m[3]) for m in re.finditer(r"^(\S+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+-?[\d.]+ \(VIOLATED\)", open(o + "/all_slew.tmp").read(), re.M)}; os.remove(o + "/all_slew.tmp")
+    al = {m[1]: float(m[3]) for m in re.finditer(r"^(\S+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+-?[\d.]+ \(VIOLATED\)", open(o + "/all_slew.tmp").read(), re.M)}; os.replace(o + "/all_slew.tmp", o + "/pins.slew") if "DUMP" in os.environ else os.remove(o + "/all_slew.tmp")
     need = [x[0] for x in (l.split() for l in open(o + "/clock_net_pins.txt")) if x[2] != "0"]; miss = [n for n in need if n not in al]
     s = sorted(((al[n], n) for n in need if n in al), reverse=True); r["clock_net_pins"] = len(need); r["clock_net_pins_without_slew"] = len(miss); r["clock_slew_list"] = miss[:20]
     with open(o + "/clock_slew.rpt", "w") as h:

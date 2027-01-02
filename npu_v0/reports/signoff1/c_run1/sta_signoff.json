@@ -1,0 +1,997 @@
+{
+ "netlist": "diag/final/nl/npu_top.nl.v",
+ "netlist_sha256": "d3193240f393b0d762bcc2e0dde799d41d8bc9acd08f1089d3d8981188a8fb76",
+ "sdc": "diag/resolved.sdc",
+ "sdc_sha256": "aa6a61b7bb09b59e3e2c7a621cc5b08a185a3466cf360b262daf77e994c45959",
+ "extra": null,
+ "sram_lib_changed": [],
+ "in_netlist": {
+  "srams": 6,
+  "dff": 14598,
+  "tied_ok": 1248,
+  "tied_wrong": []
+ },
+ "corners": {
+  "min_ss_1p08v_125c": {
+   "complete": true,
+   "sram_lib": {
+    "u_buf.g_act[0].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_slow_1p08V_125C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[1].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_slow_1p08V_125C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[2].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_slow_1p08V_125C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[3].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_slow_1p08V_125C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_wgt[0].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_slow_1p08V_125C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_wgt[1].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_slow_1p08V_125C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ]
+   },
+   "macro": {
+    "u_buf.g_act[0].u_ram.u_macro": {
+     "read_setup": 1.675015,
+     "write_setup": 4.145657,
+     "read_hold": 6.439744,
+     "write_hold": 0.633863
+    },
+    "u_buf.g_act[1].u_ram.u_macro": {
+     "read_setup": 1.60668,
+     "write_setup": 3.842936,
+     "read_hold": 6.526912,
+     "write_hold": 0.704969
+    },
+    "u_buf.g_act[2].u_ram.u_macro": {
+     "read_setup": 1.600207,
+     "write_setup": 3.926552,
+     "read_hold": 6.585852,
+     "write_hold": 0.650473
+    },
+    "u_buf.g_act[3].u_ram.u_macro": {
+     "read_setup": 1.650367,
+     "write_setup": 3.503203,
+     "read_hold": 6.475982,
+     "write_hold": 0.706782
+    },
+    "u_buf.g_wgt[0].u_ram.u_macro": {
+     "read_setup": 1.639542,
+     "write_setup": 5.371356,
+     "read_hold": 6.475758,
+     "write_hold": 0.640005
+    },
+    "u_buf.g_wgt[1].u_ram.u_macro": {
+     "read_setup": 1.62457,
+     "write_setup": 5.383283,
+     "read_hold": 6.462102,
+     "write_hold": 0.639151
+    }
+   },
+   "sram_lib_ok": 6,
+   "setup_ws": 1.600207123213332,
+   "hold_ws": 0.5105822575919551,
+   "skew": 0.2635649999999998,
+   "slew_vio": 0,
+   "cap_vio": 0,
+   "pulse_vio": 0,
+   "period_vio": 0,
+   "clock_pins": 14604,
+   "ffs": 14598,
+   "no_arrival": 0,
+   "unannotated_real": 0,
+   "unannotated_idle": 1017,
+   "srams": 6,
+   "clk_first": {
+    "time": 1.695278,
+    "pin": "u_pp.g_lane[3].u_lane._21987_/CK"
+   },
+   "clk_last": {
+    "time": 1.958843,
+    "pin": "u_pp.g_lane[3].u_lane._22137_/CK"
+   },
+   "unconstrained": 0,
+   "no_clock": 0,
+   "no_input_delay": 0,
+   "loops": 0,
+   "multiple_clock": 0,
+   "unconstrained_tied": 0,
+   "unconstrained_list": [],
+   "no_clock_tied": 0,
+   "no_clock_list": [],
+   "unannotated_drivers": 1017,
+   "partially_unannotated_drivers": 0,
+   "check_setup_other": [],
+   "clock_net_pins": 20788,
+   "clock_net_pins_without_slew": 0,
+   "clock_slew_list": [],
+   "clock_slew_worst": [
+    0.203,
+    "u_buf.g_act[0].u_ram.u_macro/A_CLK"
+   ],
+   "clock_slew_vio": 0
+  },
+  "min_tt_1p20v_25c": {
+   "complete": true,
+   "sram_lib": {
+    "u_buf.g_act[0].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_typ_1p20V_25C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[1].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_typ_1p20V_25C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[2].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_typ_1p20V_25C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[3].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_typ_1p20V_25C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_wgt[0].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_typ_1p20V_25C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_wgt[1].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_typ_1p20V_25C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ]
+   },
+   "macro": {
+    "u_buf.g_act[0].u_ram.u_macro": {
+     "read_setup": 4.952023,
+     "write_setup": 6.114794,
+     "read_hold": 3.73977,
+     "write_hold": 0.400222
+    },
+    "u_buf.g_act[1].u_ram.u_macro": {
+     "read_setup": 4.906065,
+     "write_setup": 5.858273,
+     "read_hold": 3.799865,
+     "write_hold": 0.435131
+    },
+    "u_buf.g_act[2].u_ram.u_macro": {
+     "read_setup": 4.903465,
+     "write_setup": 5.923527,
+     "read_hold": 3.850357,
+     "write_hold": 0.379063
+    },
+    "u_buf.g_act[3].u_ram.u_macro": {
+     "read_setup": 4.93376,
+     "write_setup": 5.651973,
+     "read_hold": 3.767446,
+     "write_hold": 0.438918
+    },
+    "u_buf.g_wgt[0].u_ram.u_macro": {
+     "read_setup": 4.923735,
+     "write_setup": 6.887053,
+     "read_hold": 3.774272,
+     "write_hold": 0.393621
+    },
+    "u_buf.g_wgt[1].u_ram.u_macro": {
+     "read_setup": 4.922463,
+     "write_setup": 6.869279,
+     "read_hold": 3.751285,
+     "write_hold": 0.39828
+    }
+   },
+   "sram_lib_ok": 6,
+   "setup_ws": 4.903464884033316,
+   "hold_ws": 0.2699536226522807,
+   "skew": 0.19185200000000013,
+   "slew_vio": 0,
+   "cap_vio": 0,
+   "pulse_vio": 0,
+   "period_vio": 0,
+   "clock_pins": 14604,
+   "ffs": 14598,
+   "no_arrival": 0,
+   "unannotated_real": 0,
+   "unannotated_idle": 1017,
+   "srams": 6,
+   "clk_first": {
+    "time": 1.118653,
+    "pin": "u_pp.g_lane[3].u_lane._21987_/CK"
+   },
+   "clk_last": {
+    "time": 1.310505,
+    "pin": "u_pp.g_lane[3].u_lane._22137_/CK"
+   },
+   "unconstrained": 0,
+   "no_clock": 0,
+   "no_input_delay": 0,
+   "loops": 0,
+   "multiple_clock": 0,
+   "unconstrained_tied": 0,
+   "unconstrained_list": [],
+   "no_clock_tied": 0,
+   "no_clock_list": [],
+   "unannotated_drivers": 1017,
+   "partially_unannotated_drivers": 0,
+   "check_setup_other": [],
+   "clock_net_pins": 20788,
+   "clock_net_pins_without_slew": 0,
+   "clock_slew_list": [],
+   "clock_slew_worst": [
+    0.1501,
+    "u_buf.g_act[0].u_ram.u_macro/A_CLK"
+   ],
+   "clock_slew_vio": 0
+  },
+  "min_ff_1p32v_m40c": {
+   "complete": true,
+   "sram_lib": {
+    "u_buf.g_act[0].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_fast_1p32V_m55C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[1].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_fast_1p32V_m55C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[2].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_fast_1p32V_m55C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[3].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_fast_1p32V_m55C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_wgt[0].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_fast_1p32V_m55C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_wgt[1].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_fast_1p32V_m55C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ]
+   },
+   "macro": {
+    "u_buf.g_act[0].u_ram.u_macro": {
+     "read_setup": 6.810018,
+     "write_setup": 7.250257,
+     "read_hold": 2.203868,
+     "write_hold": 0.231106
+    },
+    "u_buf.g_act[1].u_ram.u_macro": {
+     "read_setup": 6.775839,
+     "write_setup": 7.074551,
+     "read_hold": 2.25029,
+     "write_hold": 0.257141
+    },
+    "u_buf.g_act[2].u_ram.u_macro": {
+     "read_setup": 6.776153,
+     "write_setup": 7.14419,
+     "read_hold": 2.295425,
+     "write_hold": 0.220037
+    },
+    "u_buf.g_act[3].u_ram.u_macro": {
+     "read_setup": 6.8028,
+     "write_setup": 6.953154,
+     "read_hold": 2.21881,
+     "write_hold": 0.285755
+    },
+    "u_buf.g_wgt[0].u_ram.u_macro": {
+     "read_setup": 6.784294,
+     "write_setup": 7.751275,
+     "read_hold": 2.237624,
+     "write_hold": 0.241218
+    },
+    "u_buf.g_wgt[1].u_ram.u_macro": {
+     "read_setup": 6.79291,
+     "write_setup": 7.762639,
+     "read_hold": 2.20916,
+     "write_hold": 0.248576
+    }
+   },
+   "sram_lib_ok": 6,
+   "setup_ws": 6.394454036154858,
+   "hold_ws": 0.13078283270970253,
+   "skew": 0.14966599999999997,
+   "slew_vio": 0,
+   "cap_vio": 0,
+   "pulse_vio": 0,
+   "period_vio": 0,
+   "clock_pins": 14604,
+   "ffs": 14598,
+   "no_arrival": 0,
+   "unannotated_real": 0,
+   "unannotated_idle": 1017,
+   "srams": 6,
+   "clk_first": {
+    "time": 0.795363,
+    "pin": "u_array.g_row[5].g_col[3].u_pe._1773_/CK"
+   },
+   "clk_last": {
+    "time": 0.945029,
+    "pin": "u_pp.g_lane[3].u_lane._22137_/CK"
+   },
+   "unconstrained": 0,
+   "no_clock": 0,
+   "no_input_delay": 0,
+   "loops": 0,
+   "multiple_clock": 0,
+   "unconstrained_tied": 0,
+   "unconstrained_list": [],
+   "no_clock_tied": 0,
+   "no_clock_list": [],
+   "unannotated_drivers": 1017,
+   "partially_unannotated_drivers": 0,
+   "check_setup_other": [],
+   "clock_net_pins": 20788,
+   "clock_net_pins_without_slew": 0,
+   "clock_slew_list": [],
+   "clock_slew_worst": [
+    0.122,
+    "u_buf.g_act[0].u_ram.u_macro/A_CLK"
+   ],
+   "clock_slew_vio": 0
+  },
+  "nom_ss_1p08v_125c": {
+   "complete": true,
+   "sram_lib": {
+    "u_buf.g_act[0].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_slow_1p08V_125C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[1].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_slow_1p08V_125C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[2].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_slow_1p08V_125C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[3].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_slow_1p08V_125C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_wgt[0].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_slow_1p08V_125C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_wgt[1].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_slow_1p08V_125C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ]
+   },
+   "macro": {
+    "u_buf.g_act[0].u_ram.u_macro": {
+     "read_setup": 1.672617,
+     "write_setup": 3.758091,
+     "read_hold": 6.408609,
+     "write_hold": 0.767713
+    },
+    "u_buf.g_act[1].u_ram.u_macro": {
+     "read_setup": 1.591181,
+     "write_setup": 3.475528,
+     "read_hold": 6.509375,
+     "write_hold": 0.814876
+    },
+    "u_buf.g_act[2].u_ram.u_macro": {
+     "read_setup": 1.584033,
+     "write_setup": 3.444672,
+     "read_hold": 6.574506,
+     "write_hold": 0.740777
+    },
+    "u_buf.g_act[3].u_ram.u_macro": {
+     "read_setup": 1.646562,
+     "write_setup": 3.015517,
+     "read_hold": 6.452933,
+     "write_hold": 0.817074
+    },
+    "u_buf.g_wgt[0].u_ram.u_macro": {
+     "read_setup": 1.63078,
+     "write_setup": 5.172721,
+     "read_hold": 6.45428,
+     "write_hold": 0.719439
+    },
+    "u_buf.g_wgt[1].u_ram.u_macro": {
+     "read_setup": 1.615441,
+     "write_setup": 5.058628,
+     "read_hold": 6.434243,
+     "write_hold": 0.721655
+    }
+   },
+   "sram_lib_ok": 6,
+   "setup_ws": 1.5840333937331683,
+   "hold_ws": 0.5185316767177011,
+   "skew": 0.30251000000000006,
+   "slew_vio": 0,
+   "cap_vio": 0,
+   "pulse_vio": 0,
+   "period_vio": 0,
+   "clock_pins": 14604,
+   "ffs": 14598,
+   "no_arrival": 0,
+   "unannotated_real": 0,
+   "unannotated_idle": 1017,
+   "srams": 6,
+   "clk_first": {
+    "time": 1.774325,
+    "pin": "u_pp.g_lane[3].u_lane._21987_/CK"
+   },
+   "clk_last": {
+    "time": 2.076835,
+    "pin": "u_pp.g_lane[3].u_lane._22137_/CK"
+   },
+   "unconstrained": 0,
+   "no_clock": 0,
+   "no_input_delay": 0,
+   "loops": 0,
+   "multiple_clock": 0,
+   "unconstrained_tied": 0,
+   "unconstrained_list": [],
+   "no_clock_tied": 0,
+   "no_clock_list": [],
+   "unannotated_drivers": 1017,
+   "partially_unannotated_drivers": 0,
+   "check_setup_other": [],
+   "clock_net_pins": 20788,
+   "clock_net_pins_without_slew": 0,
+   "clock_slew_list": [],
+   "clock_slew_worst": [
+    0.2324,
+    "u_buf.g_act[0].u_ram.u_macro/A_CLK"
+   ],
+   "clock_slew_vio": 0
+  },
+  "nom_tt_1p20v_25c": {
+   "complete": true,
+   "sram_lib": {
+    "u_buf.g_act[0].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_typ_1p20V_25C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[1].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_typ_1p20V_25C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[2].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_typ_1p20V_25C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[3].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_typ_1p20V_25C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_wgt[0].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_typ_1p20V_25C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_wgt[1].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_typ_1p20V_25C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ]
+   },
+   "macro": {
+    "u_buf.g_act[0].u_ram.u_macro": {
+     "read_setup": 4.951617,
+     "write_setup": 5.850822,
+     "read_hold": 3.717647,
+     "write_hold": 0.475378
+    },
+    "u_buf.g_act[1].u_ram.u_macro": {
+     "read_setup": 4.897336,
+     "write_setup": 5.619675,
+     "read_hold": 3.785086,
+     "write_hold": 0.482957
+    },
+    "u_buf.g_act[2].u_ram.u_macro": {
+     "read_setup": 4.895206,
+     "write_setup": 5.597045,
+     "read_hold": 3.840092,
+     "write_hold": 0.439281
+    },
+    "u_buf.g_act[3].u_ram.u_macro": {
+     "read_setup": 4.93656,
+     "write_setup": 5.330646,
+     "read_hold": 3.746041,
+     "write_hold": 0.516965
+    },
+    "u_buf.g_wgt[0].u_ram.u_macro": {
+     "read_setup": 4.918762,
+     "write_setup": 6.74958,
+     "read_hold": 3.757263,
+     "write_hold": 0.44567
+    },
+    "u_buf.g_wgt[1].u_ram.u_macro": {
+     "read_setup": 4.919682,
+     "write_setup": 6.652098,
+     "read_hold": 3.729893,
+     "write_hold": 0.452086
+    }
+   },
+   "sram_lib_ok": 6,
+   "setup_ws": 4.8383396436561465,
+   "hold_ws": 0.2816568169527508,
+   "skew": 0.21703399999999995,
+   "slew_vio": 0,
+   "cap_vio": 0,
+   "pulse_vio": 0,
+   "period_vio": 0,
+   "clock_pins": 14604,
+   "ffs": 14598,
+   "no_arrival": 0,
+   "unannotated_real": 0,
+   "unannotated_idle": 1017,
+   "srams": 6,
+   "clk_first": {
+    "time": 1.174707,
+    "pin": "u_pp.g_lane[3].u_lane._21987_/CK"
+   },
+   "clk_last": {
+    "time": 1.391741,
+    "pin": "u_pp.g_lane[3].u_lane._22137_/CK"
+   },
+   "unconstrained": 0,
+   "no_clock": 0,
+   "no_input_delay": 0,
+   "loops": 0,
+   "multiple_clock": 0,
+   "unconstrained_tied": 0,
+   "unconstrained_list": [],
+   "no_clock_tied": 0,
+   "no_clock_list": [],
+   "unannotated_drivers": 1017,
+   "partially_unannotated_drivers": 0,
+   "check_setup_other": [],
+   "clock_net_pins": 20788,
+   "clock_net_pins_without_slew": 0,
+   "clock_slew_list": [],
+   "clock_slew_worst": [
+    0.173,
+    "u_buf.g_act[0].u_ram.u_macro/A_CLK"
+   ],
+   "clock_slew_vio": 0
+  },
+  "nom_ff_1p32v_m40c": {
+   "complete": true,
+   "sram_lib": {
+    "u_buf.g_act[0].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_fast_1p32V_m55C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[1].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_fast_1p32V_m55C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[2].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_fast_1p32V_m55C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[3].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_fast_1p32V_m55C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_wgt[0].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_fast_1p32V_m55C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_wgt[1].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_fast_1p32V_m55C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ]
+   },
+   "macro": {
+    "u_buf.g_act[0].u_ram.u_macro": {
+     "read_setup": 6.812404,
+     "write_setup": 7.090468,
+     "read_hold": 2.184341,
+     "write_hold": 0.288754
+    },
+    "u_buf.g_act[1].u_ram.u_macro": {
+     "read_setup": 6.773241,
+     "write_setup": 6.915726,
+     "read_hold": 2.234955,
+     "write_hold": 0.287932
+    },
+    "u_buf.g_act[2].u_ram.u_macro": {
+     "read_setup": 6.773472,
+     "write_setup": 6.932807,
+     "read_hold": 2.285466,
+     "write_hold": 0.259336
+    },
+    "u_buf.g_act[3].u_ram.u_macro": {
+     "read_setup": 6.805911,
+     "write_setup": 6.744428,
+     "read_hold": 2.200309,
+     "write_hold": 0.337465
+    },
+    "u_buf.g_wgt[0].u_ram.u_macro": {
+     "read_setup": 6.783341,
+     "write_setup": 7.658232,
+     "read_hold": 2.220968,
+     "write_hold": 0.278215
+    },
+    "u_buf.g_wgt[1].u_ram.u_macro": {
+     "read_setup": 6.792329,
+     "write_setup": 7.618023,
+     "read_hold": 2.1909,
+     "write_hold": 0.284816
+    }
+   },
+   "sram_lib_ok": 6,
+   "setup_ws": 6.332631043235527,
+   "hold_ws": 0.13791868037999383,
+   "skew": 0.16750200000000004,
+   "slew_vio": 0,
+   "cap_vio": 0,
+   "pulse_vio": 0,
+   "period_vio": 0,
+   "clock_pins": 14604,
+   "ffs": 14598,
+   "no_arrival": 0,
+   "unannotated_real": 0,
+   "unannotated_idle": 1017,
+   "srams": 6,
+   "clk_first": {
+    "time": 0.836895,
+    "pin": "u_pp.g_lane[3].u_lane._21987_/CK"
+   },
+   "clk_last": {
+    "time": 1.004397,
+    "pin": "u_pp.g_lane[3].u_lane._22137_/CK"
+   },
+   "unconstrained": 0,
+   "no_clock": 0,
+   "no_input_delay": 0,
+   "loops": 0,
+   "multiple_clock": 0,
+   "unconstrained_tied": 0,
+   "unconstrained_list": [],
+   "no_clock_tied": 0,
+   "no_clock_list": [],
+   "unannotated_drivers": 1017,
+   "partially_unannotated_drivers": 0,
+   "check_setup_other": [],
+   "clock_net_pins": 20788,
+   "clock_net_pins_without_slew": 0,
+   "clock_slew_list": [],
+   "clock_slew_worst": [
+    0.1415,
+    "u_buf.g_act[0].u_ram.u_macro/A_CLK"
+   ],
+   "clock_slew_vio": 0
+  },
+  "max_ss_1p08v_125c": {
+   "complete": true,
+   "sram_lib": {
+    "u_buf.g_act[0].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_slow_1p08V_125C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[1].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_slow_1p08V_125C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[2].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_slow_1p08V_125C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[3].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_slow_1p08V_125C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_wgt[0].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_slow_1p08V_125C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_wgt[1].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_slow_1p08V_125C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ]
+   },
+   "macro": {
+    "u_buf.g_act[0].u_ram.u_macro": {
+     "read_setup": 1.669219,
+     "write_setup": 3.289381,
+     "read_hold": 6.374706,
+     "write_hold": 0.869072
+    },
+    "u_buf.g_act[1].u_ram.u_macro": {
+     "read_setup": 1.575968,
+     "write_setup": 3.088295,
+     "read_hold": 6.487626,
+     "write_hold": 0.87249
+    },
+    "u_buf.g_act[2].u_ram.u_macro": {
+     "read_setup": 1.567772,
+     "write_setup": 2.908869,
+     "read_hold": 6.559711,
+     "write_hold": 0.837726
+    },
+    "u_buf.g_act[3].u_ram.u_macro": {
+     "read_setup": 1.642882,
+     "write_setup": 2.494132,
+     "read_hold": 6.425788,
+     "write_hold": 0.931506
+    },
+    "u_buf.g_wgt[0].u_ram.u_macro": {
+     "read_setup": 1.621408,
+     "write_setup": 4.961156,
+     "read_hold": 6.428298,
+     "write_hold": 0.804884
+    },
+    "u_buf.g_wgt[1].u_ram.u_macro": {
+     "read_setup": 1.603926,
+     "write_setup": 4.708997,
+     "read_hold": 6.404276,
+     "write_hold": 0.806667
+    }
+   },
+   "sram_lib_ok": 6,
+   "setup_ws": 1.3851151728744975,
+   "hold_ws": 0.43257509909573444,
+   "skew": 0.34318800000000005,
+   "slew_vio": 2,
+   "cap_vio": 0,
+   "pulse_vio": 0,
+   "period_vio": 0,
+   "clock_pins": 14604,
+   "ffs": 14598,
+   "no_arrival": 0,
+   "unannotated_real": 0,
+   "unannotated_idle": 1017,
+   "srams": 6,
+   "clk_first": {
+    "time": 1.858714,
+    "pin": "u_pp.g_lane[3].u_lane._21987_/CK"
+   },
+   "clk_last": {
+    "time": 2.201902,
+    "pin": "u_pp.g_lane[3].u_lane._22137_/CK"
+   },
+   "unconstrained": 0,
+   "no_clock": 0,
+   "no_input_delay": 0,
+   "loops": 0,
+   "multiple_clock": 0,
+   "unconstrained_tied": 0,
+   "unconstrained_list": [],
+   "no_clock_tied": 0,
+   "no_clock_list": [],
+   "unannotated_drivers": 1017,
+   "partially_unannotated_drivers": 0,
+   "check_setup_other": [],
+   "clock_net_pins": 20788,
+   "clock_net_pins_without_slew": 0,
+   "clock_slew_list": [],
+   "clock_slew_worst": [
+    0.2638,
+    "u_buf.g_act[0].u_ram.u_macro/A_CLK"
+   ],
+   "clock_slew_vio": 0
+  },
+  "max_tt_1p20v_25c": {
+   "complete": true,
+   "sram_lib": {
+    "u_buf.g_act[0].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_typ_1p20V_25C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[1].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_typ_1p20V_25C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[2].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_typ_1p20V_25C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[3].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_typ_1p20V_25C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_wgt[0].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_typ_1p20V_25C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_wgt[1].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_typ_1p20V_25C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ]
+   },
+   "macro": {
+    "u_buf.g_act[0].u_ram.u_macro": {
+     "read_setup": 4.952398,
+     "write_setup": 5.52076,
+     "read_hold": 3.689525,
+     "write_hold": 0.540275
+    },
+    "u_buf.g_act[1].u_ram.u_macro": {
+     "read_setup": 4.888701,
+     "write_setup": 5.365298,
+     "read_hold": 3.767964,
+     "write_hold": 0.520367
+    },
+    "u_buf.g_act[2].u_ram.u_macro": {
+     "read_setup": 4.886597,
+     "write_setup": 5.257529,
+     "read_hold": 3.828102,
+     "write_hold": 0.501562
+    },
+    "u_buf.g_act[3].u_ram.u_macro": {
+     "read_setup": 4.939443,
+     "write_setup": 4.994496,
+     "read_hold": 3.721892,
+     "write_hold": 0.593007
+    },
+    "u_buf.g_wgt[0].u_ram.u_macro": {
+     "read_setup": 4.913547,
+     "write_setup": 6.603838,
+     "read_hold": 3.737415,
+     "write_hold": 0.501477
+    },
+    "u_buf.g_wgt[1].u_ram.u_macro": {
+     "read_setup": 4.914858,
+     "write_setup": 6.422629,
+     "read_hold": 3.704499,
+     "write_hold": 0.508742
+    }
+   },
+   "sram_lib_ok": 6,
+   "setup_ws": 4.595905119893543,
+   "hold_ws": 0.2947797644972649,
+   "skew": 0.24816099999999985,
+   "slew_vio": 0,
+   "cap_vio": 0,
+   "pulse_vio": 0,
+   "period_vio": 0,
+   "clock_pins": 14604,
+   "ffs": 14598,
+   "no_arrival": 0,
+   "unannotated_real": 0,
+   "unannotated_idle": 1017,
+   "srams": 6,
+   "clk_first": {
+    "time": 1.232479,
+    "pin": "u_pp.g_lane[3].u_lane._21987_/CK"
+   },
+   "clk_last": {
+    "time": 1.48064,
+    "pin": "u_pp.g_lane[3].u_lane._22137_/CK"
+   },
+   "unconstrained": 0,
+   "no_clock": 0,
+   "no_input_delay": 0,
+   "loops": 0,
+   "multiple_clock": 0,
+   "unconstrained_tied": 0,
+   "unconstrained_list": [],
+   "no_clock_tied": 0,
+   "no_clock_list": [],
+   "unannotated_drivers": 1017,
+   "partially_unannotated_drivers": 0,
+   "check_setup_other": [],
+   "clock_net_pins": 20788,
+   "clock_net_pins_without_slew": 0,
+   "clock_slew_list": [],
+   "clock_slew_worst": [
+    0.1933,
+    "u_buf.g_act[0].u_ram.u_macro/A_CLK"
+   ],
+   "clock_slew_vio": 0
+  },
+  "max_ff_1p32v_m40c": {
+   "complete": true,
+   "sram_lib": {
+    "u_buf.g_act[0].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_fast_1p32V_m55C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[1].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_fast_1p32V_m55C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[2].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_fast_1p32V_m55C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_act[3].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_fast_1p32V_m55C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_wgt[0].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_fast_1p32V_m55C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ],
+    "u_buf.g_wgt[1].u_ram.u_macro": [
+     "RM_IHPSG13_1P_1024x64_c2_bm_bist_fast_1p32V_m55C/RM_IHPSG13_1P_1024x64_c2_bm_bist",
+     1
+    ]
+   },
+   "macro": {
+    "u_buf.g_act[0].u_ram.u_macro": {
+     "read_setup": 6.818467,
+     "write_setup": 6.885111,
+     "read_hold": 2.158925,
+     "write_hold": 0.335741
+    },
+    "u_buf.g_act[1].u_ram.u_macro": {
+     "read_setup": 6.771587,
+     "write_setup": 6.748654,
+     "read_hold": 2.217166,
+     "write_hold": 0.314403
+    },
+    "u_buf.g_act[2].u_ram.u_macro": {
+     "read_setup": 6.771962,
+     "write_setup": 6.714129,
+     "read_hold": 2.272871,
+     "write_hold": 0.30223
+    },
+    "u_buf.g_act[3].u_ram.u_macro": {
+     "read_setup": 6.810861,
+     "write_setup": 6.528591,
+     "read_hold": 2.179792,
+     "write_hold": 0.391444
+    },
+    "u_buf.g_wgt[0].u_ram.u_macro": {
+     "read_setup": 6.783933,
+     "write_setup": 7.559022,
+     "read_hold": 2.20386,
+     "write_hold": 0.318701
+    },
+    "u_buf.g_wgt[1].u_ram.u_macro": {
+     "read_setup": 6.794304,
+     "write_setup": 7.467381,
+     "read_hold": 2.16718,
+     "write_hold": 0.326629
+    }
+   },
+   "sram_lib_ok": 6,
+   "setup_ws": 6.2701081657016795,
+   "hold_ws": 0.14434243098215105,
+   "skew": 0.19389299999999998,
+   "slew_vio": 0,
+   "cap_vio": 0,
+   "pulse_vio": 0,
+   "period_vio": 0,
+   "clock_pins": 14604,
+   "ffs": 14598,
+   "no_arrival": 0,
+   "unannotated_real": 0,
+   "unannotated_idle": 1017,
+   "srams": 6,
+   "clk_first": {
+    "time": 0.875967,
+    "pin": "u_buf.g_act[3].u_ram.u_macro/A_CLK"
+   },
+   "clk_last": {
+    "time": 1.06986,
+    "pin": "u_pp.g_lane[3].u_lane._22137_/CK"
+   },
+   "unconstrained": 0,
+   "no_clock": 0,
+   "no_input_delay": 0,
+   "loops": 0,
+   "multiple_clock": 0,
+   "unconstrained_tied": 0,
+   "unconstrained_list": [],
+   "no_clock_tied": 0,
+   "no_clock_list": [],
+   "unannotated_drivers": 1017,
+   "partially_unannotated_drivers": 0,
+   "check_setup_other": [],
+   "clock_net_pins": 20788,
+   "clock_net_pins_without_slew": 0,
+   "clock_slew_list": [],
+   "clock_slew_worst": [
+    0.1574,
+    "u_buf.g_act[0].u_ram.u_macro/A_CLK"
+   ],
+   "clock_slew_vio": 0
+  }
+ }
+}

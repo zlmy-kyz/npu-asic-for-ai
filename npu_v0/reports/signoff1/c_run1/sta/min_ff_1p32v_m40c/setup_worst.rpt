@@ -1,0 +1,67 @@
+# worst setup path (sign-off SDC, derate and uncertainty included)
+# corner min_ff_1p32v_m40c
+# netlist /work/npu_v0/flow/runs/npu_r3/diag/final/nl/npu_top.nl.v
+# spef diag/final/spef/min/npu_top.min.spef
+# sdc /work/npu_v0/flow/runs/npu_r3/diag/resolved.sdc
+# lib /foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ff_1p32v_m40c.lib.gz
+# sram lib /foss/pdks/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_1024x64_c2_bm_bist_fast_1p32V_m55C.lib.gz
+Startpoint: u_dma._5334_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: m_wdata[59] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock clk (rise edge)
+                              0.0000    0.0000   clock source latency
+     1    0.0357    0.0631    0.0493    0.0493 ^ clk (in)
+                                                 clk (net)
+                    0.0637    0.0000    0.0493 ^ wire92415/A (BUFX44)
+     2    0.1262    0.0233    0.0762    0.1255 ^ wire92415/Y (BUFX44)
+                                                 net92412 (net)
+                    0.1035    0.0538    0.1793 ^ clkbuf_regs_0_clk/A (BUFX16)
+     1    0.0078    0.0196    0.0857    0.2650 ^ clkbuf_regs_0_clk/Y (BUFX16)
+                                                 clk_regs (net)
+                    0.0196    0.0003    0.2653 ^ clkbuf_0_clk_regs/A (BUFX16)
+     2    0.1081    0.0507    0.0812    0.3465 ^ clkbuf_0_clk_regs/Y (BUFX16)
+                                                 clknet_0_clk_regs (net)
+                    0.0540    0.0103    0.3568 ^ clkbuf_1_1_0_clk_regs/A (BUFX16)
+     8    0.1361    0.0561    0.0887    0.4455 ^ clkbuf_1_1_0_clk_regs/Y (BUFX16)
+                                                 clknet_1_1_0_clk_regs (net)
+                    0.0934    0.0386    0.4840 ^ clkbuf_2_3_0_clk_regs/A (BUFX16)
+     8    0.1278    0.0478    0.0996    0.5837 ^ clkbuf_2_3_0_clk_regs/Y (BUFX16)
+                                                 clknet_2_3_0_clk_regs (net)
+                    0.1078    0.0493    0.6330 ^ clkbuf_4_15_0_clk_regs/A (BUFX16)
+     2    0.0698    0.0367    0.1021    0.7351 ^ clkbuf_4_15_0_clk_regs/Y (BUFX16)
+                                                 clknet_4_15_0_clk_regs (net)
+                    0.0528    0.0194    0.7545 ^ clkbuf_8_255_0_clk_regs/A (BUFX16)
+     7    0.0783    0.0405    0.0891    0.8436 ^ clkbuf_8_255_0_clk_regs/Y (BUFX16)
+                                                 clknet_8_255_0_clk_regs (net)
+                    0.0421    0.0065    0.8501 ^ clkbuf_leaf_587_clk_regs/A (BUFX16)
+    10    0.0301    0.0238    0.0731    0.9232 ^ clkbuf_leaf_587_clk_regs/Y (BUFX16)
+                                                 clknet_leaf_587_clk_regs (net)
+                    0.0240    0.0024    0.9256 ^ u_dma._5334_/CK (DFFQX1)
+     3    0.0198    0.1211    0.2173    1.1429 ^ u_dma._5334_/Q (DFFQX1)
+                                                 h_wdata[59] (net)
+                    0.1211    0.0009    1.1438 ^ place32508/A (BUFX16)
+     1    0.0029    0.0189    0.0895    1.2333 ^ place32508/Y (BUFX16)
+                                                 net91891 (net)
+                    0.0189    0.0001    1.2334 ^ output91894/A (BUFX2)
+     1    0.0361    0.1124    0.1199    1.3533 ^ output91894/Y (BUFX2)
+                                                 m_wdata[59] (net)
+                    0.1125    0.0023    1.3555 ^ m_wdata[59] (out)
+                                        1.3555   data arrival time
+
+                             10.0000   10.0000   clock clk (rise edge)
+                              0.0000   10.0000   clock network delay (propagated)
+                             -0.2500    9.7500   clock uncertainty
+                              0.0000    9.7500   clock reconvergence pessimism
+                             -2.0000    7.7500   output external delay
+                                        7.7500   data required time
+-------------------------------------------------------------------------------------
+                                        7.7500   data required time
+                                       -1.3555   data arrival time
+-------------------------------------------------------------------------------------
+                                        6.3945   slack (MET)
+
+

@@ -1,0 +1,395 @@
+[00:45:24] INFO     Using existing run at 'npu_r3' with the          flow.py:604
+                    'Classic'' flow.                                            
+[00:45:24] INFO     Starting…                                  sequential.py:339
+[00:45:24] INFO     Skipping step 'Verilator Lint'…            sequential.py:370
+[00:45:24] INFO     Skipping step 'Lint Timing Error Checker'… sequential.py:370
+[00:45:24] INFO     Skipping step 'Lint Errors Checker'…       sequential.py:370
+[00:45:25] INFO     Skipping step 'Lint Warnings Checker'…     sequential.py:370
+[00:45:25] INFO     Skipping step 'Generate JSON Header'…      sequential.py:370
+[00:45:25] INFO     Skipping step 'Synthesis'…                 sequential.py:370
+[00:45:25] INFO     Skipping step 'Unmapped Cells Checker'…    sequential.py:370
+[00:45:25] INFO     Skipping step 'Yosys Synth Checks'…        sequential.py:370
+[00:45:25] INFO     Skipping step 'Netlist Assign Statement    sequential.py:370
+                    Checker'…                                                   
+[00:45:25] INFO     Skipping step 'Check SDC Files'…           sequential.py:370
+[00:45:25] INFO     Skipping step 'Check Macro Instances'…     sequential.py:370
+[00:45:25] INFO     Skipping step 'STA (Pre-PnR)'…             sequential.py:370
+[00:45:25] INFO     Skipping step 'Floorplan Init'…            sequential.py:370
+[00:45:25] INFO     Skipping step 'Dump RC Values'…            sequential.py:370
+[00:45:25] INFO     Skipping step 'Check Antenna Properties of sequential.py:370
+                    Macros Pins in Their LEF Views'…                            
+[00:45:25] INFO     Skipping step 'Set Power Connections'…     sequential.py:370
+[00:45:26] INFO     Skipping step 'Manual Macro Placement'…    sequential.py:370
+[00:45:26] INFO     Skipping step 'Share Tie Cells of Macros'… sequential.py:370
+[00:45:26] INFO     Skipping step 'Cut Rows'…                  sequential.py:370
+[00:45:26] INFO     Skipping step 'Tap/Decap Insertion'…       sequential.py:370
+[00:45:26] INFO     Skipping step 'Add PDN obstructions'…      sequential.py:370
+[00:45:26] INFO     Skipping step 'Generate PDN'…              sequential.py:370
+[00:45:26] INFO     Skipping step 'Remove PDN obstructions'…   sequential.py:370
+[00:45:26] INFO     Skipping step 'Add Obstructions'…          sequential.py:370
+[00:45:26] INFO     Skipping step 'Global Placement Skip IO'…  sequential.py:370
+[00:45:26] INFO     Skipping step 'I/O Placement'…             sequential.py:370
+[00:45:26] INFO     Skipping step 'Custom I/O Placement'…      sequential.py:370
+[00:45:26] INFO     Skipping step 'Apply DEF Template'…        sequential.py:370
+[00:45:26] INFO     Skipping step 'Global Placement'…          sequential.py:370
+[00:45:27] INFO     Skipping step 'Write Verilog Header'…      sequential.py:370
+[00:45:27] INFO     Skipping step 'Power Grid Violation        sequential.py:370
+                    Checker'…                                                   
+[00:45:27] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[00:45:27] INFO     Skipping step 'Repair Design (Post-Global  sequential.py:370
+                    Placement)'…                                                
+[00:45:27] INFO     Skipping step 'Manual Global Placement'…   sequential.py:370
+[00:45:27] INFO     Skipping step 'Detailed Placement'…        sequential.py:370
+[00:45:27] INFO     Skipping step 'Clock Tree Synthesis'…      sequential.py:370
+[00:45:27] INFO     Skipping step 'One Clock Trunk Buffer per  sequential.py:370
+                    Place'…                                                     
+[00:45:27] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[00:45:27] INFO     Skipping step 'Resizer Timing              sequential.py:370
+                    Optimizations (Post-Clock Tree                              
+                    Synthesis)'…                                                
+[00:45:27] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[00:45:27] INFO     Skipping step 'Global Routing, Net Order   sequential.py:370
+                    by Seed'…                                                   
+[00:45:27] INFO     Skipping step 'Check Antennas'…            sequential.py:370
+[00:45:27] INFO     Skipping step 'Repairs after Global        sequential.py:370
+                    Routing in One Process'…                                    
+[00:45:27] INFO     Skipping step 'Last Repairs after Global   sequential.py:370
+                    Routing'…                                                   
+[00:45:28] INFO     Skipping step 'Shorten Detours'…           sequential.py:370
+[00:45:28] INFO     Skipping step 'Shorten Named Nets'…        sequential.py:370
+[00:45:28] INFO     Skipping step 'Buffers at SRAM Inputs'…    sequential.py:370
+[00:45:28] INFO     Skipping step 'Diodes on Ports'…           sequential.py:370
+[00:45:28] INFO     Gating variable for step                   sequential.py:362
+                    'Odb.HeuristicDiodeInsertion' set to                        
+                    'False'- the step will be skipped.                          
+[00:45:28] INFO     Skipping step 'Heuristic Diode Insertion'… sequential.py:370
+[00:45:28] INFO     Gating variable for step                   sequential.py:362
+                    'OpenROAD.RepairAntennas' set to 'False'-                   
+                    the step will be skipped.                                   
+[00:45:28] INFO     Skipping step 'Antenna Repair'…            sequential.py:370
+[00:45:28] INFO     Gating variable for step                   sequential.py:362
+                    'OpenROAD.ResizerTimingPostGRT' set to                      
+                    'False'- the step will be skipped.                          
+[00:45:28] INFO     Skipping step 'Resizer Timing              sequential.py:370
+                    Optimizations (Post-Global Routing)'…                       
+[00:45:28] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[00:45:28] INFO     Skipping step 'Detailed Routing'…          sequential.py:370
+[00:45:28] INFO     Skipping step 'Antenna Repair with         sequential.py:370
+                    Margin'…                                                    
+[00:45:28] INFO     Skipping step 'Remove Obstructions'…       sequential.py:370
+[00:45:28] INFO     Skipping step 'Check Antennas'…            sequential.py:370
+[00:45:28] INFO     Skipping step 'Routing DRC Checker'…       sequential.py:370
+─────────────────────────── Report Disconnected Pins ───────────────────────────
+[00:45:28] VERBOSE  Running 'Odb.ReportDisconnectedPins' at         step.py:1140
+                    'runs/npu_r3/55-odb-reportdisconnectedpins'…                
+[00:45:30] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/npu_r3/55-odb-reportdisconnectedpins/odb-             
+                    reportdisconnectedpins.log'…                                
+Found 2 disconnected pin(s), of which 0 are critical.                           
+────────────────────────── Disconnected Pins Checker ───────────────────────────
+[00:45:57] VERBOSE  Running 'Checker.DisconnectedPins' at           step.py:1140
+                    'runs/npu_r3/56-checker-disconnectedpins'…                  
+[00:45:57] INFO     Check for critical disconnected pins clear.   checker.py:131
+────────────────────────────── Report Wire Length ──────────────────────────────
+[00:45:57] VERBOSE  Running 'Odb.ReportWireLength' at               step.py:1140
+                    'runs/npu_r3/57-odb-reportwirelength'…                      
+[00:45:57] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/npu_r3/57-odb-reportwirelength/odb-report             
+                    wirelength.log'…                                            
+──────────────────────── Wire Length Threshold Checker ─────────────────────────
+[00:46:10] VERBOSE  Running 'Checker.WireLength' at                 step.py:1140
+                    'runs/npu_r3/58-checker-wirelength'…                        
+[00:46:10] WARNING  Threshold for Threshold-surpassing long wires checker.py:108
+                    is not set. The checker will be skipped.                    
+──────────────────────────────── Fill Insertion ────────────────────────────────
+[00:46:10] VERBOSE  Running 'OpenROAD.FillInsertion' at             step.py:1140
+                    'runs/npu_r3/59-openroad-fillinsertion'…                    
+[00:46:10] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[00:46:10] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/npu_r3/59-openroad-fillinsertion/openroad             
+                    -fillinsertion.log'…                                        
++ define_corners max_ss_1p08v_125c                                              
+Reading timing models for corner max_ss_1p08v_125c…                             
+Reading timing library for the 'max_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz'…    
++ read_liberty -corner max_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/ez130_8t/lib/ez130_8t_ss_1p08v_125c.lib.gz       
+Reading timing library for the 'max_ss_1p08v_125c' corner at                    
+'/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_1024x64_c2_bm_bist
+_slow_1p08V_125C.lib.gz'…                                                       
++ read_liberty -corner max_ss_1p08v_125c                                        
+/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_1024x64_c2_bm_bist_
+slow_1p08V_125C.lib.gz                                                          
+Reading OpenROAD database at                                                    
+'/work/npu_v0/flow/runs/npu_r3/55-odb-reportdisconnectedpins/npu_top.odb'…      
++ read_db                                                                       
+/work/npu_v0/flow/runs/npu_r3/55-odb-reportdisconnectedpins/npu_top.odb         
++ read_current_sdc                                                              
+Reading design constraints file at '/work/npu_v0/flow/ez130_h10_sram15.sdc'…    
++ read_sdc /work/npu_v0/flow/ez130_h10_sram15.sdc                               
+[INFO] Using clock clk                                                          
+[INFO] Setting output delay to: 2.0                                             
+[INFO] Setting input delay to: 2.0                                              
+[INFO] Setting load to: 0.033442                                                
+[INFO] Setting clock uncertainty to: 0.25                                       
+[INFO] Setting clock transition to: 0.15                                        
+[INFO] Setting timing derate to: 5.0%                                           
+[00:46:15] WARNING  [STA-0122] cell 'FILL*' not found.           openroad.py:323
+[00:46:15] WARNING  [STA-0122] cell 'WELLTAP' not found.         openroad.py:323
+DECAP32 DECAP16 DECAP8 DECAP4 FILLER16 FILLER8 FILLER4 FILLER2 FILLER1          
+[INFO DPL-0001] Placed 208608 filler instances.                                 
+Setting global connections for newly added cells…                               
+[INFO] Setting global connections...                                            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_act\[0\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_act\[1\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_act\[2\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_act\[3\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_wgt\[0\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_wgt\[1\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_act\[0\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_act\[1\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_act\[2\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_act\[3\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_wgt\[0\].u_ram.u_macro            
+u_buf.g_.*.u_ram.u_macro matched with u_buf.g_wgt\[1\].u_ram.u_macro            
+[INFO ODB-0403] 417216 connections made, 0 conflicts skipped.                   
+Updating metrics…                                                               
+Cell type report:                        Count         Area                     
+  Macro                                      6   1583676.84                     
+  Fill cell                             208608    848853.73                     
+  Tap cell                               12603     53356.06                     
+  Antenna cell                             436      1230.57                     
+  Tie cell                                 539      2281.91                     
+  Buffer                                     8        45.16                     
+  Clock buffer                            2199     34139.75                     
+  Timing Repair Buffer                   77107    471830.49                     
+  Inverter                               16163     68683.10                     
+  Clock inverter                           892      3971.12                     
+  Sequential cell                        14598    329611.16                     
+  Multi-Input combinational cell         91083    700538.03                     
+  Total                                 424242   4098217.92                     
+Writing OpenROAD database to                                                    
+'/work/npu_v0/flow/runs/npu_r3/59-openroad-fillinsertion/npu_top.odb'…          
+Writing netlist to                                                              
+'/work/npu_v0/flow/runs/npu_r3/59-openroad-fillinsertion/npu_top.nl.v'…         
+Writing powered netlist to                                                      
+'/work/npu_v0/flow/runs/npu_r3/59-openroad-fillinsertion/npu_top.pnl.v'…        
+Writing layout to                                                               
+'/work/npu_v0/flow/runs/npu_r3/59-openroad-fillinsertion/npu_top.def'…          
+Writing timing constraints to                                                   
+'/work/npu_v0/flow/runs/npu_r3/59-openroad-fillinsertion/npu_top.sdc'…          
+──────────────────────── Generate Cell Frequency Tables ────────────────────────
+[00:46:38] VERBOSE  Running 'Odb.CellFrequencyTables' at            step.py:1140
+                    'runs/npu_r3/60-odb-cellfrequencytables'…                   
+[00:46:38] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/npu_r3/60-odb-cellfrequencytables/buffer_             
+                    list.txt'…                                                  
+BUFX1                                                                           
+BUFX12                                                                          
+BUFX16                                                                          
+BUFX2                                                                           
+BUFX24                                                                          
+BUFX3                                                                           
+BUFX32                                                                          
+BUFX4                                                                           
+BUFX44                                                                          
+BUFX48                                                                          
+BUFX6                                                                           
+BUFX64                                                                          
+BUFX8                                                                           
+DLY1X2                                                                          
+[00:46:40] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/npu_r3/60-odb-cellfrequencytables/odb-cel             
+                    lfrequencytables.log'…                                      
+                                Cells by Master                                 
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓
+┃ Cell                                                           ┃ Count       ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩
+│ AND2X1                                                         │ 407         │
+│ AND2X1P5                                                       │ 2           │
+│ AND2X2                                                         │ 2           │
+│ AND3BX1                                                        │ 973         │
+│ AND3BX2                                                        │ 108         │
+│ AND3X2                                                         │ 14          │
+│ ANTENNA2                                                       │ 436         │
+│ AO211X2                                                        │ 76          │
+│ AO21X2                                                         │ 100         │
+│ AO22X2                                                         │ 166         │
+│ AO31X2                                                         │ 346         │
+│ AOAI211X1                                                      │ 351         │
+│ AOAI211X2                                                      │ 6           │
+│ AOI211X1                                                       │ 472         │
+│ AOI211X2                                                       │ 24          │
+│ AOI21BX1                                                       │ 1265        │
+│ AOI21BX2                                                       │ 264         │
+│ AOI21X1                                                        │ 4226        │
+│ AOI21X2                                                        │ 612         │
+│ AOI221X1                                                       │ 2502        │
+│ AOI221X2                                                       │ 4           │
+│ AOI221X3                                                       │ 5           │
+│ AOI22X1                                                        │ 878         │
+│ AOI22X1P5                                                      │ 18          │
+│ AOI22X2                                                        │ 26          │
+│ AOI2B1X1                                                       │ 1175        │
+│ AOI2B1X2                                                       │ 131         │
+│ AOI2B2X1                                                       │ 83          │
+│ AOI2BB2X1                                                      │ 1           │
+│ AOI31X1                                                        │ 597         │
+│ AOI31X2                                                        │ 14          │
+│ BUFX1                                                          │ 518         │
+│ BUFX12                                                         │ 1692        │
+│ BUFX16                                                         │ 3201        │
+│ BUFX2                                                          │ 2709        │
+│ BUFX3                                                          │ 66605       │
+│ BUFX32                                                         │ 138         │
+│ BUFX4                                                          │ 223         │
+│ BUFX44                                                         │ 84          │
+│ BUFX6                                                          │ 2951        │
+│ BUFX8                                                          │ 1193        │
+│ DECAP16                                                        │ 5398        │
+│ DECAP32                                                        │ 1935        │
+│ DECAP4                                                         │ 32103       │
+│ DECAP8                                                         │ 13211       │
+│ DFFQX1                                                         │ 14598       │
+│ FILLER1                                                        │ 92798       │
+│ FILLER2                                                        │ 63163       │
+│ INVX1                                                          │ 15192       │
+│ INVX14                                                         │ 2           │
+│ INVX2                                                          │ 742         │
+│ INVX3                                                          │ 824         │
+│ INVX4                                                          │ 99          │
+│ INVX6                                                          │ 182         │
+│ INVX8                                                          │ 14          │
+│ MUX2X1                                                         │ 170         │
+│ MUX2X2                                                         │ 36          │
+│ MUXI2X1                                                        │ 1315        │
+│ MUXI2X2                                                        │ 1055        │
+│ NAND2BX1                                                       │ 1828        │
+│ NAND2BX1P5                                                     │ 6           │
+│ NAND2BX2                                                       │ 15          │
+│ NAND2BX3                                                       │ 13          │
+│ NAND2BX4                                                       │ 3           │
+│ NAND2X1                                                        │ 22516       │
+│ NAND2X1P5                                                      │ 419         │
+│ NAND2X2                                                        │ 512         │
+│ NAND2X3                                                        │ 776         │
+│ NAND2X4                                                        │ 152         │
+│ NAND3BX1                                                       │ 158         │
+│ NAND3BX2                                                       │ 1           │
+│ NAND3BX3                                                       │ 2           │
+│ NAND3X1                                                        │ 1558        │
+│ NAND3X2                                                        │ 547         │
+│ NAND4BX1                                                       │ 2           │
+│ NAND4X2                                                        │ 179         │
+│ NOR2BX1                                                        │ 2430        │
+│ NOR2BX2                                                        │ 37          │
+│ NOR2X1                                                         │ 9109        │
+│ NOR2X2                                                         │ 591         │
+│ NOR2X3                                                         │ 792         │
+│ NOR2X4                                                         │ 208         │
+│ NOR3BX1                                                        │ 172         │
+│ NOR3BX1P5                                                      │ 3           │
+│ NOR3BX3                                                        │ 2           │
+│ NOR3X1                                                         │ 2007        │
+│ NOR3X2                                                         │ 303         │
+│ OA211X2                                                        │ 36          │
+│ OA21X2                                                         │ 281         │
+│ OAI211X1                                                       │ 1075        │
+│ OAI211X2                                                       │ 37          │
+│ OAI21X1                                                        │ 7292        │
+│ OAI21X2                                                        │ 720         │
+│ OAI221X1                                                       │ 566         │
+│ OAI221X2                                                       │ 24          │
+│ OAI22X1                                                        │ 1120        │
+│ OAI22X2                                                        │ 1           │
+│ OAI2BB2X2                                                      │ 10          │
+│ OAI31X1                                                        │ 112         │
+│ OAI31X2                                                        │ 13          │
+│ OAOI211X1                                                      │ 988         │
+│ OAOI211X2                                                      │ 84          │
+│ OR2X2                                                          │ 277         │
+│ RM_IHPSG13_1P_1024x64_c2_bm_bist                               │ 6           │
+│ TIEHI                                                          │ 59          │
+│ TIELO                                                          │ 480         │
+│ WELLTAP                                                        │ 12603       │
+│ XNOR2X1                                                        │ 7979        │
+│ XNOR2X2                                                        │ 2198        │
+│ XNOR3X1                                                        │ 64          │
+│ XNOR3X2                                                        │ 1           │
+│ XOR2X1                                                         │ 4220        │
+│ XOR2X2                                                         │ 1089        │
+│ XOR3X1                                                         │ 1117        │
+│ XOR3X2                                                         │ 14          │
+└────────────────────────────────────────────────────────────────┴─────────────┘
+                               Cells by Function                                
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Cell Function                                       ┃ Count                  ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+└─────────────────────────────────────────────────────┴────────────────────────┘
+                                  Cells by SCL                                  
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ SCL                             ┃ Count                                      ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+└─────────────────────────────────┴────────────────────────────────────────────┘
+                             Buffers by Cell Master                             
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Buffer                                   ┃ Count                             ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ BUFX1                                    │ 518                               │
+│ BUFX12                                   │ 1692                              │
+│ BUFX16                                   │ 3201                              │
+│ BUFX2                                    │ 2709                              │
+│ BUFX3                                    │ 66605                             │
+│ BUFX32                                   │ 138                               │
+│ BUFX4                                    │ 223                               │
+│ BUFX44                                   │ 84                                │
+│ BUFX6                                    │ 2951                              │
+│ BUFX8                                    │ 1193                              │
+└──────────────────────────────────────────┴───────────────────────────────────┘
+───────────────── Parasitic Resistance/Capacitance Extraction ──────────────────
+[00:46:51] VERBOSE  Running 'OpenROAD.RCX' at                       step.py:1140
+                    'runs/npu_r3/61-openroad-rcx'…                              
+[00:46:51] INFO     Running RCX for corners matching min_*      openroad.py:2252
+                    (/work/npu_v0/flow/runs/npu_r3/61-openroad-                 
+                    rcx/min/rcx.log)…                                           
+[00:46:51] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[00:46:51] INFO     Running RCX for corners matching nom_*      openroad.py:2252
+                    (/work/npu_v0/flow/runs/npu_r3/61-openroad-                 
+                    rcx/nom/rcx.log)…                                           
+[00:46:51] INFO     Running RCX for corners matching max_*      openroad.py:2252
+                    (/work/npu_v0/flow/runs/npu_r3/61-openroad-                 
+                    rcx/max/rcx.log)…                                           
+[00:46:51] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[00:46:51] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/npu_r3/61-openroad-rcx/min/rcx.log'…                  
+[00:46:51] VERBOSE  OpenROAD will use 4 threads                  openroad.py:571
+[00:46:51] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/npu_r3/61-openroad-rcx/nom/rcx.log'…                  
+[00:46:51] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/npu_r3/61-openroad-rcx/max/rcx.log'…                  
+[00:48:52] INFO     Finished RCX for corners matching nom_*.    openroad.py:2261
+[00:48:53] INFO     Finished RCX for corners matching min_*.    openroad.py:2261
+[00:48:55] INFO     Finished RCX for corners matching max_*.    openroad.py:2261
+────────────────────── Static Timing Analysis (Post-PnR) ───────────────────────
+[00:48:55] VERBOSE  Running 'OpenROAD.STAPostPNR' at                step.py:1140
+                    'runs/npu_r3/62-openroad-stapostpnr'…                       
+[00:48:55] INFO     Starting STA for the min_ss_1p08v_125c       openroad.py:810
+                    timing corner…                                              
+[00:48:55] INFO     Starting STA for the min_tt_1p20v_25c timing openroad.py:810
+                    corner…                                                     
+[00:48:55] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/npu_r3/62-openroad-stapostpnr/min_tt_1p20             
+                    v_25c/sta.log'…                                             
+[00:48:55] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/npu_r3/62-openroad-stapostpnr/min_ss_1p08             
+                    v_125c/sta.log'…                                            
+[00:48:55] INFO     Starting STA for the min_ff_1p32v_m40c       openroad.py:810
+                    timing corner…                                              
+[00:48:55] INFO     Starting STA for the nom_ss_1p08v_125c       openroad.py:810
+                    timing corner…                                              
+[00:48:55] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/npu_r3/62-openroad-stapostpnr/min_ff_1p32             
+                    v_m40c/sta.log'…                                            
+[00:48:55] VERBOSE  Logging subprocess to                           step.py:1340
+                    'runs/npu_r3/62-openroad-stapostpnr/nom_ss_1p08             
+                    v_125c/sta.log'…                                            
