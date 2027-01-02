@@ -2,9 +2,9 @@
 """mutants.py OUT : errors put into the three modules on purpose, M1 has to report each of them and
 for the right reason. OUT: folder in the file system of WSL, made if needed. JOBS = how many at once.
 The numbers are those of the spec, "故意改错"; letters are extra ones. Exit code 0: all caught."""
-import concurrent.futures, os, pathlib, re, shutil, subprocess, sys
-here = pathlib.Path(__file__).resolve().parent; rtl = here.parent.parent / 'rtl'
-out = pathlib.Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
+import pathlib, subprocess, sys
+here = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(here.parent))
+import mutate
 H, F, S = 'cdc_hand.sv', 'cdc_fifo.sv', 'cdc_sync.sv'
 # name, what, [(file, old, new)], what has to be reported
 M = [
@@ -40,30 +40,11 @@ M = [
  ('g',  'two stages in every synchroniser (only the run with the real one sees it)',
   [(S, 'STAGES = 3', 'STAGES = 2')], r'real, seed 1: .*data taken too early|real, seed 1: .*answer taken too early'),
 ]
-def make(name, edits):
-    d = out / f'm{name}'; shutil.rmtree(d, ignore_errors=True); shutil.copytree(rtl, d / 'rtl')
-    for f, a, b in edits:
-        p = d / 'rtl' / f; t = p.read_text(encoding='utf-8')
-        if t.count(a) != 1: sys.exit(f'mutant {name}: text found {t.count(a)} times in {f}: {a}')
-        p.write_text(t.replace(a, b), encoding='utf-8')
-    return d
-def run(name, edits):
-    d = make(name, edits)
-    r = subprocess.run(['bash', str(here / 'run.sh'), str(d / 'out'), '20000'], text=True, capture_output=True,
-                       env=dict(os.environ, RTL=str(d / 'rtl'), NOLINT='1', SEEDS='1 2 3'))
-    return r.returncode, r.stdout + r.stderr
-code, text = run('0', [])
-if code: print('BAD  the modules without an error do not pass\n' + text); sys.exit(1)
-print('ok   without an error: passes')
-missed = 0
-with concurrent.futures.ThreadPoolExecutor(int(os.environ.get('JOBS', '3'))) as ex:
-    for (name, what, edits, want), (code, text) in zip(M, ex.map(lambda m: run(m[0], m[2]), M)):
-        lines = [l for l in text.splitlines() if l.startswith('BAD')]
-        if code == 1 and any(re.search(want, l) for l in lines): print(f'ok   {name}: {what}: {len(lines)} of 4 runs, {next(l for l in lines if re.search(want, l))[5:120]}')
-        else: missed += 1; print(f'MISSED {name}: {what}: exit {code}, ' + ('; '.join(lines) or text[-200:]))
+missed = mutate.run_all(sys.argv[1], here / 'run.sh', '20000', M)
 # a missing stage has to be found in the source as well
-for name, edits in (('s1', [(S, 'STAGES = 3', 'STAGES = 2')]), ('s2', [(F, 'cdc_sync #(.W(AW+1)) u_r2w', 'cdc_sync #(.W(AW+1), .STAGES(2)) u_r2w')]), ('s3', [(S, '(* ASYNC_REG = "TRUE" *) ', '')])):
-    r = subprocess.run([sys.executable, str(here / 'check_stages.py'), str(make(name, edits) / 'rtl')], text=True, capture_output=True)
+C = (('s1', [(S, 'STAGES = 3', 'STAGES = 2')]), ('s2', [(F, 'cdc_sync #(.W(AW+1)) u_r2w', 'cdc_sync #(.W(AW+1), .STAGES(2)) u_r2w')]), ('s3', [(S, '(* ASYNC_REG = "TRUE" *) ', '')]))
+for name, edits in C:
+    r = subprocess.run([sys.executable, str(here / 'check_stages.py'), str(mutate.make(sys.argv[1], name, edits) / 'rtl')], text=True, capture_output=True)
     if r.returncode == 1 and 'BAD' in r.stdout: print(f'ok   {name}: check_stages.py: {r.stdout.strip()[5:]}')
     else: missed += 1; print(f'MISSED {name}: {r.stdout}{r.stderr}')
-print(f'{len(M) + 3 - missed} of {len(M) + 3} caught'); sys.exit(missed != 0)
+mutate.end(len(M) + len(C), missed)
