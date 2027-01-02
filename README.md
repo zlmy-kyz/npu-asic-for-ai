@@ -24,6 +24,7 @@
 | 缓存 v0 | 48 KB 片上缓存：激活 32 KB，权重 16 KB 边算边搬 | RTL 和仿真完成；后端和 NPU v0 一起做 |
 | NPU v0 | 整个 NPU：阵列和缓存加上控制器、后处理、DMA、寄存器 | RTL 和仿真完成，板上 100 MHz、200 张测试图和参考逐个相同；综合面积 2.765 mm²（SRAM 1.584），综合网表证明和 RTL 等价；布局布线停在详细布线之前，还没签核 |
 | SoC 集成 v0 | NPU 接进三发射 RISC-V SoC，只做 FPGA | 完成：PYNQ-Z2 上 100 MHz，NPU 在后台跑时 CoreMark 慢 9.5%；独立验收通过 |
+| SoC 多时钟 v1 | CPU 和 NPU 各用各的时钟，只做 FPGA | 进行中：试布线做完，CPU 定 155 MHz，NPU 100 MHz；正在写跨时钟的模块 |
 
 测试图都不是真照片，所以还没有准确率的数据。
 
@@ -66,6 +67,7 @@
   - `board/`、`fpga/`：PYNQ-Z2 的驱动、自检和上板步骤，Vivado 脚本
   - `flow/`、`scripts/`、`formal/`、`reports/`：流程配置、分析脚本、形式等价、综合到布线前的报告
 - `soc_v0/`：把 NPU 接进 RISC-V SoC 的规格、问题记录（ISSUES_soc_v0.md）、独立验收报告（验收报告_v0.md）。只放新写的和改过的文件，用 `setup.sh` 拼出完整的 SoC
+- `soc_v1/`：SoC 改成两个时钟的规格和问题记录（ISSUES_soc_v1.md），跨时钟模块也放这里
   - `rtl/`、`npu.patch`：转接和仲裁模块、新的顶层，对原来 SoC 的改动
   - `sw/`、`tools/`：C 驱动、测试和演示程序，电脑这边的上板工具
   - `tb/`、`sim/`、`logs/`：测试、仿真用的检查模块、仿真和上板的日志
