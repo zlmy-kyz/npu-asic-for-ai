@@ -1,0 +1,23 @@
+ok     without an error: npu_layers   1052942 cycles
+ok     without an error: npu_test     10814550 cycles
+ok     without an error: npu_err      1926341 cycles
+ok     without an error: npu_api      1623843 cycles
+ok     without an error: npu_mix      2634689 cycles
+ok     without an error: npu_irq      2057816 cycles
+ok     without an error: reset        2834588 cycles
+found  top: registers of the NPU at another address         npu_layers   tohost=0x3
+found  top: registers of the NPU only once                  npu_api      registers again every 256 bytes: WRONG
+found  top: NPU also answers at 0x10003000                  npu_api      other addresses: a write does nothing: WRONG
+found  top: interrupt of the NPU not connected              npu_irq      nobody 0, NPU 0, UART 10, both 10;
+found  top: interrupt of the UART not connected             npu_irq      nobody 0, NPU 10, UART 0, both 10;
+found  top: interrupts xor instead of or                    npu_irq      nobody 0, NPU 10, UART 10, both 0;
+found  top: Sobel sees the answers for the NPU              npu_mix      不同：参考
+found  top: NPU and npu_cdc never reset                     reset        in use before
+found  top: NPU may use half of the RAM only                npu_layers   layer 1: does not stop, status 19
+found  top: npu_top on the clock of the CPU                 npu_layers   does not stop
+found  top: npu_cdc thinks the NPU has the clock of the CPU npu_layers   the FIFO for read data is full
+found  npu_mem: 1024 requests in a row allowed              npu_mix      SOBEL: 33 requests in a row and the other one waits
+found  npu_cdc: one bit wrong beside the scores             npu_err      周期 1926341：结束后 RAM 不同
+found  npu_cdc: the interrupt goes off 40 cycles late       npu_irq      nobody 9
+found  npu_cdc: the write to RES_ADDR arrives twice         npu_test     npu_start
+15 errors, 0 not found
