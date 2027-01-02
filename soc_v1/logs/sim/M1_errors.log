@@ -1,0 +1,20 @@
+ok   without an error: passes
+ok   1w: the write counter crosses in binary instead of gray code: 4 of 4 runs, rand, seed 1: BAD  fifo: write counter moved more than one bit, at 109930 ps, epoch 1, periods 5549 and 10094 ps 
+ok   1r: the read counter crosses in binary instead of gray code: 4 of 4 runs, rand, seed 3: BAD  fifo: read counter moved more than one bit, at 366344 ps, epoch 1, periods 10000 and 6452 ps 
+ok   2: the FIFO is seen as not empty one edge early: 4 of 4 runs, rand, seed 2: BAD  fifo: data taken too early, at 711263 ps, epoch 1, periods 14757 and 13290 ps 
+ok   3: full is noticed one word late, the next one overwrites the first: 4 of 4 runs, rand, seed 1: BAD  fifo: holds more than it can, at 195230 ps, epoch 1, periods 5549 and 10094 ps 
+ok   5: the toggle moves one cycle before the data: 4 of 4 runs, rand, seed 1: BAD  hand: wrong word, at 40885125 ps, epoch 4, periods 14172 and 4070 ps 
+ok   6: the receiver takes the data one edge early: 4 of 4 runs, rand, seed 2: BAD  hand: data taken too early, at 1016933 ps, epoch 1, periods 14757 and 13290 ps 
+ok   7: one request is done twice: 4 of 4 runs, rand, seed 2: BAD  hand: a word came that was not sent, or twice, at 339143 ps, epoch 1, periods 14757 and 13290 ps 
+ok   a: the sender takes the answer one edge early: 4 of 4 runs, real, seed 1: BAD  hand: answer taken too early, at 187602 ps, epoch 1, periods 5549 and 10094 ps 
+ok   b: the sender does not wait for the answer: 4 of 4 runs, rand, seed 2: BAD  hand: s_done without a word taken, at 263184 ps, epoch 1, periods 14757 and 13290 ps BAD  hand: s_done and words do not match,
+ok   c: the answer does not stand still: 4 of 4 runs, rand, seed 1: BAD  hand: wrong answer, at 204246 ps, epoch 1, periods 5549 and 10094 ps 
+ok   d: the word is in the RAM one cycle after the counter says so: 4 of 4 runs, rand, seed 1: BAD  fifo: wrong word, at 40592085 ps, epoch 4, periods 14172 and 4070 ps 
+ok   e: a word that waits at the output is dropped: 4 of 4 runs, rand, seed 1: BAD  fifo: r_valid or r_data moved before r_ready, at 185136 ps, epoch 1, periods 5549 and 10094 ps 
+ok   f: the next word pushes out the one that waits: 4 of 4 runs, rand, seed 2: BAD  fifo: r_valid or r_data moved before r_ready, at 325853 ps, epoch 1, periods 14757 and 13290 ps BAD  fifo: wrong word, at 3258
+ok   g: two stages in every synchroniser (only the run with the real one sees it): 1 of 4 runs, real, seed 1: BAD  hand: answer taken too early, at 176506 ps, epoch 1, periods 5549 and 10094 ps 
+ok   s1: check_stages.py: cdc_sync.sv: the default of STAGES is not 3
+ok   s2: check_stages.py: cdc_fifo.sv: sets STAGES
+ok   s3: check_stages.py: cdc_sync.sv: ASYNC_REG is missing
+ok   s4: check_stages.py: cdc_rst.sv: not 3 stages
+18 of 18 caught

@@ -1,0 +1,298 @@
+--- /dev/null
++++ b/fpga/cdc_synth.xdc
+@@ -0,0 +1,4 @@
++# soc_v1：只在综合时用。综合时两个 FIFO 的 RAM 还不是真正的单元，pynq_z2.xdc 里从它的时钟脚写起的两条约束找不到对象，
++# 综合就会按 0.32 ns 去赶这些路径。这里按“另一个时钟到输出寄存器”写同样的 10 ns。综合完全部清掉，重读 pynq_z2.xdc
++set_max_delay -datapath_only -from [get_clocks -of_objects [get_pins u_pll_npu/CLKOUT0]] -to [get_cells {u_soc/u_cdc/u_wr/r_data_reg[*]}] 10.00
++set_max_delay -datapath_only -from [get_clocks -of_objects [get_pins u_mmcm/CLKOUT0]]    -to [get_cells {u_soc/u_cdc/u_rd/r_data_reg[*]}] 10.00
+--- a/fpga/flow.tcl
++++ b/fpga/flow.tcl
+@@ -32,9 +32,9 @@
+   }
+   read_verilog -sv [file join $AP_ROOT fpga fpga_top.sv]
+   foreach b {0 1 2 3} { read_mem [file join $AP_ROOT fpga init boot_b$b.mem] }
+-  read_xdc [file join $AP_ROOT fpga pynq_z2.xdc]
++  read_xdc [file join $AP_ROOT fpga pynq_z2.xdc]; read_xdc [file join $AP_ROOT fpga cdc_synth.xdc]
+   synth_design -top fpga_top -part $AP_PART -flatten_hierarchy rebuilt -directive $directive \
+-    -verilog_define ISSUE_W=$w -verilog_define TCM_INIT=1 -generic CLK_DIV8=$div8 -generic BAUD=$baud {*}$AP_SYNTH_EXTRA
++    -verilog_define ISSUE_W=$w -verilog_define TCM_INIT=1 -generic CLK_MUL8=64 -generic CLK_DIV8=$div8 -generic BAUD=$baud {*}$AP_SYNTH_EXTRA
+   write_checkpoint -force $AP_SYN
+   report_utilization -hierarchical -file [file join $AP_OUT util_synth_hier.rpt]
+   report_timing_summary -max_paths 20 -file [file join $AP_OUT timing_synth.rpt]
+--- a/fpga/fpga_top.sv
++++ b/fpga/fpga_top.sv
+@@ -1,7 +1,9 @@
+ // PYNQ-Z2 顶层：125MHz 输入时钟 → MMCM → CPU 时钟；串口接 40 针树莓派接口；BTN0 = 复位
+-// CPU 频率 = 8000 / CLK_DIV8 MHz（VCO 固定 1000MHz，输出分频 = CLK_DIV8 / 8）：80 → 100MHz，96 → 83.3MHz，72 → 111.1MHz
++// soc_v1：CPU 和 NPU 各用各的时钟。CPU 频率 = 125 × CLK_MUL8 / CLK_DIV8 MHz，CLK_DIV8 = 50 时 CLK_MUL8 每加 2 就是 5 MHz：62 → 155 MHz。
++// NPU 由单独的 PLL 产生，固定 100 MHz，CPU 换频率时不受影响
+ module fpga_top #(
+-  parameter int CLK_DIV8 = 80,
++  parameter int CLK_MUL8 = 62,
++  parameter int CLK_DIV8 = 50,
+   parameter int BAUD     = 921600
+ ) (
+   input  logic       clk125,
+@@ -11,27 +13,35 @@
+   output logic       uart_tx,                 // 40 针接口 37 脚，接 USB 转 TTL 模块的 RXD
+   input  logic       uart_rx                  // 40 针接口 35 脚，接 USB 转 TTL 模块的 TXD
+ );
+-  localparam logic [31:0] CLK_HZ = 32'(64'd8_000_000_000 / 64'(CLK_DIV8));
+-  logic fb, fb_b, clk_u, clk, locked;
++  localparam logic [31:0] CLK_HZ = 32'(64'd125_000_000 * 64'(CLK_MUL8) / 64'(CLK_DIV8));
++  logic fb, fb_b, clk_u, clk, locked_c;
++  logic fb_n, fb_nb, clk_npu_u, clk_npu, locked_n;
+   MMCME2_BASE #(
+-    .CLKIN1_PERIOD(8.0), .CLKFBOUT_MULT_F(8.0), .DIVCLK_DIVIDE(1), .CLKOUT0_DIVIDE_F(CLK_DIV8 / 8.0)
++    .CLKIN1_PERIOD(8.0), .CLKFBOUT_MULT_F(CLK_MUL8 / 8.0), .DIVCLK_DIVIDE(1), .CLKOUT0_DIVIDE_F(CLK_DIV8 / 8.0)
+   ) u_mmcm (
+     .CLKIN1(clk125), .CLKFBIN(fb_b), .CLKFBOUT(fb), .CLKFBOUTB(), .CLKOUT0(clk_u), .CLKOUT0B(),
+     .CLKOUT1(), .CLKOUT1B(), .CLKOUT2(), .CLKOUT2B(), .CLKOUT3(), .CLKOUT3B(), .CLKOUT4(), .CLKOUT5(), .CLKOUT6(),
+-    .LOCKED(locked), .PWRDWN(1'b0), .RST(1'b0));
++    .LOCKED(locked_c), .PWRDWN(1'b0), .RST(1'b0));
++  PLLE2_BASE #(
++    .CLKIN1_PERIOD(8.0), .CLKFBOUT_MULT(8), .DIVCLK_DIVIDE(1), .CLKOUT0_DIVIDE(10)
++  ) u_pll_npu (
++    .CLKIN1(clk125), .CLKFBIN(fb_nb), .CLKFBOUT(fb_n), .CLKOUT0(clk_npu_u), .CLKOUT1(), .CLKOUT2(), .CLKOUT3(), .CLKOUT4(), .CLKOUT5(),
++    .LOCKED(locked_n), .PWRDWN(1'b0), .RST(1'b0));
+   BUFG u_bfb (.I(fb), .O(fb_b));
+   BUFG u_bck (.I(clk_u), .O(clk));
++  BUFG u_bfb_npu (.I(fb_n), .O(fb_nb));
++  BUFG u_bck_npu (.I(clk_npu_u), .O(clk_npu));
+ 
+   // 复位：马上生效，在时钟沿上释放；再打一拍给大扇出用
+   (* ASYNC_REG = "TRUE" *) logic [3:0] rsync = '1;
+   logic rst = 1'b1;
+   logic arst;
+-  assign arst = btn[0] | ~locked;
++  assign arst = btn[0] | ~locked_c | ~locked_n;
+   always_ff @(posedge clk or posedge arst)
+     if (arst) rsync <= '1; else rsync <= {rsync[2:0], 1'b0};
+   always_ff @(posedge clk) rst <= rsync[3];
+ 
+   soc #(.CLK_HZ(CLK_HZ), .BAUD(BAUD)) u_soc (
+-    .clk, .rst, .uart_rxd(uart_rx), .uart_txd(uart_tx), .btn, .sw, .led,
++    .clk, .rst, .clk_npu, .uart_rxd(uart_rx), .uart_txd(uart_tx), .btn, .sw, .led,
+     .trc(), .trc_trap(), .trc_trap_pc(), .trc_trap_cause(), .trc_lwb(), .trc_lwb_rd(), .trc_lwb_data());
+ endmodule
+--- a/fpga/pynq_z2.xdc
++++ b/fpga/pynq_z2.xdc
+@@ -21,3 +21,41 @@
+ # 按键、开关、LED、串口都是慢速异步信号，里面有两级同步器，不做时序检查
+ set_false_path -from [get_ports {btn[*] sw[*] uart_rx}]
+ set_false_path -to   [get_ports {led[*] uart_tx}]
++
++# ---- soc_v1: CPU 和 NPU 两个时钟（soc_v1 规格“约束”一节）----
++# 两个时钟都来自 clk125，所以 Vivado 按两边最近的两个沿检查每一条跨时钟的路径：155 和 100 MHz 时只隔 0.32 ns。
++# 下面逐条写出每一组该怎么检查。漏写的、多出来的路径按 0.32 ns 检查，一定报违例，藏不住。
++# 不写 false path，也不写整个时钟对整个时钟。CPU 换频率时 6.45 跟着 CPU 的周期变（155 MHz 是 6.452 ns）
++
++# 1. 握手的翻转线，进同步器的第一级：一个 CPU 拍
++set_max_delay -datapath_only -from [get_cells u_soc/u_cdc/u_apb/s_tog_reg] -to [get_cells {u_soc/u_cdc/u_apb/u_req/s_reg[0]*}] 6.45
++set_max_delay -datapath_only -from [get_cells u_soc/u_cdc/u_apb/d_tog_reg] -to [get_cells {u_soc/u_cdc/u_apb/u_ack/s_reg[0]*}] 6.45
++set_max_delay -datapath_only -from [get_cells u_soc/u_cdc/u_req/s_tog_reg] -to [get_cells {u_soc/u_cdc/u_req/u_req/s_reg[0]*}] 6.45
++set_max_delay -datapath_only -from [get_cells u_soc/u_cdc/u_req/d_tog_reg] -to [get_cells {u_soc/u_cdc/u_req/u_ack/s_reg[0]*}] 6.45
++set_max_delay -datapath_only -from [get_cells u_soc/u_cdc/u_done/s_tog_reg] -to [get_cells {u_soc/u_cdc/u_done/u_req/s_reg[0]*}] 6.45
++set_max_delay -datapath_only -from [get_cells u_soc/u_cdc/u_done/d_tog_reg] -to [get_cells {u_soc/u_cdc/u_done/u_ack/s_reg[0]*}] 6.45
++# 2. 握手带的数据：收的一方至少等 3 个自己的周期才取
++set_max_delay -datapath_only -from [get_cells {u_soc/u_cdc/u_apb/s_hold_reg[*]}] -to [get_cells {u_soc/u_cdc/u_apb/d_data_reg[*]}] 10.00
++set_max_delay -datapath_only -from [get_cells {u_soc/u_cdc/u_req/s_hold_reg[*]}] -to [get_cells {u_soc/u_cdc/u_req/d_data_reg[*]}] 10.00
++set_max_delay -datapath_only -from [get_cells {u_soc/u_cdc/u_done/s_hold_reg[*]}] -to [get_cells {u_soc/u_cdc/u_done/d_data_reg[*]}] 10.00
++set_max_delay -datapath_only -from [get_cells {u_soc/u_cdc/u_apb/d_hold_reg[*]}] -to [get_cells {u_soc/u_cdc/u_apb/s_ret_reg[*]}] 10.00
++# 3. FIFO 的格雷码指针：一个 CPU 拍，而且各位到达的时间差也不超过一个 CPU 拍，不然收到的可能不是相邻的两个数
++set_max_delay -datapath_only -from [get_cells {u_soc/u_cdc/u_wr/w_gray_reg[*]}] -to [get_cells {u_soc/u_cdc/u_wr/u_w2r/s_reg[0]*}] 6.45
++set_bus_skew -from [get_cells {u_soc/u_cdc/u_wr/w_gray_reg[*]}] -to [get_cells {u_soc/u_cdc/u_wr/u_w2r/s_reg[0]*}] 6.45
++set_max_delay -datapath_only -from [get_cells {u_soc/u_cdc/u_wr/r_gray_reg[*]}] -to [get_cells {u_soc/u_cdc/u_wr/u_r2w/s_reg[0]*}] 6.45
++set_bus_skew -from [get_cells {u_soc/u_cdc/u_wr/r_gray_reg[*]}] -to [get_cells {u_soc/u_cdc/u_wr/u_r2w/s_reg[0]*}] 6.45
++set_max_delay -datapath_only -from [get_cells {u_soc/u_cdc/u_rd/w_gray_reg[*]}] -to [get_cells {u_soc/u_cdc/u_rd/u_w2r/s_reg[0]*}] 6.45
++set_bus_skew -from [get_cells {u_soc/u_cdc/u_rd/w_gray_reg[*]}] -to [get_cells {u_soc/u_cdc/u_rd/u_w2r/s_reg[0]*}] 6.45
++set_max_delay -datapath_only -from [get_cells {u_soc/u_cdc/u_rd/r_gray_reg[*]}] -to [get_cells {u_soc/u_cdc/u_rd/u_r2w/s_reg[0]*}] 6.45
++set_bus_skew -from [get_cells {u_soc/u_cdc/u_rd/r_gray_reg[*]}] -to [get_cells {u_soc/u_cdc/u_rd/u_r2w/s_reg[0]*}] 6.45
++# 4. FIFO 的数据，从分布式 RAM 到输出寄存器：至少等 3 个收方的周期。综合时 RAM 还没有这些脚，由 cdc_synth.xdc 代替
++set_max_delay -datapath_only -from [get_pins {u_soc/u_cdc/u_wr/mem_reg*/*/CLK}] -to [get_cells {u_soc/u_cdc/u_wr/r_data_reg[*]}] 10.00
++set_max_delay -datapath_only -from [get_pins {u_soc/u_cdc/u_rd/mem_reg*/*/CLK}] -to [get_cells {u_soc/u_cdc/u_rd/r_data_reg[*]}] 10.00
++# 5. 中断；复位和“已经出了复位”
++set_max_delay -datapath_only -from [get_cells u_soc/u_npu/u_regs/irq_reg] -to [get_cells {u_soc/u_cdc/u_irq/s_reg[0]*}] 6.45
++set_max_delay -datapath_only -from [get_cells u_soc/rst_cdc_reg] -to [get_cells {u_soc/u_cdc/u_n_up/s*_reg}] 6.45
++set_max_delay -datapath_only -from [get_cells u_soc/u_cdc/n_rst_n_reg] -to [get_cells {u_soc/u_cdc/u_c_up/s_reg[0]*}] 6.45
++
++# skew.tcl 的 7 级时钟要用 BUFGCTRL_X0Y16～18、20、28～31，NPU 的两个放开，免得占了它们的位置
++set_property LOC BUFGCTRL_X0Y24 [get_cells u_bck_npu]
++set_property LOC BUFGCTRL_X0Y25 [get_cells u_bfb_npu]
+--- a/fpga/skew.tcl
++++ b/fpga/skew.tcl
+@@ -103,6 +103,7 @@
+   foreach c [get_cells -hier -filter {REF_NAME =~ FD* || REF_NAME =~ DSP48* || REF_NAME =~ RAMB* || REF_NAME =~ RAMD* || REF_NAME =~ RAMS* || REF_NAME =~ SRL*}] {
+     set r [get_property REF_NAME $c]; set rg($c) [sk_region [get_property LOC $c]]
+     foreach p [get_pins -quiet -of_objects $c -filter $::SK_CLKPIN] {
++      if {![info exists lp($p)]} { continue }          ;# soc_v1：不在 CPU 的 7 级时钟上，是 NPU 的
+       set g [sk_group $p]; lappend gp($g) $p; set gt($g) $r; set lv($c) [expr {[info exists lp($p)] ? $lp($p) : 0}]
+     }
+   }
+@@ -137,6 +138,7 @@
+   foreach c [get_cells -hier -filter {REF_NAME =~ FD* || REF_NAME =~ DSP48* || REF_NAME =~ RAMB* || REF_NAME =~ RAMD* || REF_NAME =~ RAMS* || REF_NAME =~ SRL*}] {
+     set r [get_property REF_NAME $c]
+     foreach p [get_pins -quiet -of_objects $c -filter $::SK_CLKPIN] {
++      if {![info exists lp($p)]} { continue }          ;# soc_v1：不在 CPU 的 7 级时钟上，是 NPU 的，不许挪
+       set n [get_property LOC $c]
+       lappend sk_pins($n) $p; set lvl($n) [expr {[info exists lp($p)] ? $lp($p) : 0}]
+       if {[regexp {^(RAMD|RAMS|SRL)} $r]} { set fix($n) 1 }
+@@ -325,6 +327,8 @@
+   set v -99; regexp {得到 最差 ([-0-9.]+)} $m -> v; return $v
+ }
+ 
++# soc_v1：最差建立余量到 SK_GOAL 就停。0 = 原来的做法；按更高的频率压、做完再降到目标频率时，可以是负的
++if {![info exists SK_GOAL]} { set SK_GOAL 0.0 }
+ # 从 synth.dcp 开始布局布线，把最差的建立余量尽量往上推。目标周期可以比做得到的更紧，跑完用 ap_fmax 按实际余量定频率。
+ #   place   布局策略。Explore、ExtraPostPlacementOpt 比较好；ExtraTimingOpt 会让 Vivado 2019.2 崩溃
+ #   over    布局时多压的裕量（ns），布线前去掉。目标周期减去它，大约比做得到的紧 0.2 ns 最好，压过头反而更差
+@@ -385,13 +389,13 @@
+ proc sk_refine {directive rounds} {
+   global AP_OUT; set t0 [clock seconds]; set v0 -99; set stall 0
+   catch { close_project }; open_checkpoint [file join $AP_OUT try_$directive.dcp]; set_param general.maxThreads 8; sk_keep
+-  for {set k 1} {$k <= $rounds && $::sk_best < 0} {incr k} {
++  for {set k 1} {$k <= $rounds && $::sk_best < $::SK_GOAL} {incr k} {
+     # 甲：最差的一条尽量好。保持时间差一点就再量再排一次，不补布线（补布线会把建立弄差）
+     set v [sk_exact skew_r$k]; set f [file join $AP_OUT skew_r$k]
+     if {$v > $::sk_best+0.002} {
+       sk_apply $f.map; sk_keep; sk_note "  第 $k 轮甲：[sk_st]（[expr {[clock seconds]-$t0}] 秒）"
+       if {[ap_wns min] < 0 && [ap_wns min] > -0.1} { sk_exact skew_h$k; sk_apply [file join $AP_OUT skew_h$k].map; sk_keep; sk_note "    再排一次保持：[sk_st]" }
+-      if {$::sk_best >= 0} { break }
++      if {$::sk_best >= $::SK_GOAL} { break }
+       sk_measure $f.txt 0.7
+     }
+     # 乙：把不够的集中到少数几条，留给物理优化
+@@ -401,7 +405,7 @@
+     sk_note "  第 $k 轮乙：$a → [sk_st]（[expr {[clock seconds]-$t0}] 秒）"
+     set stall [expr {$v < $v0+0.004 ? $stall+1 : 0}]; if {$v > $v0} { set v0 $v }; if {$stall >= 2} { break }
+   }
+-  foreach k {1 2 3} { if {$::sk_best >= 0} { break }
++  foreach k {1 2 3} { if {$::sk_best >= $::SK_GOAL} { break }
+     sk_exact skew_z$k; sk_apply [file join $AP_OUT skew_z$k].map; set b $::sk_best; sk_keep; sk_note "  收尾第 $k 次：[sk_st]"
+     if {[ap_wns min] >= 0 && $::sk_best <= $b+0.002} { break }
+   }
+@@ -417,7 +421,7 @@
+   foreach d $routes {
+     set v [expr {[info exists tried($d)] ? $tried($d) : [sk_try $d]}]
+     if {$T-$v > $giveup || $v < $::sk_best-0.05} { sk_note "$d 预计只有 [format %.3f [expr {$T-$v}]] ns，不接着优化"; continue }
+-    sk_refine $d $rounds; if {$::sk_best >= 0} { break }
++    sk_refine $d $rounds; if {$::sk_best >= $::SK_GOAL} { break }
+   }
+   if {$::sk_best < -50} { sk_note "== 没有做出能用的结果（[expr {[clock seconds]-$t0}] 秒）"; return 99 }
+   # 换回最好的一次
+--- a/sim/build.sh
++++ b/sim/build.sh
+@@ -1,4 +1,5 @@
+ #!/bin/bash
++# soc_v1: with the synchroniser that is now and then one cycle late (sim/cdc_sync_rand.sv); SYNC=real: the real one
+ # 编译仿真程序：sim/build.sh [发射宽度 2|3] [trace]   输出 build/sim_w<宽度>[_trace]/Vsoc
+ set -eo pipefail
+ cd "$(dirname "$0")/.."
+@@ -6,6 +7,7 @@
+ D=build/sim_w$IW${T:+_trace}; mkdir -p $D
+ rm -f $D/Vsoc                                      # 编译失败时绝不能留下旧程序
+ RTL="rtl/core/rv_pkg.sv $(ls rtl/core/*.sv | grep -v rv_pkg) $(ls rtl/soc/*.sv rtl/nice/*.sv rtl/npu/*.sv) sim/npu_snoop.sv"
++if [ "${SYNC:-}" = real ]; then sed '/^module cdc_sync/,$d' sim/cdc_sync_rand.sv > $D/cdc_tb.sv; RTL="$D/cdc_tb.sv $RTL"; else RTL="sim/cdc_sync_rand.sv ${RTL/rtl\/soc\/cdc_sync.sv/}"; fi
+ verilator --cc --exe --top-module soc -DISSUE_W=$IW +1800-2017ext+sv \
+   -O3 --x-assign fast --x-initial unique --noassert -Wall -Wno-fatal -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM -Wno-DECLFILENAME -Wno-UNOPTFLAT -Wno-IMPORTSTAR -Wno-PINCONNECTEMPTY -Wno-BLKSEQ -Wno-VARHIDDEN \
+   -GBAUD=6250000 ${T:+--trace -CFLAGS -DTRACE} -CFLAGS "-O2 -std=c++17 -DISSUE_W=$IW" --Mdir $D $RTL $PWD/sim/tb.cpp
+--- a/sim/build_board.sh
++++ b/sim/build_board.sh
+@@ -2,10 +2,11 @@
+ # 整板仿真（只能在 Linux / WSL 下跑）：sim/build_board.sh [发射宽度]，然后运行 build/board/run.sh，第一行打印虚拟串口的名字
+ set -eo pipefail
+ cd "$(dirname "$0")/.."
++# soc_v1: 155 MHz / 9687500 = 16 cycles per bit, as tb_board.cpp has them
+ IW=${1:-3}; D=build/board; mkdir -p $D; rm -f $D/Vfpga_top
+ RTL="rtl/core/rv_pkg.sv $(ls rtl/core/*.sv | grep -v rv_pkg) $(ls rtl/soc/*.sv rtl/nice/*.sv rtl/npu/*.sv) fpga/fpga_top.sv sim/xilinx_stub.sv"
+ verilator --cc --exe --top-module fpga_top -DISSUE_W=$IW -DTCM_INIT +1800-2017ext+sv -O3 --x-assign fast --x-initial fast --noassert -Wno-fatal -Wno-lint -Wno-style -Wno-UNOPTFLAT -Wno-MULTIDRIVEN \
+-  -GBAUD=6250000 -CFLAGS "-O2 -std=c++17" --Mdir $D $RTL $PWD/sim/tb_board.cpp
++  -GBAUD=9687500 -CFLAGS "-O2 -std=c++17" --Mdir $D $RTL $PWD/sim/tb_board.cpp
+ make -C $D -f Vfpga_top.mk -j "$(nproc)" > $D/make.log 2>&1 || { grep -iE "error" $D/make.log | head; exit 1; }
+ cp fpga/init/*.mem $D/; printf '#!/bin/bash\ncd "$(dirname "$0")" && exec ./Vfpga_top\n' > $D/run.sh; chmod +x $D/run.sh
+ echo "已生成 $D/run.sh"
+--- a/sim/tb.cpp
++++ b/sim/tb.cpp
+@@ -19,6 +19,11 @@
+ extern "C" void npu_count(int k) { npu_n[k]++; }
+ extern "C" void npu_most(int k, int v) { if (v > npu_m[k]) npu_m[k] = v; }
+ extern "C" void npu_rest(int v) { npu_at_rest = v; }
++// soc_v1: two clocks that know nothing of each other. CLK=cpu:npu, periods in fs; without it 155 and 100 MHz.
++// Everything in this file still counts cycles of the CPU. A signal may come to the other clock up to
++// cdc_window() ps late: a little less than the shorter period
++static uint64_t per_c = 6451613, per_n = 10000000;
++extern "C" int cdc_window() { return int(std::min(per_c, per_n) / 1000) - 1; }
+ #include <deque>
+ #include <memory>
+ #ifndef ISSUE_W
+@@ -35,7 +40,8 @@
+   for (int i = 1; i < argc; i++) { std::string a = argv[i];
+     if (a == "--max") maxc = strtoull(argv[++i], 0, 0); else if (a == "--rx") rxf = argv[++i]; else if (a == "--vcd") vcd = argv[++i]; else if (a == "-q") quiet = true; else if (a == "--reset-at") rstat = strtoull(argv[++i], 0, 0);      // reset in the middle, needs --nocheck
+     else if (a == "--nocheck") nocheck = true; else if (a == "--boot") boot = true; else if (a == "--stat") stat = true; else if (a == "--stop-fetch-fault") stopff = true; else if (a == "--watch") watch = atoi(argv[++i]); else elf = a; }
+-  auto ctx = std::make_unique<VerilatedContext>(); if (const char* x = getenv("XSEED")) { ctx->randReset(2); ctx->randSeed(atoi(x)); }      // registers start with random values
++  auto ctx = std::make_unique<VerilatedContext>(); if (const char* x = getenv("XSEED")) { ctx->randReset(2); ctx->randSeed(atoi(x)); } else ctx->randSeed(1);      // registers start with random values
++  if (const char* x = getenv("CLK")) if (sscanf(x, "%lu:%lu", &per_c, &per_n) != 2 || per_c < 2000000 || per_n < per_c) { printf("CLK=%s: the CPU must not be slower than the NPU\n", x); return 2; }
+   auto dut = std::make_unique<Vsoc>(ctx.get());
+   Iss iss(256 << 10); NiceModel nm; iss.nice = [&](Iss& s, Commit& c, uint32_t i, uint32_t a, uint32_t b, uint32_t& r) { return nm.exec(s, c, i, a, b, r); };
+   Elf e; uint32_t tohost = 0;
+@@ -48,23 +54,31 @@
+   VerilatedVcdC* tf = nullptr; if (!vcd.empty()) { ctx->traceEverOn(true); tf = new VerilatedVcdC; dut->trace(tf, 99); tf->open(vcd.c_str()); }
+ #endif
+   std::deque<uint8_t> rx; if (!rxf.empty()) { FILE* f = fopen(rxf.c_str(), "rb"); int c; while (f && (c = fgetc(f)) != EOF) rx.push_back(c); if (f) fclose(f); }
+-  dut->clk = 0; dut->rst = 1; dut->uart_rxd = 1; dut->btn = 0; dut->sw = 0;
+-  uint64_t cyc = 0, ninst = 0, last = 0, t = 0; int code = -1; int tail = 0; bool fail = false;
++  // the first edge of the NPU comes at a random moment of its period
++  const char* xs = getenv("XSEED"); uint64_t now = per_n, tn = now + (xs ? strtoull(xs, 0, 0) + 1 : 1) * 6180339887ull % per_n;
++  auto edge = [&](uint64_t at, int v, int r) {         // the clock of the CPU goes to v at the time at, with rst = r; before that the edges of the NPU that come first
++    for (; tn < at; tn += per_n / 2) {
++      ctx->time(tn / 1000); dut->clk_npu = !dut->clk_npu; dut->eval();
++#ifdef TRACE
++      if (tf) tf->dump(ctx->time());
++#endif
++    }
++    if (tn == at) { dut->clk_npu = !dut->clk_npu; tn += per_n / 2; }
++    ctx->time(at / 1000); dut->rst = r; dut->clk = v; dut->eval();
++#ifdef TRACE
++    if (tf) tf->dump(ctx->time());
++#endif
++  };
++  dut->clk = 0; dut->clk_npu = 0; dut->rst = 1; dut->uart_rxd = 1; dut->btn = 0; dut->sw = 0;
++  uint64_t cyc = 0, ninst = 0, last = 0; int code = -1; int tail = 0; bool fail = false;
+   int txs = 0, txc = 0; uint8_t txb = 0; int rxs = 0, rxc = 4000; uint16_t rxsh = 0; uint64_t hist[ISSUE_W + 1]{};
+   std::deque<std::string> log; bool inject[32]{}; std::deque<uint32_t> recent;                 // 最近 8 个 store 的地址：结束时可能还在写缓冲里
+   auto err = [&](const std::string& m) { if (!fail) { for (auto& l : log) printf("%s\n", l.c_str()); printf("周期 %llu：%s\n", (unsigned long long)cyc, m.c_str()); } fail = true; };
+   char b[400];
+   const int TW = 1 + 32 + 32 + 1 + 5 + 32 + 1 + 1 + 32 + 32 + 4;
+   while (!fail && tail < 200) {
+-    dut->rst = cyc < 5 || (rstat && cyc >= rstat && cyc < rstat + 5); dut->clk = 1; dut->eval();
+-#ifdef TRACE
+-    if (tf) tf->dump(t++);
+-#endif
+-    dut->clk = 0; dut->eval();
+-#ifdef TRACE
+-    if (tf) tf->dump(t++);
+-#endif
+-    cyc++;
++    const int r = cyc < 5 || (rstat && cyc >= rstat && cyc < rstat + 5);
++    edge(now, 1, r); edge(now + per_c / 2, 0, r); now += per_c; cyc++;
+     if (cyc == 4) for (uint32_t i = 0; i < 16384; i++) { uint32_t w[4]; memcpy(w, &iss.ram[i * 16], 16); BANK(0)[i] = w[0]; BANK(1)[i] = w[1]; BANK(2)[i] = w[2]; BANK(3)[i] = w[3]; }      // again, see zero_x0 in npu_snoop.sv
+     if (cyc <= 6) continue;
+     // ---- 串口模型 ----
+--- a/sim/xilinx_stub.sv
++++ b/sim/xilinx_stub.sv
+@@ -7,4 +7,15 @@
+   assign {CLKFBOUTB, CLKOUT0B, CLKOUT1, CLKOUT1B, CLKOUT2, CLKOUT2B, CLKOUT3, CLKOUT3B, CLKOUT4, CLKOUT5, CLKOUT6} = '0;
+   always_ff @(posedge CLKIN1) if (!n[4]) n <= n + 1'b1;
+ endmodule
++// soc_v1: the clock of the NPU, 100 MHz next to 155. Its edges fall on edges of CLKIN1, which stands for the
++// clock of the CPU here, so the pattern repeats; clocks that slide past each other are for sim/tb.cpp
++module PLLE2_BASE #(parameter real CLKIN1_PERIOD = 0, parameter int CLKFBOUT_MULT = 5, DIVCLK_DIVIDE = 1, CLKOUT0_DIVIDE = 1) (
++  input logic CLKIN1, CLKFBIN, PWRDWN, RST, output logic CLKFBOUT, CLKOUT0, CLKOUT1, CLKOUT2, CLKOUT3, CLKOUT4, CLKOUT5, LOCKED);
++  logic [5:0] n = '0;
++  logic [7:0] a = '0;
++  assign CLKFBOUT = CLKIN1; assign LOCKED = n[5]; assign {CLKOUT1, CLKOUT2, CLKOUT3, CLKOUT4, CLKOUT5} = '0;
++  initial CLKOUT0 = 1'b0;
++  always @(CLKIN1) if (a >= 8'd55) begin a = a - 8'd55; CLKOUT0 = !CLKOUT0; end else a = a + 8'd100;
++  always_ff @(posedge CLKIN1) if (!n[5]) n <= n + 1'b1;
++endmodule
+ module BUFG (input logic I, output logic O); assign O = I; endmodule

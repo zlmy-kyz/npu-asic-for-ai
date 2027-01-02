@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# run_all.sh OUT : everything of soc_v1 that runs in simulation, in WSL. So far steps 2 and 3: M1, the
-# crossing modules alone, M2 to M4, npu_cdc with the real npu_mem, and the errors put in on purpose
-# for both. OUT: new folder, in the file system of WSL. About 2 minutes. Output of each part in
-# OUT/*.log. Exit code 0: all passed.
+# run_all.sh OUT : everything of soc_v1 that runs in simulation, in WSL: M1, the crossing modules
+# alone; M2 to M4, npu_cdc with the real npu_mem; M5 and M6, the whole SoC; and the errors put in on
+# purpose for each. OUT: new folder, in the file system of WSL. About 8 minutes with 24 threads.
+# Output of each part in OUT/*.log. Exit code 0: all passed.
 set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd); out=${1:?usage: run_all.sh OUT}
 [ ! -e "$out" ] || { echo "$out is already there"; exit 1; }
@@ -17,6 +17,10 @@ part M1 bash "$here/cdc/run.sh" "$out/m1" & pids+=($!)
 part M1_errors env JOBS=2 python3 "$here/cdc/mutants.py" "$out/m1_errors" & pids+=($!)
 part M2-M4_errors env JOBS=3 python3 "$here/ncdc/mutants.py" "$out/m2_errors" & pids+=($!)
 for p in "${pids[@]}"; do wait "$p" || bad=1; done
-part M2-M4 bash "$here/ncdc/run.sh" "$out/m2" || bad=1      # by itself, it fills all cores
+# by themselves, they fill all cores
+part M2-M4 bash "$here/ncdc/run.sh" "$out/m2" || bad=1
+if part M5-M6 env JOBS="${JOBS:-22}" bash "$here/soc/run.sh" "$out/soc"; then
+  part M5-M6_errors env JOBS="${JOBS:-22}" python3 "$here/soc/mutants.py" "$out/soc" || bad=1
+else bad=1; fi
 if [ $bad = 0 ]; then echo "ALL PASS"; else echo "FAILED"; fi
 exit $bad

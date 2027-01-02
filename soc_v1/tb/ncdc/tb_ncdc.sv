@@ -16,7 +16,7 @@ module tb_ncdc;
   localparam int FIRST = 16, ACCESS = 20, BACK = 30;       // limits of the spec: NPU cycles, CPU cycles, CPU cycles
 
   // ---- clocks: CPU never slower than the NPU ----
-  logic c = 0, k = 0, rst = 1;
+  logic c = 0, k = 0, rst = 0;
   int pc = 6452, pk = 10000, jit = 0, epoch = 0, mode = 0, steady = 0, pr = 1000, pw = 1000, pb = 0, ps = 1000, n = 100000;
   bit direct = 1;                                          // nobody else on the channel
   wire real_f = pc == 6452 && pk == 10000;                 // 155 / 100 MHz: only here the cycles are measured
@@ -311,6 +311,9 @@ module tb_ncdc;
   always @(posedge n_rst_n) if ($time > 1 && edges < 8) bad($sformatf("the NPU had only %0d cycles of reset", edges));
   always @(posedge dut.c_rst_n) if ($time > 1 && !n_rst_n) bad("the half of the CPU is back before the NPU");
   initial begin
+    // an asynchronous reset is a level for a real register, for the simulator it starts with an edge. At
+    // power-up the registers are random here: without the edge they would stay so up to the first clock
+    #1 rst = 1;
     repeat (5) @(posedge c);
     rst <= 0;
     forever begin

@@ -22,8 +22,11 @@ module cdc_fifo #(
   output logic [W-1:0] r_data
 );
   (* ram_style = "distributed" *) logic [W-1:0] mem [2**AW];
-  logic [AW:0] w_cnt, w_next, w_gray, w_seen;       // one bit more than the address: full and empty differ
-  logic [AW:0] r_cnt, r_next, r_gray, r_seen;       // w_seen: r_gray seen from w_clk; r_seen: w_gray seen from r_clk
+  logic [AW:0] w_cnt, w_next, w_seen;               // one bit more than the address: full and empty differ
+  logic [AW:0] r_cnt, r_next, r_seen;               // w_seen: r_gray seen from w_clk; r_seen: w_gray seen from r_clk
+  // keep: the top bit is the same as in the binary counter and would be merged with it; the
+  // constraints find the registers by name
+  (* keep = "true" *) logic [AW:0] w_gray, r_gray;
   logic        w_full, push, pop;
 
   function automatic logic [AW:0] gray(input logic [AW:0] x);

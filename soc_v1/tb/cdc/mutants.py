@@ -42,7 +42,8 @@ M = [
 ]
 missed = mutate.run_all(sys.argv[1], here / 'run.sh', '20000', M)
 # a missing stage has to be found in the source as well
-C = (('s1', [(S, 'STAGES = 3', 'STAGES = 2')]), ('s2', [(F, 'cdc_sync #(.W(AW+1)) u_r2w', 'cdc_sync #(.W(AW+1), .STAGES(2)) u_r2w')]), ('s3', [(S, '(* ASYNC_REG = "TRUE" *) ', '')]))
+C = (('s1', [(S, 'STAGES = 3', 'STAGES = 2')]), ('s2', [(F, 'cdc_sync #(.W(AW+1)) u_r2w', 'cdc_sync #(.W(AW+1), .STAGES(2)) u_r2w')]), ('s3', [(S, '(* ASYNC_REG = "TRUE" *) ', '')]),
+     ('s4', [('cdc_rst.sv', 'assign up = s2;', 'assign up = s1;')]))
 for name, edits in C:
     r = subprocess.run([sys.executable, str(here / 'check_stages.py'), str(mutate.make(sys.argv[1], name, edits) / 'rtl')], text=True, capture_output=True)
     if r.returncode == 1 and 'BAD' in r.stdout: print(f'ok   {name}: check_stages.py: {r.stdout.strip()[5:]}')

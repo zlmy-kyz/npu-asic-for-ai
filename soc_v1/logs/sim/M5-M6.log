@@ -1,0 +1,116 @@
+SoC with two clocks in /tmp/all/soc
+ok   no new warning
+ok   check_rtl
+ok   S1_random                随机测试（发射宽度 3）：300/300 通过，共比对 1447988 条指令
+ok   M6_slide_layers          layer 11: 10 words, 0 bytes wrong
+ok   M6_160_110_layers        layer 11: 10 words, 0 bytes wrong
+ok   M6_135_100_layers        layer 11: 10 words, 0 bytes wrong
+ok   M6_160_100_layers        layer 11: 10 words, 0 bytes wrong
+ok   M6_135_100_irq           interrupts: NPU 15, UART 1403 (both at once 11), timer 396, without a reason 0
+ok   M6_160_110_irq           interrupts: NPU 15, UART 1377 (both at once 11), timer 435, without a reason 0
+ok   M6_160_100_irq           interrupts: NPU 15, UART 1344 (both at once 11), timer 478, without a reason 0
+ok   M6_135_100_mix           320 x 24: 25 Sobel runs, 0 words different; 3878 cycles alone, at most 5654 with the NPU; 0 images wrong
+ok   M6_160_110_mix           320 x 24: 27 Sobel runs, 0 words different; 3879 cycles alone, at most 5408 with the NPU; 0 images wrong
+ok   S1_riscv                 riscv-tests（发射宽度 3）：93/93 通过；跳过 3 个：rv32ui/ma_data（要求硬件支持不对齐访存；这个核按�
+ok   M6_slide_irq             interrupts: NPU 15, UART 1366 (both at once 11), timer 303, without a reason 0
+ok   S1_hello                 PASS  tohost=0x1  周期 28515  指令 12547  IPC 0.440
+ok   S1_echo                  PASS  tohost=0x1  周期 13214  指令 10118  IPC 0.766
+ok   S1_same_bytes            the same bytes as without the NPU: hello irq_test echo sobel ctest coremark_sim coremark bootloader
+ok   M6_160_100_mix           320 x 24: 30 Sobel runs, 0 words different; 3879 cycles alone, at most 6701 with the NPU; 0 images wrong
+ok   M6_slide_mix             320 x 24: 18 Sobel runs, 0 words different; 3878 cycles alone, at most 5974 with the NPU; 0 images wrong
+ok   real_npu_irq             interrupts: NPU 15, UART 1376 (both at once 11), timer 459, without a reason 0
+ok   S1_irq_test              PASS  tohost=0x1  周期 794588  指令 254922  IPC 0.321
+ok   real_npu_mix             320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5321 with the NPU; 0 images wrong
+ok   S7_hello                 [npu behind it: 2 images, 0 wrong]
+ok   S1_coremark              PASS  tohost=0x1  周期 1820227  指令 3019892  IPC 1.659
+ok   S7_ctest                 [npu behind it: 3 images, 0 wrong]
+ok   S4_npu_api               PASS  tohost=0x1  周期 1623843  指令 478882  IPC 0.295
+ok   S4_npu_err               PASS  tohost=0x1  周期 1926341  指令 307153  IPC 0.159
+ok   S7_coremark              [npu behind it: 8 images, 0 wrong]
+ok   S6_npu_demo              demo: 3 pictures, all right
+ok   S10_npu_reboot           ended 25 times with the NPU at work
+ok   S10_board                PASS
+ok   S9_npu_irq               interrupts: NPU 15, UART 1353 (both at once 11), timer 457, without a reason 0
+ok   S8_npu_mix               320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5340 with the NPU; 0 images wrong
+ok   S6_npu_demo_start1       demo: 3 pictures, all right
+ok   S7_coremark_start1       [npu behind it: 8 images, 0 wrong]
+ok   S7_hello_start1          [npu behind it: 2 images, 0 wrong]
+ok   S7_ctest_start1          [npu behind it: 3 images, 0 wrong]
+ok   M6_slide_test            32 photos, 0 wrong, 202179 to 202242 cycles
+ok   S6_npu_demo_start2       demo: 3 pictures, all right
+ok   S4_npu_api_start1        PASS  tohost=0x1  周期 1623798  指令 478789  IPC 0.295
+ok   S4_npu_err_start1        PASS  tohost=0x1  周期 1926236  指令 306992  IPC 0.159
+ok   S7_coremark_start2       [npu behind it: 8 images, 0 wrong]
+ok   S7_hello_start2          [npu behind it: 2 images, 0 wrong]
+ok   S7_ctest_start2          [npu behind it: 3 images, 0 wrong]
+ok   S10_npu_reboot_start1    ended 25 times with the NPU at work
+ok   S4_npu_api_start2        PASS  tohost=0x1  周期 1623866  指令 478996  IPC 0.295
+ok   S10_npu_reboot_start2    ended 25 times with the NPU at work
+ok   S7_hello_start3          [npu behind it: 2 images, 0 wrong]
+ok   S1_sobel                 PASS  tohost=0x1  周期 7501951  指令 11230404  IPC 1.497
+ok   S7_ctest_start3          [npu behind it: 3 images, 0 wrong]
+ok   S4_npu_err_start2        PASS  tohost=0x1  周期 1926362  指令 307036  IPC 0.159
+ok   M6_135_100_test          32 photos, 0 wrong, 201997 to 202049 cycles
+ok   S4_npu_err_start3        PASS  tohost=0x1  周期 1926360  指令 307083  IPC 0.159
+ok   S4_npu_api_start3        PASS  tohost=0x1  周期 1623872  指令 478775  IPC 0.295
+ok   S10_npu_reboot_start3    ended 25 times with the NPU at work
+ok   M6_160_110_test          32 photos, 0 wrong, 201970 to 202020 cycles
+ok   S5_layers_start1         layer 11: 10 words, 0 bytes wrong
+ok   S5_layers_start2         layer 11: 10 words, 0 bytes wrong
+ok   S6_npu_test              32 photos, 0 wrong, 201949 to 202003 cycles
+ok   S5_layers_start3         layer 11: 10 words, 0 bytes wrong
+ok   M6_160_100_test          32 photos, 0 wrong, 201941 to 201993 cycles
+ok   S5_layers_start4         layer 11: 10 words, 0 bytes wrong
+ok   S9_npu_irq_start1        interrupts: NPU 15, UART 1356 (both at once 11), timer 459, without a reason 0
+ok   S5_layers_start5         layer 11: 10 words, 0 bytes wrong
+ok   S9_npu_irq_start2        interrupts: NPU 15, UART 1348 (both at once 11), timer 459, without a reason 0
+ok   S8_npu_mix_start1        320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5334 with the NPU; 0 images wrong
+ok   S9_npu_irq_start3        interrupts: NPU 15, UART 1352 (both at once 11), timer 457, without a reason 0
+ok   S8_npu_mix_start2        320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5317 with the NPU; 0 images wrong
+ok   S9_npu_irq_start4        interrupts: NPU 15, UART 1348 (both at once 11), timer 458, without a reason 0
+ok   S8_npu_mix_start3        320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5335 with the NPU; 0 images wrong
+ok   S8_npu_mix_start4        320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5333 with the NPU; 0 images wrong
+ok   S9_npu_irq_start5        interrupts: NPU 15, UART 1355 (both at once 11), timer 458, without a reason 0
+ok   S8_npu_mix_start5        320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5337 with the NPU; 0 images wrong
+ok   S10_reset_12779          320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5327 with the NPU; 0 images wrong
+ok   S10_reset_24116          320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5333 with the NPU; 0 images wrong
+ok   S10_reset_43011          320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5340 with the NPU; 0 images wrong
+ok   S10_reset_69464          320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5335 with the NPU; 0 images wrong
+ok   S10_reset_103475         320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5341 with the NPU; 0 images wrong
+ok   S10_reset_145044         320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5331 with the NPU; 0 images wrong
+ok   S10_reset_194171         320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5317 with the NPU; 0 images wrong
+ok   S10_reset_250856         320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5330 with the NPU; 0 images wrong
+ok   S6_npu_test_start1       32 photos, 0 wrong, 201946 to 202001 cycles
+ok   S10_reset_315099         320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5315 with the NPU; 0 images wrong
+ok   S6_npu_test_start2       32 photos, 0 wrong, 201948 to 202004 cycles
+ok   S10_reset_386900         320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5334 with the NPU; 0 images wrong
+ok   S10_reset_466259         320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5333 with the NPU; 0 images wrong
+ok   S10_reset_553176         320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5315 with the NPU; 0 images wrong
+ok   S1_ctest                 自写 C 测试（发射宽度 3）：全部一致，每份输出 328 字节
+ok   S10_reset_647651         320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5314 with the NPU; 0 images wrong
+ok   S10_reset_749684         320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5333 with the NPU; 0 images wrong
+ok   S10_reset_859275         320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5325 with the NPU; 0 images wrong
+ok   S10_reset_976424         320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5333 with the NPU; 0 images wrong
+ok   S10_reset_923003_start1  320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5325 with the NPU; 0 images wrong
+ok   S10_reset_1056006_start2 320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5337 with the NPU; 0 images wrong
+ok   S10_reset_1189009_start3 320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5329 with the NPU; 0 images wrong
+ok   S10_reset_1322012_start4 320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5317 with the NPU; 0 images wrong
+ok   S10_reset_1455015_start5 320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5321 with the NPU; 0 images wrong
+ok   S10_reset_1588018_start6 320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5340 with the NPU; 0 images wrong
+ok   S10_reset_1721021_start7 320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5328 with the NPU; 0 images wrong
+ok   S10_reset_1854024_start8 320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5321 with the NPU; 0 images wrong
+ok   an image takes at most 202242 cycles of the NPU
+ok   S7 CoreMark: the same checksums
+ok   S7 C test: the same output as on the PC
+32 photos, 0 wrong, 201949 to 202003 cycles
+CPU at the same time: 77192 cycles instead of 72871, 8 rounds, 0 different
+64 x 64: 108 Sobel runs, 0 words different; 2127 cycles alone, at most 4299 with the NPU; 0 images wrong
+320 x 24: 29 Sobel runs, 0 words different; 3879 cycles alone, at most 5340 with the NPU; 0 images wrong
+NPU: 127437 accesses to the RAM, 32062 cycles with the Sobel waiting as well; most requests in a row while the other one waits: Sobel 32, NPU 32; Sobel stopped by the limit 468 times
+both pending, 10 times: line on for nobody 0, NPU 10, UART 10, both 10; served together 10
+interrupt of the NPU off: ok
+interrupts: NPU 15, UART 1353 (both at once 11), timer 457, without a reason 0
+images 5, wrong 0; bytes 3000, wrong 0, overflow 0; rounds 16, different 0
+CoreMark/MHz, S1: 7.238
+CoreMark/MHz, S7: 6.804
+PASS
