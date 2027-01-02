@@ -68,16 +68,19 @@ module npu_cdc (
   // they go back to 0, nobody looks. Then the half of the NPU comes out first, 11 edges of clk_npu
   // after rst (3 in the synchroniser, 8 more), npu_top one later, and the half of the CPU when it
   // has seen that. Until then an access to the registers waits in u_apb.
-  logic       n_up, h_rst_n, c_up, c_rst_n;         // h_rst_n, c_rst_n: reset of the two halves
+  // Only the synchroniser sees rst itself; the registers behind it are reset by its output, which
+  // falls with rst and rises with clk_npu.
+  logic       n_up, c_up, c_rst_n;                  // c_rst_n: reset of the half of the CPU
+  (* keep = "true" *) logic h_rst_n;                // of the half of the NPU. keep: not merged with n_hold[7]
   logic [7:0] n_hold;                               // n_hold[7] goes up together with h_rst_n
-  cdc_sync u_n_up (.clk(clk_npu), .rst_n(!rst), .d(1'b1), .q(n_up));
-  always_ff @(posedge clk_npu or posedge rst)
-    if (rst) begin
+  cdc_rst u_n_up (.clk(clk_npu), .rst, .up(n_up));
+  always_ff @(posedge clk_npu or negedge n_up)
+    if (!n_up) begin
       n_hold  <= '0;
       h_rst_n <= 1'b0;
       n_rst_n <= 1'b0;
     end else begin
-      n_hold  <= {n_hold[6:0], n_up};
+      n_hold  <= {n_hold[6:0], 1'b1};
       h_rst_n <= n_hold[6];
       n_rst_n <= n_hold[7];
     end

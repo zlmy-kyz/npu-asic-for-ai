@@ -1,15 +1,15 @@
 ok   without an error: passes
 ok   4: m_rerr does not go along with its word: 4 of 4 runs, rand, seed 2: BAD  m_rerr is 1 with word 0 of address 80019500, at 539808 ps, epoch 1, periods 6250 and 9091 ps
-ok   8: m_wdone goes straight across: 4 of 4 runs, rand, seed 3: BAD  m_werr is 0 for address 90b4b788, at 709047 ps, epoch 1, periods 6452 and 10000 ps
+ok   8: m_wdone goes straight across: 4 of 4 runs, rand, seed 2: BAD  m_werr is 1 for address 80012a48, at 866954 ps, epoch 1, periods 6250 and 9091 ps
 ok   9: m_wdone is two cycles long at the NPU: 4 of 4 runs, rand, seed 3: BAD  m_wdone at the wrong time, or twice, at 769025 ps, epoch 1, periods 6452 and 10000 ps
-ok   10: m_werr does not arrive: 4 of 4 runs, real, seed 1: BAD  m_werr is 0 for address 0001f880, at 2756591 ps, epoch 1, periods 7109 and 13284 ps
-ok   11: the access is answered before the NPU has done it: 4 of 4 runs, rand, seed 1: BAD  rule 5: 0 accesses arrived, 1 were made when this one returns, at 395484 ps, epoch 1, periods 7109 and 13284 ps
+ok   10: m_werr does not arrive: 4 of 4 runs, rand, seed 2: BAD  m_werr is 0 for address 0000ae10, at 385317 ps, epoch 1, periods 6250 and 9091 ps
+ok   11: the access is answered before the NPU has done it: 4 of 4 runs, rand, seed 2: BAD  rule 5: 0 accesses arrived, 1 were made when this one returns, at 189583 ps, epoch 1, periods 6250 and 9091 ps
 ok   12: the answer does not wait for the interrupt line: 4 of 4 runs, rand, seed 3: BAD  rule 4: a write of 00000004 to 00 returns and irq is still 0, at 2622750 ps, epoch 1, periods 6452 and 10000 ps
 ok   13: the half of the CPU does not wait for the NPU after rst: 4 of 4 runs, rand, seed 2: BAD  the half of the CPU is back before the NPU, at 70792 ps, epoch 1, periods 6250 and 9091 ps
-ok   14: the NPU has less than 4 cycles of reset: 4 of 4 runs, rand, seed 1: BAD  the NPU had only 1 cycles of reset, at 56660 ps, epoch 1, periods 7109 and 13284 ps
+ok   14: the NPU has less than 4 cycles of reset: 4 of 4 runs, rand, seed 2: BAD  the NPU had only 1 cycles of reset, at 48893 ps, epoch 1, periods 6250 and 9091 ps
 ok   15: the half of the NPU is reset when the power comes on, not while it runs: 4 of 4 runs, rand, seed 3: BAD  rst does not stop both halves at once, at 260954 ps, epoch 1, periods 6452 and 10000 ps
-ok   a: every access to the registers is done twice: 4 of 4 runs, real, seed 1: BAD  rule 5: 2 accesses arrived, 1 were made when this one returns, at 649281 ps, epoch 1, periods 7109 and 13284 ps
+ok   a: every access to the registers is done twice: 4 of 4 runs, rand, seed 2: BAD  rule 5: 2 accesses arrived, 1 were made when this one returns, at 396019 ps, epoch 1, periods 6250 and 9091 ps
 ok   b: the handshake of the requests is reset on one side only: 4 of 4 runs, rand, seed 3: BAD  a burst that the NPU did not ask for, or twice, at 26346209 ps, epoch 1, periods 6452 and 10000 ps
 ok   c: the FIFO for read data holds 8 words only: 4 of 4 runs, rand, seed 1: BAD  rule 1: the FIFO for read data is full, at 1219350 ps, epoch 1, periods 7109 and 13284 ps
-ok   d: the read data of a register is taken in the setup cycle: 4 of 4 runs, real, seed 1: BAD  read back WGT_ADDR, at 2659100 ps, epoch 1, periods 7109 and 13284 ps
+ok   d: the read data of a register is taken in the setup cycle: 4 of 4 runs, rand, seed 1: BAD  the handler reads the wrong cause, at 2114930 ps, epoch 1, periods 7109 and 13284 ps
 13 of 13 caught

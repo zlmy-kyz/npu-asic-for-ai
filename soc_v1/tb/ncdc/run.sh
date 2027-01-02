@@ -9,7 +9,7 @@ rtl=${RTL:-$here/../../rtl}; export PATH=/opt/verilator-5.054/bin:/usr/bin:/bin
 [ ! -e "$out" ] || { echo "$out is already there"; exit 1; }
 mkdir -p "$out"
 soc=${SOC:-}; if [ -z "$soc" ]; then bash "$root/soc_v0/setup.sh" "$out/soc"; soc=$out/soc; fi
-cdc="$rtl/npu_cdc.sv $rtl/cdc_hand.sv $rtl/cdc_fifo.sv"
+cdc="$rtl/npu_cdc.sv $rtl/cdc_hand.sv $rtl/cdc_fifo.sv $rtl/cdc_rst.sv"
 if [ -z "${NOLINT:-}" ]; then
   if verilator --lint-only -Wall --top-module npu_cdc $cdc "$rtl/cdc_sync.sv" > "$out/lint.log" 2>&1 && ! grep -q '%Warning' "$out/lint.log"
   then echo "ok   lint npu_cdc, no warning"; else cat "$out/lint.log"; echo FAILED; exit 1; fi

@@ -19,12 +19,12 @@ module cdc_hand #(
   output logic          s_ready,
   input  logic [W-1:0]  s_data,
   output logic          s_done,
-  output logic [RW-1:0] s_ret,
+  (* extract_enable = "yes" *) output logic [RW-1:0] s_ret,        // with a clock enable, also when it is one bit
   input  logic          d_clk,
   input  logic          d_rst_n,
   output logic          d_valid,
   input  logic          d_ready,
-  output logic [W-1:0]  d_data,
+  (* extract_enable = "yes" *) output logic [W-1:0]  d_data,       // only: report_cdc knows this kind of crossing
   input  logic [RW-1:0] d_ret
 );
   logic          s_tog, s_ack, s_busy, s_back;      // s_ack: d_tog, seen from s_clk
